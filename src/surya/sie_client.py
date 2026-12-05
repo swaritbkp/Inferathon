@@ -104,6 +104,10 @@ class SIE:
     def guard(self, key: str, text: str) -> dict:
         return self._call("guard", key, {"text": text})
 
+    def redact(self, key: str, text: str) -> dict[str, Any]:
+        raw = self._call("redact", key, {"text": text})
+        return _normalize_redact_response(raw, text)
+
     # ---- internals ----
     def _call(self, method: str, key: str, payload: dict) -> Any:
         model = model_id(key)
@@ -233,6 +237,21 @@ def _normalize_ocr_response(raw: Any) -> dict[str, Any]:
     text_s = str(raw or "")
     conf = 0.9 if text_s.strip() else 0.0
     return {"text": text_s, "markdown": text_s, "confidence": conf}
+
+
+def _normalize_redact_response(raw: Any, original_text: str) -> dict[str, Any]:
+    """Normalize raw PII redaction response into {'masked_text', 'entities'}."""
+    if isinstance(raw, dict):
+        masked = raw.get("masked_text")
+        if masked is None:
+            masked = raw.get("redacted_text", raw.get("text"))
+        if masked is None:
+            masked = original_text
+        entities = raw.get("entities") if isinstance(raw.get("entities"), list) else raw.get("spans")
+        return {"masked_text": str(masked), "entities": list(entities) if isinstance(entities, list) else []}
+    if isinstance(raw, str):
+        return {"masked_text": raw, "entities": []}
+    return {"masked_text": original_text, "entities": []}
 
 
 def _normalize_label_scores(raw: Any) -> dict[str, float]:

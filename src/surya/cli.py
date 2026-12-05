@@ -14,6 +14,7 @@ from jsonschema import ValidationError
 from surya.classify import classify_case
 from surya.ingest import ingest_case
 from surya.ocr import ocr_case
+from surya.redact import redact_case
 from surya.sie_client import ROOT as SIE_ROOT
 from surya.sie_client import SIEReplayMissing, _is_number, estimate_cost
 from surya.translate import translate_case
@@ -109,6 +110,31 @@ def translate(
         raise typer.Exit(code=1) from exc
     target = out or (ROOT / "runs" / case_id / "translations.json")
     typer.echo(f"Translated/tagged {len(translations)} items for {case_id} -> {target}")
+
+
+@app.command()
+def redact(
+    case_id: Annotated[str, typer.Argument(help="Case ID under data/cases/")],
+    readings: Annotated[Path | None, typer.Option("--readings", help="Override input readings.json path.")] = None,
+    translations: Annotated[
+        Path | None, typer.Option("--translations", help="Override input translations.json path.")
+    ] = None,
+    out: Annotated[Path | None, typer.Option("--out", help="Override output redaction_log.json path.")] = None,
+) -> None:
+    """Redact PII in memory and write safe audit log to runs/<case_id>/redaction_log.json (T6)."""
+    try:
+        masked = redact_case(
+            case_id,
+            readings_path=readings,
+            translations_path=translations,
+            out_path=out,
+            root=ROOT,
+        )
+    except (FileNotFoundError, TypeError, ValueError, SIEReplayMissing, RuntimeError, yaml.YAMLError) as exc:
+        typer.echo(f"Error: {exc}", err=True)
+        raise typer.Exit(code=1) from exc
+    target = out or (ROOT / "runs" / case_id / "redaction_log.json")
+    typer.echo(f"Redacted {len(masked)} items for {case_id} -> {target}")
 
 
 @app.command()

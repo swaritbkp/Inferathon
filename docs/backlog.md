@@ -14,7 +14,7 @@
 - [x] **T3 Classify** — SigLIP labels for images (incl. "photo of a screen"), GLiClass for text; thresholds; negative test with an irrelevant photo.
 - [x] **T4 OCR documents** — GLM-OCR on bill/Aadhaar/passbook; fallback trigger; store markdown + conf.
 - [x] **T5 Translate + language ID** — to English with the translator D-T00 picked (Hy-MT2 or MADLAD); Punjabi or unknown language → tag it and send to the ask path; language tag per item (script detection: Gurmukhi/Devanagari/Latin + model); keep original.
-- [ ] **T6 PII redaction** — mask before any non-SIE call; unit test that no 12-digit Aadhaar-like or full account number survives.
+- [x] **T6 PII redaction** — mask before any non-SIE call; unit test that no 12-digit Aadhaar-like or full account number survives.
 - [ ] **T7 Extract fields** — GLiNER2 schema per doc type; normalise consumer no., IFSC, load kW, category; provenance spans.
 - [ ] **T8 C2 forged** — messy names case; doc pipeline green on C1+C2.
 - [ ] **T9 Photo: array** — Grounding DINO "solar panel" boxes → count, edge-cut flag; blur score; geo overlay OCR + EXIF; distance to site.

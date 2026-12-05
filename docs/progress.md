@@ -49,3 +49,10 @@
 - Eval (replay): not yet runnable (pipeline stages T6–T20 pending).
 - SIE: 0 live calls (`SIE_MODE=replay`, D-008); C1 translation unit fixture tested.
 - Next: T6 PII redaction (`superlinked/pii-redact` + deterministic regex mask → `redaction_log.json`).
+
+## 2026-12-05 21:51 IST · T6 PII redaction
+- Changed: added `src/surya/redact.py` (`superlinked/pii-redact` + deterministic safety-net masking for Aadhaar, 6–18 digit labeled/bare bank accounts, phones, emails; metadata-only `redaction_log.json` with zero raw PII), `SIE.redact` in `src/surya/sie_client.py`, `surya redact <case_id>` in `src/surya/cli.py`, C1 PII replay fixtures, and `tests/test_t6_redact.py`.
+- Tests: 46/46 (`uv run pytest -v`), `uv run ruff check .` clean, `uv run python tools/scan_pii.py` 0 violations.
+- Eval (replay): not yet runnable (pipeline stages T7–T20 pending).
+- SIE: 4 replay calls on C1 redaction (`superlinked/pii-redact`, $0.000800 estimated), 0 live calls (`SIE_MODE=replay`).
+- Next: T7 Extract fields (`gliner2` schema extraction → `fields.json`).

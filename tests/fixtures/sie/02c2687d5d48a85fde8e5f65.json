@@ -1,0 +1,16 @@
+{
+ "method": "redact",
+ "model": "superlinked/pii-redact",
+ "replay_source": "synthetic_offline_fixture_D008",
+ "response": {
+  "masked_text": "SYNTHETIC IDENTITY CARD (SPECIMEN)\nName: Gurpreet Singh Gill\nAddress: Model Street 12, Ambala\nDOB: 01/01/1980 Gender: M\nID No: XXXX XXXX 0417",
+  "entities": [
+   {
+    "entity_type": "aadhaar",
+    "start": 127,
+    "end": 141,
+    "masked": "XXXX XXXX 0417"
+   }
+  ]
+ }
+}
