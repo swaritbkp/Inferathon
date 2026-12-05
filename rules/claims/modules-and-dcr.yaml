@@ -1,0 +1,48 @@
+- id: MOD-ALMM
+  what: Module make/model matches an entry on the (mock) ALMM list
+  severity: hold
+  depends_on: [modules.make_model]
+  source_url: https://ekiran.kseb.in/documents/Documents_required_for_inspection_approval.pdf
+  source_title: DISCOM documents required for inspection approval (ALMM declaration, BOM)
+  read_on: 2026-12-01
+  official: true
+  confidence: confirmed
+  note: Demo uses data/reference/almm_mock.csv (synthetic). The real ALMM list is published by MNRE; not used live.
+- id: MOD-DCR-DECLARED
+  what: Modules are declared as DCR (domestic cells) with a DCR undertaking; non-DCR modules make the home ineligible for subsidy
+  severity: hold
+  depends_on: [dcr.present, modules.dcr_flag]
+  source_url: https://jbvnl.co.in/SOLAR/Operational%20Guidelines%20to%20PM%20Suryaghar%207%20June%2024.pdf
+  source_title: MNRE operational guidelines for PM Surya Ghar (official text, hosted by JBVNL)
+  read_on: 2026-12-01
+  official: true
+  confidence: confirmed
+  note: C4's rule hold (D-007). Same guidelines require ALMM modules and geo-tagged photos.
+- id: MOD-SERIALS-DCR
+  what: Serial numbers in the DCR undertaking equal the set of module serials reported by crew/photos; count equals module count
+  severity: hold
+  depends_on: [dcr.serials, crew.serials, case.module_count]
+  source_url: https://ekiran.kseb.in/documents/Documents_required_for_inspection_approval.pdf
+  source_title: DISCOM DCR undertaking template (serial of each module)
+  read_on: 2026-12-01
+  official: true
+  confidence: confirmed
+- id: MOD-SERIAL-DUPLICATE
+  what: No module serial repeats within the case or across the installer's other cases
+  severity: hold
+  depends_on: [dcr.serials]
+  source_url: https://solarquarter.com/2026/10/06/mnre-sets-15-day-defect-rectification-deadline-for-pm-surya-ghar-vendors/
+  source_title: Trade news citing MNRE (mentions repeated-serial undertakings)
+  read_on: 2026-12-01
+  official: false
+  confidence: vendor_claim
+- id: DEF-15-DAY
+  what: Inspection defects must be rectified with evidence within 15 days; show days left and escalate at 5 and 2 days
+  severity: clock
+  depends_on: [case.defect_notice_date]
+  source_url: https://solarquarter.com/2026/10/06/mnre-sets-15-day-defect-rectification-deadline-for-pm-surya-ghar-vendors/
+  source_title: Trade news citing MNRE, 6 Oct 2026
+  read_on: 2026-12-01
+  official: false
+  confidence: vendor_claim
+  note: Stretch only, not in the demo (D-007). News reports only; label as "reported" if shown.

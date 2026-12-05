@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Final structured output per case",
+  "type": "object",
+  "properties": {
+    "case_id": {
+      "type": "string"
+    },
+    "readiness": {
+      "enum": [
+        "ready_for_inspection",
+        "needs_fixes",
+        "on_hold"
+      ]
+    },
+    "verdicts": {
+      "type": "array",
+      "items": {
+        "$ref": "verdict.schema.json"
+      }
+    },
+    "matches": {
+      "type": "array",
+      "items": {
+        "$ref": "match.schema.json"
+      }
+    },
+    "forms": {
+      "type": "array",
+      "items": {
+        "$ref": "application.schema.json"
+      }
+    },
+    "replies": {
+      "type": "array",
+      "items": {
+        "$ref": "reply.schema.json"
+      }
+    },
+    "approvals": {
+      "type": "array",
+      "items": {
+        "$ref": "approval.schema.json"
+      }
+    },
+    "defect_clock": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "notice_date": {
+          "type": "string"
+        },
+        "days_left": {
+          "type": "integer"
+        }
+      }
+    },
+    "sie_usage": {
+      "type": "object",
+      "properties": {
+        "calls": {
+          "type": "integer"
+        },
+        "cost_usd": {
+          "type": "number"
+        },
+        "cost_is_estimate": {
+          "type": "boolean"
+        },
+        "latency_ms_total": {
+          "type": "integer"
+        }
+      }
+    }
+  },
+  "required": [
+    "case_id",
+    "readiness",
+    "verdicts",
+    "forms",
+    "replies",
+    "approvals",
+    "sie_usage"
+  ]
+}

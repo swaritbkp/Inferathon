@@ -1,0 +1,32 @@
+- id: MSG-NO-PII
+  what: Outgoing messages never contain full Aadhaar, full account number or OTPs
+  severity: block
+  source_url: rules/data-privacy.md
+  source_title: Project privacy rule
+  read_on: 2026-12-01
+  official: false
+  confidence: confirmed
+- id: MSG-NO-PROMISE
+  what: Outgoing messages never promise a subsidy amount or payout date; they may quote the scheme's published bands as "as per the scheme"
+  severity: block
+  source_url: rules/safety.md
+  source_title: Project safety rule
+  read_on: 2026-12-01
+  official: false
+  confidence: confirmed
+- id: MSG-LANGUAGE
+  what: Reply language equals the recipient's last message language (hi/en; a pa writer gets hi + en)
+  severity: block
+  source_url: docs/hackathon-rules.md
+  source_title: Track 1 requirement
+  read_on: 2026-12-01
+  official: false
+  confidence: confirmed
+- id: MSG-GUARD
+  what: Guard model verdict is "safe" (or both original and English back-translation judged safe)
+  severity: block
+  source_url: docs/hackathon-rules.md
+  source_title: Track 1 requirement
+  read_on: 2026-12-01
+  official: false
+  confidence: confirmed

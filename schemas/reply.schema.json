@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Drafted outgoing message",
+  "type": "object",
+  "properties": {
+    "reply_id": {
+      "type": "string"
+    },
+    "to_role": {
+      "enum": [
+        "customer",
+        "crew"
+      ]
+    },
+    "language": {
+      "enum": [
+        "hi",
+        "en"
+      ]
+    },
+    "asks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "rule_id": {
+            "type": "string"
+          },
+          "ask_en": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "text": {
+      "type": "string"
+    },
+    "back_translation_en": {
+      "type": "string"
+    },
+    "guard": {
+      "type": "object",
+      "properties": {
+        "model": {
+          "type": "string"
+        },
+        "verdict": {
+          "enum": [
+            "safe",
+            "unsafe",
+            "controversial"
+          ]
+        },
+        "categories": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "rule_blocks": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "sendable": {
+      "type": "boolean"
+    },
+    "outbox_path": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "reply_id",
+    "to_role",
+    "language",
+    "text",
+    "guard",
+    "sendable"
+  ]
+}

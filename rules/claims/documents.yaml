@@ -1,0 +1,57 @@
+# Document consistency checks. Evaluated in code (src/surya/rules.py). Owner-controlled.
+- id: DOC-NAME-MATCH
+  what: Applicant name on electricity bill, Aadhaar and bank passbook/cheque must refer to the same person
+  severity: hold
+  depends_on: [bill.name, aadhaar.name, bank.holder_name]
+  source_url: https://jbvnl.co.in/SOLAR/stepwise_procedure%20for%20RT%20installation.pdf
+  source_title: DISCOM step-wise procedure for rooftop installation
+  read_on: 2026-12-01
+  official: true
+  confidence: confirmed
+  note: Source requires connection and bank account in applicant's name; three-way name match is from vendor source S8.
+- id: DOC-CONSUMER-NO
+  what: Consumer number (not meter number) is used on the application
+  severity: hold
+  depends_on: [bill.consumer_no, bill.meter_no, application.consumer_no]
+  source_url: https://www.tatapower.com/blogs/pm-surya-ghar-application-rejected-13-reasons-and-fixes
+  source_title: Tata Power blog, 13 rejection reasons
+  read_on: 2026-12-01
+  official: false
+  confidence: vendor_claim
+- id: DOC-CATEGORY-DOMESTIC
+  what: Bill shows a residential/domestic tariff category
+  severity: hold
+  depends_on: [bill.category]
+  source_url: https://energetica-india.net/news/verification-of-dcr-undertaking-must-for-inspection-approval-by-discoms-in-pm-surya-ghar-yojana-rec
+  source_title: REC notice on inspection checks (trade news)
+  read_on: 2026-12-01
+  official: false
+  confidence: vendor_claim
+# DOC-CAPACITY-LOAD dropped (D-007): PIB 24 Mar 2026 (https://www.pib.gov.in/PressReleasePage.aspx?PRID=2244670&reg=48&lang=2) says load is enhanced automatically up to 10 kW, so it is wrong for homes.
+- id: DOC-BANK-LEGIBLE
+  what: Cancelled cheque or passbook is legible and shows holder name, account number and IFSC
+  severity: ask
+  depends_on: [bank.holder_name, bank.account_last4, bank.ifsc]
+  source_url: https://jbvnl.co.in/SOLAR/stepwise_procedure%20for%20RT%20installation.pdf
+  source_title: DISCOM step-wise procedure for rooftop installation
+  read_on: 2026-12-01
+  official: true
+  confidence: confirmed
+- id: DOC-IFSC-FORMAT
+  what: IFSC has the standard 11-character format (4 letters, 0, 6 alphanumerics)
+  severity: ask
+  depends_on: [bank.ifsc]
+  source_url: https://www.tatapower.com/blogs/pm-surya-ghar-application-rejected-13-reasons-and-fixes
+  source_title: Tata Power blog (incorrect IFSC is a rejection reason); format is RBI's standard
+  read_on: 2026-12-01
+  official: false
+  confidence: vendor_claim
+- id: DOC-BANK-CHANGE
+  what: Any change of bank account after first capture is held for the installer and flagged as possible fraud
+  severity: hold_money
+  depends_on: [bank.*]
+  source_url: rules/safety.md
+  source_title: Project safety rule (not a scheme rule)
+  read_on: 2026-12-01
+  official: false
+  confidence: confirmed

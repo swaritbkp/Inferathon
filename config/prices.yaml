@@ -1,0 +1,2 @@
+# Owner fills from the SIE console price list (USD per call or per unit). Used only when the API response has no cost field.
+# model_id: {unit: "call|1k_tokens|second_audio|image", price_usd: 0.0}

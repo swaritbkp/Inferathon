@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MOCK pre-filled application (never submitted)",
+  "type": "object",
+  "properties": {
+    "mock": {
+      "const": true
+    },
+    "form": {
+      "enum": [
+        "subsidy_application",
+        "net_metering_application",
+        "defect_rectification_pack"
+      ]
+    },
+    "fields": {
+      "type": "object"
+    },
+    "missing": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "blocking_verdicts": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "pdf_path": {
+      "type": "string"
+    },
+    "stamp": {
+      "const": "MOCK \u2014 not submitted"
+    }
+  },
+  "required": [
+    "mock",
+    "form",
+    "fields",
+    "missing",
+    "stamp"
+  ]
+}

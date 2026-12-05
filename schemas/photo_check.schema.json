@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Result of checking one site photo",
+  "type": "object",
+  "properties": {
+    "item_id": {
+      "type": "string"
+    },
+    "photo_type": {
+      "enum": [
+        "array_photo",
+        "inverter_label",
+        "net_meter",
+        "selfie_with_plant",
+        "roof_photo"
+      ]
+    },
+    "module_boxes": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "number"
+        }
+      }
+    },
+    "module_count": {
+      "type": "integer"
+    },
+    "edge_cut": {
+      "type": "boolean"
+    },
+    "blur": {
+      "type": "number"
+    },
+    "geo_overlay": {
+      "type": "object",
+      "properties": {
+        "present": {
+          "type": "boolean"
+        },
+        "lat": {
+          "type": "number"
+        },
+        "lon": {
+          "type": "number"
+        },
+        "timestamp": {
+          "type": "string"
+        }
+      }
+    },
+    "exif": {
+      "type": "object",
+      "properties": {
+        "lat": {
+          "type": "number"
+        },
+        "lon": {
+          "type": "number"
+        },
+        "time": {
+          "type": "string"
+        }
+      }
+    },
+    "serial": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "string"
+        },
+        "conf": {
+          "type": "number"
+        },
+        "ocr_agree": {
+          "type": "boolean"
+        },
+        "crop_box": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "meter_no": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "string"
+        },
+        "conf": {
+          "type": "number"
+        }
+      }
+    },
+    "issues": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "item_id",
+    "photo_type",
+    "issues"
+  ]
+}

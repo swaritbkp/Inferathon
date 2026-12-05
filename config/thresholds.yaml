@@ -1,0 +1,10 @@
+# Tune only with an eval run logged in docs/progress.md
+match_accept: 0.85        # >= accept
+match_ask: 0.60           # between ask and accept -> ask a question; below -> no_match
+name_match_accept: 0.90
+ocr_serial_min_conf: 0.80
+detector_box_min: 0.35
+module_edge_margin_px: 8  # a module box touching the frame edge = "possibly cut off"
+blur_laplacian_min: 80
+geo_max_distance_m: 300   # photo GPS vs case site coordinates
+language_min_conf: 0.70

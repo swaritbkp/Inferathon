@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Typed fields extracted from one item",
+  "type": "object",
+  "properties": {
+    "item_id": {
+      "type": "string"
+    },
+    "doc_type": {
+      "type": "string"
+    },
+    "fields": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "value": {},
+          "normalized": {},
+          "provenance": {
+            "type": "object",
+            "properties": {
+              "item_id": {
+                "type": "string"
+              },
+              "model": {
+                "type": "string"
+              },
+              "confidence": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "box": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 4,
+                "maxItems": 4
+              },
+              "span": {
+                "type": "array",
+                "items": {
+                  "type": "integer"
+                }
+              }
+            },
+            "required": [
+              "item_id",
+              "confidence"
+            ]
+          }
+        },
+        "required": [
+          "value",
+          "provenance"
+        ]
+      }
+    }
+  },
+  "required": [
+    "item_id",
+    "doc_type",
+    "fields"
+  ],
+  "description": "Known field names: name, name_native, consumer_no, meter_no, category, sanctioned_load_kw, avg_monthly_units, address_pin, aadhaar_last4, account_last4, ifsc, holder_name, module_make, module_model, module_wp, module_count, module_serials[], inverter_make, inverter_serial, inverter_kw, capacity_kw, install_date, defect_notice_date"
+}

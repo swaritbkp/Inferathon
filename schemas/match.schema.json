@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "A messy-to-reference match",
+  "type": "object",
+  "properties": {
+    "match_id": {
+      "type": "string"
+    },
+    "kind": {
+      "enum": [
+        "name",
+        "consumer_no",
+        "almm_model",
+        "serial_set"
+      ]
+    },
+    "query": {
+      "type": "string"
+    },
+    "candidates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "ref_id": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "score": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "decision": {
+      "enum": [
+        "match",
+        "ask",
+        "no_match"
+      ]
+    },
+    "chosen": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "confidence": {
+      "type": "number"
+    },
+    "explanation": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "match_id",
+    "kind",
+    "query",
+    "decision",
+    "confidence",
+    "explanation"
+  ]
+}

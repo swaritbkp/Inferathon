@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Incoming item from the WhatsApp export",
+  "type": "object",
+  "properties": {
+    "item_id": {
+      "type": "string"
+    },
+    "case_id": {
+      "type": "string"
+    },
+    "sender": {
+      "type": "string"
+    },
+    "role": {
+      "enum": [
+        "customer",
+        "crew",
+        "office",
+        "unknown"
+      ]
+    },
+    "sent_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "kind": {
+      "enum": [
+        "image",
+        "pdf",
+        "audio",
+        "text"
+      ]
+    },
+    "path": {
+      "type": "string"
+    },
+    "text": {
+      "type": "string"
+    },
+    "doc_type": {
+      "enum": [
+        "bill",
+        "aadhaar",
+        "bank_passbook",
+        "cancelled_cheque",
+        "dcr_undertaking",
+        "roof_photo",
+        "array_photo",
+        "inverter_label",
+        "net_meter",
+        "selfie_with_plant",
+        "screenshot",
+        "voice_note",
+        "text",
+        "other"
+      ]
+    },
+    "doc_type_conf": {
+      "type": "number"
+    },
+    "language": {
+      "enum": [
+        "pa",
+        "hi",
+        "en",
+        "mixed",
+        "unknown"
+      ]
+    },
+    "language_conf": {
+      "type": "number"
+    }
+  },
+  "required": [
+    "item_id",
+    "case_id",
+    "role",
+    "sent_at",
+    "kind"
+  ]
+}

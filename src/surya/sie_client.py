@@ -1,0 +1,178 @@
+"""The only module that talks to SIE. Serverless only (see rules/sie-usage.md).
+
+Modes (env SIE_MODE): live | replay | record. Tests run in replay.
+SDK facts used here come from Superlinked's docs read on 1 Dec 2026:
+  - `from sie_sdk import SIEClient`; `SIEClient()` reads SIE_API_KEY and uses https://api.superlinked.com.
+  - Methods shown in docs: encode(model, item), score(model, query, items), extract(model, item, labels=... | output_schema=...),
+    generate(model, prompt, max_new_tokens=..., temperature=...).
+UNVERIFIED (T0): the SDK call shape for OCR, speech, translation, image classification and detection models.
+Probe each with one live call, record the fixture, then fill the TODOs below. Do not guess in production code.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+import random
+import time
+from dataclasses import dataclass, asdict
+from pathlib import Path
+from typing import Any
+
+import yaml
+
+ROOT = Path(__file__).resolve().parents[2]
+FIXTURES = ROOT / "tests" / "fixtures" / "sie"
+CACHE = ROOT / ".cache" / "sie"
+MODELS = yaml.safe_load((ROOT / "config" / "models.yaml").read_text())
+
+
+class SIEReplayMissing(RuntimeError):
+    """Replay mode found no recorded response for this request."""
+
+
+@dataclass
+class CallLog:
+    case_id: str
+    stage: str
+    model: str
+    method: str
+    latency_ms: int
+    input_bytes: int
+    cache_hit: bool
+    status: str
+    retries: int
+    cost_usd: float | None
+
+
+def model_id(key: str) -> str:
+    return MODELS[key]["id"]
+
+
+def _key(method: str, model: str, payload: Any) -> str:
+    blob = json.dumps({"m": method, "model": model, "p": payload}, sort_keys=True, default=str).encode()
+    return hashlib.sha256(blob).hexdigest()[:24]
+
+
+class SIE:
+    def __init__(self, case_id: str = "-", stage: str = "-"):
+        self.mode = os.getenv("SIE_MODE", "replay")
+        self.case_id, self.stage = case_id, stage
+        self._client = None
+        if self.mode in ("live", "record"):
+            if not os.getenv("SIE_API_KEY"):
+                raise RuntimeError("SIE_API_KEY is not set in the environment. Set it outside the repo; never commit it.")
+            from sie_sdk import SIEClient  # imported only here (tests/test_no_network.py enforces this)
+
+            self._client = SIEClient()
+
+    # ---- public, typed helpers (stages call these, never _call) ----
+    def embed(self, key: str, text: str) -> list[float]:
+        out = self._call("encode", key, {"text": text})
+        return out["dense"]
+
+    def rerank(self, key: str, query: str, docs: list[str]) -> list[float]:
+        return self._call("score", key, {"query": query, "items": docs})
+
+    def extract(self, key: str, text: str, labels: list[str] | None = None, schema: dict | None = None) -> Any:
+        return self._call("extract", key, {"text": text, "labels": labels, "schema": schema})
+
+    def generate(self, key: str, prompt: str, max_new_tokens: int = 400, temperature: float = 0.2) -> str:
+        return self._call("generate", key, {"prompt": prompt, "max_new_tokens": max_new_tokens, "temperature": temperature})
+
+    def ocr(self, key: str, image_path: str) -> str:
+        return self._call("ocr", key, {"image": _file_digest(image_path), "_path": image_path})
+
+    def transcribe(self, key: str, audio_path: str, language: str | None = None) -> dict:
+        return self._call("transcribe", key, {"audio": _file_digest(audio_path), "_path": audio_path, "language": language})
+
+    def translate(self, key: str, text: str, target: str) -> str:
+        return self._call("translate", key, {"text": text, "target": target})
+
+    def classify_image(self, key: str, image_path: str, labels: list[str]) -> dict[str, float]:
+        return self._call("classify_image", key, {"image": _file_digest(image_path), "_path": image_path, "labels": labels})
+
+    def detect(self, key: str, image_path: str, prompts: list[str]) -> list[dict]:
+        return self._call("detect", key, {"image": _file_digest(image_path), "_path": image_path, "prompts": prompts})
+
+    def guard(self, key: str, text: str) -> dict:
+        return self._call("guard", key, {"text": text})
+
+    # ---- internals ----
+    def _call(self, method: str, key: str, payload: dict) -> Any:
+        model = model_id(key)
+        k = _key(method, model, {p: v for p, v in payload.items() if p != "_path"})
+        fx = FIXTURES / f"{k}.json"
+        if self.mode == "replay":
+            if not fx.exists():
+                raise SIEReplayMissing(f"No fixture for {method}/{model} ({k}). Record with SIE_MODE=record.")
+            return json.loads(fx.read_text())["response"]
+        CACHE.mkdir(parents=True, exist_ok=True)
+        cached = CACHE / f"{k}.json"
+        if cached.exists():
+            self._log(method, model, 0, payload, True, "cache", 0, None)
+            return json.loads(cached.read_text())["response"]
+        t0, retries = time.time(), 0
+        while True:
+            try:
+                resp = self._dispatch(method, model, payload)
+                break
+            except Exception as e:  # narrow once the SDK's exception types are known (T0)
+                retries += 1
+                wait = _retry_after(e)
+                if wait is None or retries >= 5:
+                    self._log(method, model, int((time.time() - t0) * 1000), payload, False, f"error:{type(e).__name__}", retries, None)
+                    raise
+                time.sleep(wait + random.random())
+        ms = int((time.time() - t0) * 1000)
+        record = {"method": method, "model": model, "response": resp}
+        cached.write_text(json.dumps(record))
+        if self.mode == "record":
+            FIXTURES.mkdir(parents=True, exist_ok=True)
+            fx.write_text(json.dumps(record, indent=1))
+        self._log(method, model, ms, payload, False, "ok", retries, _cost(resp))
+        return resp
+
+    def _dispatch(self, method: str, model: str, payload: dict) -> Any:
+        c = self._client
+        if method == "encode":
+            return c.encode(model, {"text": payload["text"]})
+        if method == "score":
+            return c.score(model, {"text": payload["query"]}, [{"text": d} for d in payload["items"]])
+        if method == "extract":
+            if payload.get("schema"):
+                return c.extract(model, {"text": payload["text"]}, output_schema=payload["schema"])
+            return c.extract(model, {"text": payload["text"]}, labels=payload["labels"])
+        if method == "generate":
+            return c.generate(model, payload["prompt"], max_new_tokens=payload["max_new_tokens"],
+                              temperature=payload["temperature"])
+        # TODO(T0): confirm SDK call shapes for these model types, then implement.
+        raise NotImplementedError(f"SDK call shape for '{method}' not verified yet — see docs/open-questions.md Q3")
+
+    def _log(self, method, model, ms, payload, hit, status, retries, cost):
+        d = ROOT / "runs" / self.case_id
+        d.mkdir(parents=True, exist_ok=True)
+        size = len(json.dumps(payload, default=str))
+        rec = CallLog(self.case_id, self.stage, model, method, ms, size, hit, status, retries, cost)
+        with (d / "sie_calls.jsonl").open("a") as f:
+            f.write(json.dumps(asdict(rec)) + "\n")
+
+
+def _file_digest(path: str) -> str:
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def _retry_after(e: Exception) -> float | None:
+    status = getattr(e, "status_code", None) or getattr(getattr(e, "response", None), "status_code", None)
+    if status not in (429, 503):
+        return None
+    hdr = getattr(getattr(e, "response", None), "headers", {}) or {}
+    try:
+        return float(hdr.get("Retry-After", 5))
+    except (TypeError, ValueError):
+        return 5.0
+
+
+def _cost(resp: Any) -> float | None:
+    # TODO(T0): if the API returns usage/cost, read it here; else cost-report estimates from config/prices.yaml.
+    return None

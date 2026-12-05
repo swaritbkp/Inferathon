@@ -1,0 +1,23 @@
+# Model ids are PROVISIONAL. T0: confirm each with the SIE console's "On Serverless" filter and one live call; then set verified: true.
+image_classifier: {id: "siglip", verified: false}
+text_classifier:  {id: "gliclass-instruct-large", verified: false}
+ocr:              {id: "glm-ocr", verified: false}
+ocr_fallback:     {id: "lightonocr", verified: false}
+asr:              {id: "openai/whisper-large-v3-turbo", verified: false}   # on SIE Serverless per its model page (3 Dec); languages unconfirmed -> T00
+translator:       {id: "madlad400-3b-mt", verified: false}   # T00 picks this or translator_alt
+translator_alt:   {id: "tencent/Hy-MT2-1.8B", verified: false}  # used in superlinked.com/translation examples
+pii:              {id: "superlinked/pii-redact", verified: false}
+extractor:        {id: "gliner2", verified: false}
+detector:         {id: "grounding-dino", verified: false}
+detector_alt:     {id: "owlv2", verified: false, optional: true}
+embedder:         {id: "BAAI/bge-m3", verified: false}
+reranker:         {id: "qwen3-reranker", verified: false, optional: true}
+decider:          {id: "gliner2.5-multi-decide", verified: false, optional: true}
+guard:            {id: "qwen3guard-gen-4b", verified: false}
+llm:              {id: "qwen3.8-27b", verified: false}
+
+# Languages (D-006): only languages named outright by every SIE-served model that handles language here.
+languages:
+  supported: [hi, en]             # Hindi named by Whisper, Hy-MT2, MADLAD, Qwen3Guard
+  detect_only: [pa]               # recognised, never translated; triggers the ask path
+  ocr_language: en                # GLM-OCR names no Indian script; read the English fields only

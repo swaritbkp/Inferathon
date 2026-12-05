@@ -1,0 +1,6 @@
+## <date time IST> · T<id> <title>
+- Changed: …
+- Tests: <passed>/<total> (`uv run pytest -q`)
+- Eval (replay|live): field acc …, count acc …, serial acc …, false accepts …, verdict acc …, readiness …/5
+- SIE: <calls> calls, $<cost> (<actual|estimated>), <sec> s/case
+- Next: …

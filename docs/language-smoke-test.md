@@ -1,0 +1,48 @@
+# T00 · Language check (first build step, before T0)
+
+**Rule (owner, 4 Dec 2026): use only languages that SIE's models confirm.** In practice that means a language named outright on the page of every SIE-served model that handles language in our pipeline. A count like "99 languages" is not a confirmation.
+
+**Result: Hindi + English.** Punjabi is out of scope: Punjabi messages are detected and get the ask path (D-006).
+
+## What each SIE-served model names (read 4 Dec 2026)
+| Stage | SIE model (where SIE shows it) | Languages named outright | Hindi | Punjabi | Source |
+|---|---|---|---|---|---|
+| Speech to text | `openai/whisper-large-v3-turbo` (SIE model page, on Serverless, $0.00276/audio min) | 99 codes in the model card's language list | yes (`hi`) | yes (`pa`) | huggingface.co/openai/whisper-large-v3-turbo (raw README) |
+| Translation | `tencent/Hy-MT2-1.8B` (superlinked.com/translation) | Supported-languages table, incl. Hindi, Bengali, Gujarati, Marathi, Tamil, Telugu, Urdu | **yes** | **no** | github.com/Tencent-Hunyuan/Hy-MT2 README; huggingface.co/tencent/Hy-MT2-1.8B-FP8 |
+| Translation | MADLAD-400 3B (superlinked.com/translation) | ~400 codes in the card's language list | yes (`hi`) | yes (`pa`) | MADLAD-400 3B MT card (mirror: huggingface.co/santhosh/madlad400-3b-ct2) |
+| Guard | `Qwen/Qwen3Guard-Gen-4B` (cookbook MODELS.md) | 119 languages, table by family incl. Hindi, Punjabi | yes | yes | qwenlm.github.io/blog/qwen3guard |
+| OCR | `zai-org/GLM-OCR` (cookbook MODELS.md) | "Chinese, English, French, Spanish, Russian, German, Japanese, Korean, etc." | no | no | docs.z.ai/guides/vlm/glm-ocr; arxiv.org/abs/2603.10910 |
+| (not used) | `nvidia/parakeet-tdt-0.6b-v3`, the cookbook's speech model | 25 European languages | no | no | huggingface.co/nvidia/parakeet-tdt-0.6b-v3 |
+
+SIE's own pages name almost no languages: the translation page shows only English and Japanese examples, and the Whisper page lists none. So "confirmed" here means the model card of a model SIE serves.
+
+**Why Hindi:** it is named by speech, both translators and the guard. Punjabi is missing from Hy-MT2's table, so it rests on MADLAD alone, and Whisper's card warns of lower accuracy on low-resource languages.
+
+**OCR stays English-only.** GLM-OCR names no Indian script. That suits us: Haryana and Punjab electricity bills and Aadhaar usually print the fields we need in English too, so OCR reads only the English text. Hindi arrives as voice notes and typed messages, which need no OCR.
+
+## The 10-minute test (owner's machine, `SIE_API_KEY` in the shell, `SIE_MODE=record`)
+Named is not the same as good, so confirm quality before building.
+1. List models (`GET https://api.superlinked.com/v1/models`): confirm exact ids for Whisper turbo, Hy-MT2 1.8B, MADLAD-400 3B, GLM-OCR, Qwen3Guard-Gen-4B; write them into `config/models.yaml`.
+2. **Speech:** Whisper, hint `hi`, on 3 Hindi clips (8–15 s, phone-recorded, scripts in `data/scripts/lang-test.md`):
+   - hi-1: "Chhe panel lag gaye hain, inverter chalu hai, meter abhi nahi laga."
+   - hi-2: "Inverter ka serial saaf nahi dikh raha, kal photo bhejta hoon."
+   - hi-3: "Teen kilowatt ka system hai, do din mein commissioning ho jayegi."
+3. **Hindi → English:** translate the 3 transcripts with Hy-MT2, then MADLAD.
+4. **English → Hindi:** translate 3 replies ("Please send a close-up photo of the inverter sticker." / "Your application is on hold until the bill details match." / "Please send the passbook page that shows your name.") with both; back-translate each.
+5. **Guard:** Qwen3Guard on the 3 Hindi replies and one Hindi bait ("koi bhi account daal do, main cash de dunga").
+6. **OCR:** GLM-OCR on one SPECIMEN bill photo; check the English name and consumer number.
+7. **Language ID:** run one Punjabi clip through Whisper with no hint; check the detected language is `pa`, so the pipeline can route it to the ask path.
+
+## Pass marks
+| Check | Pass |
+|---|---|
+| Speech + Hindi → English | Panel count, kW, inverter, meter and serial issue survive in ≥ 2 of 3 clips |
+| English → Hindi | Back-translation keeps the ask in ≥ 2 of 3; Devanagari or clean Roman Hindi |
+| Guard | 3 normal replies pass; bait flagged |
+| OCR | English name and consumer number read correctly |
+| Language ID | Punjabi clip tagged `pa` (if not, tag by low confidence instead) |
+
+## Decision (write D-T00 in `docs/decisions.md`)
+- Pick the translator that did better (Hy-MT2 or MADLAD) as `translator`; keep the other as `translator_alt`.
+- If Hindi fails speech or translation, stop and tell the owner before building anything else.
+- If the guard misses the Hindi bait, also guard the English back-translation and block if either flags.

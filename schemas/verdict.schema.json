@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Outcome of one rule",
+  "type": "object",
+  "properties": {
+    "rule_id": {
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "pass",
+        "fail",
+        "ask",
+        "hold",
+        "hold_money",
+        "needs_human",
+        "not_applicable",
+        "clock"
+      ]
+    },
+    "reason_code": {
+      "type": "string"
+    },
+    "explanation_en": {
+      "type": "string"
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "source_url": {
+      "type": "string"
+    },
+    "official": {
+      "type": "boolean"
+    },
+    "confidence": {
+      "type": "number"
+    }
+  },
+  "required": [
+    "rule_id",
+    "status",
+    "reason_code",
+    "explanation_en",
+    "source_url"
+  ]
+}

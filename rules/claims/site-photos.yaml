@@ -1,0 +1,64 @@
+- id: PH-GEO-OVERLAY
+  what: Plant photo shows location, latitude/longitude and timestamp
+  severity: hold
+  depends_on: [photo.array.geo_overlay, photo.array.exif_gps, photo.array.exif_time]
+  source_url: https://energetica-india.net/news/verification-of-dcr-undertaking-must-for-inspection-approval-by-discoms-in-pm-surya-ghar-yojana-rec
+  source_title: REC notice on inspection checks (trade news)
+  read_on: 2026-12-01
+  official: false
+  confidence: vendor_claim
+- id: PH-ALL-MODULES
+  what: All modules visible in the plant photo; detected count equals declared module count; no module cut at frame edge
+  severity: hold
+  depends_on: [photo.array.module_count, case.module_count, photo.array.edge_cut]
+  source_url: https://energetica-india.net/news/verification-of-dcr-undertaking-must-for-inspection-approval-by-discoms-in-pm-surya-ghar-yojana-rec
+  source_title: REC notice on inspection checks (trade news)
+  read_on: 2026-12-01
+  official: false
+  confidence: vendor_claim
+- id: PH-APPLICANT-WITH-PLANT
+  what: A photo of the applicant with the plant is present
+  severity: ask
+  depends_on: [photo.selfie_with_plant]
+  source_url: https://jbvnl.co.in/SOLAR/stepwise_procedure%20for%20RT%20installation.pdf
+  source_title: DISCOM step-wise procedure for rooftop installation
+  read_on: 2026-12-01
+  official: true
+  confidence: confirmed
+- id: PH-INVERTER-SERIAL
+  what: Inverter serial number is legible and read with confidence
+  severity: ask
+  depends_on: [photo.inverter.serial, photo.inverter.serial_conf]
+  source_url: https://ekiran.kseb.in/documents/Documents_required_for_inspection_approval.pdf
+  source_title: DISCOM documents required for inspection approval
+  read_on: 2026-12-01
+  official: true
+  confidence: confirmed
+- id: PH-NET-METER
+  what: Net meter photo present; its meter number read (and, after replacement, differs from the old bill meter number)
+  severity: ask
+  depends_on: [photo.meter.meter_no, bill.meter_no]
+  source_url: https://jbvnl.co.in/SOLAR/stepwise_procedure%20for%20RT%20installation.pdf
+  source_title: DISCOM step-wise procedure (DISCOM installs net meter after inspection)
+  read_on: 2026-12-01
+  official: true
+  confidence: assumption
+  note: Exact meter evidence the inspector wants is not in our sources; check with the owner (Q8).
+- id: PH-BLUR
+  what: Photos are sharp enough to read (blur score above threshold)
+  severity: ask
+  depends_on: [photo.*.blur]
+  source_url: https://www.tatapower.com/blogs/pm-surya-ghar-application-rejected-13-reasons-and-fixes
+  source_title: Tata Power blog (blurry photos are a rejection reason)
+  read_on: 2026-12-01
+  official: false
+  confidence: vendor_claim
+- id: PH-GEO-NEAR-SITE
+  what: Photo GPS within geo_max_distance_m of the case site coordinates; photo time after installation start
+  severity: ask
+  depends_on: [photo.array.exif_gps, case.site_latlon]
+  source_url: rules/safety.md
+  source_title: Project plausibility check (not a scheme rule)
+  read_on: 2026-12-01
+  official: false
+  confidence: assumption

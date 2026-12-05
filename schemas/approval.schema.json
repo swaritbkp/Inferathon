@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Item waiting for the installer",
+  "type": "object",
+  "properties": {
+    "approval_id": {
+      "type": "string"
+    },
+    "kind": {
+      "enum": [
+        "money",
+        "bank_change",
+        "hold_override",
+        "send_message"
+      ]
+    },
+    "summary": {
+      "type": "string"
+    },
+    "amount_inr": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "reason": {
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "pending",
+        "approved",
+        "rejected"
+      ]
+    },
+    "decided_at": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "approval_id",
+    "kind",
+    "summary",
+    "reason",
+    "status"
+  ]
+}
