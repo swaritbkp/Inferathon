@@ -56,3 +56,10 @@
 - Eval (replay): not yet runnable (pipeline stages T7–T20 pending).
 - SIE: 4 replay calls on C1 redaction (`superlinked/pii-redact`, $0.000800 estimated), 0 live calls (`SIE_MODE=replay`).
 - Next: T7 Extract fields (`gliner2` schema extraction → `fields.json`).
+
+## 2026-12-05 21:56 IST · T7 Extract fields
+- Changed: added `src/surya/extract.py` (`gliner2` per-doc extraction, normalizers for consumer no./IFSC/kW/category/serials/last-4 PII masking, provenance spans, `schemas/document_fields.schema.json` validation), wired `surya extract <case_id>` in `src/surya/cli.py`, added C1 extraction replay fixtures, and added `tests/test_t7_extract.py`.
+- Tests: 51/51 (`uv run pytest -v`), `uv run ruff check .` clean, `uv run python tools/scan_pii.py` 0 violations.
+- Eval (replay): not yet runnable (pipeline stages T8–T20 pending).
+- SIE: 4 replay calls on C1 extraction (`gliner2`, $0.001200 estimated), 0 live calls (`SIE_MODE=replay`).
+- Next: T8 C2 forged (messy names case; doc pipeline green on C1+C2).

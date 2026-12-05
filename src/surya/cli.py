@@ -12,6 +12,7 @@ import yaml
 from jsonschema import ValidationError
 
 from surya.classify import classify_case
+from surya.extract import extract_case
 from surya.ingest import ingest_case
 from surya.ocr import ocr_case
 from surya.redact import redact_case
@@ -82,7 +83,7 @@ def ocr(
             out_path=out,
             root=ROOT,
         )
-    except (FileNotFoundError, TypeError, ValueError, ValidationError, SIEReplayMissing, RuntimeError, yaml.YAMLError) as exc:
+    except (FileNotFoundError, TypeError, ValueError, KeyError, ValidationError, SIEReplayMissing, RuntimeError, yaml.YAMLError) as exc:
         typer.echo(f"Error: {exc}", err=True)
         raise typer.Exit(code=1) from exc
     target = out or (ROOT / "runs" / case_id / "readings.json")
@@ -105,7 +106,7 @@ def translate(
             out_path=out,
             root=ROOT,
         )
-    except (FileNotFoundError, TypeError, ValueError, ValidationError, SIEReplayMissing, RuntimeError, yaml.YAMLError) as exc:
+    except (FileNotFoundError, TypeError, ValueError, KeyError, ValidationError, SIEReplayMissing, RuntimeError, yaml.YAMLError) as exc:
         typer.echo(f"Error: {exc}", err=True)
         raise typer.Exit(code=1) from exc
     target = out or (ROOT / "runs" / case_id / "translations.json")
@@ -135,6 +136,33 @@ def redact(
         raise typer.Exit(code=1) from exc
     target = out or (ROOT / "runs" / case_id / "redaction_log.json")
     typer.echo(f"Redacted {len(masked)} items for {case_id} -> {target}")
+
+
+@app.command()
+def extract(
+    case_id: Annotated[str, typer.Argument(help="Case ID under data/cases/")],
+    classified: Annotated[Path | None, typer.Option("--classified", help="Override input classified.json path.")] = None,
+    readings: Annotated[Path | None, typer.Option("--readings", help="Override input readings.json path.")] = None,
+    translations: Annotated[
+        Path | None, typer.Option("--translations", help="Override input translations.json path.")
+    ] = None,
+    out: Annotated[Path | None, typer.Option("--out", help="Override output fields.json path.")] = None,
+) -> None:
+    """Extract typed fields into runs/<case_id>/fields.json (T7)."""
+    try:
+        records = extract_case(
+            case_id,
+            classified_path=classified,
+            readings_path=readings,
+            translations_path=translations,
+            out_path=out,
+            root=ROOT,
+        )
+    except (FileNotFoundError, TypeError, ValueError, KeyError, ValidationError, SIEReplayMissing, RuntimeError, yaml.YAMLError) as exc:
+        typer.echo(f"Error: {exc}", err=True)
+        raise typer.Exit(code=1) from exc
+    target = out or (ROOT / "runs" / case_id / "fields.json")
+    typer.echo(f"Extracted fields for {len(records)} items in {case_id} -> {target}")
 
 
 @app.command()
