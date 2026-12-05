@@ -14,3 +14,10 @@
 - Changed: owner approved the project brief (D-007). C4's hold is now a module not on the mock ALMM list with no DCR declaration (MNRE, official); capacity-vs-sanctioned-load rule dropped; setting Haryana (Ambala) and Hindi-speaking states; HTML case report first, Streamlit a stretch (optional `ui` extra); 15-day defect clock moved to stretch S5; C5 adds the balance-payment request to the approval queue.
 - Tests: pack guard tests only.
 - Next: owner runs T00 (language test) with the SIE key on his own machine.
+
+## 2026-12-05 21:27 IST · T1 Skeleton + forge
+- Changed: added `src/surya/cli.py` (`surya` Typer CLI with `warmup`, `cost-report`, and pipeline subcommand stubs), `sie_client.py` replay logging and `config/prices.yaml` cost estimation, `tools/forge_case.py` (deterministic SPECIMEN docs + GPS/EXIF photos + C1 bundle), `tools/scan_pii.py`, `data/cases/C1/`, `data/IMAGE_SOURCES.md`, `data/scripts/C1.md`, and `tests/test_t1_forge.py`.
+- Tests: 15/15 (`uv run pytest -v`), `uv run ruff check .` clean, `uv run python tools/scan_pii.py` 0 violations.
+- Eval (replay): not yet runnable (pipeline stages T2–T20 pending).
+- SIE: 0 live calls (`SIE_MODE=replay`, D-008).
+- Next: T2 Ingest (`_chat.txt` + `contacts.yaml` → `items.json`).

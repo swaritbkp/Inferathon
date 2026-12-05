@@ -1,0 +1,59 @@
+case_id: C1
+synthetic: true
+contacts:
+  Gurpreet: customer
+  "Raju Crew": crew
+  Office: office
+truth:
+  applicant:
+    name: "Gurpreet Singh Gill"
+    name_native: "गुरप्रीत सिंह गिल"
+    consumer_no: "3001000123"
+    meter_no: "HR0099887"
+    category: "DS"
+    sanctioned_load_kw: 5
+    aadhaar_last4: "0417"
+    ifsc: "MOCK0001234"
+    account_last4: "5521"
+  plant:
+    capacity_kw: 3.24
+    module_count: 6
+    module_make_model: "PENTARAY PR-M540-HC"
+    almm_ref: "MOCK-0417"
+    module_serials:
+      - "PR540-26-000101"
+      - "PR540-26-000102"
+      - "PR540-26-000103"
+      - "PR540-26-000104"
+      - "PR540-26-000105"
+      - "PR540-26-000106"
+    inverter_serial: "INV3K-24-0091"
+  site:
+    district: "Ambala"
+    lat: 30.3782
+    lon: 76.7767
+  install_date: 2026-11-28
+items:
+  - {from: Gurpreet, at: "2026-11-20 09:12", make: bill, lang: en}
+  - {from: Gurpreet, at: "2026-11-20 09:13", make: aadhaar}
+  - {from: Gurpreet, at: "2026-11-20 09:15", make: passbook}
+  - {from: Gurpreet, at: "2026-11-20 09:16", make: roof_photo}
+  - {from: "Raju Crew", at: "2026-11-28 16:40", make: array_photo, geo: true, all_visible: true}
+  - {from: "Raju Crew", at: "2026-11-28 16:42", make: inverter_label, legible: true}
+  - {from: "Raju Crew", at: "2026-11-28 16:45", make: voice_note, lang: hi, script: "6 panel lag gaye, inverter chalu ho gaya, serial ki photo bhej di"}
+  - {from: Gurpreet, at: "2026-11-28 17:30", make: selfie_with_plant}
+  - {from: Office, at: "2026-11-28 17:35", make: dcr_undertaking}
+expected:
+  readiness: ready_for_inspection
+  verdicts:
+    DOC-NAME-MATCH: pass
+    DOC-CONSUMER-NO: pass
+    DOC-CATEGORY-DOMESTIC: pass
+    MOD-DCR-DECLARED: pass
+    PH-GEO-OVERLAY: pass
+    PH-ALL-MODULES: pass
+    PH-INVERTER-SERIAL: pass
+    MOD-ALMM: pass
+  replies:
+    - {to_role: customer, language: en}
+    - {to_role: crew, language: hi}

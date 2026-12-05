@@ -3,8 +3,8 @@ import pathlib
 import re
 
 ALLOWED = {"sie_client.py", "llm_client.py"}
-BANNED = re.compile(r"^\s*(import|from)\s+(requests|httpx|urllib3|aiohttp|sie_sdk|twilio|smtplib)\b", re.M)
-PORTALS = re.compile(r"pmsuryaghar\.gov\.in|solarrooftop\.gov\.in|pspcl\.in|api\.whatsapp|graph\.facebook", re.I)
+BANNED = re.compile(r"^\s*(import|from)\s+(requests|httpx|urllib3|aiohttp|sie_sdk|twilio|smtplib)\b", re.MULTILINE)
+PORTALS = re.compile(r"pmsuryaghar\.gov\.in|solarrooftop\.gov\.in|pspcl\.in|api\.whatsapp|graph\.facebook", re.IGNORECASE)
 
 
 def test_only_sie_client_talks_to_network():

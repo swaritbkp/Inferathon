@@ -1,0 +1,197 @@
+"""Surya Desk CLI (`surya`)."""
+from __future__ import annotations
+
+import json
+import os
+from collections import defaultdict
+from typing import Any
+
+import typer
+import yaml
+
+from surya.sie_client import ROOT as SIE_ROOT
+from surya.sie_client import _is_number, estimate_cost
+
+ROOT = SIE_ROOT
+VALID_SIE_MODES = ("replay", "live", "record")
+
+app = typer.Typer(
+    name="surya",
+    help="Surya Desk — solar subsidy desk for small rooftop installers.",
+    no_args_is_help=True,
+)
+
+
+def _load_models() -> dict[str, Any]:
+    return yaml.safe_load((ROOT / "config" / "models.yaml").read_text(encoding="utf-8")) or {}
+
+
+@app.command()
+def ingest(case_id: str = typer.Argument(..., help="Case ID under data/cases/")) -> None:
+    """Ingest a WhatsApp export folder into runs/<case_id>/items.json (T2)."""
+    typer.echo(f"[stub] ingest for {case_id} is not implemented yet (scheduled for T2).")
+
+
+@app.command()
+def run(case_id: str = typer.Argument(..., help="Case ID under data/cases/")) -> None:
+    """Run the full pipeline for a case (T2–T18)."""
+    typer.echo(f"[stub] run for {case_id} is not implemented yet (scheduled for T2–T18).")
+
+
+@app.command("eval")
+def eval_cmd(
+    ablate: bool = typer.Option(False, "--ablate", help="Run model ablations (T21)."),
+) -> None:
+    """Run evaluation harness across cases (T20–T21)."""
+    flag = " with --ablate" if ablate else ""
+    typer.echo(f"[stub] eval{flag} is not implemented yet (scheduled for T20–T21).")
+
+
+@app.command()
+def demo(
+    all_cases: bool = typer.Option(False, "--all", help="Run all 5 demo cases C1–C5."),
+) -> None:
+    """Run the end-to-end demo (T23)."""
+    scope = "all demo cases" if all_cases else "default demo"
+    typer.echo(f"[stub] demo ({scope}) is not implemented yet (scheduled for T23).")
+
+
+@app.command()
+def warmup(
+    mode: str | None = typer.Option(None, "--mode", help="SIE mode override (replay|live|record)."),
+) -> None:
+    """Verify configured models from config/models.yaml (no live calls in replay mode)."""
+    effective_mode = mode or os.getenv("SIE_MODE", "replay")
+    if effective_mode not in VALID_SIE_MODES:
+        raise typer.BadParameter(
+            f"Invalid SIE_MODE {effective_mode!r}; expected one of {', '.join(VALID_SIE_MODES)}."
+        )
+    models = _load_models()
+    typer.echo(f"SIE warmup (mode={effective_mode})")
+    for key, spec in models.items():
+        if not isinstance(spec, dict) or "id" not in spec:
+            continue
+        verified = spec.get("verified", False)
+        optional = " [optional]" if spec.get("optional") else ""
+        typer.echo(f"  - {key}: {spec['id']} (verified={verified}){optional}")
+    if effective_mode == "replay":
+        typer.echo("Replay mode active: no live network calls made.")
+        return
+    if not os.getenv("SIE_API_KEY"):
+        typer.echo(f"SIE_API_KEY is not set; cannot run {effective_mode} warmup.", err=True)
+        raise typer.Exit(code=1)
+    typer.echo(f"Live warmup ping pending T0 probe (mode={effective_mode}); no network calls made.")
+
+
+def _summarize_case_calls(path: Any) -> dict[str, Any]:
+    """Aggregate call counts and USD costs for a single runs/<case>/sie_calls.jsonl."""
+    case_total = 0.0
+    case_calls = 0
+    case_estimated = False
+    by_model: dict[str, dict[str, Any]] = defaultdict(
+        lambda: {"calls": 0, "cost_usd": 0.0, "estimated": False}
+    )
+
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if not line.strip():
+            continue
+        entry = json.loads(line)
+        model = entry.get("model", "unknown")
+        method = entry.get("method", "")
+        raw_cost = entry.get("cost_usd")
+        if _is_number(raw_cost):
+            call_cost = float(raw_cost)
+            is_est = bool(entry.get("estimated", False))
+        else:
+            est = estimate_cost(model, method)
+            call_cost = est if est is not None else 0.0
+            is_est = True
+
+        case_calls += 1
+        case_total += call_cost
+        case_estimated = case_estimated or is_est
+        m_rec = by_model[model]
+        m_rec["calls"] += 1
+        m_rec["cost_usd"] += call_cost
+        m_rec["estimated"] = m_rec["estimated"] or is_est
+
+    return {
+        "calls": case_calls,
+        "cost_usd": round(case_total, 6),
+        "estimated": case_estimated,
+        "models": {
+            m: {"calls": info["calls"], "cost_usd": round(info["cost_usd"], 6), "estimated": info["estimated"]}
+            for m, info in sorted(by_model.items())
+        },
+    }
+
+
+def _summarize_calls(paths: list[Any]) -> dict[str, Any]:
+    """Summarize SIE call logs across one or more case files."""
+    per_case: dict[str, dict[str, Any]] = {}
+    agg_models: dict[str, dict[str, Any]] = defaultdict(
+        lambda: {"calls": 0, "cost_usd": 0.0, "estimated": False}
+    )
+    grand_total = 0.0
+    grand_calls = 0
+    grand_estimated = False
+
+    for path in paths:
+        case_summary = _summarize_case_calls(path)
+        per_case[path.parent.name] = case_summary
+        grand_total += case_summary["cost_usd"]
+        grand_calls += case_summary["calls"]
+        grand_estimated = grand_estimated or case_summary["estimated"]
+        for model, minfo in case_summary["models"].items():
+            agg = agg_models[model]
+            agg["calls"] += minfo["calls"]
+            agg["cost_usd"] += minfo["cost_usd"]
+            agg["estimated"] = agg["estimated"] or minfo["estimated"]
+
+    return {
+        "cases": per_case,
+        "models": {
+            m: {"calls": info["calls"], "cost_usd": round(info["cost_usd"], 6), "estimated": info["estimated"]}
+            for m, info in sorted(agg_models.items())
+        },
+        "total_calls": grand_calls,
+        "total_cost_usd": round(grand_total, 6),
+        "grand_total_usd": round(grand_total, 6),
+        "estimated": grand_estimated,
+    }
+
+
+def _render_cost_report(summary: dict[str, Any], json_out: bool) -> None:
+    """Print summary as JSON or human-readable lines."""
+    if json_out:
+        typer.echo(json.dumps(summary, indent=2))
+        return
+    for cid, cinfo in sorted(summary["cases"].items()):
+        est_tag = " (estimated)" if cinfo["estimated"] else ""
+        typer.echo(f"Case {cid}: {cinfo['calls']} calls, ${cinfo['cost_usd']:.6f}{est_tag}")
+        for model, minfo in cinfo["models"].items():
+            m_est = " (estimated)" if minfo["estimated"] else ""
+            typer.echo(f"  - {model}: {minfo['calls']} calls, ${minfo['cost_usd']:.6f}{m_est}")
+    g_est = " (estimated)" if summary["estimated"] else ""
+    typer.echo(f"Total: {summary['total_calls']} calls, ${summary['grand_total_usd']:.6f}{g_est}")
+
+
+@app.command("cost-report")
+def cost_report(
+    case_id: str | None = typer.Argument(None, help="Case ID (defaults to all cases in runs/)."),
+    json_out: bool = typer.Option(False, "--json", help="Emit JSON output."),
+) -> None:
+    """Summarize SIE call counts and USD costs from runs/<case>/sie_calls.jsonl."""
+    runs_root = ROOT / "runs"
+    paths = [runs_root / case_id / "sie_calls.jsonl"] if case_id else sorted(runs_root.glob("*/sie_calls.jsonl"))
+    existing = [p for p in paths if p.exists()]
+    if not existing:
+        if json_out:
+            empty = {"cases": {}, "models": {}, "grand_total_usd": 0.0, "estimated": True}
+            typer.echo(json.dumps(empty, indent=2))
+        else:
+            typer.echo("No sie_calls.jsonl files found.")
+        return
+
+    summary = _summarize_calls(existing)
+    _render_cost_report(summary, json_out)

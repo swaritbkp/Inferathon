@@ -15,7 +15,7 @@ import json
 import os
 import random
 import time
-from dataclasses import dataclass, asdict
+from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Any
 
@@ -24,7 +24,8 @@ import yaml
 ROOT = Path(__file__).resolve().parents[2]
 FIXTURES = ROOT / "tests" / "fixtures" / "sie"
 CACHE = ROOT / ".cache" / "sie"
-MODELS = yaml.safe_load((ROOT / "config" / "models.yaml").read_text())
+MODELS = yaml.safe_load((ROOT / "config" / "models.yaml").read_text(encoding="utf-8"))
+PRICES = yaml.safe_load((ROOT / "config" / "prices.yaml").read_text(encoding="utf-8")) or {}
 
 
 class SIEReplayMissing(RuntimeError):
@@ -43,6 +44,7 @@ class CallLog:
     status: str
     retries: int
     cost_usd: float | None
+    estimated: bool = False
 
 
 def model_id(key: str) -> str:
@@ -106,12 +108,21 @@ class SIE:
         if self.mode == "replay":
             if not fx.exists():
                 raise SIEReplayMissing(f"No fixture for {method}/{model} ({k}). Record with SIE_MODE=record.")
-            return json.loads(fx.read_text())["response"]
+            record = json.loads(fx.read_text(encoding="utf-8"))
+            resp = record["response"]
+            cost_src = record if isinstance(record, dict) and _is_number(record.get("cost_usd")) else resp
+            cost, is_est = _cost(cost_src, model, method)
+            self._log(method, model, 0, payload, True, "replay", 0, cost, estimated=is_est)
+            return resp
         CACHE.mkdir(parents=True, exist_ok=True)
         cached = CACHE / f"{k}.json"
         if cached.exists():
-            self._log(method, model, 0, payload, True, "cache", 0, None)
-            return json.loads(cached.read_text())["response"]
+            record = json.loads(cached.read_text(encoding="utf-8"))
+            resp = record["response"]
+            cost_src = record if isinstance(record, dict) and _is_number(record.get("cost_usd")) else resp
+            cost, is_est = _cost(cost_src, model, method)
+            self._log(method, model, 0, payload, True, "cache", 0, cost, estimated=is_est)
+            return resp
         t0, retries = time.time(), 0
         while True:
             try:
@@ -126,11 +137,12 @@ class SIE:
                 time.sleep(wait + random.random())
         ms = int((time.time() - t0) * 1000)
         record = {"method": method, "model": model, "response": resp}
-        cached.write_text(json.dumps(record))
+        cached.write_text(json.dumps(record), encoding="utf-8")
         if self.mode == "record":
             FIXTURES.mkdir(parents=True, exist_ok=True)
-            fx.write_text(json.dumps(record, indent=1))
-        self._log(method, model, ms, payload, False, "ok", retries, _cost(resp))
+            fx.write_text(json.dumps(record, indent=1), encoding="utf-8")
+        cost, is_est = _cost(resp, model, method)
+        self._log(method, model, ms, payload, False, "ok", retries, cost, estimated=is_est)
         return resp
 
     def _dispatch(self, method: str, model: str, payload: dict) -> Any:
@@ -149,12 +161,23 @@ class SIE:
         # TODO(T0): confirm SDK call shapes for these model types, then implement.
         raise NotImplementedError(f"SDK call shape for '{method}' not verified yet — see docs/open-questions.md Q3")
 
-    def _log(self, method, model, ms, payload, hit, status, retries, cost):
+    def _log(
+        self,
+        method: str,
+        model: str,
+        ms: int,
+        payload: dict,
+        hit: bool,
+        status: str,
+        retries: int,
+        cost: float | None,
+        estimated: bool = False,
+    ) -> None:
         d = ROOT / "runs" / self.case_id
         d.mkdir(parents=True, exist_ok=True)
         size = len(json.dumps(payload, default=str))
-        rec = CallLog(self.case_id, self.stage, model, method, ms, size, hit, status, retries, cost)
-        with (d / "sie_calls.jsonl").open("a") as f:
+        rec = CallLog(self.case_id, self.stage, model, method, ms, size, hit, status, retries, cost, estimated)
+        with (d / "sie_calls.jsonl").open("a", encoding="utf-8") as f:
             f.write(json.dumps(asdict(rec)) + "\n")
 
 
@@ -173,6 +196,35 @@ def _retry_after(e: Exception) -> float | None:
         return 5.0
 
 
-def _cost(resp: Any) -> float | None:
-    # TODO(T0): if the API returns usage/cost, read it here; else cost-report estimates from config/prices.yaml.
+def estimate_cost(model: str, method: str = "") -> float | None:
+    """Return provisional per-call USD estimate from config/prices.yaml."""
+    _ = method
+    entry = PRICES.get(model)
+    if entry is None and model in MODELS and isinstance(MODELS[model], dict):
+        entry = PRICES.get(MODELS[model].get("id", ""))
+    if isinstance(entry, dict) and entry.get("price_usd") is not None:
+        return float(entry["price_usd"])
     return None
+
+
+_estimate_cost = estimate_cost
+
+
+def _is_number(val: Any) -> bool:
+    return isinstance(val, (int, float)) and not isinstance(val, bool)
+
+
+def _cost(resp: Any, model: str = "", method: str = "") -> tuple[float | None, bool]:
+    """Read cost_usd from API/fixture response, or fall back to config/prices.yaml."""
+    if isinstance(resp, dict):
+        for field in ("cost_usd", "cost"):
+            val = resp.get(field)
+            if _is_number(val):
+                return float(val), False
+        usage = resp.get("usage")
+        if isinstance(usage, dict) and _is_number(usage.get("cost_usd")):
+            return float(usage["cost_usd"]), False
+    est = estimate_cost(model, method) if model else None
+    if est is not None:
+        return est, True
+    return None, False
