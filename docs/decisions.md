@@ -1,5 +1,11 @@
 # Decisions log (newest first). Format in templates/decision-entry.md.
 
+## D-010 · 5 Dec 2026 · Add ocr_min_conf threshold (0.75)
+Context: Stage 3 (`src/surya/ocr.py`) needs a confidence threshold to trigger `ocr_fallback` (`lightonocr`) and set `needs_rerun` on document OCR reads (`glm-ocr`).
+Decision: Set `ocr_min_conf: 0.75` in `config/thresholds.yaml` (distinct from `ocr_serial_min_conf: 0.80` used for cropped serial/meter reads).
+Why: Full-page document photos have slightly more layout variance than cropped serial stickers while still catching blurry/garbled reads for fallback.
+Revisit if: T20 eval on C1–C5 and E1–E11 shows missed bad document scans or excessive fallback calls.
+
 ## D-009 · 5 Dec 2026 · Add classify_min_conf threshold (0.45)
 Context: Stage 2 (`src/surya/classify.py`) needs a confidence cutoff for SigLIP image classification and GLiClass text classification before assigning a `doc_type`.
 Decision: Set `classify_min_conf: 0.45` in `config/thresholds.yaml`; scores below this threshold map to `doc_type: "other"` (and omit text `intent`).

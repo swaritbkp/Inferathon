@@ -1,0 +1,10 @@
+{
+ "method": "ocr",
+ "model": "glm-ocr",
+ "replay_source": "synthetic_offline_fixture_D008",
+ "response": {
+  "text": "DCR UNDERTAKING - DOMESTIC CONTENT REQUIREMENT (MOCK)\nApplicant: Gurpreet Singh Gill\nConsumer No: 3001000123\nModule Make/Model: PENTARAY PR-M540-HC\nALMM Ref: MOCK-0417 Count: 6\nSerials: PR540-26-000101, PR540-26-000102, PR540-26-000103, PR540-26-000104, PR540-26-000105, PR540-26-000106",
+  "markdown": "DCR UNDERTAKING - DOMESTIC CONTENT REQUIREMENT (MOCK)\nApplicant: Gurpreet Singh Gill\nConsumer No: 3001000123\nModule Make/Model: PENTARAY PR-M540-HC\nALMM Ref: MOCK-0417 Count: 6\nSerials: PR540-26-000101, PR540-26-000102, PR540-26-000103, PR540-26-000104, PR540-26-000105, PR540-26-000106",
+  "confidence": 0.94
+ }
+}

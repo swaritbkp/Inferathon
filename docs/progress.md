@@ -35,3 +35,10 @@
 - Eval (replay): not yet runnable (pipeline stages T4–T20 pending).
 - SIE: 8 replay calls on C1 (`siglip`, $0.001600 estimated), 0 live calls (`SIE_MODE=replay`).
 - Next: T4 OCR documents (GLM-OCR + LightOnOCR fallback → `readings.json`).
+
+## 2026-12-05 21:42 IST · T4 OCR documents
+- Changed: added `src/surya/ocr.py` (`glm-ocr` primary + `lightonocr` fallback on empty/low-conf/missing-anchor reads, `ocr_language: "en"` per D-006, `needs_rerun` flag), `SIE.ocr` normalization in `src/surya/sie_client.py`, `ocr_min_conf: 0.75` in `config/thresholds.yaml`, `surya ocr <case_id>` in `src/surya/cli.py`, C1 OCR replay fixtures, and `tests/test_t4_ocr.py`.
+- Tests: 35/35 (`uv run pytest -v`), `uv run ruff check .` clean, `uv run python tools/scan_pii.py` 0 violations.
+- Eval (replay): not yet runnable (pipeline stages T5–T20 pending).
+- SIE: 4 replay calls on C1 OCR (`glm-ocr`, $0.003200 estimated), 0 live calls (`SIE_MODE=replay`).
+- Next: T5 Translate + language ID (`madlad400-3b-mt` + script detection `pa`/`hi`/`en` → `translations.json`).

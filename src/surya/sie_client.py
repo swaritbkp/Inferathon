@@ -82,8 +82,9 @@ class SIE:
     def generate(self, key: str, prompt: str, max_new_tokens: int = 400, temperature: float = 0.2) -> str:
         return self._call("generate", key, {"prompt": prompt, "max_new_tokens": max_new_tokens, "temperature": temperature})
 
-    def ocr(self, key: str, image_path: str) -> str:
-        return self._call("ocr", key, {"image": _file_digest(image_path), "_path": image_path})
+    def ocr(self, key: str, image_path: str) -> dict[str, Any]:
+        raw = self._call("ocr", key, {"image": _file_digest(image_path), "_path": image_path})
+        return _normalize_ocr_response(raw)
 
     def transcribe(self, key: str, audio_path: str, language: str | None = None) -> dict:
         return self._call("transcribe", key, {"audio": _file_digest(audio_path), "_path": audio_path, "language": language})
@@ -217,6 +218,21 @@ _estimate_cost = estimate_cost
 
 def _is_number(val: Any) -> bool:
     return isinstance(val, (int, float)) and not isinstance(val, bool)
+
+
+def _normalize_ocr_response(raw: Any) -> dict[str, Any]:
+    """Normalize raw OCR str/dict into {'text', 'markdown', 'confidence'}."""
+    if isinstance(raw, dict):
+        text = raw.get("text")
+        markdown = raw.get("markdown")
+        text_s = str(text) if str(text or "").strip() else str(markdown or "")
+        md_s = str(markdown) if str(markdown or "").strip() else text_s
+        raw_conf = raw.get("confidence") if raw.get("confidence") is not None else raw.get("conf")
+        conf = float(raw_conf) if _is_number(raw_conf) else (0.9 if text_s.strip() else 0.0)
+        return {"text": text_s, "markdown": md_s, "confidence": conf}
+    text_s = str(raw or "")
+    conf = 0.9 if text_s.strip() else 0.0
+    return {"text": text_s, "markdown": text_s, "confidence": conf}
 
 
 def _normalize_label_scores(raw: Any) -> dict[str, float]:

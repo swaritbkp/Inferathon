@@ -13,6 +13,7 @@ from jsonschema import ValidationError
 
 from surya.classify import classify_case
 from surya.ingest import ingest_case
+from surya.ocr import ocr_case
 from surya.sie_client import ROOT as SIE_ROOT
 from surya.sie_client import SIEReplayMissing, _is_number, estimate_cost
 
@@ -61,6 +62,29 @@ def classify(
         raise typer.Exit(code=1) from exc
     target = out or (ROOT / "runs" / case_id / "classified.json")
     typer.echo(f"Classified {len(classified)} items for {case_id} -> {target}")
+
+
+@app.command()
+def ocr(
+    case_id: Annotated[str, typer.Argument(help="Case ID under data/cases/")],
+    case_dir: Annotated[Path | None, typer.Option("--case-dir", help="Override WhatsApp folder path.")] = None,
+    classified: Annotated[Path | None, typer.Option("--classified", help="Override input classified.json path.")] = None,
+    out: Annotated[Path | None, typer.Option("--out", help="Override output readings.json path.")] = None,
+) -> None:
+    """Run OCR on classified document images into runs/<case_id>/readings.json (T4)."""
+    try:
+        readings = ocr_case(
+            case_id,
+            whatsapp_dir=case_dir,
+            classified_path=classified,
+            out_path=out,
+            root=ROOT,
+        )
+    except (FileNotFoundError, TypeError, ValueError, SIEReplayMissing, RuntimeError, yaml.YAMLError) as exc:
+        typer.echo(f"Error: {exc}", err=True)
+        raise typer.Exit(code=1) from exc
+    target = out or (ROOT / "runs" / case_id / "readings.json")
+    typer.echo(f"OCR read {len(readings)} documents for {case_id} -> {target}")
 
 
 @app.command()
