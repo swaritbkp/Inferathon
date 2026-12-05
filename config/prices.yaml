@@ -1,2 +1,19 @@
-# Owner fills from the SIE console price list (USD per call or per unit). Used only when the API response has no cost field.
-# model_id: {unit: "call|1k_tokens|second_audio|image", price_usd: 0.0}
+# Provisional estimated prices (USD) for replay/live estimation when API returns no cost field.
+# Owner should confirm against the SIE console price list in T0.
+# Whisper price ($0.00276/audio min = $0.000046/sec) is cited from docs/sie-model-map.md (read 3 Dec 2026).
+siglip: {unit: call, price_usd: 0.0002, estimated: true}
+gliclass-instruct-large: {unit: call, price_usd: 0.0002, estimated: true}
+glm-ocr: {unit: call, price_usd: 0.0008, estimated: true}
+lightonocr: {unit: call, price_usd: 0.0006, estimated: true}
+openai/whisper-large-v3-turbo: {unit: call, price_usd: 0.0008, estimated: true}
+madlad400-3b-mt: {unit: call, price_usd: 0.0004, estimated: true}
+tencent/Hy-MT2-1.8B: {unit: call, price_usd: 0.0003, estimated: true}
+superlinked/pii-redact: {unit: call, price_usd: 0.0002, estimated: true}
+gliner2: {unit: call, price_usd: 0.0003, estimated: true}
+grounding-dino: {unit: call, price_usd: 0.0007, estimated: true}
+owlv2: {unit: call, price_usd: 0.0007, estimated: true}
+BAAI/bge-m3: {unit: call, price_usd: 0.0001, estimated: true}
+qwen3-reranker: {unit: call, price_usd: 0.0002, estimated: true}
+gliner2.5-multi-decide: {unit: call, price_usd: 0.0002, estimated: true}
+qwen3guard-gen-4b: {unit: call, price_usd: 0.0003, estimated: true}
+qwen3.8-27b: {unit: call, price_usd: 0.0012, estimated: true}

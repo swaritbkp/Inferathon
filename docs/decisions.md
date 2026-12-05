@@ -1,5 +1,11 @@
 # Decisions log (newest first). Format in templates/decision-entry.md.
 
+## D-008 · 5 Dec 2026 · Replay-mode defaults while SIE_API_KEY is unset (T00/T0 blocked)
+Context: `.env` has no `SIE_API_KEY` set (`SIE_MODE=replay`), blocking live T00 and T0 probes.
+Decision: Mark T00 and T0 `blocked` for live verification; use `madlad400-3b-mt` as the default `translator` (with `tencent/Hy-MT2-1.8B` as `translator_alt`) per `config/models.yaml`, keep `verified: false` on all provisional model IDs in `config/models.yaml`, and execute the full build/test/eval/demo pipeline deterministically in `SIE_MODE=replay` using recorded-style replay fixtures in `tests/fixtures/sie/` and estimated prices in `config/prices.yaml`.
+Why: Unblocks T1–T23 offline without fabricating live API passes or adding network calls outside `sie_client.py`.
+Revisit if: Owner populates `SIE_API_KEY` and runs T00 + T0 (`SIE_MODE=record`) to verify model IDs and replace replay fixtures with live recordings.
+
 ## D-007 · 5 Dec 2026 · Brief approved: MNRE-list hold, Haryana setting, HTML report first
 Owner approved the project brief (`infer-a-thon/solar-desk-project.md`) with: (1) C4's rule hold is a module not on the approved (mock ALMM) list and with no DCR declaration (MNRE guidelines, official); DOC-CAPACITY-LOAD dropped because load is enhanced automatically up to 10 kW (PIB, 24 Mar 2026). (2) Setting: installers in Haryana and other Hindi-speaking states, demo city Ambala; Punjab stays in scope as a market. (3) UI: a static HTML case report first; Streamlit only if time allows. Also: the 15-day defect clock leaves the demo (news only); C5 adds the installer's balance-payment request to the approval queue. Installer validation calls are the owner's, not blocking.
 
