@@ -21,3 +21,10 @@
 - Eval (replay): not yet runnable (pipeline stages T2–T20 pending).
 - SIE: 0 live calls (`SIE_MODE=replay`, D-008).
 - Next: T2 Ingest (`_chat.txt` + `contacts.yaml` → `items.json`).
+
+## 2026-12-05 21:31 IST · T2 Ingest
+- Changed: added `src/surya/ingest.py` (Android & iOS WhatsApp export parser, multiline & attachment extraction with traversal guard, `contacts.yaml` role lookup, `schemas/item.schema.json` validation with `date-time` format checking), wired `surya ingest <case_id>` in `src/surya/cli.py`, and added `tests/test_t2_ingest.py`.
+- Tests: 23/23 (`uv run pytest -v`), `uv run ruff check .` clean, `uv run python tools/scan_pii.py` 0 violations.
+- Eval (replay): not yet runnable (pipeline stages T3–T20 pending).
+- SIE: 0 live calls (`SIE_MODE=replay`, D-008).
+- Next: T3 Classify (SigLIP image labels + GLiClass text intent → `classified.json`).

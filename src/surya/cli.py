@@ -4,11 +4,14 @@ from __future__ import annotations
 import json
 import os
 from collections import defaultdict
-from typing import Any
+from pathlib import Path
+from typing import Annotated, Any
 
 import typer
 import yaml
+from jsonschema import ValidationError
 
+from surya.ingest import ingest_case
 from surya.sie_client import ROOT as SIE_ROOT
 from surya.sie_client import _is_number, estimate_cost
 
@@ -27,9 +30,19 @@ def _load_models() -> dict[str, Any]:
 
 
 @app.command()
-def ingest(case_id: str = typer.Argument(..., help="Case ID under data/cases/")) -> None:
+def ingest(
+    case_id: Annotated[str, typer.Argument(help="Case ID under data/cases/")],
+    case_dir: Annotated[Path | None, typer.Option("--case-dir", help="Override WhatsApp folder path.")] = None,
+    out: Annotated[Path | None, typer.Option("--out", help="Override output items.json path.")] = None,
+) -> None:
     """Ingest a WhatsApp export folder into runs/<case_id>/items.json (T2)."""
-    typer.echo(f"[stub] ingest for {case_id} is not implemented yet (scheduled for T2).")
+    try:
+        items = ingest_case(case_id, whatsapp_dir=case_dir, out_path=out, root=ROOT)
+    except (FileNotFoundError, ValueError, ValidationError, yaml.YAMLError) as exc:
+        typer.echo(f"Error: {exc}", err=True)
+        raise typer.Exit(code=1) from exc
+    target = out or (ROOT / "runs" / case_id / "items.json")
+    typer.echo(f"Ingested {len(items)} items for {case_id} -> {target}")
 
 
 @app.command()
