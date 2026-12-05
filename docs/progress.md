@@ -42,3 +42,10 @@
 - Eval (replay): not yet runnable (pipeline stages T5–T20 pending).
 - SIE: 4 replay calls on C1 OCR (`glm-ocr`, $0.003200 estimated), 0 live calls (`SIE_MODE=replay`).
 - Next: T5 Translate + language ID (`madlad400-3b-mt` + script detection `pa`/`hi`/`en` → `translations.json`).
+
+## 2026-12-05 21:46 IST · T5 Translate + language ID
+- Changed: added `src/surya/translate.py` (script & language detection for `pa`/`hi`/`en`/`mixed`/`unknown`, `madlad400-3b-mt` translation for `hi`/`mixed`, `ask_path` routing without translation for `pa`/`unknown`/below `language_min_conf`, `schemas/item.schema.json` validation on updated `classified.json`), wired `surya translate <case_id>` in `src/surya/cli.py`, and added `tests/test_t5_translate.py`.
+- Tests: 41/41 (`uv run pytest -v`), `uv run ruff check .` clean, `uv run python tools/scan_pii.py` 0 violations (T5 ship-gate drift check passed).
+- Eval (replay): not yet runnable (pipeline stages T6–T20 pending).
+- SIE: 0 live calls (`SIE_MODE=replay`, D-008); C1 translation unit fixture tested.
+- Next: T6 PII redaction (`superlinked/pii-redact` + deterministic regex mask → `redaction_log.json`).
