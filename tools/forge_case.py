@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import copy
 import hashlib
 import math
 import random
@@ -161,10 +162,11 @@ def _render_aadhaar(truth: dict[str, Any], rng: random.Random) -> Image.Image:
 
     # Reserved 0-prefixed 12-digit test number per rules/data-privacy.md
     synth_aadhaar = f"0100 0000 {app['aadhaar_last4']}"
+    gender = app.get("gender", "M")
     details = [
         f"Name: {app['name']}",
         f"Address: Model Street 12, {site['district']}",
-        "DOB: 01/01/1980   Gender: M",
+        f"DOB: 01/01/1980   Gender: {gender}",
         f"ID No: {synth_aadhaar}",
     ]
     y = 190
@@ -424,6 +426,26 @@ def _render_image_item(
     return _add_specimen_watermark(Image.new("RGB", (800, 600), (240, 240, 240))), None
 
 
+def _apply_overrides(truth: dict[str, Any], overrides: dict[str, Any] | None) -> dict[str, Any]:
+    """Deep-copy truth and apply per-item overrides without mutating the base dict."""
+    if not overrides or not isinstance(overrides, dict):
+        return truth
+    merged = copy.deepcopy(truth)
+    for key, val in overrides.items():
+        if key in ("applicant", "plant", "site") and isinstance(val, dict):
+            merged.setdefault(key, {}).update(val)
+            continue
+        placed = False
+        for section in ("applicant", "plant", "site"):
+            if isinstance(merged.get(section), dict) and key in merged[section]:
+                merged[section][key] = val
+                placed = True
+                break
+        if not placed:
+            merged.setdefault("applicant", {})[key] = val
+    return merged
+
+
 def _forge_item(
     case_id: str,
     idx: int,
@@ -455,7 +477,8 @@ def _forge_item(
         )
     counters[0] += 1
     filename = f"IMG-{counters[0]:04d}.jpg"
-    img, exif_bytes = _render_image_item(make, truth, dt, spec, rng)
+    item_truth = _apply_overrides(truth, spec.get("overrides"))
+    img, exif_bytes = _render_image_item(make, item_truth, dt, spec, rng)
     _save_jpeg(img, target_dir / filename, quality=78, exif_bytes=exif_bytes)
     return f"{wa_ts} - {sender}: <attached: {filename}>", _build_item_record(
         case_id, idx, sender, role, iso_ts, "image", doc_type, lang, path=filename

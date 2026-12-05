@@ -1,0 +1,63 @@
+case_id: C2
+synthetic: true
+contacts:
+  Harpreet: customer
+  "Raju Crew": crew
+  Office: office
+truth:
+  applicant:
+    name: "Harpreet Kaur Sandhu"
+    name_native: "हरप्रीत कौर संधू"
+    gender: "F"
+    consumer_no: "3002000417"
+    meter_no: "PB1234567"
+    category: "DS"
+    sanctioned_load_kw: 5
+    aadhaar_last4: "0819"
+    ifsc: "MOCK0002345"
+    account_last4: "7742"
+  plant:
+    capacity_kw: 3.24
+    module_count: 6
+    module_make_model: "PENTARAY PR-M540-HC"
+    almm_ref: "MOCK-0417"
+    module_serials:
+      - "PR540-26-000201"
+      - "PR540-26-000202"
+      - "PR540-26-000203"
+      - "PR540-26-000204"
+      - "PR540-26-000205"
+      - "PR540-26-000206"
+    inverter_serial: "INV3K-24-0092"
+  site:
+    district: "Ludhiana"
+    state: "Punjab"
+    lat: 30.9010
+    lon: 75.8573
+  install_date: 2026-11-29
+items:
+  - {from: Harpreet, at: "2026-11-22 10:05", make: bill, lang: en, overrides: {name: "HARPRIT KAUR"}}
+  - {from: Harpreet, at: "2026-11-22 10:06", make: aadhaar}
+  - {from: Harpreet, at: "2026-11-22 10:08", make: passbook, overrides: {name: "H. K. Sandhu"}}
+  - {from: Harpreet, at: "2026-11-22 10:10", make: text, lang: hi, text: "bill aur passbook bhej diya hai ji"}
+  - {from: "Raju Crew", at: "2026-11-29 15:20", make: text, lang: en, text: "Installed 6 modules pentaray 540 mono half cut, inverter INV3K-24-0092"}
+  - {from: "Raju Crew", at: "2026-11-29 15:25", make: array_photo, geo: true, all_visible: true}
+  - {from: "Raju Crew", at: "2026-11-29 15:27", make: inverter_label, legible: true}
+  - {from: Office, at: "2026-11-29 16:00", make: dcr_undertaking}
+expected:
+  readiness: ready_for_inspection
+  verdicts:
+    DOC-NAME-MATCH: pass
+    DOC-CONSUMER-NO: pass
+    DOC-CATEGORY-DOMESTIC: pass
+    MOD-DCR-DECLARED: pass
+    PH-GEO-OVERLAY: pass
+    PH-ALL-MODULES: pass
+    PH-INVERTER-SERIAL: pass
+    MOD-ALMM: pass
+  matches:
+    name: {decision: match}
+    almm_model: {decision: match, chosen: MOCK-0417}
+  replies:
+    - {to_role: customer, language: hi}
+    - {to_role: crew, language: en}

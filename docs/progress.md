@@ -63,3 +63,10 @@
 - Eval (replay): not yet runnable (pipeline stages T8–T20 pending).
 - SIE: 4 replay calls on C1 extraction (`gliner2`, $0.001200 estimated), 0 live calls (`SIE_MODE=replay`).
 - Next: T8 C2 forged (messy names case; doc pipeline green on C1+C2).
+
+## 2026-12-05 22:00 IST · T8 C2 forged
+- Changed: added per-item `overrides` and `gender` support in `tools/forge_case.py` (preserving C1 byte-identity), created `data/cases/C2/case.yaml` + forged `data/cases/C2/whatsapp/` (messy name variants across Aadhaar/bill/passbook + crew text `"pentaray 540 mono half cut"`), updated `data/IMAGE_SOURCES.md`, added 25 C2 replay fixtures in `tests/fixtures/sie/`, and added `tests/test_t8_c2_pipeline.py` proving `ingest -> extract` green on C1+C2.
+- Tests: 56/56 (`uv run pytest -v`), `uv run ruff check .` clean, `uv run python tools/scan_pii.py` 0 violations.
+- Eval (replay): doc pipeline green on C1+C2; full `surya eval` pending T20.
+- SIE: 18 replay calls on C2 (`siglip`, `gliclass-instruct-large`, `glm-ocr`, `madlad400-3b-mt`, `superlinked/pii-redact`, `gliner2`), 0 live calls (`SIE_MODE=replay`).
+- Next: T9 Photo: array (Grounding DINO boxes, edge-cut, blur, geo overlay OCR + EXIF, site distance → `photo_checks.json`).

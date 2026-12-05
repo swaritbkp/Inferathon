@@ -1,0 +1,21 @@
+{
+ "method": "extract",
+ "model": "gliner2",
+ "replay_source": "synthetic_offline_fixture_D008",
+ "response": {
+  "fields": {
+   "module_count": {
+    "value": "6",
+    "confidence": 0.94
+   },
+   "module_model": {
+    "value": "pentaray 540 mono half cut",
+    "confidence": 0.92
+   },
+   "inverter_serial": {
+    "value": "INV3K-24-0092",
+    "confidence": 0.95
+   }
+  }
+ }
+}

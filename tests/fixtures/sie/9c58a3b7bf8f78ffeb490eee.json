@@ -1,0 +1,9 @@
+{
+ "method": "classify_text",
+ "model": "gliclass-instruct-large",
+ "replay_source": "synthetic_offline_fixture_D008",
+ "response": {
+  "document_sent": 0.91,
+  "status_update": 0.06
+ }
+}

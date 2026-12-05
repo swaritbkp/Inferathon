@@ -1,0 +1,10 @@
+{
+ "method": "ocr",
+ "model": "glm-ocr",
+ "replay_source": "synthetic_offline_fixture_D008",
+ "response": {
+  "text": "SYNTHETIC IDENTITY CARD (SPECIMEN)\nName: Harpreet Kaur Sandhu\nAddress: Model Street 12, Ludhiana\nDOB: 01/01/1980 Gender: F\nID No: 0100 0000 0819",
+  "markdown": "SYNTHETIC IDENTITY CARD (SPECIMEN)\nName: Harpreet Kaur Sandhu\nAddress: Model Street 12, Ludhiana\nDOB: 01/01/1980 Gender: F\nID No: 0100 0000 0819",
+  "confidence": 0.94
+ }
+}

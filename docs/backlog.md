@@ -16,7 +16,7 @@
 - [x] **T5 Translate + language ID** — to English with the translator D-T00 picked (Hy-MT2 or MADLAD); Punjabi or unknown language → tag it and send to the ask path; language tag per item (script detection: Gurmukhi/Devanagari/Latin + model); keep original.
 - [x] **T6 PII redaction** — mask before any non-SIE call; unit test that no 12-digit Aadhaar-like or full account number survives.
 - [x] **T7 Extract fields** — GLiNER2 schema per doc type; normalise consumer no., IFSC, load kW, category; provenance spans.
-- [ ] **T8 C2 forged** — messy names case; doc pipeline green on C1+C2.
+- [x] **T8 C2 forged** — messy names case; doc pipeline green on C1+C2.
 - [ ] **T9 Photo: array** — Grounding DINO "solar panel" boxes → count, edge-cut flag; blur score; geo overlay OCR + EXIF; distance to site.
 - [ ] **T10 Photo: inverter & meter** — detect label/meter → crop → OCR serial/meter no.; second OCR on disagreement; selfie-with-plant presence (SigLIP).
 - [ ] **T11 Voice notes** — Whisper → translator per D-T00 → GLiNER2 (module count, serials spoken, status); Hindi only; a Punjabi clip is not transcribed for facts, it triggers a polite ask for the detail in Hindi, English or a photo.
