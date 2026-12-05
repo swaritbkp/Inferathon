@@ -43,7 +43,7 @@ def test_photo_check_c1_array_and_roof_pass(tmp_path: Path, monkeypatch) -> None
 
     out_path = tmp_path / "runs" / "C1" / "photo_checks.json"
     assert out_path.exists()
-    assert len(checks) == 2
+    assert len(checks) == 4
 
     schema = json.loads((ROOT / "schemas" / "photo_check.schema.json").read_text(encoding="utf-8"))
     validator = Draft202012Validator(schema)
@@ -70,7 +70,7 @@ def test_photo_check_c1_array_and_roof_pass(tmp_path: Path, monkeypatch) -> None
     runner = CliRunner()
     res = runner.invoke(cli.app, ["photo-check", "C1"])
     assert res.exit_code == 0, res.output
-    assert "2" in res.output
+    assert "4" in res.output
 
 
 def test_photo_check_negative_edge_cut_blur_geo_and_mismatch(tmp_path: Path, monkeypatch) -> None:

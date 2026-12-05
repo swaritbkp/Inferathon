@@ -15,7 +15,13 @@ from PIL import Image, ImageFilter, ImageStat
 from surya.sie_client import ROOT as DEFAULT_ROOT
 from surya.sie_client import SIE
 
-SITE_PHOTO_TYPES = {"array_photo", "roof_photo"}
+SITE_PHOTO_TYPES = {"array_photo", "roof_photo", "inverter_label", "net_meter", "selfie_with_plant"}
+SELFIE_LABELS = ["person standing next to solar panels", "person alone", "empty roof"]
+_SERIAL_LABELED_RE = re.compile(r"(?:S/?N|SERIAL(?:\s*NO\.?)?)\s*[:=#]?\s*([A-Z0-9][A-Z0-9-]{4,})", re.IGNORECASE)
+_METER_LABELED_RE = re.compile(
+    r"(?:MTR\s*NO|METER\s*(?:NO\.?|NUMBER|#)?)\s*[:=#]?\s*([A-Z0-9][A-Z0-9-]{4,})", re.IGNORECASE
+)
+_TOKEN_ID_RE = re.compile(r"\b(?=[A-Z0-9-]*\d)[A-Z0-9]{2,}[A-Z0-9-]{4,}\b")
 _LAP_KERNEL = ImageFilter.Kernel((3, 3), (0, 1, 0, 1, -4, 1, 0, 1, 0), scale=1, offset=128)
 _LAT_LON_RE = re.compile(
     r"Lat\s*[:=]?\s*([-+]?\d+(?:\.\d+)?)\s*(?:deg|°)?[^0-9A-Za-z+-]+(?:Long?|Lng)\s*[:=]?\s*([-+]?\d+(?:\.\d+)?)",
@@ -284,6 +290,163 @@ def _check_roof_photo(item_id: str, img_path: Path, img: Image.Image, thresholds
     }
 
 
+def _detect_top_box(
+    img_path: Path,
+    width: int,
+    height: int,
+    prompt: str,
+    sie: SIE,
+    box_min: float,
+) -> list[float]:
+    raw = sie.detect("detector", str(img_path), [prompt])
+    best_box: list[float] | None = None
+    best_score = -1.0
+    if isinstance(raw, list):
+        for det in raw:
+            if not isinstance(det, dict):
+                continue
+            raw_score = det.get("score") if det.get("score") is not None else det.get("confidence", 1.0)
+            if isinstance(raw_score, bool) or not isinstance(raw_score, (int, float)):
+                continue
+            box = det.get("box", det.get("bbox"))
+            if float(raw_score) >= box_min and isinstance(box, list) and len(box) == 4 and float(raw_score) > best_score:
+                best_score = float(raw_score)
+                best_box = [float(v) for v in box]
+    return best_box or [0.0, 0.0, float(width), float(height)]
+
+
+def _crop_pad_upscale(img: Image.Image, box: list[float], out_path: Path) -> list[float]:
+    x1, y1, x2, y2 = box
+    bw, bh = max(1.0, x2 - x1), max(1.0, y2 - y1)
+    px1 = max(0, int(x1 - 0.10 * bw))
+    py1 = max(0, int(y1 - 0.10 * bh))
+    px2 = min(img.width, int(x2 + 0.10 * bw))
+    py2 = min(img.height, int(y2 + 0.10 * bh))
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    crop = img.crop((px1, py1, px2, py2)).convert("RGB")
+    upscaled = crop.resize((max(1, crop.width * 2), max(1, crop.height * 2)), Image.Resampling.BICUBIC)
+    upscaled.save(out_path, format="JPEG", quality=95)
+    return [float(px1), float(py1), float(px2), float(py2)]
+
+
+def _extract_token(text: str, labeled_re: re.Pattern[str]) -> str:
+    m = labeled_re.search(text)
+    if m:
+        return m.group(1).strip().upper()
+    m_tok = _TOKEN_ID_RE.search(text.upper())
+    return m_tok.group(0).strip().upper() if m_tok else ""
+
+
+def _dual_ocr_token(
+    crop_path: Path,
+    labeled_re: re.Pattern[str],
+    sie: SIE,
+    min_conf: float,
+) -> tuple[str, float, bool]:
+    primary = sie.ocr("ocr", str(crop_path))
+    p_val = _extract_token(str(primary.get("text") or ""), labeled_re)
+    p_conf = float(primary.get("confidence", 0.0))
+    if p_val and p_conf >= min_conf:
+        return p_val, round(p_conf, 4), True
+
+    fallback = sie.ocr("ocr_fallback", str(crop_path))
+    f_val = _extract_token(str(fallback.get("text") or ""), labeled_re)
+    f_conf = float(fallback.get("confidence", 0.0))
+    agree = bool(p_val and f_val and p_val == f_val)
+    if f_val and (not p_val or f_conf > p_conf):
+        return f_val, round(f_conf, 4), agree
+    return p_val, round(p_conf, 4), agree
+
+
+def _check_inverter_label(
+    item_id: str,
+    img_path: Path,
+    img: Image.Image,
+    crops_dir: Path,
+    sie: SIE,
+    thresholds: dict[str, Any],
+) -> dict[str, Any]:
+    issues: list[str] = []
+    blur = _blur_score(img)
+    if blur < float(thresholds.get("blur_laplacian_min", 80)):
+        issues.append("blurry_photo")
+    box_min = float(thresholds.get("detector_box_min", 0.35))
+    serial_min = float(thresholds.get("ocr_serial_min_conf", 0.80))
+    box = _detect_top_box(img_path, img.width, img.height, "inverter label", sie, box_min)
+    crop_path = crops_dir / f"{item_id}_inverter.jpg"
+    crop_box = _crop_pad_upscale(img, box, crop_path)
+    val, conf, agree = _dual_ocr_token(crop_path, _SERIAL_LABELED_RE, sie, serial_min)
+    if not val:
+        issues.append("missing_serial")
+    elif not agree:
+        issues.append("ocr_disagreement")
+    return {
+        "item_id": item_id,
+        "photo_type": "inverter_label",
+        "blur": blur,
+        "exif": _read_exif(img_path),
+        "serial": {"value": val, "conf": conf, "ocr_agree": agree, "crop_box": crop_box},
+        "issues": issues,
+    }
+
+
+def _check_net_meter(
+    item_id: str,
+    img_path: Path,
+    img: Image.Image,
+    crops_dir: Path,
+    sie: SIE,
+    thresholds: dict[str, Any],
+) -> dict[str, Any]:
+    issues: list[str] = []
+    blur = _blur_score(img)
+    if blur < float(thresholds.get("blur_laplacian_min", 80)):
+        issues.append("blurry_photo")
+    box_min = float(thresholds.get("detector_box_min", 0.35))
+    serial_min = float(thresholds.get("ocr_serial_min_conf", 0.80))
+    box = _detect_top_box(img_path, img.width, img.height, "electricity meter", sie, box_min)
+    crop_path = crops_dir / f"{item_id}_meter.jpg"
+    _crop_pad_upscale(img, box, crop_path)
+    val, conf, agree = _dual_ocr_token(crop_path, _METER_LABELED_RE, sie, serial_min)
+    if not val:
+        issues.append("missing_meter_no")
+    elif not agree:
+        issues.append("ocr_disagreement")
+    return {
+        "item_id": item_id,
+        "photo_type": "net_meter",
+        "blur": blur,
+        "exif": _read_exif(img_path),
+        "meter_no": {"value": val, "conf": conf},
+        "issues": issues,
+    }
+
+
+def _check_selfie_with_plant(
+    item_id: str,
+    img_path: Path,
+    img: Image.Image,
+    sie: SIE,
+    thresholds: dict[str, Any],
+) -> dict[str, Any]:
+    issues: list[str] = []
+    blur = _blur_score(img)
+    if blur < float(thresholds.get("blur_laplacian_min", 80)):
+        issues.append("blurry_photo")
+    scores = sie.classify_image("image_classifier", str(img_path), SELFIE_LABELS)
+    top_label, top_score = max(scores.items(), key=lambda kv: float(kv[1])) if scores else ("", 0.0)
+    min_conf = float(thresholds.get("classify_min_conf", 0.45))
+    if str(top_label) != "person standing next to solar panels" or float(top_score) < min_conf:
+        issues.append("missing_selfie_with_plant")
+    return {
+        "item_id": item_id,
+        "photo_type": "selfie_with_plant",
+        "blur": blur,
+        "exif": _read_exif(img_path),
+        "issues": issues,
+    }
+
+
 def _validate_photo_checks(records: list[dict[str, Any]], root: Path) -> None:
     schema_path = root / "schemas" / "photo_check.schema.json"
     if not schema_path.is_file():
@@ -330,6 +493,12 @@ def photo_check_case(
                 )
             elif ptype == "roof_photo":
                 checks.append(_check_roof_photo(item_id, img_path, img, thresholds))
+            elif ptype == "inverter_label":
+                checks.append(_check_inverter_label(item_id, img_path, img, crops_dir, sie, thresholds))
+            elif ptype == "net_meter":
+                checks.append(_check_net_meter(item_id, img_path, img, crops_dir, sie, thresholds))
+            elif ptype == "selfie_with_plant":
+                checks.append(_check_selfie_with_plant(item_id, img_path, img, sie, thresholds))
 
     _validate_photo_checks(checks, base_root)
     target = out_path or (base_root / "runs" / case_id / "photo_checks.json")
