@@ -28,3 +28,10 @@
 - Eval (replay): not yet runnable (pipeline stages T3–T20 pending).
 - SIE: 0 live calls (`SIE_MODE=replay`, D-008).
 - Next: T3 Classify (SigLIP image labels + GLiClass text intent → `classified.json`).
+
+## 2026-12-05 21:37 IST · T3 Classify
+- Changed: added `src/surya/classify.py` (SigLIP image classification incl. `"photo of a screen"` -> `screenshot`, GLiClass text intent, audio/pdf handling, `classify_min_conf: 0.45` -> `other` fallback, schema validation), `SIE.classify_text` in `src/surya/sie_client.py`, `surya classify <case_id>` in `src/surya/cli.py`, C1 replay fixtures in `tests/fixtures/sie/`, and `tests/test_t3_classify.py`.
+- Tests: 29/29 (`uv run pytest -v`), `uv run ruff check .` clean, `uv run python tools/scan_pii.py` 0 violations.
+- Eval (replay): not yet runnable (pipeline stages T4–T20 pending).
+- SIE: 8 replay calls on C1 (`siglip`, $0.001600 estimated), 0 live calls (`SIE_MODE=replay`).
+- Next: T4 OCR documents (GLM-OCR + LightOnOCR fallback → `readings.json`).

@@ -11,9 +11,10 @@ import typer
 import yaml
 from jsonschema import ValidationError
 
+from surya.classify import classify_case
 from surya.ingest import ingest_case
 from surya.sie_client import ROOT as SIE_ROOT
-from surya.sie_client import _is_number, estimate_cost
+from surya.sie_client import SIEReplayMissing, _is_number, estimate_cost
 
 ROOT = SIE_ROOT
 VALID_SIE_MODES = ("replay", "live", "record")
@@ -43,6 +44,23 @@ def ingest(
         raise typer.Exit(code=1) from exc
     target = out or (ROOT / "runs" / case_id / "items.json")
     typer.echo(f"Ingested {len(items)} items for {case_id} -> {target}")
+
+
+@app.command()
+def classify(
+    case_id: Annotated[str, typer.Argument(help="Case ID under data/cases/")],
+    case_dir: Annotated[Path | None, typer.Option("--case-dir", help="Override WhatsApp folder path.")] = None,
+    items: Annotated[Path | None, typer.Option("--items", help="Override input items.json path.")] = None,
+    out: Annotated[Path | None, typer.Option("--out", help="Override output classified.json path.")] = None,
+) -> None:
+    """Classify ingested items into doc_type/intent in runs/<case_id>/classified.json (T3)."""
+    try:
+        classified = classify_case(case_id, whatsapp_dir=case_dir, items_path=items, out_path=out, root=ROOT)
+    except (FileNotFoundError, TypeError, ValueError, ValidationError, SIEReplayMissing, RuntimeError) as exc:
+        typer.echo(f"Error: {exc}", err=True)
+        raise typer.Exit(code=1) from exc
+    target = out or (ROOT / "runs" / case_id / "classified.json")
+    typer.echo(f"Classified {len(classified)} items for {case_id} -> {target}")
 
 
 @app.command()

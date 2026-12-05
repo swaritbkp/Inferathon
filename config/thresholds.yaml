@@ -8,3 +8,4 @@ module_edge_margin_px: 8  # a module box touching the frame edge = "possibly cut
 blur_laplacian_min: 80
 geo_max_distance_m: 300   # photo GPS vs case site coordinates
 language_min_conf: 0.70
+classify_min_conf: 0.45

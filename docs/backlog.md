@@ -11,7 +11,7 @@
 - [ ] **T0 SIE probe — BLOCKED (needs owner: SIE_API_KEY in the environment, live mode)** — for each key in `config/models.yaml`: confirm serverless availability and exact id, find the SDK call shape for OCR/ASR/translate/image-classify/detect/guard, record one fixture each, note latency and cost. (Language quality is T00; T0 covers the remaining models.) Fill `config/prices.yaml` with the owner. *(Blocked: `SIE_API_KEY` is empty in `.env`; proceeding in `SIE_MODE=replay` per D-008.)*
 - [x] **T1 Skeleton + forge** — `uv` project, Typer CLI (`surya ingest|run|eval|demo|warmup|cost-report`), `tools/forge_case.py` for C1 from `case.yaml`, `tools/scan_pii.py`, `data/reference/almm_mock.csv`.
 - [x] **T2 Ingest** — parse WhatsApp export (`_chat.txt` + media; handle Android and iOS date formats) → `items.json`; roles from a `contacts.yaml` per case.
-- [ ] **T3 Classify** — SigLIP labels for images (incl. "photo of a screen"), GLiClass for text; thresholds; negative test with an irrelevant photo.
+- [x] **T3 Classify** — SigLIP labels for images (incl. "photo of a screen"), GLiClass for text; thresholds; negative test with an irrelevant photo.
 - [ ] **T4 OCR documents** — GLM-OCR on bill/Aadhaar/passbook; fallback trigger; store markdown + conf.
 - [ ] **T5 Translate + language ID** — to English with the translator D-T00 picked (Hy-MT2 or MADLAD); Punjabi or unknown language → tag it and send to the ask path; language tag per item (script detection: Gurmukhi/Devanagari/Latin + model); keep original.
 - [ ] **T6 PII redaction** — mask before any non-SIE call; unit test that no 12-digit Aadhaar-like or full account number survives.

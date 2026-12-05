@@ -1,5 +1,11 @@
 # Decisions log (newest first). Format in templates/decision-entry.md.
 
+## D-009 · 5 Dec 2026 · Add classify_min_conf threshold (0.45)
+Context: Stage 2 (`src/surya/classify.py`) needs a confidence cutoff for SigLIP image classification and GLiClass text classification before assigning a `doc_type`.
+Decision: Set `classify_min_conf: 0.45` in `config/thresholds.yaml`; scores below this threshold map to `doc_type: "other"` (and omit text `intent`).
+Why: Prevents low-confidence irrelevant photos or ambiguous texts from entering downstream OCR/extraction stages as false positives.
+Revisit if: T20 eval on E1–E11 shows false rejections or false accepts on real/forged images or texts.
+
 ## D-008 · 5 Dec 2026 · Replay-mode defaults while SIE_API_KEY is unset (T00/T0 blocked)
 Context: `.env` has no `SIE_API_KEY` set (`SIE_MODE=replay`), blocking live T00 and T0 probes.
 Decision: Mark T00 and T0 `blocked` for live verification; use `madlad400-3b-mt` as the default `translator` (with `tencent/Hy-MT2-1.8B` as `translator_alt`) per `config/models.yaml`, keep `verified: false` on all provisional model IDs in `config/models.yaml`, and execute the full build/test/eval/demo pipeline deterministically in `SIE_MODE=replay` using recorded-style replay fixtures in `tests/fixtures/sie/` and estimated prices in `config/prices.yaml`.

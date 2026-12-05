@@ -94,6 +94,9 @@ class SIE:
     def classify_image(self, key: str, image_path: str, labels: list[str]) -> dict[str, float]:
         return self._call("classify_image", key, {"image": _file_digest(image_path), "_path": image_path, "labels": labels})
 
+    def classify_text(self, key: str, text: str, labels: list[str]) -> dict[str, float]:
+        return self._call("classify_text", key, {"text": text, "labels": labels})
+
     def detect(self, key: str, image_path: str, prompts: list[str]) -> list[dict]:
         return self._call("detect", key, {"image": _file_digest(image_path), "_path": image_path, "prompts": prompts})
 
@@ -155,6 +158,8 @@ class SIE:
             if payload.get("schema"):
                 return c.extract(model, {"text": payload["text"]}, output_schema=payload["schema"])
             return c.extract(model, {"text": payload["text"]}, labels=payload["labels"])
+        if method == "classify_text":
+            return _normalize_label_scores(c.extract(model, {"text": payload["text"]}, labels=payload["labels"]))
         if method == "generate":
             return c.generate(model, payload["prompt"], max_new_tokens=payload["max_new_tokens"],
                               temperature=payload["temperature"])
@@ -212,6 +217,21 @@ _estimate_cost = estimate_cost
 
 def _is_number(val: Any) -> bool:
     return isinstance(val, (int, float)) and not isinstance(val, bool)
+
+
+def _normalize_label_scores(raw: Any) -> dict[str, float]:
+    """Normalize SIE extract(..., labels=...) output into {label: score}."""
+    if isinstance(raw, dict):
+        if isinstance(raw.get("labels"), dict):
+            return {str(k): float(v) for k, v in raw["labels"].items() if _is_number(v)}
+        return {str(k): float(v) for k, v in raw.items() if _is_number(v)}
+    if isinstance(raw, list):
+        return {
+            str(item["label"]): float(item["score"])
+            for item in raw
+            if isinstance(item, dict) and "label" in item and _is_number(item.get("score"))
+        }
+    return {}
 
 
 def _cost(resp: Any, model: str = "", method: str = "") -> tuple[float | None, bool]:
