@@ -17,7 +17,7 @@
 - [x] **T6 PII redaction** — mask before any non-SIE call; unit test that no 12-digit Aadhaar-like or full account number survives.
 - [x] **T7 Extract fields** — GLiNER2 schema per doc type; normalise consumer no., IFSC, load kW, category; provenance spans.
 - [x] **T8 C2 forged** — messy names case; doc pipeline green on C1+C2.
-- [ ] **T9 Photo: array** — Grounding DINO "solar panel" boxes → count, edge-cut flag; blur score; geo overlay OCR + EXIF; distance to site.
+- [x] **T9 Photo: array** — Grounding DINO "solar panel" boxes → count, edge-cut flag; blur score; geo overlay OCR + EXIF; distance to site.
 - [ ] **T10 Photo: inverter & meter** — detect label/meter → crop → OCR serial/meter no.; second OCR on disagreement; selfie-with-plant presence (SigLIP).
 - [ ] **T11 Voice notes** — Whisper → translator per D-T00 → GLiNER2 (module count, serials spoken, status); Hindi only; a Punjabi clip is not transcribed for facts, it triggers a polite ask for the detail in Hindi, English or a photo.
 - [ ] **T12 Matching** — names (use the English name line on each document; Devanagari → Latin where needed, token sort, initials) + bge-m3; consumer vs meter no.; ALMM via bge-m3 top-20 → reranker; serial sets; decisions match/ask/no_match with explanation.

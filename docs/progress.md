@@ -70,3 +70,10 @@
 - Eval (replay): doc pipeline green on C1+C2; full `surya eval` pending T20.
 - SIE: 18 replay calls on C2 (`siglip`, `gliclass-instruct-large`, `glm-ocr`, `madlad400-3b-mt`, `superlinked/pii-redact`, `gliner2`), 0 live calls (`SIE_MODE=replay`).
 - Next: T9 Photo: array (Grounding DINO boxes, edge-cut, blur, geo overlay OCR + EXIF, site distance → `photo_checks.json`).
+
+## 2026-12-05 22:06 IST · T9 Photo: array
+- Changed: added `src/surya/photo_check.py` (solar panel detection via `grounding-dino` + `owlv2` fallback, `edge_cut` margin check, Pillow Laplacian blur score, geo-overlay crop + `glm-ocr` + `piexif` EXIF + haversine distance/mismatch check, `schemas/photo_check.schema.json` validation), wired `surya photo-check <case_id>` in `src/surya/cli.py`, added C1 array replay fixtures, and added `tests/test_t9_photo_array.py`.
+- Tests: 61/61 (`uv run pytest -v`), `uv run ruff check .` clean, `uv run python tools/scan_pii.py` 0 violations.
+- Eval (replay): not yet runnable (stages T10–T20 pending).
+- SIE: 2 replay calls on C1 array photo (`grounding-dino`, `glm-ocr`, $0.001500 estimated), 0 live calls (`SIE_MODE=replay`).
+- Next: T10 Photo: inverter & meter (crop + upscale + dual OCR + selfie-with-plant → `photo_checks.json`).

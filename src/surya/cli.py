@@ -15,6 +15,7 @@ from surya.classify import classify_case
 from surya.extract import extract_case
 from surya.ingest import ingest_case
 from surya.ocr import ocr_case
+from surya.photo_check import photo_check_case
 from surya.redact import redact_case
 from surya.sie_client import ROOT as SIE_ROOT
 from surya.sie_client import SIEReplayMissing, _is_number, estimate_cost
@@ -163,6 +164,42 @@ def extract(
         raise typer.Exit(code=1) from exc
     target = out or (ROOT / "runs" / case_id / "fields.json")
     typer.echo(f"Extracted fields for {len(records)} items in {case_id} -> {target}")
+
+
+def _parse_latlon(raw: str | None) -> tuple[float, float] | None:
+    if not raw:
+        return None
+    parts = [p.strip() for p in raw.split(",")]
+    if len(parts) != 2:
+        raise ValueError(f"Expected 'lat,lon' for --site-latlon, got {raw!r}")
+    return float(parts[0]), float(parts[1])
+
+
+@app.command("photo-check")
+def photo_check(
+    case_id: Annotated[str, typer.Argument(help="Case ID under data/cases/")],
+    case_dir: Annotated[Path | None, typer.Option("--case-dir", help="Override WhatsApp folder path.")] = None,
+    classified: Annotated[Path | None, typer.Option("--classified", help="Override input classified.json path.")] = None,
+    out: Annotated[Path | None, typer.Option("--out", help="Override output photo_checks.json path.")] = None,
+    declared_count: Annotated[int | None, typer.Option("--declared-count", help="Override declared module count.")] = None,
+    site_latlon: Annotated[str | None, typer.Option("--site-latlon", help="Override site coords 'lat,lon'.")] = None,
+) -> None:
+    """Inspect site photos into runs/<case_id>/photo_checks.json (T9–T10)."""
+    try:
+        checks = photo_check_case(
+            case_id,
+            whatsapp_dir=case_dir,
+            classified_path=classified,
+            out_path=out,
+            declared_count=declared_count,
+            site_latlon=_parse_latlon(site_latlon),
+            root=ROOT,
+        )
+    except (FileNotFoundError, OSError, TypeError, ValueError, ValidationError, SIEReplayMissing, RuntimeError, yaml.YAMLError) as exc:
+        typer.echo(f"Error: {exc}", err=True)
+        raise typer.Exit(code=1) from exc
+    target = out or (ROOT / "runs" / case_id / "photo_checks.json")
+    typer.echo(f"Checked {len(checks)} site photos for {case_id} -> {target}")
 
 
 @app.command()
