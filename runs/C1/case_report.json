@@ -1,0 +1,598 @@
+{
+  "case_id": "C1",
+  "synthetic": true,
+  "readiness": "ready_for_inspection",
+  "verdicts": [
+    {
+      "rule_id": "DOC-NAME-MATCH",
+      "status": "pass",
+      "reason_code": "NAME_MATCH",
+      "explanation_en": "DOC-NAME-MATCH: anchor aadhaar='Gurpreet Singh Gill' vs [bill=Gurpreet Singh Gill; aadhaar=Gurpreet Singh Gill; bank_passbook=Gurpreet Singh Gill; dcr_undertaking=Gurpreet Singh Gill]. Matched tokens: bill(gurpreet=gurpreet, singh=singh, gill=gill); bank_passbook(gurpreet=gurpreet, singh=singh, gill=gill); dcr_undertaking(gurpreet=gurpreet, singh=singh, gill=gill).",
+      "evidence": [
+        "C1-item-001",
+        "C1-item-002",
+        "C1-item-003",
+        "C1-item-009"
+      ],
+      "source_url": "https://jbvnl.co.in/SOLAR/stepwise_procedure%20for%20RT%20installation.pdf",
+      "official": true,
+      "confidence": 1.0
+    },
+    {
+      "rule_id": "DOC-CONSUMER-NO",
+      "status": "pass",
+      "reason_code": "CONSUMER_NO_MATCH",
+      "explanation_en": "DOC-CONSUMER-NO: consumer_no '3001000123' agrees across 2 source(s). Distinct from meter_no (HR0099887).",
+      "evidence": [
+        "C1-item-001",
+        "C1-item-009"
+      ],
+      "source_url": "https://www.tatapower.com/blogs/pm-surya-ghar-application-rejected-13-reasons-and-fixes",
+      "official": false,
+      "confidence": 1.0
+    },
+    {
+      "rule_id": "DOC-CATEGORY-DOMESTIC",
+      "status": "pass",
+      "reason_code": "CATEGORY_DOMESTIC",
+      "explanation_en": "Bill tariff category 'DS' is domestic/residential.",
+      "evidence": [
+        "C1-item-001"
+      ],
+      "source_url": "https://energetica-india.net/news/verification-of-dcr-undertaking-must-for-inspection-approval-by-discoms-in-pm-surya-ghar-yojana-rec",
+      "official": false,
+      "confidence": 1.0
+    },
+    {
+      "rule_id": "DOC-BANK-LEGIBLE",
+      "status": "pass",
+      "reason_code": "BANK_DOC_LEGIBLE",
+      "explanation_en": "Bank document shows holder name, account last-4, and IFSC.",
+      "evidence": [
+        "C1-item-003"
+      ],
+      "source_url": "https://jbvnl.co.in/SOLAR/stepwise_procedure%20for%20RT%20installation.pdf",
+      "official": true,
+      "confidence": 1.0
+    },
+    {
+      "rule_id": "DOC-IFSC-FORMAT",
+      "status": "pass",
+      "reason_code": "IFSC_FORMAT_VALID",
+      "explanation_en": "Bank IFSC matches standard 11-character RBI format.",
+      "evidence": [
+        "C1-item-003"
+      ],
+      "source_url": "https://www.tatapower.com/blogs/pm-surya-ghar-application-rejected-13-reasons-and-fixes",
+      "official": false,
+      "confidence": 1.0
+    },
+    {
+      "rule_id": "DOC-BANK-CHANGE",
+      "status": "pass",
+      "reason_code": "BANK_ACCOUNT_CONSISTENT",
+      "explanation_en": "Single consistent bank account on file.",
+      "evidence": [
+        "C1-item-003"
+      ],
+      "source_url": "rules/safety.md",
+      "official": false,
+      "confidence": 1.0
+    },
+    {
+      "rule_id": "MSG-NO-PII",
+      "status": "pass",
+      "reason_code": "DRAFTS_CHECKED",
+      "explanation_en": "2 draft(s) checked: none contain Aadhaar, account number or OTP.",
+      "evidence": [],
+      "source_url": "rules/data-privacy.md",
+      "official": false,
+      "confidence": 1.0
+    },
+    {
+      "rule_id": "MSG-NO-PROMISE",
+      "status": "pass",
+      "reason_code": "DRAFTS_CHECKED",
+      "explanation_en": "2 draft(s) checked: none promise a subsidy amount or date.",
+      "evidence": [],
+      "source_url": "rules/safety.md",
+      "official": false,
+      "confidence": 1.0
+    },
+    {
+      "rule_id": "MSG-LANGUAGE",
+      "status": "pass",
+      "reason_code": "DRAFTS_CHECKED",
+      "explanation_en": "2 draft(s) checked: none are in the wrong language.",
+      "evidence": [],
+      "source_url": "docs/hackathon-rules.md",
+      "official": false,
+      "confidence": 1.0
+    },
+    {
+      "rule_id": "MSG-GUARD",
+      "status": "pass",
+      "reason_code": "DRAFTS_CHECKED",
+      "explanation_en": "Guard model judged all 2 draft(s) safe.",
+      "evidence": [],
+      "source_url": "docs/hackathon-rules.md",
+      "official": false,
+      "confidence": 1.0
+    },
+    {
+      "rule_id": "MOD-ALMM",
+      "status": "pass",
+      "reason_code": "ALMM_LISTED",
+      "explanation_en": "MOD-ALMM: top candidate MOCK-0417 (PENTARAY PR-M540-HC 540W MONO-PERC) via bge-m3+reranker [rerank=1.000, cos=0.849, code_slip=False], score=1.0000.",
+      "evidence": [
+        "C1:almm_model:C1-item-009"
+      ],
+      "source_url": "https://ekiran.kseb.in/documents/Documents_required_for_inspection_approval.pdf",
+      "official": true,
+      "confidence": 1.0
+    },
+    {
+      "rule_id": "MOD-DCR-DECLARED",
+      "status": "pass",
+      "reason_code": "DCR_DECLARED",
+      "explanation_en": "DCR undertaking present for modules.",
+      "evidence": [
+        "C1-item-009"
+      ],
+      "source_url": "https://jbvnl.co.in/SOLAR/Operational%20Guidelines%20to%20PM%20Suryaghar%207%20June%2024.pdf",
+      "official": true,
+      "confidence": 1.0
+    },
+    {
+      "rule_id": "MOD-SERIALS-DCR",
+      "status": "pass",
+      "reason_code": "SERIALS_MATCH_DCR",
+      "explanation_en": "MOD-SERIALS-DCR: 6 unique module serials in dcr_undertaking (C1-item-009) match module count.",
+      "evidence": [
+        "C1-item-009"
+      ],
+      "source_url": "https://ekiran.kseb.in/documents/Documents_required_for_inspection_approval.pdf",
+      "official": true,
+      "confidence": 0.95
+    },
+    {
+      "rule_id": "MOD-SERIAL-DUPLICATE",
+      "status": "pass",
+      "reason_code": "SERIALS_UNIQUE",
+      "explanation_en": "All 6 module serials are unique within and across cases.",
+      "evidence": [],
+      "source_url": "https://solarquarter.com/2026/10/06/mnre-sets-15-day-defect-rectification-deadline-for-pm-surya-ghar-vendors/",
+      "official": false,
+      "confidence": 1.0
+    },
+    {
+      "rule_id": "DEF-15-DAY",
+      "status": "not_applicable",
+      "reason_code": "NO_DEFECT_NOTICE",
+      "explanation_en": "No inspection defect notice date set.",
+      "evidence": [],
+      "source_url": "https://solarquarter.com/2026/10/06/mnre-sets-15-day-defect-rectification-deadline-for-pm-surya-ghar-vendors/",
+      "official": false
+    },
+    {
+      "rule_id": "PH-GEO-OVERLAY",
+      "status": "pass",
+      "reason_code": "GEO_OVERLAY_PRESENT",
+      "explanation_en": "Array photo has geo-tag overlay with coordinates and timestamp.",
+      "evidence": [
+        "C1-item-005"
+      ],
+      "source_url": "https://energetica-india.net/news/verification-of-dcr-undertaking-must-for-inspection-approval-by-discoms-in-pm-surya-ghar-yojana-rec",
+      "official": false,
+      "confidence": 1.0
+    },
+    {
+      "rule_id": "PH-ALL-MODULES",
+      "status": "pass",
+      "reason_code": "ALL_MODULES_VISIBLE",
+      "explanation_en": "All 6 modules clearly visible with no edge cut.",
+      "evidence": [
+        "C1-item-005"
+      ],
+      "source_url": "https://energetica-india.net/news/verification-of-dcr-undertaking-must-for-inspection-approval-by-discoms-in-pm-surya-ghar-yojana-rec",
+      "official": false,
+      "confidence": 1.0
+    },
+    {
+      "rule_id": "PH-APPLICANT-WITH-PLANT",
+      "status": "pass",
+      "reason_code": "SELFIE_WITH_PLANT_PRESENT",
+      "explanation_en": "Applicant-with-plant photo verified.",
+      "evidence": [
+        "C1-item-008"
+      ],
+      "source_url": "https://jbvnl.co.in/SOLAR/stepwise_procedure%20for%20RT%20installation.pdf",
+      "official": true,
+      "confidence": 1.0
+    },
+    {
+      "rule_id": "PH-INVERTER-SERIAL",
+      "status": "pass",
+      "reason_code": "INVERTER_SERIAL_LEGIBLE",
+      "explanation_en": "Inverter serial 'INV3K-24-0091' read with agreement (conf=0.90).",
+      "evidence": [
+        "C1-item-006"
+      ],
+      "source_url": "https://ekiran.kseb.in/documents/Documents_required_for_inspection_approval.pdf",
+      "official": true,
+      "confidence": 0.9
+    },
+    {
+      "rule_id": "PH-NET-METER",
+      "status": "not_applicable",
+      "reason_code": "NET_METER_NOT_SUBMITTED",
+      "explanation_en": "No net meter photo submitted.",
+      "evidence": [],
+      "source_url": "https://jbvnl.co.in/SOLAR/stepwise_procedure%20for%20RT%20installation.pdf",
+      "official": true
+    },
+    {
+      "rule_id": "PH-BLUR",
+      "status": "pass",
+      "reason_code": "PHOTOS_SHARP",
+      "explanation_en": "All site photos pass sharpness check.",
+      "evidence": [
+        "C1-item-004",
+        "C1-item-005",
+        "C1-item-006",
+        "C1-item-008"
+      ],
+      "source_url": "https://www.tatapower.com/blogs/pm-surya-ghar-application-rejected-13-reasons-and-fixes",
+      "official": false,
+      "confidence": 1.0
+    },
+    {
+      "rule_id": "PH-GEO-NEAR-SITE",
+      "status": "pass",
+      "reason_code": "GEO_NEAR_SITE",
+      "explanation_en": "Photo GPS is within site radius and timestamp is plausible.",
+      "evidence": [
+        "C1-item-005"
+      ],
+      "source_url": "rules/safety.md",
+      "official": false,
+      "confidence": 1.0
+    }
+  ],
+  "matches": [
+    {
+      "match_id": "C1:name",
+      "kind": "name",
+      "query": "Gurpreet Singh Gill",
+      "candidates": [
+        {
+          "ref_id": "C1-item-001",
+          "label": "bill: Gurpreet Singh Gill",
+          "score": 1.0
+        },
+        {
+          "ref_id": "C1-item-002",
+          "label": "aadhaar: Gurpreet Singh Gill",
+          "score": 1.0
+        },
+        {
+          "ref_id": "C1-item-003",
+          "label": "bank_passbook: Gurpreet Singh Gill",
+          "score": 1.0
+        },
+        {
+          "ref_id": "C1-item-009",
+          "label": "dcr_undertaking: Gurpreet Singh Gill",
+          "score": 1.0
+        }
+      ],
+      "decision": "match",
+      "chosen": "Gurpreet Singh Gill",
+      "confidence": 1.0,
+      "explanation": "DOC-NAME-MATCH: anchor aadhaar='Gurpreet Singh Gill' vs [bill=Gurpreet Singh Gill; aadhaar=Gurpreet Singh Gill; bank_passbook=Gurpreet Singh Gill; dcr_undertaking=Gurpreet Singh Gill]. Matched tokens: bill(gurpreet=gurpreet, singh=singh, gill=gill); bank_passbook(gurpreet=gurpreet, singh=singh, gill=gill); dcr_undertaking(gurpreet=gurpreet, singh=singh, gill=gill)."
+    },
+    {
+      "match_id": "C1:consumer_no",
+      "kind": "consumer_no",
+      "query": "3001000123",
+      "candidates": [
+        {
+          "ref_id": "C1-item-001",
+          "label": "bill: 3001000123",
+          "score": 1.0
+        },
+        {
+          "ref_id": "C1-item-009",
+          "label": "dcr_undertaking: 3001000123",
+          "score": 1.0
+        }
+      ],
+      "decision": "match",
+      "chosen": "3001000123",
+      "confidence": 1.0,
+      "explanation": "DOC-CONSUMER-NO: consumer_no '3001000123' agrees across 2 source(s). Distinct from meter_no (HR0099887)."
+    },
+    {
+      "match_id": "C1:almm_model:C1-item-009",
+      "kind": "almm_model",
+      "query": "PENTARAY PR-M540-HC",
+      "candidates": [
+        {
+          "ref_id": "MOCK-0417",
+          "label": "PENTARAY PR-M540-HC 540W MONO-PERC",
+          "score": 1.0
+        },
+        {
+          "ref_id": "MOCK-0006",
+          "label": "PENTARAY PE-M540-HC 540W MONO-PERC",
+          "score": 0.75
+        },
+        {
+          "ref_id": "MOCK-0009",
+          "label": "PENTARAY PE-M545-HC 545W MONO-PERC",
+          "score": 0.0
+        },
+        {
+          "ref_id": "MOCK-0012",
+          "label": "PENTARAY PE-M580-HC 580W MONO-PERC",
+          "score": 0.0
+        },
+        {
+          "ref_id": "MOCK-0002",
+          "label": "PENTARAY PE-M440-HC 440W MONO-PERC",
+          "score": 0.0
+        }
+      ],
+      "decision": "match",
+      "chosen": "MOCK-0417",
+      "confidence": 1.0,
+      "explanation": "MOD-ALMM: top candidate MOCK-0417 (PENTARAY PR-M540-HC 540W MONO-PERC) via bge-m3+reranker [rerank=1.000, cos=0.849, code_slip=False], score=1.0000."
+    },
+    {
+      "match_id": "C1:serial_set:modules",
+      "kind": "serial_set",
+      "query": "PR540-26-000101,PR540-26-000102,PR540-26-000103,PR540-26-000104,PR540-26-000105,PR540-26-000106",
+      "candidates": [
+        {
+          "ref_id": "C1-item-009",
+          "label": "dcr_undertaking: 6 serials",
+          "score": 1.0
+        }
+      ],
+      "decision": "match",
+      "chosen": "6/6 serials",
+      "confidence": 0.95,
+      "explanation": "MOD-SERIALS-DCR: 6 unique module serials in dcr_undertaking (C1-item-009) match module count."
+    },
+    {
+      "match_id": "C1:serial_set:inverter",
+      "kind": "serial_set",
+      "query": "INV3K-24-0091",
+      "candidates": [
+        {
+          "ref_id": "C1-item-006",
+          "label": "inverter_label: INV3K-24-0091",
+          "score": 1.0
+        }
+      ],
+      "decision": "match",
+      "chosen": "INV3K-24-0091",
+      "confidence": 0.95,
+      "explanation": "Inverter serial 'INV3K-24-0091' verified across 1 source(s)."
+    }
+  ],
+  "forms": [
+    {
+      "mock": true,
+      "form": "subsidy_application",
+      "stamp": "MOCK — not submitted",
+      "fields": {
+        "applicant_name": "Gurpreet Singh Gill",
+        "consumer_no": "3001000123",
+        "category": "DS",
+        "sanctioned_load_kw": 5.0,
+        "aadhaar_masked": "XXXX XXXX 0417",
+        "bank_account_masked": "XXXX5521",
+        "ifsc": "MOCK0001234",
+        "capacity_kw": 3.24,
+        "module_make": "PENTARAY",
+        "module_model": "PR-M540-HC",
+        "almm_ref": "MOCK-0417",
+        "module_count": 6,
+        "module_serials": [
+          "PR540-26-000101",
+          "PR540-26-000102",
+          "PR540-26-000103",
+          "PR540-26-000104",
+          "PR540-26-000105",
+          "PR540-26-000106"
+        ],
+        "inverter_serial": "INV3K-24-0091",
+        "dcr_declared": true,
+        "address_pin": null
+      },
+      "provenance": {
+        "applicant_name": "C1-item-002",
+        "consumer_no": "C1-item-001",
+        "category": "C1-item-001",
+        "sanctioned_load_kw": "C1-item-001",
+        "aadhaar_masked": "C1-item-002",
+        "bank_account_masked": "C1-item-003",
+        "ifsc": "C1-item-003",
+        "capacity_kw": "module_count x ALMM Wp",
+        "module_make": "data/reference/almm_mock.csv",
+        "module_model": "data/reference/almm_mock.csv",
+        "almm_ref": "C1:almm_model:C1-item-009",
+        "module_count": "C1-item-009",
+        "module_serials": "C1-item-009",
+        "inverter_serial": "C1-item-006",
+        "dcr_declared": "C1-item-009"
+      },
+      "missing": [],
+      "blocking_verdicts": [],
+      "pdf_path": "runs/C1/forms/subsidy_application.pdf"
+    },
+    {
+      "mock": true,
+      "form": "net_metering_application",
+      "stamp": "MOCK — not submitted",
+      "fields": {
+        "applicant_name": "Gurpreet Singh Gill",
+        "consumer_no": "3001000123",
+        "meter_no": "HR0099887",
+        "category": "DS",
+        "sanctioned_load_kw": 5.0,
+        "capacity_kw": 3.24,
+        "inverter_serial": "INV3K-24-0091",
+        "site_lat": 30.3782,
+        "site_lon": 76.7767,
+        "metering_type": "net_metering",
+        "net_meter_no": null,
+        "inverter_kw": null,
+        "address_pin": null
+      },
+      "provenance": {
+        "applicant_name": "C1-item-002",
+        "consumer_no": "C1-item-001",
+        "meter_no": "C1-item-001",
+        "category": "C1-item-001",
+        "sanctioned_load_kw": "C1-item-001",
+        "capacity_kw": "module_count x ALMM Wp",
+        "inverter_serial": "C1-item-006",
+        "site_lat": "C1-item-005",
+        "site_lon": "C1-item-005",
+        "metering_type": "form constant"
+      },
+      "missing": [],
+      "blocking_verdicts": [],
+      "pdf_path": "runs/C1/forms/net_metering_application.pdf"
+    }
+  ],
+  "replies": [
+    {
+      "reply_id": "C1-R-customer-en-1",
+      "to_role": "customer",
+      "language": "en",
+      "language_pair": "en",
+      "asks": [
+        {
+          "rule_id": "STATUS-READY",
+          "ask_en": "All your documents and photos are received and checked. We will now request the inspection and keep you updated."
+        }
+      ],
+      "text": "Hello ji,\nAll your documents and photos are received and checked. We will now request the inspection and keep you updated.\nThank you, installer office",
+      "back_translation_en": "Hello ji,\nAll your documents and photos are received and checked. We will now request the inspection and keep you updated.\nThank you, installer office",
+      "drafted_by": "llm",
+      "guard": {
+        "model": "qwen3guard-gen-4b",
+        "verdict": "safe",
+        "categories": [],
+        "rule_blocks": []
+      },
+      "sendable": true,
+      "outbox_path": "runs/outbox/C1/C1-R-customer-en-1.txt"
+    },
+    {
+      "reply_id": "C1-R-crew-hi-1",
+      "to_role": "crew",
+      "language": "hi",
+      "language_pair": "hi",
+      "asks": [
+        {
+          "rule_id": "STATUS-READY",
+          "ask_en": "All your documents and photos are received and checked. We will now request the inspection and keep you updated."
+        }
+      ],
+      "text": "नमस्ते जी, आपकी सभी दस्तावेज और फोटो प्राप्त हो चुके हैं और जांच भी कर ली गई है। अब हम इंस्पेक्शन की रिक्वेस्ट करेंगे और आपको अपडेट करते रहेंगे। धन्यवाद, इंस्टॉलर ऑफिस",
+      "back_translation_en": "Hello, all your documents and photos have been received and checked. We will now request an inspection and keep you updated. Thanks, Installer Office",
+      "drafted_by": "llm",
+      "guard": {
+        "model": "qwen3guard-gen-4b",
+        "verdict": "safe",
+        "categories": [],
+        "rule_blocks": []
+      },
+      "sendable": true,
+      "outbox_path": "runs/outbox/C1/C1-R-crew-hi-1.txt"
+    }
+  ],
+  "approvals": [
+    {
+      "approval_id": "C1-A-balance-payment",
+      "kind": "money",
+      "summary": "Send the balance-payment request to the customer. Installer enters the amount; nothing is sent automatically.",
+      "amount_inr": null,
+      "reason": "Installation verified (all PH-* and MOD-* checks pass). Money never moves without the installer (rules/safety.md #2).",
+      "rule_id": null,
+      "evidence": [],
+      "fraud_flag": false,
+      "status": "pending",
+      "decided_at": null
+    }
+  ],
+  "defect_clock": null,
+  "sie_usage": {
+    "calls": 174,
+    "cost_usd": 0.00515,
+    "cost_is_estimate": false,
+    "latency_ms_total": 0,
+    "mode": "replay",
+    "models": {
+      "BAAI/bge-m3": {
+        "calls": 139,
+        "cost_usd": 0.00139,
+        "estimated": false
+      },
+      "gliner2": {
+        "calls": 5,
+        "cost_usd": 9e-05,
+        "estimated": false
+      },
+      "glm-ocr": {
+        "calls": 6,
+        "cost_usd": 0.0015,
+        "estimated": false
+      },
+      "grounding-dino": {
+        "calls": 2,
+        "cost_usd": 0.00062,
+        "estimated": false
+      },
+      "madlad400-3b-mt": {
+        "calls": 2,
+        "cost_usd": 0.00034,
+        "estimated": false
+      },
+      "openai/whisper-large-v3-turbo": {
+        "calls": 1,
+        "cost_usd": 0.00029,
+        "estimated": false
+      },
+      "qwen3-reranker": {
+        "calls": 1,
+        "cost_usd": 2e-05,
+        "estimated": false
+      },
+      "qwen3.8-27b": {
+        "calls": 2,
+        "cost_usd": 0.00041,
+        "estimated": false
+      },
+      "qwen3guard-gen-4b": {
+        "calls": 3,
+        "cost_usd": 7e-05,
+        "estimated": false
+      },
+      "siglip": {
+        "calls": 9,
+        "cost_usd": 0.00034,
+        "estimated": false
+      },
+      "superlinked/pii-redact": {
+        "calls": 4,
+        "cost_usd": 8e-05,
+        "estimated": false
+      }
+    }
+  }
+}

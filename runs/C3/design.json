@@ -1,0 +1,294 @@
+{
+  "design_id": "C3-design",
+  "case_id": "C3",
+  "mock": true,
+  "estimate_only": true,
+  "inputs": {
+    "monthly_kwh": 260.0,
+    "roof_sqft": 600.0,
+    "sanctioned_load_kw": 3.0,
+    "tariff_inr_per_kwh": 6.8,
+    "city": "Karnal",
+    "source": {
+      "monthly_kwh": "customer_stated",
+      "roof_sqft": "customer_stated",
+      "tariff_inr_per_kwh": "customer_stated",
+      "sanctioned_load_kw": "bill_sie_extraction"
+    }
+  },
+  "bill_fields": {
+    "category": "DS",
+    "sanctioned_load_kw": 3.0,
+    "item_id": "C3-item-001"
+  },
+  "module": {
+    "query": "PENTARAY PR-M540-HC",
+    "decision": "match",
+    "score": 1.0,
+    "explanation": "MOD-ALMM: top candidate MOCK-0417 (PENTARAY PR-M540-HC 540W MONO-PERC) via bge-m3+reranker [rerank=1.000, cos=0.849, code_slip=False], score=1.0000.",
+    "rule_id": "DES-ALMM",
+    "ref_id": "MOCK-0417",
+    "maker": "PENTARAY",
+    "model_code": "PR-M540-HC",
+    "wp": 540,
+    "source": "almm_match"
+  },
+  "options": [
+    {
+      "option_id": "sweet_spot",
+      "name": "Subsidy Sweet-Spot",
+      "kw": 3.24,
+      "panels": 6,
+      "module_wp": 540,
+      "monthly_generation_kwh": 394.2,
+      "bill_offset_pct": 100.0,
+      "gross_cost_inr": 178200,
+      "gross_cost_range_inr": [
+        162000,
+        194400
+      ],
+      "cfa_inr": 78000,
+      "net_cost_inr": 100200,
+      "monthly_savings_inr": 2171,
+      "payback_years": 3.8,
+      "savings_25y_inr": 550980,
+      "co2_tonnes_per_year": 3.88,
+      "co2_tonnes_lifetime": 97.0,
+      "roof_used_sqft": 292.0,
+      "flags": [
+        {
+          "code": "LOAD_UPGRADE",
+          "rule_id": "DES-LOAD-ENHANCE",
+          "blocking": false,
+          "text": "3.24 kW is above the sanctioned load of 3 kW: apply for a load enhancement (automatic up to 10 kW)."
+        },
+        {
+          "code": "EXPORT_HEAVY",
+          "rule_id": "DES-GENERATION",
+          "blocking": false,
+          "text": "About 134 of 394 units a month go to the grid at the lower export credit."
+        }
+      ],
+      "rule_ids": [
+        "DES-CFA",
+        "DES-BENCHMARK-COST",
+        "DES-GENERATION",
+        "DES-CO2",
+        "DES-ROOF-AREA",
+        "DES-LOAD-ENHANCE"
+      ],
+      "inverter": {
+        "decision": "match",
+        "ref_id": "MOCK-INV-02",
+        "maker": "SURYAVOLT",
+        "model_code": "SV-3K-1PH",
+        "ac_kw": 3.0,
+        "phase": "single",
+        "score": 0.9999,
+        "query": "on-grid single-phase string inverter for a 3.24 kW rooftop solar plant",
+        "shortlist": [
+          "MOCK-INV-02",
+          "MOCK-INV-05"
+        ]
+      },
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 317\" role=\"img\" aria-label=\"Roof layout: 3.24 kW · 6 × 540 Wp\" class=\"roof-svg\"><rect class=\"roof\" x=\"26\" y=\"26\" width=\"368.0\" height=\"245.3\" rx=\"4\"/><rect class=\"setback\" x=\"50.5\" y=\"50.5\" width=\"318.9\" height=\"196.3\"/><rect class=\"pv\" x=\"50.5\" y=\"50.5\" width=\"45.4\" height=\"92.0\" rx=\"1.5\"/><rect class=\"pv\" x=\"100.8\" y=\"50.5\" width=\"45.4\" height=\"92.0\" rx=\"1.5\"/><rect class=\"pv\" x=\"151.1\" y=\"50.5\" width=\"45.4\" height=\"92.0\" rx=\"1.5\"/><rect class=\"pv\" x=\"201.4\" y=\"50.5\" width=\"45.4\" height=\"92.0\" rx=\"1.5\"/><rect class=\"pv\" x=\"251.7\" y=\"50.5\" width=\"45.4\" height=\"92.0\" rx=\"1.5\"/><rect class=\"pv\" x=\"302.0\" y=\"50.5\" width=\"45.4\" height=\"92.0\" rx=\"1.5\"/><g class=\"north\" transform=\"translate(402,30)\"><path d=\"M0 14 L6 0 L12 14 L6 10 Z\"/><text x=\"6\" y=\"26\" text-anchor=\"middle\">N</text></g><text class=\"badge\" x=\"26\" y=\"311\">3.24 kW · 6 × 540 Wp · roof 600 sq ft, 2 ft setback</text></svg>"
+    },
+    {
+      "option_id": "full_offset",
+      "name": "Full Bill Offset",
+      "kw": 2.16,
+      "panels": 4,
+      "module_wp": 540,
+      "monthly_generation_kwh": 262.8,
+      "bill_offset_pct": 100.0,
+      "gross_cost_inr": 129600,
+      "gross_cost_range_inr": [
+        118800,
+        140400
+      ],
+      "cfa_inr": 62880,
+      "net_cost_inr": 66720,
+      "monthly_savings_inr": 1776,
+      "payback_years": 3.1,
+      "savings_25y_inr": 466200,
+      "co2_tonnes_per_year": 2.59,
+      "co2_tonnes_lifetime": 64.6,
+      "roof_used_sqft": 194.0,
+      "flags": [],
+      "rule_ids": [
+        "DES-CFA",
+        "DES-BENCHMARK-COST",
+        "DES-GENERATION",
+        "DES-CO2",
+        "DES-ROOF-AREA"
+      ],
+      "inverter": {
+        "decision": "match",
+        "ref_id": "MOCK-INV-01",
+        "maker": "SURYAVOLT",
+        "model_code": "SV-2K-1PH",
+        "ac_kw": 2.0,
+        "phase": "single",
+        "score": 0.9999,
+        "query": "on-grid single-phase string inverter for a 2.16 kW rooftop solar plant",
+        "shortlist": [
+          "MOCK-INV-01"
+        ]
+      },
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 317\" role=\"img\" aria-label=\"Roof layout: 2.16 kW · 4 × 540 Wp\" class=\"roof-svg\"><rect class=\"roof\" x=\"26\" y=\"26\" width=\"368.0\" height=\"245.3\" rx=\"4\"/><rect class=\"setback\" x=\"50.5\" y=\"50.5\" width=\"318.9\" height=\"196.3\"/><rect class=\"pv\" x=\"50.5\" y=\"50.5\" width=\"45.4\" height=\"92.0\" rx=\"1.5\"/><rect class=\"pv\" x=\"100.8\" y=\"50.5\" width=\"45.4\" height=\"92.0\" rx=\"1.5\"/><rect class=\"pv\" x=\"151.1\" y=\"50.5\" width=\"45.4\" height=\"92.0\" rx=\"1.5\"/><rect class=\"pv\" x=\"201.4\" y=\"50.5\" width=\"45.4\" height=\"92.0\" rx=\"1.5\"/><g class=\"north\" transform=\"translate(402,30)\"><path d=\"M0 14 L6 0 L12 14 L6 10 Z\"/><text x=\"6\" y=\"26\" text-anchor=\"middle\">N</text></g><text class=\"badge\" x=\"26\" y=\"311\">2.16 kW · 4 × 540 Wp · roof 600 sq ft, 2 ft setback</text></svg>"
+    },
+    {
+      "option_id": "compact",
+      "name": "Compact Roof-Safe",
+      "kw": 2.16,
+      "panels": 4,
+      "module_wp": 540,
+      "monthly_generation_kwh": 262.8,
+      "bill_offset_pct": 100.0,
+      "gross_cost_inr": 129600,
+      "gross_cost_range_inr": [
+        118800,
+        140400
+      ],
+      "cfa_inr": 62880,
+      "net_cost_inr": 66720,
+      "monthly_savings_inr": 1776,
+      "payback_years": 3.1,
+      "savings_25y_inr": 466200,
+      "co2_tonnes_per_year": 2.59,
+      "co2_tonnes_lifetime": 64.6,
+      "roof_used_sqft": 194.0,
+      "flags": [],
+      "rule_ids": [
+        "DES-CFA",
+        "DES-BENCHMARK-COST",
+        "DES-GENERATION",
+        "DES-CO2",
+        "DES-ROOF-AREA"
+      ],
+      "inverter": {
+        "decision": "match",
+        "ref_id": "MOCK-INV-01",
+        "maker": "SURYAVOLT",
+        "model_code": "SV-2K-1PH",
+        "ac_kw": 2.0,
+        "phase": "single",
+        "score": 0.9999,
+        "query": "on-grid single-phase string inverter for a 2.16 kW rooftop solar plant",
+        "shortlist": [
+          "MOCK-INV-01"
+        ]
+      },
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 317\" role=\"img\" aria-label=\"Roof layout: 2.16 kW · 4 × 540 Wp\" class=\"roof-svg\"><rect class=\"roof\" x=\"26\" y=\"26\" width=\"368.0\" height=\"245.3\" rx=\"4\"/><rect class=\"setback\" x=\"50.5\" y=\"50.5\" width=\"318.9\" height=\"196.3\"/><rect class=\"pv\" x=\"50.5\" y=\"50.5\" width=\"45.4\" height=\"92.0\" rx=\"1.5\"/><rect class=\"pv\" x=\"100.8\" y=\"50.5\" width=\"45.4\" height=\"92.0\" rx=\"1.5\"/><rect class=\"pv\" x=\"151.1\" y=\"50.5\" width=\"45.4\" height=\"92.0\" rx=\"1.5\"/><rect class=\"pv\" x=\"201.4\" y=\"50.5\" width=\"45.4\" height=\"92.0\" rx=\"1.5\"/><g class=\"north\" transform=\"translate(402,30)\"><path d=\"M0 14 L6 0 L12 14 L6 10 Z\"/><text x=\"6\" y=\"26\" text-anchor=\"middle\">N</text></g><text class=\"badge\" x=\"26\" y=\"311\">2.16 kW · 4 × 540 Wp · roof 600 sq ft, 2 ft setback</text></svg>"
+    }
+  ],
+  "recommended": "sweet_spot",
+  "quote": [
+    {
+      "language": "en",
+      "text": "Hi! Here is your rooftop solar estimate. We propose a 3.24 kW system (6 x 540 Wp PENTARAY PR-M540-HC, ALMM-listed with DCR) and a SURYAVOLT SV-3K-1PH inverter. The estimated cost is Rs 1,78,200. With the central subsidy of Rs 78,000, your cost becomes Rs 1,00,200. You can save about Rs 2,171 monthly, leading to a payback of about 3.8 years. Please note this is an estimate; the final quote follows a site survey.",
+      "source": "llm",
+      "note": "",
+      "guard": {
+        "verdict": "safe",
+        "categories": []
+      },
+      "status": "needs_installer_approval",
+      "sendable": false
+    },
+    {
+      "language": "hi",
+      "text": "नमस्ते! आपके लिए सौर ऊर्जा का अनुमानित आकलन है। 3.24 kW सिस्टम (6x540 Wp PENTARAY PR-M540-HC, ALMM-listed with DCR) और SURYAVOLT SV-3K-1PH (3.0 kW) इनवर्टर के साथ कुल लागत रु 1,78,200 है। CFA सब्सिडी रु 78,000 मिलने पर आपकी लागत रु 1,00,200 होगी। मासिक बचत लगभग रु 2,171 और रिटर्न अवधि लगभग 3.8 वर्ष है। यह केवल अनुमान है; अंतिम कोटेशन साइट सर्वे के बाद दिया जाएगा।",
+      "source": "llm",
+      "note": "",
+      "guard": {
+        "verdict": "safe",
+        "categories": []
+      },
+      "status": "needs_installer_approval",
+      "sendable": false
+    }
+  ],
+  "assumptions": {
+    "generation_kwh_per_kw_day": 4.0,
+    "roof_sqft_per_kw": 90,
+    "roof_safe_fraction": 0.75,
+    "lifetime_years": 25,
+    "export_credit_inr_per_kwh": 3.0,
+    "co2_kg_per_kwh": 0.82,
+    "load_auto_enhance_up_to_kw": 10,
+    "cfa": {
+      "per_kw_first_2kw": 30000,
+      "per_kw_third_kw": 18000,
+      "cap_inr": 78000
+    },
+    "benchmark_cost_inr_per_kw": [
+      {
+        "up_to_kw": 2,
+        "low": 60000,
+        "high": 70000
+      },
+      {
+        "up_to_kw": 3,
+        "low": 55000,
+        "high": 65000
+      },
+      {
+        "up_to_kw": 10,
+        "low": 50000,
+        "high": 60000
+      }
+    ]
+  },
+  "rules": [
+    {
+      "rule_id": "DES-CFA",
+      "what": "Central financial assistance is Rs 30,000 per kW for the first 2 kW, Rs 18,000 for the 3rd kW, capped at Rs 78,000",
+      "source_url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/mar/doc2025313520001.pdf",
+      "official": true,
+      "confidence": "confirmed"
+    },
+    {
+      "rule_id": "DES-LOAD-ENHANCE",
+      "what": "A plant larger than the sanctioned load needs a load enhancement, which is automatic up to 10 kW for homes",
+      "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2244670&reg=48&lang=2",
+      "official": true,
+      "confidence": "confirmed"
+    },
+    {
+      "rule_id": "DES-ALMM",
+      "what": "The recommended module must be on the (mock) ALMM list with a DCR declaration",
+      "source_url": "https://ekiran.kseb.in/documents/Documents_required_for_inspection_approval.pdf",
+      "official": true,
+      "confidence": "confirmed"
+    },
+    {
+      "rule_id": "DES-ROOF-AREA",
+      "what": "About 90 sq ft of shadow-free roof per kW (owner planning figure)",
+      "source_url": "https://jbvnl.co.in/SOLAR/MNRE%20FAQ%20for%20consumer.pdf",
+      "official": true,
+      "confidence": "assumption"
+    },
+    {
+      "rule_id": "DES-GENERATION",
+      "what": "A rooftop plant yields about 4.0 kWh per kW per day, averaged over the year (north India)",
+      "source_url": "https://jbvnl.co.in/SOLAR/MNRE%20FAQ%20for%20consumer.pdf",
+      "official": false,
+      "confidence": "assumption"
+    },
+    {
+      "rule_id": "DES-CO2",
+      "what": "Each solar kWh avoids about 0.82 kg of CO2 from the grid",
+      "source_url": "https://cea.nic.in/cdm-co2-baseline-database/?lang=en",
+      "official": true,
+      "confidence": "assumption"
+    },
+    {
+      "rule_id": "DES-BENCHMARK-COST",
+      "what": "Turnkey cost per kW falls with size (illustrative ranges, Rs 50,000-70,000 per kW)",
+      "source_url": "https://jbvnl.co.in/SOLAR/Operational%20Guidelines%20to%20PM%20Suryaghar%207%20June%2024.pdf",
+      "official": false,
+      "confidence": "assumption"
+    }
+  ]
+}

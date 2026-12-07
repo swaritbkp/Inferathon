@@ -1,0 +1,119 @@
+%PDF-1.3
+%“Œ‹ž ReportLab Generated PDF document (opensource)
+1 0 obj
+<<
+/F1 2 0 R /F2 3 0 R
+>>
+endobj
+2 0 obj
+<<
+/BaseFont /Helvetica /Encoding /WinAnsiEncoding /Name /F1 /Subtype /Type1 /Type /Font
+>>
+endobj
+3 0 obj
+<<
+/BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding /Name /F2 /Subtype /Type1 /Type /Font
+>>
+endobj
+4 0 obj
+<<
+/Contents 8 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 7 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 /Trans <<
+
+>> 
+  /Type /Page
+>>
+endobj
+5 0 obj
+<<
+/PageMode /UseNone /Pages 7 0 R /Type /Catalog
+>>
+endobj
+6 0 obj
+<<
+/Author (anonymous) /CreationDate (D:20000101000000+00'00') /Creator (anonymous) /Keywords () /ModDate (D:20000101000000+00'00') /Producer (ReportLab PDF Library - \(opensource\)) 
+  /Subject (MOCK - not submitted. Synthetic data. Never filed with any portal.) /Title (DISCOM Net-Metering Application \(MOCK\) - C3 - MOCK - not submitted) /Trapped /False
+>>
+endobj
+7 0 obj
+<<
+/Count 1 /Kids [ 4 0 R ] /Type /Pages
+>>
+endobj
+8 0 obj
+<<
+/Length 1678
+>>
+stream
+1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
+q
+BT /F2 54 Tf 64.8 TL ET
+.88 g
+.819152 .573576 -0.573576 .819152 297.6378 420.9449 cm
+BT 1 0 0 1 -82.485 0 Tm (MOCK) Tj T* ET
+Q
+BT /F2 12 Tf 14.4 TL ET
+.75 .05 .05 rg
+BT 1 0 0 1 40 811.8898 Tm (MOCK \227 not submitted) Tj T* ET
+BT 1 0 0 1 420.6116 25 Tm (MOCK \227 not submitted) Tj T* ET
+0 g
+BT /F2 14 Tf 16.8 TL ET
+BT 1 0 0 1 40 781.8898 Tm (DISCOM Net-Metering Application \(MOCK\)  |  case C3  |  synthetic data) Tj T* ET
+BT /F1 10 Tf 12 TL ET
+BT 1 0 0 1 40 755.8898 Tm (applicant_name: Mohan Lal Sharma) Tj T* ET
+BT /F1 10 Tf 12 TL ET
+BT 1 0 0 1 40 740.8898 Tm (consumer_no: 3003000511) Tj T* ET
+BT /F1 10 Tf 12 TL ET
+BT 1 0 0 1 40 725.8898 Tm (meter_no: HR0311224) Tj T* ET
+BT /F1 10 Tf 12 TL ET
+BT 1 0 0 1 40 710.8898 Tm (category: DS) Tj T* ET
+BT /F1 10 Tf 12 TL ET
+BT 1 0 0 1 40 695.8898 Tm (sanctioned_load_kw: 3.0) Tj T* ET
+BT /F1 10 Tf 12 TL ET
+BT 1 0 0 1 40 680.8898 Tm (capacity_kw: 3.24) Tj T* ET
+BT /F1 10 Tf 12 TL ET
+BT 1 0 0 1 40 665.8898 Tm (inverter_serial: -) Tj T* ET
+BT /F1 10 Tf 12 TL ET
+BT 1 0 0 1 40 650.8898 Tm (site_lat: 29.6857) Tj T* ET
+BT /F1 10 Tf 12 TL ET
+BT 1 0 0 1 40 635.8898 Tm (site_lon: 76.9905) Tj T* ET
+BT /F1 10 Tf 12 TL ET
+BT 1 0 0 1 40 620.8898 Tm (metering_type: net_metering) Tj T* ET
+BT /F1 10 Tf 12 TL ET
+BT 1 0 0 1 40 605.8898 Tm (net_meter_no: -) Tj T* ET
+BT /F1 10 Tf 12 TL ET
+BT 1 0 0 1 40 590.8898 Tm (inverter_kw: -) Tj T* ET
+BT /F1 10 Tf 12 TL ET
+BT 1 0 0 1 40 575.8898 Tm (address_pin: -) Tj T* ET
+BT /F2 10 Tf 12 TL ET
+BT 1 0 0 1 40 552.8898 Tm (Missing: inverter_serial) Tj T* ET
+BT /F2 10 Tf 12 TL ET
+BT 1 0 0 1 40 537.8898 Tm (Blocking verdicts: PH-INVERTER-SERIAL) Tj T* ET
+ 
+endstream
+endobj
+xref
+0 9
+0000000000 65535 f 
+0000000061 00000 n 
+0000000102 00000 n 
+0000000209 00000 n 
+0000000321 00000 n 
+0000000524 00000 n 
+0000000592 00000 n 
+0000000968 00000 n 
+0000001027 00000 n 
+trailer
+<<
+/ID 
+[<e26da3c68557f05c4d00a5b6fac31f73><e26da3c68557f05c4d00a5b6fac31f73>]
+% ReportLab generated PDF document -- digest (opensource)
+
+/Info 6 0 R
+/Root 5 0 R
+/Size 9
+>>
+startxref
+2756
+%%EOF

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Surya Desk user guide · Team BilotaAI</title>
+<style>
+:root{
+  --ground:#eef1f0;--panel:#ffffff;--panel2:#f4f7f6;--ink:#14212b;--muted:#566472;--line:#d8dfdd;
+  --brand:#0e3b3d;--brand-ink:#f2f7f6;--sun:#d99510;--sun-ink:#2b1d00;
+  --sans:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Roboto,sans-serif;
+  --mono:"Cascadia Mono",ui-monospace,Consolas,"SF Mono",monospace;
+}
+@media (prefers-color-scheme:dark){:root{
+  --ground:#0d1316;--panel:#141b1f;--panel2:#1a2227;--ink:#e5ebee;--muted:#9ba8b3;--line:#26313a;--brand:#0a2a2c;--brand-ink:#e6f2f0;--sun:#f2b33d;--sun-ink:#231700;
+}}
+*{box-sizing:border-box}
+html{scroll-padding-top:76px}
+body{margin:0;background:var(--ground);color:var(--ink);font:16px/1.65 var(--sans);font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px;border-radius:6px}
+.top{position:sticky;top:0;z-index:20;background:var(--brand);color:var(--brand-ink)}
+.top .in{max-width:1180px;margin:0 auto;padding:0 28px;display:flex;align-items:center;gap:22px;height:60px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:17px;white-space:nowrap}
+.links{display:flex;gap:18px;margin-left:auto;font-size:14.5px}
+.links a{text-decoration:none;opacity:.85}.links a:hover{opacity:1;text-decoration:underline}
+.links a[aria-current]{opacity:1;text-decoration:underline;text-underline-offset:5px}
+.layout{max-width:1180px;margin:0 auto;padding:40px 28px 72px;display:grid;grid-template-columns:240px minmax(0,1fr);gap:56px}
+.toc{position:sticky;top:84px;align-self:start;font-size:14.5px}
+.toc p{margin:0 0 8px;color:var(--muted);font-weight:600}
+.toc ol{margin:0;padding-left:18px}
+.toc li{margin:6px 0}
+.toc a{text-decoration:none;color:var(--muted)}.toc a:hover{color:var(--ink)}
+article{max-width:780px;min-width:0}
+article a,td code{overflow-wrap:anywhere}
+h1{font-size:40px;letter-spacing:-.02em;line-height:1.1;margin:0 0 14px}
+h2{font-size:27px;letter-spacing:-.015em;margin:48px 0 12px;padding-top:20px;border-top:1px solid var(--line)}
+h3{font-size:19px;margin:30px 0 8px}
+p,li{color:var(--ink)}
+ul,ol{padding-left:22px}
+code{font-family:var(--mono);font-size:.88em;background:var(--panel2);border:1px solid var(--line);border-radius:5px;padding:1px 5px}
+.code{position:relative;margin:12px 0 16px}
+pre{margin:0;background:#0f1a1c;color:#d6e4e2;border-radius:10px;padding:14px 92px 14px 18px;overflow-x:auto;font:14px/1.55 var(--mono)}
+pre code{background:none;border:0;padding:0;font-size:inherit;color:inherit}
+.copy{position:absolute;top:9px;right:9px;border:1px solid #2f4446;background:#162527;color:#d6e4e2;border-radius:8px;padding:5px 11px;font:600 12.5px var(--sans);cursor:pointer}
+.copy:hover{border-color:#f2b33d}.copy.done{color:#7ee2a0;border-color:#7ee2a0}
+.tbl{overflow-x:auto;margin:12px 0 18px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+th{color:var(--muted);font-weight:600;background:var(--panel2)}
+.video{display:block;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--sun);border-radius:10px;padding:10px 14px;color:var(--muted)}
+footer{max-width:1180px;margin:0 auto;padding:0 28px 48px;color:var(--muted);font-size:14px}
+footer b{color:var(--ink)}
+@media (max-width:900px){.layout{grid-template-columns:1fr;gap:24px}.toc{position:static}.links{display:none}}
+@media (max-width:560px){.layout{padding:28px 18px 56px}h1{font-size:32px}pre{font-size:12.5px}}
+@media print{.top,.toc,.copy{display:none}.layout{display:block}pre{white-space:pre-wrap}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="brand" href="./index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="9" cy="8" r="4.5" fill="#f2b33d"/><path d="M3 21 L9 14 H23 L17 21 Z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 17.5 H20" stroke="currentColor" stroke-width="1.2"/></svg>Surya Desk</a>
+  <nav class="links" aria-label="Site">
+    <a href="./index.html">Home</a>
+    <a href="./runs/report/index.html">Workbench</a>
+    <a href="./deck.html">Pitch deck</a>
+    <a href="./guide.html" aria-current="page">User guide</a>
+    <a href="./scheme.html">Scheme</a>
+    <a href="https://github.com/swaritbkp/Inferathon">GitHub</a>
+  </nav>
+</div></header>
+<div class="layout">
+  <nav class="toc" aria-label="Contents"><p>Contents</p><ol><li><a href="#1-what-surya-desk-does-and-what-it-never-does">What Surya Desk does, and what it never does</a></li><li><a href="#2-two-minute-judge-evaluation">Two-minute judge evaluation</a></li><li><a href="#3-installer-guide">Installer guide</a></li><li><a href="#4-cli-reference">CLI reference</a></li><li><a href="#5-output-map">Output map</a></li><li><a href="#6-faq-and-troubleshooting">FAQ and troubleshooting</a></li></ol></nav>
+  <article>
+<h1 id="surya-desk-user-guide">Surya Desk user guide</h1>
+<p>Built by <b>Swarit Sharma · Team BilotaAI (Solo Developer)</b> for the Superlinked × GeekRoom Infer-a-Thon, Track 1. Landing page: <a href="https://swaritbkp.github.io/Inferathon/">https://swaritbkp.github.io/Inferathon/</a> · Repository: <a href="https://github.com/swaritbkp/Inferathon">https://github.com/swaritbkp/Inferathon</a> (MIT) · Scheme reference: <a href="https://swaritbkp.github.io/Inferathon/scheme.html">https://swaritbkp.github.io/Inferathon/scheme.html</a> (<code>docs/PM_SURYA_GHAR_SCHEME.md</code>)</p>
+<p class="video" id="video">Demo video (4:10): <a href="https://youtu.be/YcDigfrVUgY" rel="noopener">https://youtu.be/YcDigfrVUgY</a></p>
+<p>The 4:10 film opens on a fresh live SIE Serverless run of C4 and C5 (7 Dec 2026: 350 calls across 11 models, $0.0102), separate from the 16-case live eval, then walks through all 15 models and the interactive workbench.</p>
+<p>Everything in this repository is synthetic: every document, photo, name and number is forged, every voice note is synthetic text-to-speech, and every form, quote and message is a MOCK.</p>
+<h2 id="1-what-surya-desk-does-and-what-it-never-does">1. What Surya Desk does, and what it never does</h2>
+<p>Surya Desk is a subsidy desk for small PM Surya Ghar rooftop-solar installers. It runs the whole lifecycle of one customer:</p>
+<div class="tbl"><table><thead><tr><th>Stage</th><th>What happens</th></tr></thead><tbody><tr><td><b>Design</b></td><td>Reads the sanctioned load and category off the electricity bill, then sizes three costed options (Subsidy Sweet-Spot, Full Bill Offset, Compact Roof-Safe) with the 3-tier central subsidy (CFA), payback, 25-year savings and a to-scale roof blueprint. The module comes from the mock ALMM list.</td></tr><tr><td><b>Quote</b></td><td>Drafts the customer quote in English and Hindi. Every number must come from the design; a guard model rates both languages; the quote waits for the installer.</td></tr><tr><td><b>Verify</b></td><td>Reads the installer's WhatsApp trail (bill, Aadhaar, passbook, site photos, Hindi/Hinglish voice notes) the way the DISCOM inspector will, matches messy names and numbers with a confidence score, applies 22 cited rules and fills MOCK subsidy and net-metering forms.</td></tr><tr><td><b>Protect</b></td><td>Replies go out in the sender's language and are guarded; PII is masked first; quotes, payments and bank-account changes wait for the installer, with a fraud flag where it fits.</td></tr></tbody></table></div>
+<p><b>Non-goals, enforced in code and tests:</b></p>
+<ul><li>It never submits anything to a government portal (there is no portal code; <code>tests/test_no_network.py</code> allows network access only in <code>src/surya/sie_client.py</code>).</li><li>It never messages a real person: replies go to <code>runs/outbox/</code> stamped "MOCK — not sent".</li><li>It never certifies electrical safety.</li><li>It never guesses below a threshold: it asks, or marks the item for a person.</li></ul>
+<h2 id="2-two-minute-judge-evaluation">2. Two-minute judge evaluation</h2>
+<h3 id="online-nothing-to-install">Online, nothing to install</h3>
+<ol><li>Open the landing page: <a href="https://swaritbkp.github.io/Inferathon/">https://swaritbkp.github.io/Inferathon/</a></li><li>Click <b>Open Interactive Workbench</b> (<a href="https://swaritbkp.github.io/Inferathon/runs/report/index.html">https://swaritbkp.github.io/Inferathon/runs/report/index.html</a>). Tab 1 <b>Design Studio</b>: pick "C4" under "Or import a case" to see the <b>Non-ALMM Auto-Rescue</b> badge, then try the 2 / 3 / 5 kW presets and <b>Print or save the quote</b>.</li><li>Tab 2 <b>Verify &amp; fraud</b>: the C2 callout shows the name score 0.899 against the 0.90 bar (it asks instead of passing); the C5 callout toggles <b>Before / After</b> <code>surya approve C5 C5-A-bank-change --reject</code>.</li><li>Tab 4 <b>SIE trace &amp; scale</b>: per-stage SIE calls, cost and latency for C1–C5, the ablations, and the scale projection. Then open the <b>11-slide deck</b> (slide 6 lists all 15 models, their role and why each was selected): <a href="https://swaritbkp.github.io/Inferathon/deck.html">https://swaritbkp.github.io/Inferathon/deck.html</a></li></ol>
+<h3 id="offline-about-60-seconds-no-key">Offline, about 60 seconds, no key</h3>
+<p>PowerShell:</p>
+<div class="code"><pre><code class="language-powershell">uv sync
+</code></pre></div>
+<div class="code"><pre><code class="language-powershell">$env:SIE_MODE=&quot;replay&quot;; $env:SIE_FIXTURES=&quot;live&quot;; uv run surya demo --all
+</code></pre></div>
+<div class="code"><pre><code class="language-powershell">start runs\report\index.html
+</code></pre></div>
+<p>Bash:</p>
+<div class="code"><pre><code class="language-bash">uv sync
+SIE_MODE=replay SIE_FIXTURES=live uv run surya demo --all
+start runs/report/index.html   # macOS: open, Linux: xdg-open
+</code></pre></div>
+<p><code>SIE_FIXTURES=live</code> replays the recorded live SIE responses (C2 asks, exactly as it did live). Leave it out to replay the synthetic fixtures, where all 5 demo cases match their answer keys.</p>
+<p><b>Where each claim can be checked:</b></p>
+<div class="tbl"><table><thead><tr><th>Claim</th><th>File</th></tr></thead><tbody><tr><td>Live metrics (238/238 fields, 0/65 false accepts, 9/9 holds, 14/16 readiness, $0.00496 per case, 3.6 s per case)</td><td><code>docs/eval-live.json</code></td></tr><tr><td>Latest eval table</td><td><code>docs/eval-latest.md</code></td></tr><tr><td>Every SIE call with stage, model, latency, cost, cache hit</td><td><code>runs/&lt;case&gt;/sie_calls.jsonl</code></td></tr><tr><td>Every rule and its source</td><td><code>rules/claims/*.yaml</code></td></tr><tr><td>Only one module touches the network</td><td><code>tests/test_no_network.py</code></td></tr><tr><td>No model sees the full dossier: stateless per-call inference, <code>superlinked/pii-redact</code> first, no portal egress</td><td><code>src/surya/sie_client.py</code>, <code>tools/scan_pii.py</code> (= 0)</td></tr><tr><td>Fresh live C4 + C5 capture shown in the demo video</td><td><code>video/data/live_telemetry.json</code></td></tr></tbody></table></div>
+<h2 id="3-installer-guide">3. Installer guide</h2>
+<h3 id="design-a-plant-and-print-the-quote">Design a plant and print the quote</h3>
+<p>For any household, without a case folder:</p>
+<div class="code"><pre><code class="language-powershell">$env:SIE_MODE=&quot;replay&quot;; uv run surya design --bill-kwh 400 --roof-sqft 450 --load-kw 5 --tariff 7.5 --city Hisar
+</code></pre></div>
+<p>For a case whose bill has been read: <code>uv run surya design C1</code> (writes <code>runs/C1/design.json</code>).</p>
+<p>In the workbench, Tab 1 has presets (2 kW compact, 3 kW subsidy sweet-spot, 5 kW AC-heavy home, which are illustrative), sliders for monthly units, roof area, sanctioned load and tariff, and <b>Print or save the quote</b>, which prints a one-page English + Hindi quote with the roof blueprint, stamped MOCK. Sizing figures marked as assumptions are planning figures, not official numbers.</p>
+<h3 id="run-a-whatsapp-export">Run a WhatsApp export</h3>
+<ol><li>Export the chat from WhatsApp with media. Put it in <code>data/cases/&lt;CASE_ID&gt;/whatsapp/</code>: <code>_chat.txt</code>, the photos, PDFs and voice notes (<code>.opus</code>) next to it.</li><li>Add <code>contacts.yaml</code> in the same folder, naming each sender's role:</li></ol>
+<div class="code"><pre><code class="language-yaml">case_id: C9
+contacts:
+  Customer Name: customer
+  Crew Name: crew
+  Office: office
+</code></pre></div>
+<p>A <code>data/cases/&lt;CASE_ID&gt;/case.yaml</code> with <code>case_id</code>, <code>synthetic: true</code> and the same contacts is recommended; the bundled cases also keep their answer key there.</p>
+<ol start="3"><li>Run it: <code>uv run surya run &lt;CASE_ID&gt;</code>. A new case needs <code>SIE_MODE=live</code> and <code>SIE_API_KEY</code> in the shell: replay mode only has recorded responses for the bundled cases.</li></ol>
+<p>Use synthetic or consented, masked data only. Aadhaar is always masked to the last 4 digits in every output.</p>
+<h3 id="the-four-readiness-states">The four readiness states</h3>
+<div class="tbl"><table><thead><tr><th>Readiness</th><th>Meaning</th><th>What to do</th></tr></thead><tbody><tr><td><code>ready_for_inspection</code></td><td>Every check passes (C1).</td><td>Book the inspection; the balance payment still waits for your approval.</td></tr><tr><td><code>needs_fixes</code></td><td>Something must be resent or clarified (C2: name match below the bar; C3: inverter serial unreadable).</td><td>Send the drafted reply in <code>runs/outbox/&lt;case&gt;/</code> yourself after reading it.</td></tr><tr><td><code>on_hold</code></td><td>A rule blocks the claim (C4: module not on ALMM, no DCR, meter number typed as consumer number).</td><td>Fix the cause; for a non-ALMM module, Design Studio proposes an approved one (C4 auto-rescue: SOLARX SX-M550-MONO → MOCK-0417 PENTARAY PR-M540-HC).</td></tr><tr><td><code>hold_money</code></td><td>Money or a bank change waits for a person (C5, E10).</td><td>Phone the customer on a number you already have, then approve or reject.</td></tr></tbody></table></div>
+<h3 id="approvals">Approvals</h3>
+<div class="code"><pre><code class="language-powershell">uv run surya approvals C5
+</code></pre></div>
+<div class="code"><pre><code class="language-powershell">uv run surya approve C5 C5-A-bank-change --reject
+</code></pre></div>
+<div class="code"><pre><code class="language-powershell">uv run surya approve C1 C1-A-balance-payment --amount 25000
+</code></pre></div>
+<p>Approval IDs come from <code>runs/&lt;case&gt;/approvals.json</code>. A fraud-flagged money item cannot be approved. Rejecting the C5 bank change keeps the account first on file; the balance payment still waits. To reset the demo, delete <code>runs/C5/approvals.json</code> and run the demo again.</p>
+<h2 id="4-cli-reference">4. CLI reference</h2>
+<p>All commands are <code>uv run surya &lt;command&gt;</code>; <code>--help</code> on any command prints the same flags as below (from <code>src/surya/cli.py</code>).</p>
+<div class="tbl"><table><thead><tr><th>Command</th><th>Arguments and flags</th><th>What it does</th></tr></thead><tbody><tr><td><code>demo</code></td><td><code>--all</code></td><td>C1 (or C1–C5 + E10 guard bait and their designs with <code>--all</code>), checked against the answer keys; writes the report.</td></tr><tr><td><code>run</code></td><td><code>CASE_ID</code></td><td>Full pipeline for one case.</td></tr><tr><td><code>design</code></td><td><code>[CASE_ID]</code> <code>--bill-kwh</code> <code>--roof-sqft</code> <code>--load-kw</code> <code>--tariff</code> <code>--city</code></td><td>Design Studio: a case, or a standalone household.</td></tr><tr><td><code>approvals</code></td><td><code>CASE_ID</code></td><td>List approvals and their status.</td></tr><tr><td><code>approve</code></td><td><code>CASE_ID APPROVAL_ID</code> <code>--reject</code> <code>--amount N</code></td><td>Approve or reject one held item.</td></tr><tr><td><code>report</code></td><td><code>[CASE_ID]</code></td><td>Rebuild <code>case_report.json</code> and the HTML report from existing artefacts.</td></tr><tr><td><code>eval</code></td><td><code>--ablate</code> <code>--cases C1,C2</code> <code>--mode replay|live|record</code> <code>--no-log</code></td><td>Score C1–C5 + E1–E11 against the answer keys; <code>--ablate</code> adds the model ablations.</td></tr><tr><td><code>cost-report</code></td><td><code>[CASE_ID]</code> <code>--json</code></td><td>Totals from <code>runs/*/sie_calls.jsonl</code>.</td></tr><tr><td><code>warmup</code></td><td><code>--mode</code> <code>--run</code></td><td>With <code>--run</code> in live/record mode, runs C1 once to load every model (spends credits).</td></tr><tr><td><code>ingest</code>, <code>classify</code>, <code>ocr</code>, <code>translate</code>, <code>redact</code>, <code>extract</code>, <code>photo-check</code>, <code>voice</code>, <code>match</code>, <code>decide</code>, <code>forms</code></td><td><code>CASE_ID</code> plus <code>--out</code> and input overrides; <code>photo-check</code> adds <code>--declared-count</code>, <code>--site-latlon</code>; <code>decide</code> adds <code>--changed</code></td><td>One pipeline stage each.</td></tr></tbody></table></div>
+<p><b>SIE modes:</b></p>
+<div class="tbl"><table><thead><tr><th>Mode</th><th>PowerShell</th><th>Bash</th></tr></thead><tbody><tr><td>Replay synthetic fixtures (default, no key)</td><td><code>$env:SIE_MODE=&quot;replay&quot;</code></td><td><code>export SIE_MODE=replay</code></td></tr><tr><td>Replay recorded live responses (no key)</td><td><code>$env:SIE_MODE=&quot;replay&quot;; $env:SIE_FIXTURES=&quot;live&quot;</code></td><td><code>export SIE_MODE=replay SIE_FIXTURES=live</code></td></tr><tr><td>Live SIE Serverless (spends credits)</td><td><code>$env:SIE_MODE=&quot;live&quot;</code> plus <code>SIE_API_KEY</code></td><td><code>export SIE_MODE=live</code> plus <code>SIE_API_KEY</code></td></tr><tr><td>Record live responses as fixtures</td><td><code>$env:SIE_MODE=&quot;record&quot;</code> plus <code>SIE_API_KEY</code></td><td><code>export SIE_MODE=record</code> plus <code>SIE_API_KEY</code></td></tr></tbody></table></div>
+<p>To clear the live-fixture switch in PowerShell: <code>Remove-Item Env:SIE_FIXTURES</code>.</p>
+<h2 id="5-output-map">5. Output map</h2>
+<div class="tbl"><table><thead><tr><th>Path</th><th>Contents</th></tr></thead><tbody><tr><td><code>runs/&lt;case&gt;/case_report.json</code></td><td>The structured result: readiness, every verdict with its reason code and citation, matches, approvals (<code>schemas/case_report.schema.json</code>).</td></tr><tr><td><code>runs/&lt;case&gt;/design.json</code></td><td>Three sized options, the recommendation, the module pick, the bilingual quote and its guard verdicts.</td></tr><tr><td><code>runs/&lt;case&gt;/sie_calls.jsonl</code></td><td>One line per SIE call: stage, model, latency, metered cost, cache hit, retries.</td></tr><tr><td><code>runs/&lt;case&gt;/forms/*.pdf</code> (+ <code>.json</code>)</td><td>MOCK subsidy and net-metering applications, stamped "MOCK — not submitted".</td></tr><tr><td><code>runs/&lt;case&gt;/approvals.json</code></td><td>Held items and decisions.</td></tr><tr><td><code>runs/outbox/&lt;case&gt;/</code></td><td>Drafted replies, stamped "MOCK — not sent".</td></tr><tr><td><code>runs/report/index.html</code></td><td>The four-tab workbench; one page per case next to it.</td></tr></tbody></table></div>
+<h2 id="6-faq-and-troubleshooting">6. FAQ and troubleshooting</h2>
+<p><b>Why does C2 ask instead of passing?</b> The passbook says "H. K. Sandhu". Live, BGE-M3 scores the name 0.899 against a 0.90 bar, so the desk asks the customer for the passbook page with the full name. The bar was not lowered to make the demo pass (D-018). That is why live readiness is 14/16 and 4 of 5 demo cases match.</p>
+<p><b>Why was Punjabi dropped?</b> The live language smoke test (D-T00) showed SIE's Whisper returns no language tag without a hint and echoes the hint otherwise, so a Punjabi voice note cannot be told apart from Hindi; the translator does not list Punjabi either. Supported languages are English and Hindi/Hinglish (D-019). Text in any other script is never translated; it gets the ask path.</p>
+<p><b>Synthetic fixtures or live recordings?</b> <code>tests/fixtures/sie/</code> holds synthetic replay responses (all 5 demo cases match). <code>tests/fixtures/sie-live/</code> holds the responses recorded from the live SIE Serverless run, selected with <code>SIE_FIXTURES=live</code>. Neither needs a key or the network.</p>
+<p><b>Hindi shows as boxes or question marks in Windows PowerShell.</b> The CLI switches its own output to UTF-8. If your terminal font still cannot draw Devanagari, use Windows Terminal, or run <code>chcp 65001</code> first. The HTML report always renders Hindi correctly.</p>
+<p><b>Live mode and the key.</b> Put <code>SIE_API_KEY</code> in your shell or in a git-ignored <code>.env</code> (copy <code>.env.example</code>); never commit it. In Git Bash: <code>set -a; source &lt;(tr -d &#x27;\r&#x27; &lt; .env); set +a</code>. The key is read only by <code>src/surya/sie_client.py</code> and is never logged. Live calls cost credits: the whole live verification was 722 paid calls, about $0.08 of a $20 credit.</p>
+<p><b>Cost and speed.</b> Measured live: $0.00496 per case (about ₹0.42 at ₹85/$) over about 175 SIE calls, 3.6 s per case on average. Monthly figures for more installers are projections from that measured cost, not a load test.</p>
+  </article>
+</div>
+<footer>Built by <b>Swarit Sharma · Team BilotaAI (Solo Developer)</b> · MIT License · Synthetic data, MOCK only.</footer>
+<script>
+(function(){
+  function copied(b){b.textContent="Copied";b.classList.add("done");setTimeout(function(){b.textContent="Copy";b.classList.remove("done");},1600);}
+  function fallback(t,b){var a=document.createElement("textarea");a.value=t;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();try{document.execCommand("copy");copied(b);}catch(e){b.textContent="Select and copy";}document.body.removeChild(a);}
+  document.querySelectorAll(".code").forEach(function(box){
+    var b=document.createElement("button");b.type="button";b.className="copy";b.textContent="Copy";box.appendChild(b);
+    b.addEventListener("click",function(){var t=box.querySelector("code").textContent.replace(/\n$/,"");
+      if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(function(){copied(b);},function(){fallback(t,b);});}else fallback(t,b);});
+  });
+})();
+</script>
+</body>
+</html>
