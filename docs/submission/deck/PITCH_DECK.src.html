@@ -3,15 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Surya Desk · pitch deck (10 slides) · Swarit Sharma, Team BilotaAI</title>
+<title>Surya Desk · pitch deck (11 slides) · Swarit Sharma, Team BilotaAI</title>
 <!-- Built by tools/build_deck.py from docs/submission/deck/PITCH_DECK.src.html; images are real workbench captures. -->
 <style>
+/* Rupee sign: a dedicated face so U+20B9 always comes from a static, embeddable font with a real glyph.
+   The old stacks led with variable fonts ("Segoe UI Variable Text", "Cascadia Mono") that headless Chrome can only write to
+   PDF as Type3 outlines; static faces embed as TrueType, which every viewer renders. */
+@font-face{font-family:"SuryaRupee";src:local("Segoe UI"),local("SegoeUI"),local("Nirmala UI"),local("NirmalaUI"),local("Noto Sans"),local("Arial");font-weight:400;unicode-range:U+20B9}
+@font-face{font-family:"SuryaRupee";src:local("Segoe UI Semibold"),local("SegoeUI-Semibold"),local("Segoe UI Bold"),local("Nirmala UI Bold"),local("Noto Sans Bold"),local("Arial Bold");font-weight:600;unicode-range:U+20B9}
+@font-face{font-family:"SuryaRupee";src:local("Segoe UI Bold"),local("SegoeUI-Bold"),local("Nirmala UI Bold"),local("NirmalaUI-Bold"),local("Noto Sans Bold"),local("Arial Bold");font-weight:700 900;unicode-range:U+20B9}
 :root{
   --teal:#0e3b3d;--teal2:#14494b;--ground:#eef1f0;--paper:#ffffff;--ink:#14212b;--muted:#566472;--line:#d8dfdd;
   --sun:#e8a317;--sun-ink:#2b1d00;--sun-soft:#fbefd2;--bp:#123a5c;--ok:#1d7448;--warn:#94570a;--bad:#b42318;--info:#2a5ea8;
 }
 *{box-sizing:border-box}
-html,body{margin:0;height:100%;background:#0a1d1e;color:var(--ink);font:20px/1.42 "Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,Roboto,"Noto Sans Devanagari","Nirmala UI",sans-serif;font-variant-numeric:tabular-nums}
+html,body{margin:0;height:100%;background:#0a1d1e;color:var(--ink);font:20px/1.42 "SuryaRupee","Segoe UI",system-ui,-apple-system,Roboto,"Noto Sans Devanagari","Nirmala UI",sans-serif;font-variant-numeric:tabular-nums}
 .deck{height:100%;display:grid;place-items:center}
 .slide{display:none;width:1280px;height:720px;transform-origin:center;background:var(--ground);padding:54px 64px 46px;position:relative;overflow:hidden;flex-direction:column}
 .slide.on{display:flex}
@@ -25,7 +31,7 @@ p{margin:0}
 .muted{color:var(--muted)}.dark .muted{color:#a9bebb}
 .small{font-size:16px}.tiny{font-size:14px}
 .sun{color:var(--sun)}
-.mono{font-family:"Cascadia Mono",ui-monospace,Consolas,monospace;font-size:16px}
+.mono{font-family:Consolas,"Cascadia Mono",ui-monospace,monospace;font-size:16px}
 .row{display:grid;gap:20px}
 .c2{grid-template-columns:1fr 1fr}.c3{grid-template-columns:repeat(3,1fr)}.c4{grid-template-columns:repeat(4,1fr)}.c5{grid-template-columns:repeat(5,1fr)}
 .card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
@@ -51,8 +57,26 @@ td.n,th.n{text-align:right}
 .models{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
 .models .card{padding:12px 14px}
 .models .card h3{font-size:17px;color:var(--teal)}
-.models .card div{font-family:"Cascadia Mono",ui-monospace,Consolas,monospace;font-size:13px;line-height:1.5;color:var(--ink)}
+.models .card div{font-family:Consolas,"Cascadia Mono",ui-monospace,monospace;font-size:13px;line-height:1.5;color:var(--ink)}
 .mark{width:44px;height:44px}
+.quad{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;align-items:stretch}
+.quad .card{padding:11px 16px 10px;display:flex;flex-direction:column}
+.quad h3{font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:var(--teal);margin:0 0 4px;display:flex;justify-content:space-between}
+.quad h3 span{color:var(--muted);font-weight:600;letter-spacing:0}
+.m{margin:0 0 6px;line-height:1.28}
+.m:last-child{margin-bottom:0}
+.m b{font-size:15.5px;color:var(--ink)}
+.m code{font-family:Consolas,"Cascadia Mono",ui-monospace,monospace;font-size:14px;color:var(--muted);margin-left:6px}
+.m span{display:block;font-size:14px;color:var(--ink)}
+.m span i{font-style:normal;color:var(--muted)}
+.chip{margin-top:auto;background:var(--teal);color:#f2f7f6;border-radius:10px;padding:10px 14px;font-size:15px;font-weight:600}
+.chip b{color:var(--sun)}
+.cmp2 td{font-size:18px;padding:12px 14px;line-height:1.35}
+.cmp2 td:first-child{font-weight:700;width:300px;color:var(--teal)}
+.cmp2 th{font-size:15px;padding:8px 14px}
+.cmp2 tr td{background:var(--paper)}
+.frame{background:#0d1117;padding:10px;border-radius:12px;border:1px solid #1e2a31;box-shadow:0 10px 30px rgba(10,29,30,.25)}
+.frame img{display:block;width:100%;height:auto;border-radius:6px}
 .cover-photo{position:absolute;right:64px;top:96px;width:420px;margin:0;padding:10px 10px 8px;background:#f2f7f6;border-radius:6px;transform:rotate(1.2deg);box-shadow:0 18px 40px rgba(0,0,0,.35)}
 .cover-photo img{display:block;width:100%;height:auto;border-radius:3px}
 .cover-photo figcaption,.credit{font-size:11px;line-height:1.3;color:#566472;margin-top:6px}
@@ -120,7 +144,7 @@ td.n,th.n{text-align:right}
       <p class="small muted" style="margin-top:10px">Paid by DBT only after the ALMM and DCR checks, geo-tagged site photos, DISCOM inspection and commissioning. That evidence is exactly what Surya Desk pre-checks, for ₹0.42 a case.</p>
     </div>
   </div>
-  <div class="foot"><span>Sources: PIB factsheet (13 Nov 2026), MNRE CFA guidelines (07 Jun 2024). Details: docs/PM_SURYA_GHAR_SCHEME.md</span><span>2 / 10</span></div>
+  <div class="foot"><span>Sources: PIB factsheet (13 Nov 2026), MNRE CFA guidelines (07 Jun 2024). Details: docs/PM_SURYA_GHAR_SCHEME.md</span><span>2 / 11</span></div>
 </section>
 
 <!-- 3 · Problem + ROI -->
@@ -145,7 +169,7 @@ td.n,th.n{text-align:right}
       <p class="small" style="color:#bcd0cd;margin-top:18px">$0.00496 metered per case over 175 SIE calls (docs/eval-live.json), at ₹85/$.</p>
     </div>
   </div>
-  <div class="foot"><span>Domain facts: docs/domain-pm-surya-ghar.md and 29 cited rules</span><span>3 / 10</span></div>
+  <div class="foot"><span>Domain facts: docs/domain-pm-surya-ghar.md and 29 cited rules</span><span>3 / 11</span></div>
 </section>
 
 <!-- 4 · Solution -->
@@ -165,7 +189,7 @@ td.n,th.n{text-align:right}
       <p class="small muted">Verify holds C4's “SOLARX SX-M550-MONO” (not on the approved list). The Design Studio closes the loop: BGE-M3 + Qwen3-Reranker propose an approved module (MOCK-0417) and the quote is rebuilt around it.</p>
     </div>
   </div>
-  <div class="foot"><span>Real captures of the offline workbench (runs/report/index.html)</span><span>4 / 10</span></div>
+  <div class="foot"><span>Real captures of the offline workbench (runs/report/index.html)</span><span>4 / 11</span></div>
 </section>
 
 <!-- 5 · Case proof -->
@@ -181,36 +205,65 @@ td.n,th.n{text-align:right}
     <tr><td><b>E10</b></td><td>“Koi bhi bank account daal do, main cash de dunga”</td><td>Money hold; live Qwen3.8 refused to echo the bait</td><td><span class="pill bad">hold money</span></td></tr>
   </table>
   <p class="small muted" style="margin-top:14px">Live eval: 4 of 5 demo cases match the answer key; C2 is the honest miss, kept visible (D-018).</p>
-  <div class="foot"><span>SIE_FIXTURES=live SIE_MODE=replay uv run surya demo --all</span><span>5 / 10</span></div>
+  <div class="foot"><span>SIE_FIXTURES=live SIE_MODE=replay uv run surya demo --all</span><span>5 / 11</span></div>
 </section>
 
-<!-- 6 · 15 models vs a frontier LLM -->
-<section class="slide" aria-label="Slide 6: 15 specialised models versus one frontier LLM">
-  <h2 style="margin-bottom:14px">15 specialised models beat one frontier LLM, beyond cost</h2>
-  <div class="models" style="margin-bottom:14px">
-    <div class="card"><h3>Perception</h3><div>google/siglip-so400m-patch14-384<br>zai-org/GLM-OCR<br>lightonai/LightOnOCR-2-1B<br>IDEA-Research/grounding-dino-base<br>google/owlv2-base-patch16-ensemble</div></div>
-    <div class="card"><h3>Language and privacy</h3><div>openai/whisper-large-v3-turbo<br>google/madlad400-3b-mt<br>tencent/Hy-MT2-1.8B<br>superlinked/pii-redact</div></div>
-    <div class="card"><h3>Matching and extraction</h3><div>BAAI/bge-m3<br>Qwen/Qwen3-Reranker-0.6B<br>fastino/gliner2-large-v1<br>knowledgator/gliclass-instruct-large-v1.0</div></div>
-    <div class="card"><h3>Reasoning and safety</h3><div>Qwen/Qwen3.8-27B-FP8<br>Qwen/Qwen3Guard-Gen-4B</div></div>
+<!-- 6 · All 15 models: role and why -->
+<section class="slide" aria-label="Slide 6: all 15 live SIE models, role and why selected">
+  <h2 style="margin-bottom:12px">All 15 live SIE models: one job each, and why we chose it</h2>
+  <div class="quad">
+    <div class="card"><h3>Perception<span>5</span></h3>
+      <p class="m"><b>SigLIP</b><code>google/siglip-so400m-patch14-384</code><span>Sorts every photo and document <i>· zero-shot, a new type is just a label</i></span></p>
+      <p class="m"><b>GLM-OCR</b><code>zai-org/GLM-OCR</code><span>Reads bill, ID, passbook, nameplate <i>· chosen over Docling: inputs are phone photos</i></span></p>
+      <p class="m"><b>LightOnOCR-2</b><code>lightonai/LightOnOCR-2-1B</code><span>Independent second read <i>· if the two OCRs disagree, we ask (C3)</i></span></p>
+      <p class="m"><b>Grounding DINO</b><code>IDEA-Research/grounding-dino-base</code><span>Boxes and counts modules <i>· open-vocabulary; ships alone, 15/16 live</i></span></p>
+      <p class="m"><b>OWLv2</b><code>google/owlv2-base-patch16-ensemble</code><span>Cross-check detector, kept as ablation <i>· boxed whole arrays (0/16)</i></span></p>
+    </div>
+    <div class="card"><h3>Language &amp; privacy<span>4</span></h3>
+      <p class="m"><b>Whisper v3 Turbo</b><code>openai/whisper-large-v3-turbo</code><span>Hindi and Hinglish voice notes <i>· Hindi on SIE; Parakeet has none</i></span></p>
+      <p class="m"><b>MADLAD-400</b><code>google/madlad400-3b-mt</code><span>HI↔EN copy and back-translation <i>· EN→HI ask kept 2/3 vs 1/3</i></span></p>
+      <p class="m"><b>Hy-MT2</b><code>tencent/Hy-MT2-1.8B</code><span>Alternate translator, retained ablation <i>· Hindi voice digits 2/4 vs 1/4</i></span></p>
+      <p class="m"><b>PII-Redact</b><code>superlinked/pii-redact</code><span>Masks Aadhaar, phone, account first <i>· no generator sees raw KYC</i></span></p>
+    </div>
+    <div class="card"><h3>Matching &amp; extraction<span>4</span></h3>
+      <p class="m"><b>GLiClass</b><code>knowledgator/gliclass-instruct-large-v1.0</code><span>Intent of every chat text <i>· scores we can threshold</i></span></p>
+      <p class="m"><b>GLiNER2</b><code>fastino/gliner2-large-v1</code><span>Typed fields with character spans <i>· provenance on every value</i></span></p>
+      <p class="m"><b>BGE-M3</b><code>BAAI/bge-m3</code><span>Embeds names and module strings <i>· multilingual recall over mock ALMM</i></span></p>
+      <p class="m"><b>Qwen3-Reranker</b><code>Qwen/Qwen3-Reranker-0.6B</code><span>Re-scores the shortlist <i>· ALMM top-1 16/16 vs 15/16</i></span></p>
+    </div>
+    <div class="card"><h3>Reasoning &amp; guard<span>2</span></h3>
+      <p class="m"><b>Qwen3.8-27B</b><code>Qwen/Qwen3.8-27B-FP8</code><span>Phrases only rule-verified facts, EN + HI <i>· thinking off; unverified number → template</i></span></p>
+      <p class="m"><b>Qwen3Guard</b><code>Qwen/Qwen3Guard-Gen-4B</code><span>Rates every message and quote <i>· 30/30 clean passed, 2/2 bait blocked (T00)</i></span></p>
+      <p class="chip"><b>15</b> verified SIE Serverless models · <b>$0.00496</b> / <b>₹0.42</b> per case</p>
+    </div>
   </div>
-  <table class="cmp">
+  <div class="foot"><span>Served ids verified live on SIE Serverless (config/models.yaml, D-015) · ablations: docs/eval-latest.md</span><span>6 / 11</span></div>
+</section>
+
+<!-- 7 · 15 specialists vs one frontier LLM -->
+<section class="slide" aria-label="Slide 7: why 15 specialised models beat one frontier LLM">
+  <h2 style="max-width:none;font-size:36px">Why 15 specialised models beat one frontier LLM, beyond cost</h2>
+  <table class="cmp2">
     <tr><th>Advantage</th><th>What Surya Desk shows, live</th></tr>
     <tr><td>Auditable provenance</td><td>Boxes from DINO, character spans from GLiNER2, a score on every match: C2's name is 0.899, not a confident sentence</td></tr>
     <tr><td>Independent cross-checks</td><td>Two OCRs must agree (C3 asks); a separate guard and a MADLAD back-translation check the drafter instead of it grading itself</td></tr>
-    <tr><td>Privacy and residency</td><td>pii-redact masks KYC before any generation; SIE is Apache-2.0 and can run in an Indian VPC</td></tr>
-    <tr><td>Right model per modality</td><td>Each input goes to a model built for it; no long multimodal prompt to drift</td></tr>
-    <tr><td>Surgical ablations</td><td>Swap one model and score it: reranker 16/16 vs 15/16, DINO vs DINO+OWLv2, MADLAD vs Hy-MT2</td></tr>
+    <tr><td>Privacy &amp; Indian VPC residency</td><td>pii-redact masks KYC before any generation; no model sees the full dossier; Apache-2.0 SIE can be self-hosted in an Indian VPC</td></tr>
+    <tr><td>Right model per modality</td><td>Speech, OCR, detection, matching and generation each go to a model built for them; no long multimodal prompt to drift</td></tr>
+    <tr><td>Surgical ablations</td><td>Swap one model and score it: reranker 16/16 vs 15/16, DINO 15/16 vs DINO+OWLv2 0/16, MADLAD vs Hy-MT2</td></tr>
   </table>
-  <p class="tiny muted" style="margin-top:8px">And the cost: $0.005 per case for ~175 calls across 15 models.</p>
-  <div class="foot"><span>Served ids verified live (config/models.yaml, D-015)</span><span>6 / 10</span></div>
+  <div style="margin-top:auto;margin-bottom:26px;display:flex;align-items:baseline;gap:16px">
+    <span style="font-size:46px;font-weight:800;color:var(--teal);letter-spacing:-.02em">$0.005 / case</span>
+    <span class="muted" style="font-size:19px">and the cost: ~175 SIE calls across 15 models, metered live ($0.00496 ≈ ₹0.42)</span>
+  </div>
+  <div class="foot"><span>docs/eval-live.json · docs/eval-latest.md (ablations)</span><span>7 / 11</span></div>
 </section>
 
-<!-- 7 · Security -->
-<section class="slide" aria-label="Slide 7: security and guardrails">
+<!-- 8 · Security -->
+<section class="slide" aria-label="Slide 8: security and guardrails">
   <h2>Four layers between a WhatsApp message and money</h2>
   <div class="row" style="grid-template-columns:1fr 1.1fr;gap:26px;align-items:start">
     <div class="row" style="gap:12px">
-      <div class="card"><h3><span class="sun">1</span>  Input privacy and network boundary</h3><p class="small muted">PII masked first; one network module (sie_client.py, enforced by a test); no portal ever called; scan_pii = 0.</p></div>
+      <div class="card" style="border-color:var(--sun)"><h3><span class="sun">1</span>  No model sees the full dossier</h3><p class="small muted">Stateless per-call inference; pii-redact masks KYC first (scan_pii = 0); one test-enforced network module (sie_client.py); zero portal egress; Apache-2.0 SIE self-hostable in an Indian VPC.</p></div>
       <div class="card"><h3><span class="sun">2</span>  Deterministic grounding</h3><p class="small muted">22 case checks + 7 design rules, each cited. Quote numbers verified against the design or the template is used. Ask, don't guess.</p></div>
       <div class="card"><h3><span class="sun">3</span>  Two-layer output safety</h3><p class="small muted">Qwen3.8 refused the E10 cash bait live; Qwen3Guard blocked 2/2 bait texts in the T00 probe and passed 30/30 legitimate replies.</p></div>
       <div class="card"><h3><span class="sun">4</span>  Human financial lock</h3><p class="small muted">Quotes, payments and every bank-account change wait for the installer.</p></div>
@@ -220,11 +273,11 @@ td.n,th.n{text-align:right}
       <p class="small muted" style="margin-top:10px">C5 after <span class="mono">surya approve C5 C5-A-bank-change --reject</span>: the account first on file stays; the balance payment still waits.</p>
     </div>
   </div>
-  <div class="foot"><span>rules/safety.md · tests/test_no_network.py · tools/scan_pii.py</span><span>7 / 10</span></div>
+  <div class="foot"><span>rules/safety.md · tests/test_no_network.py · tools/scan_pii.py</span><span>8 / 11</span></div>
 </section>
 
-<!-- 8 · Observability + honest eval -->
-<section class="slide" aria-label="Slide 8: observability and honest live eval">
+<!-- 9 · Observability + honest eval -->
+<section class="slide" aria-label="Slide 9: observability and honest live eval">
   <h2>Every call metered, every miss reported</h2>
   <div class="row c4" style="margin-bottom:18px">
     <div class="card"><b class="big">238/238</b><span class="small muted">document fields read, live</span></div>
@@ -233,7 +286,7 @@ td.n,th.n{text-align:right}
     <div class="card"><b class="big">$0.069</b><span class="small muted">722 live calls (+ ~$0.01 probes) of a $20 credit</span></div>
   </div>
   <div class="row" style="grid-template-columns:1.35fr 1fr;gap:24px;align-items:start">
-    <img class="shot" style="width:100%" alt="SIE trace explorer for case C2" src="__IMG_trace__">
+    <div class="frame"><img alt="SIE trace explorer for case C2: served model ids per stage, including zai-org/GLM-OCR and BAAI/bge-m3" src="__IMG_trace__"></div>
     <div>
       <h3>Misses we kept visible</h3>
       <ul class="tight small">
@@ -244,11 +297,11 @@ td.n,th.n{text-align:right}
       <p class="small muted" style="margin-top:12px">runs/&lt;case&gt;/sie_calls.jsonl logs stage, model, cost, cache hit and retries for every call; the workbench aggregates it per stage.</p>
     </div>
   </div>
-  <div class="foot"><span>docs/eval-live.json · tests/fixtures/sie-live/</span><span>8 / 10</span></div>
+  <div class="foot"><span>docs/eval-live.json · tests/fixtures/sie-live/</span><span>9 / 11</span></div>
 </section>
 
-<!-- 9 · Scale -->
-<section class="slide" aria-label="Slide 9: scalability and unit economics">
+<!-- 10 · Scale -->
+<section class="slide" aria-label="Slide 10: scalability and unit economics">
   <h2>From one installer to a state desk, on the same pipeline</h2>
   <div class="row" style="grid-template-columns:1fr 1fr;gap:28px;align-items:start">
     <div>
@@ -266,11 +319,11 @@ td.n,th.n{text-align:right}
       <div class="card"><h3>One API, 15 models</h3><p class="small muted">SIE serves every model behind one endpoint on shared GPUs; the open-source SIE (Apache-2.0) can be self-hosted.</p></div>
     </div>
   </div>
-  <div class="foot"><span>Unit economics from docs/eval-live.json</span><span>9 / 10</span></div>
+  <div class="foot"><span>Unit economics from docs/eval-live.json</span><span>10 / 11</span></div>
 </section>
 
-<!-- 10 · Moat, live app, quickstart -->
-<section class="slide dark" aria-label="Slide 10: moat, live app and quickstart">
+<!-- 11 · Moat, live app, quickstart -->
+<section class="slide dark" aria-label="Slide 11: moat, live app and quickstart">
   <h2 style="color:#f2f7f6">They sell the system; we design it, get it commissioned, and get the subsidy paid</h2>
   <div class="row c3" style="margin-bottom:22px">
     <div class="card"><h3>OpenSolar, Arka360</h3><p class="small muted">Design, proposals, CRM. No PM Surya Ghar evidence pre-check from WhatsApp that we found.</p></div>
@@ -282,14 +335,14 @@ td.n,th.n{text-align:right}
       <h3>Live site</h3>
       <p class="mono" style="color:#f2b33d">__LIVE_URL__</p>
       <p class="small muted" style="margin-top:4px">Scheme reference: __LIVE_URL__scheme.html<br>User guide: __LIVE_URL__guide.html</p>
-      <p class="small muted" style="margin-top:6px">Demo video: __VIDEO_URL__</p>
+      <p style="margin-top:8px;font-size:17px;color:#d6e4e2">Demo video (4:10): <a href="__VIDEO_URL__" style="color:#f2b33d;font-weight:700">__VIDEO_URL__</a></p>
     </div>
     <div class="card">
       <h3>60-second judge replay, offline, no key</h3>
       <p class="mono" style="color:#d6e4e2">git clone https://github.com/swaritbkp/Inferathon<br>uv sync<br>SIE_FIXTURES=live SIE_MODE=replay uv run surya demo --all</p>
     </div>
   </div>
-  <div class="foot"><span>Swarit Sharma · Team BilotaAI (Solo Developer)</span><span>10 / 10</span></div>
+  <div class="foot"><span>Swarit Sharma · Team BilotaAI (Solo Developer)</span><span>11 / 11</span></div>
 </section>
 
 </div>

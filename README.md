@@ -10,11 +10,13 @@
 |---|---|
 | Landing page | https://swaritbkp.github.io/Inferathon/ |
 | Interactive workbench | https://swaritbkp.github.io/Inferathon/runs/report/index.html |
-| 10-slide pitch deck | https://swaritbkp.github.io/Inferathon/deck.html |
+| 11-slide pitch deck | https://swaritbkp.github.io/Inferathon/deck.html (PDF: `artifacts/Surya-Desk-Pitch-Deck.pdf`, PowerPoint: `artifacts/Surya-Desk-Pitch-Deck.pptx`) |
 | User guide | https://swaritbkp.github.io/Inferathon/guide.html (source: [`docs/USER_GUIDE.md`](docs/USER_GUIDE.md)) |
 | PM Surya Ghar scheme reference | https://swaritbkp.github.io/Inferathon/scheme.html (source: [`docs/PM_SURYA_GHAR_SCHEME.md`](docs/PM_SURYA_GHAR_SCHEME.md)): official PIB/MNRE figures and how each requirement maps to our rules |
 
-<!-- VIDEO_URL_START -->Demo video (2:47): link publishing shortly<!-- VIDEO_URL_END -->
+<!-- VIDEO_URL_START -->Demo video (4:10): https://youtu.be/YcDigfrVUgY<!-- VIDEO_URL_END -->
+
+The 4:10 film opens on a fresh, isolated **live SIE Serverless run of C4 and C5 captured 7 Dec 2026** (19:43:50–19:46:34 IST: 350 calls across 11 models, 213 live + 137 same-run cache hits, $0.0102; `video/data/live_telemetry.json`), then walks through all 15 models and the interactive workbench. That capture is separate from the 16-case live eval below. Chapters: `docs/submission/GEEK_SPACE_SUBMISSION.md`.
 
 **ROI in one line:** about **₹0.42 ($0.005) of SIE inference per case** protects a homeowner subsidy of **₹30,000–78,000** (measured: $0.00496 per case over ~175 calls, `docs/eval-live.json`; ₹85/$).
 
@@ -83,20 +85,26 @@ flowchart LR
 ```
 Rules decide, models read and match (D-003): the LLM only phrases a structured ask list built from verdicts, so it cannot invent a requirement. Every stage writes a typed artefact validated against `schemas/`; every verdict cites its source; every number keeps its provenance (item, crop box, model, confidence). Details: `docs/architecture.md`.
 
-## SIE models (Serverless only; one job each)
-| Key | Model (exact SIE Serverless id, verified live 7 Dec) | Job |
+## SIE models: 15 live-verified, one job each, and why selected
+| Served SIE model id | Role | Why selected |
 |---|---|---|
-| `image_classifier` | SigLIP `google/siglip-so400m-patch14-384` | photo/document type (bill, Aadhaar, passbook, array, inverter label, net meter, selfie with plant …), zero-shot via image-vs-label embeddings |
-| `text_classifier` | GLiClass `knowledgator/gliclass-instruct-large-v1.0` | intent of texts (status, document sent, payment talk …) |
-| `ocr` / `ocr_fallback` | GLM-OCR `zai-org/GLM-OCR` / LightOnOCR `lightonai/LightOnOCR-2-1B` | English fields on documents (PDF pages rendered to images) and crops; disagreement between the two = ask, not guess |
-| `asr` | Whisper `openai/whisper-large-v3-turbo` | Hindi voice notes |
-| `translator` | MADLAD-400 `google/madlad400-3b-mt` (Hy-MT2 `tencent/Hy-MT2-1.8B` as `translator_alt`) | hi → en working copy; back-translation check on Hindi replies |
-| `pii` | `superlinked/pii-redact` | mask Aadhaar, account, phone before any further model |
-| `extractor` | GLiNER2 `fastino/gliner2-large-v1` | typed fields with spans (consumer no., load, IFSC, serials …) |
-| `detector` (+ `detector_alt`) | Grounding DINO `IDEA-Research/grounding-dino-base` (+ OWLv2 `google/owlv2-base-patch16-ensemble`) | module boxes and count, inverter label, net meter |
-| `embedder` + `reranker` | `BAAI/bge-m3` + `Qwen/Qwen3-Reranker-0.6B` | module model → mock ALMM list; name variants; Design Studio module and inverter pick |
-| `guard` | `Qwen/Qwen3Guard-Gen-4B` (response moderation) | every outgoing message (and its English back-translation) and every quote |
-| `llm` | `Qwen/Qwen3.8-27B-FP8` (thinking off) | phrase the structured asks politely in the recipient's language; write the EN + HI quote |
+| `google/siglip-so400m-patch14-384` (SigLIP) | Sorts every photo and document (bill, Aadhaar, passbook, array, inverter label, net meter …) zero-shot | A new document type is just a text label; no training |
+| `zai-org/GLM-OCR` (GLM-OCR) | Reads bill, ID, passbook and nameplate fields (PDF pages rendered to images) and crops | Chosen over Docling: our inputs are phone photos, not born-digital PDFs |
+| `lightonai/LightOnOCR-2-1B` (LightOnOCR-2) | Independent second read of fields and serials | If the two OCRs disagree, Surya Desk asks instead of guessing (C3) |
+| `IDEA-Research/grounding-dino-base` (Grounding DINO) | Boxes and counts modules, inverter label, net meter | Open-vocabulary, no training; ships alone (15/16 module counts live) |
+| `google/owlv2-base-patch16-ensemble` (OWLv2) | Cross-check detector, kept as an ablation | Live it boxed whole arrays, so requiring agreement asked 16/16 times; DINO ships alone |
+| `openai/whisper-large-v3-turbo` (Whisper v3 Turbo) | Hindi and Hinglish voice notes | Hindi on SIE Serverless; Parakeet has no Hindi |
+| `google/madlad400-3b-mt` (MADLAD-400) | HI → EN working copy; EN → HI back-translation check on every Hindi reply | Kept the ask in 2/3 vs Hy-MT2's 1/3 on EN → HI (T00) |
+| `tencent/Hy-MT2-1.8B` (Hy-MT2) | Alternate translator, retained as the ablation benchmark | Reads Hindi voice-note digits 2/4 vs MADLAD's 1/4; kept measured, not shipped |
+| `superlinked/pii-redact` (PII-Redact) | Masks Aadhaar, account and phone before any further model | No generative model ever sees raw KYC |
+| `knowledgator/gliclass-instruct-large-v1.0` (GLiClass) | Intent of every chat text (status, document sent, payment talk …) | Scores we can threshold; no fine-tuning |
+| `fastino/gliner2-large-v1` (GLiNER2) | Typed fields with character spans (consumer no., load, IFSC, serials …) | Every extracted value keeps its provenance |
+| `BAAI/bge-m3` (BGE-M3) | Embeds names and module strings; Design Studio module and inverter pick | Multilingual recall over the mock ALMM list |
+| `Qwen/Qwen3-Reranker-0.6B` (Qwen3-Reranker) | Re-scores the BGE-M3 shortlist | ALMM top-1 16/16 vs 15/16 embedding-only |
+| `Qwen/Qwen3.8-27B-FP8` (Qwen3.8-27B, thinking off) | Phrases only rule-verified facts as replies and the EN + HI quote | Any number not in the design falls back to the deterministic template |
+| `Qwen/Qwen3Guard-Gen-4B` (Qwen3Guard) | Rates every outgoing message, its back-translation, and every quote | A separate model, so the drafter never grades itself; 30/30 clean replies passed, 2/2 bait blocked (T00) |
+
+15 verified SIE Serverless models · $0.00496 (≈ ₹0.42) metered per case.
 
 Cut, and why: SAM 3 (boxes are enough to count and crop), Docling (inputs are phone photos), NuNER/gliner-relex (GLiNER2 covers it), Granite Guardian (one guard is enough), Qwen3-Embedding-4B (BGE-M3 suffices for a few hundred rows), Parakeet (no Hindi). Full map: `docs/sie-model-map.md`. Ids and call shapes were verified live (D-015; `config/models.yaml`: `id` = fixture/price key, `sie` = served id, `verified: true`).
 
@@ -165,8 +173,15 @@ Per-call logs: `runs/<case>/sie_calls.jsonl`; totals: `uv run surya cost-report`
 ## Safety
 Mock only: forms are stamped "MOCK — not submitted"; messages go to `runs/outbox/` stamped "MOCK — not sent". No portal, WhatsApp, SMS or email code exists (`tests/test_no_network.py`). Aadhaar is masked to the last 4 everywhere (`tools/scan_pii.py` = 0 violations). Below-threshold reads become questions, never guesses. Bank changes and money are always held for the installer.
 
+## Privacy by architectural structure: no model sees the full dossier
+- **Stateless per-call inference.** Each SIE call carries one item (an image, a crop, a text span); no model receives the whole customer file, and nothing is held between calls.
+- **`superlinked/pii-redact` first.** Aadhaar, phone and account numbers are masked before any further model; Aadhaar is masked to the last 4 everywhere (`tools/scan_pii.py` = 0). The language model sees only rule-verified facts.
+- **One network boundary.** `src/surya/sie_client.py` is the only module that touches the network, enforced by `tests/test_no_network.py`.
+- **Zero portal egress.** No portal, WhatsApp, SMS or email code exists; forms and messages are MOCK.
+- **Residency option.** SIE is open source (Apache-2.0) and can be self-hosted in an Indian VPC. We make no claim about vendor-side storage beyond what is verified here.
+
 ## Security: four layers between a WhatsApp message and money
-1. **Input privacy and network boundary.** `superlinked/pii-redact` masks KYC text before any generative model; Aadhaar is masked to the last 4 everywhere (`tools/scan_pii.py` = 0). `src/surya/sie_client.py` is the only module that touches the network (`tests/test_no_network.py`); no portal, WhatsApp, SMS or email code exists.
+1. **No model sees the full dossier.** Stateless per-call inference; `superlinked/pii-redact` masks KYC text before any generative model; Aadhaar is masked to the last 4 everywhere (`tools/scan_pii.py` = 0). `src/surya/sie_client.py` is the only module that touches the network (`tests/test_no_network.py`); no portal, WhatsApp, SMS or email code exists.
 2. **Deterministic grounding.** 22 cited case rules and 7 cited design rules decide (`rules/claims/`, `tests/test_rules_cited.py`). Quote numbers must match the design or the deterministic template is used. Below a threshold, the desk asks instead of guessing.
 3. **Two-layer output safety.** The drafter (Qwen3.8) and a separate guard (Qwen3Guard on the draft and its back-translation, plus MSG-* code checks) see every outgoing message. Live, Qwen3.8 refused to echo the E10 cash bait; Qwen3Guard blocked 2/2 bait texts in the T00 probe and passed 30/30 legitimate replies.
 4. **Human financial lock.** Quotes, payments and every bank-account change wait for the installer (`surya approve`); fraud-flagged money cannot be approved. C5 after `surya approve C5 C5-A-bank-change --reject`: the account first on file stays, and the balance payment still waits.
@@ -215,7 +230,7 @@ Re-run anything with a key in the shell: `docs/demo-script.md`.
 | `data/cases/` | 5 demo cases + 11 eval variants (synthetic, forged by `tools/forge_case.py`), answer keys in `case.yaml`; `data/voices/`, `data/lang-test/`: synthetic TTS voice clips (`data/VOICE_SOURCES.md`) |
 | `rules/` | owner-controlled safety/privacy rules and cited claims |
 | `schemas/`, `config/` | JSON Schemas (incl. `solar_design`); model ids, thresholds, prices, `solar_sizing.yaml` |
-| `tests/` | 224 tests, replay-only; `tests/fixtures/sie/` synthetic replay fixtures, `tests/fixtures/sie-live/` recorded live SIE responses |
+| `tests/` | 226 tests, replay-only; `tests/fixtures/sie/` synthetic replay fixtures, `tests/fixtures/sie-live/` recorded live SIE responses |
 | `tools/` | `forge_case.py`, `scan_pii.py`, `synth_fixtures.py` (D-008 fixtures), `language_smoke_test.py` (T00), `make_synthetic_voices.py` (TTS clips) |
 | `docs/` | PRD, architecture, model map, eval plan, decisions, progress, plans and reviews per task, demo script |
 

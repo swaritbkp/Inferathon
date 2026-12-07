@@ -50,7 +50,7 @@ def _img(root: Path, name: str) -> str:
 
 
 def video_cta(cfg: dict) -> str:
-    url, length = cfg.get("video_url", "").strip(), cfg.get("video_length", "2:47")
+    url, length = cfg.get("video_url", "").strip(), cfg.get("video_length", "4:10")
     if url:
         return (f'<a class="btn ghost" id="video" href="{html.escape(url, quote=True)}" rel="noopener">'
                 f"Watch the {length} demo video</a>")
@@ -165,7 +165,7 @@ def markdown(md: str, video_inner: str) -> tuple[str, list[tuple[str, str]]]:
 
 
 def guide_video_inner(cfg: dict) -> str:
-    url, length = cfg.get("video_url", "").strip(), cfg.get("video_length", "2:47")
+    url, length = cfg.get("video_url", "").strip(), cfg.get("video_length", "4:10")
     if url:
         u = html.escape(url, quote=True)
         return f'Demo video ({length}): <a href="{u}" rel="noopener">{u}</a>'

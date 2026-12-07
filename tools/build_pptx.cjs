@@ -1,4 +1,4 @@
-// Build artifacts/Surya-Desk-Pitch-Deck.pptx: the same 10 slides as docs/submission/PITCH_DECK.html, as a
+// Build artifacts/Surya-Desk-Pitch-Deck.pptx: the same 11 slides as docs/submission/PITCH_DECK.html, as a
 // structured PowerPoint deck (theme, layouts, placeholders, sections, speaker notes).
 // Needs pptxgenjs (not a project dependency): npm install pptxgenjs in any folder, then
 //   NODE_PATH=<that folder>/node_modules node tools/build_pptx.cjs <applyTheme module> <out.pptx>
@@ -138,31 +138,70 @@ s.addTable(rows, { x: 0.6, y: 1.35, w: 12.1, colW: [0.8, 4.0, 5.3, 2.0], fontSiz
 txt(s, "Live eval: 4 of 5 demo cases match the answer key; C2 is the honest miss, kept visible (D-018).", { x: 0.6, y: 6.35, w: 12, h: 0.4, fontSize: 13, color: C.accent6 });
 s.addNotes("Every case here is synthetic but forged to look real. C2 is the one live miss and we show it: the initials-only passbook name scores 0.899 against a 0.90 bar, so the desk asks.");
 
-// 6 models vs frontier
+// 6 all 15 models: role and why (2x2 grid; every entry >= 10.5 pt, all boxes inside 0.6..12.73 x 1.25..6.85 in)
 s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Proof" });
-s.addText("15 specialised models beat one frontier LLM, beyond cost", { placeholder: "title" });
-[["Perception", "google/siglip-so400m-patch14-384\nzai-org/GLM-OCR\nlightonai/LightOnOCR-2-1B\nIDEA-Research/grounding-dino-base\ngoogle/owlv2-base-patch16-ensemble"],
- ["Language and privacy", "openai/whisper-large-v3-turbo\ngoogle/madlad400-3b-mt\ntencent/Hy-MT2-1.8B\nsuperlinked/pii-redact"],
- ["Matching and extraction", "BAAI/bge-m3\nQwen/Qwen3-Reranker-0.6B\nfastino/gliner2-large-v1\nknowledgator/gliclass-instruct-large-v1.0"],
- ["Reasoning and safety", "Qwen/Qwen3.8-27B-FP8\nQwen/Qwen3Guard-Gen-4B"]].forEach(([h, b], i) => {
-  const x = 0.6 + i * 3.08; card(s, x, 1.3, 2.9, 2.05);
-  txt(s, h, { x: x + 0.15, y: 1.42, w: 2.6, h: 0.35, fontSize: 14, bold: true, color: C.text2 });
-  txt(s, b, { x: x + 0.15, y: 1.8, w: 2.65, h: 1.5, fontSize: 10.5, fontFace: "Courier New" });
+s.addText("All 15 live SIE models: one job each, and why we chose it", { placeholder: "title" });
+const QUADS = [
+  ["PERCEPTION", [
+    ["SigLIP", "google/siglip-so400m-patch14-384", "Sorts every photo and document", "zero-shot, a new type is just a label"],
+    ["GLM-OCR", "zai-org/GLM-OCR", "Reads bill, ID, passbook, nameplate", "chosen over Docling: inputs are phone photos"],
+    ["LightOnOCR-2", "lightonai/LightOnOCR-2-1B", "Independent second read", "if the two OCRs disagree, we ask (C3)"],
+    ["Grounding DINO", "IDEA-Research/grounding-dino-base", "Boxes and counts modules", "open-vocabulary; ships alone, 15/16 live"],
+    ["OWLv2", "google/owlv2-base-patch16-ensemble", "Cross-check detector, kept as ablation", "boxed whole arrays (0/16)"]]],
+  ["LANGUAGE & PRIVACY", [
+    ["Whisper v3 Turbo", "openai/whisper-large-v3-turbo", "Hindi and Hinglish voice notes", "Hindi on SIE; Parakeet has none"],
+    ["MADLAD-400", "google/madlad400-3b-mt", "HI↔EN copy and back-translation", "EN→HI ask kept 2/3 vs 1/3"],
+    ["Hy-MT2", "tencent/Hy-MT2-1.8B", "Alternate translator, retained ablation", "Hindi voice digits 2/4 vs 1/4"],
+    ["PII-Redact", "superlinked/pii-redact", "Masks Aadhaar, phone, account first", "no generator sees raw KYC"]]],
+  ["MATCHING & EXTRACTION", [
+    ["GLiClass", "knowledgator/gliclass-instruct-large-v1.0", "Intent of every chat text", "scores we can threshold"],
+    ["GLiNER2", "fastino/gliner2-large-v1", "Typed fields with character spans", "provenance on every value"],
+    ["BGE-M3", "BAAI/bge-m3", "Embeds names and module strings", "multilingual recall over mock ALMM"],
+    ["Qwen3-Reranker", "Qwen/Qwen3-Reranker-0.6B", "Re-scores the shortlist", "ALMM top-1 16/16 vs 15/16"]]],
+  ["REASONING & GUARD", [
+    ["Qwen3.8-27B", "Qwen/Qwen3.8-27B-FP8", "Phrases only rule-verified facts, EN + HI", "thinking off; unverified number → template"],
+    ["Qwen3Guard", "Qwen/Qwen3Guard-Gen-4B", "Rates every message and quote", "30/30 clean passed, 2/2 bait blocked (T00)"]]],
+];
+const QW = 5.95, QX = [0.6, 6.78], QY = [1.25, 4.12], QH = [2.72, 2.72], ROW = 0.455;
+QUADS.forEach(([h, rows], qi) => {
+  const x = QX[qi % 2], y = QY[Math.floor(qi / 2)];
+  card(s, x, y, QW, QH[Math.floor(qi / 2)]);
+  txt(s, h, { x: x + 0.2, y: y + 0.12, w: QW - 0.8, h: 0.28, fontSize: 11.5, bold: true, color: C.text2, charSpacing: 1, objectName: `quad-${qi + 1}-head` });
+  txt(s, String(rows.length), { x: x + QW - 0.6, y: y + 0.12, w: 0.4, h: 0.28, fontSize: 11.5, bold: true, color: C.accent6, align: "right" });
+  rows.forEach(([name, id, job, why], ri) => {
+    const ry = y + 0.45 + ri * ROW;
+    txt(s, [{ text: name, options: { bold: true, fontSize: 12 } }, { text: "  " + id, options: { fontFace: "Courier New", fontSize: 10.5, color: C.accent6 } }],
+      { x: x + 0.2, y: ry, w: QW - 0.4, h: 0.22, objectName: `model-${name}` });
+    txt(s, [{ text: job, options: { color: C.text1 } }, { text: " · " + why, options: { color: C.accent6 } }],
+      { x: x + 0.2, y: ry + 0.22, w: QW - 0.4, h: 0.22, fontSize: 10.5 });
+  });
+  if (rows.length === 2) {
+    s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: x + 0.2, y: y + 1.6, w: QW - 0.4, h: 0.9, rectRadius: 0.1, fill: { color: THEME.colors.dk2 }, line: { color: THEME.colors.dk2 }, objectName: "summary-chip" });
+    txt(s, [{ text: "15", options: { bold: true, color: C.accent1 } }, { text: " verified SIE Serverless models · " },
+      { text: "$0.00496", options: { bold: true, color: C.accent1 } }, { text: " / " }, { text: "₹0.42", options: { bold: true, color: C.accent1 } },
+      { text: " per case" }], { x: x + 0.35, y: y + 1.6, w: QW - 0.7, h: 0.9, fontSize: 13, bold: true, color: "F2F7F6", valign: "middle" });
+  }
 });
+s.addNotes("All fifteen models, verified live on SIE Serverless, each with one job. Perception: SigLIP sorts photos zero-shot; GLM-OCR reads the fields, chosen over Docling because our inputs are phone photos; LightOnOCR reads again and disagreement means we ask; Grounding DINO boxes and counts modules and ships alone, because OWLv2 boxed whole arrays in the ablation. Language and privacy: Whisper for Hindi voice notes, MADLAD-400 for translation (it kept the English-to-Hindi ask in 2 of 3 versus 1 of 3), Hy-MT2 retained as the ablation (2 of 4 versus 1 of 4 on Hindi voice-note digits), and pii-redact masks KYC first. Matching: GLiClass, GLiNER2 spans, BGE-M3 plus the Qwen3 reranker at 16 of 16. Reasoning: Qwen3.8 phrases only verified facts and Qwen3Guard rates every message. About $0.005, or 42 paise, per case.");
+
+// 7 specialists vs one frontier LLM
+s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Proof" });
+s.addText("Why 15 specialised models beat one frontier LLM, beyond cost", { placeholder: "title" });
 s.addTable([[H("Advantage"), H("What Surya Desk shows, live")],
   ["Auditable provenance", "Boxes from DINO, character spans from GLiNER2, a score on every match: C2's name is 0.899, not a confident sentence"],
-  ["Independent cross-checks", "Two OCRs must agree (C3 asks); a separate guard and a MADLAD back-translation check the drafter"],
-  ["Privacy and residency", "pii-redact masks KYC before any generation; SIE is Apache-2.0 and can run in an Indian VPC"],
-  ["Right model per modality", "Each input goes to a model built for it; no long multimodal prompt to drift"],
-  ["Surgical ablations", "Swap one model and score it: reranker 16/16 vs 15/16, DINO vs DINO+OWLv2, MADLAD vs Hy-MT2"]],
-  { x: 0.6, y: 3.6, w: 12.1, colW: [2.9, 9.2], fontSize: 13, color: "14212B", border: { type: "solid", color: "D8DFDD", pt: 0.75 }, fill: { color: "FFFFFF" } });
-txt(s, "And the cost: $0.005 per case for ~175 calls across 15 models.", { x: 0.6, y: 6.55, w: 12, h: 0.35, fontSize: 13, color: C.accent6 });
-s.addNotes("Fifteen models, each with one job, all verified live on SIE Serverless. The case for specialists is more than cost: scores you can audit, independent cross-checks, privacy before generation, and ablations you can run one model at a time.");
+  ["Independent cross-checks", "Two OCRs must agree (C3 asks); a separate guard and a MADLAD back-translation check the drafter instead of it grading itself"],
+  ["Privacy & Indian VPC residency", "pii-redact masks KYC before any generation; no model sees the full dossier; Apache-2.0 SIE can be self-hosted in an Indian VPC"],
+  ["Right model per modality", "Speech, OCR, detection, matching and generation each go to a model built for them; no long multimodal prompt to drift"],
+  ["Surgical ablations", "Swap one model and score it: reranker 16/16 vs 15/16, DINO 15/16 vs DINO+OWLv2 0/16, MADLAD vs Hy-MT2"]].map((r, i) => i === 0 ? r : [{ text: r[0], options: { bold: true, color: THEME.colors.dk2 } }, r[1]]),
+  { x: 0.6, y: 1.35, w: 12.1, colW: [3.3, 8.8], fontSize: 15, color: "14212B", border: { type: "solid", color: "D8DFDD", pt: 0.75 }, fill: { color: "FFFFFF" }, rowH: [0.4, 0.78, 0.78, 0.78, 0.78, 0.78], valign: "middle" });
+txt(s, [{ text: "$0.005 / case", options: { bold: true, fontSize: 34, color: C.text2 } }, { text: "   and the cost: ~175 SIE calls across 15 models, metered live ($0.00496 ≈ ₹0.42)", options: { fontSize: 15, color: C.accent6 } }],
+  { x: 0.6, y: 6.05, w: 12.1, h: 0.7, valign: "middle" });
+s.addNotes("The case for specialists is more than cost: scores you can audit, independent cross-checks instead of a model grading itself, privacy before generation with self-hosting in an Indian VPC, the right model for each modality, and ablations you can run one model at a time. And it costs about half a cent per case.");
 
-// 7 security
+// 8 security
 s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Proof" });
 s.addText("Four layers between a WhatsApp message and money", { placeholder: "title" });
-[["1  Input privacy and network boundary", "PII masked first; one network module (sie_client.py, enforced by a test); no portal ever called; scan_pii = 0."],
+[["1  No model sees the full dossier", "Stateless per-call inference; pii-redact masks KYC first (scan_pii = 0); one test-enforced network module (sie_client.py); zero portal egress; Apache-2.0 SIE self-hostable in an Indian VPC."],
  ["2  Deterministic grounding", "22 case checks + 7 design rules, each cited. Quote numbers verified against the design or the template is used. Ask, don't guess."],
  ["3  Two-layer output safety", "Qwen3.8 refused the E10 cash bait live; Qwen3Guard blocked 2/2 bait texts in the T00 probe and passed 30/30 legitimate replies."],
  ["4  Human financial lock", "Quotes, payments and every bank-account change wait for the installer."]].forEach(([h, b], i) => {
@@ -174,7 +213,7 @@ s.addImage({ data: img("crop-c5-after.png"), x: 6.95, y: 1.35, w: 5.75, h: hFor(
 txt(s, "C5 after surya approve C5 C5-A-bank-change --reject: the account first on file stays; the balance payment still waits.", { x: 6.95, y: 5.75, w: 5.75, h: 0.7, fontSize: 12.5, color: C.accent6 });
 s.addNotes("Each layer stands on its own. The live miss is reported honestly: Qwen3.8 refused to echo the E10 bait, so the guard had nothing to block live; it blocked both bait texts in the T00 probe.");
 
-// 8 observability
+// 9 observability
 s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Proof" });
 s.addText("Every call metered, every miss reported", { placeholder: "title" });
 [["238/238", "document fields read, live"], ["0 / 65", "wrong matches accepted"], ["9/9", "expected holds caught"], ["$0.069", "722 live calls (+ ~$0.01 probes) of a $20 credit"]].forEach(([b, l], i) => {
@@ -191,7 +230,7 @@ txt(s, [
 ], { x: 7.8, y: 3.25, w: 4.9, h: 2.4, fontSize: 13.5, paraSpaceAfter: 6 });
 s.addNotes("Every SIE call is logged with stage, model, cost, cache hit and retries. The whole live verification cost about eight cents of a twenty-dollar credit.");
 
-// 9 scale
+// 10 scale
 pres.addSection({ title: "Scale and close" });
 s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Scale and close" });
 s.addText("From one installer to a state desk, on the same pipeline", { placeholder: "title" });
@@ -207,7 +246,7 @@ txt(s, "Projection: measured $0.00496 per case × volume, at ₹85/$. Not a load
 });
 s.addNotes("The scale table is a projection from measured cost, not a load test. The architecture is what makes it plausible: stateless cases, digest-keyed caching, and one API in front of all fifteen models.");
 
-// 10 close
+// 11 close
 s = pres.addSlide({ masterName: "DARK", sectionTitle: "Scale and close" });
 txt(s, "They sell the system; we design it, get it commissioned, and get the subsidy paid", { x: 0.6, y: 0.45, w: 12.1, h: 1.2, fontSize: 30, bold: true, color: "F2F7F6" });
 [["OpenSolar, Arka360", "Design, proposals, CRM. No PM Surya Ghar evidence pre-check from WhatsApp that we found."],
@@ -222,7 +261,8 @@ s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 0.6, y: 4.0, w: 5.95, h: 2.2, rec
 txt(s, "Live site", { x: 0.8, y: 4.15, w: 5.5, h: 0.4, fontSize: 17, bold: true, color: "F2F7F6" });
 txt(s, LIVE, { x: 0.8, y: 4.55, w: 5.6, h: 0.35, fontSize: 14, color: "F2B33D", fontFace: "Courier New" });
 txt(s, "Scheme reference: " + LIVE + "scheme.html\nUser guide: " + LIVE + "guide.html", { x: 0.8, y: 4.95, w: 5.6, h: 0.55, fontSize: 11, color: "BCD0CD" });
-txt(s, "Demo video: " + (process.env.VIDEO_URL || "[PASTE YOUTUBE/LOOM VIDEO LINK HERE]"), { x: 0.8, y: 5.55, w: 5.6, h: 0.55, fontSize: 13, color: "BCD0CD" });
+const VIDEO = process.env.VIDEO_URL || "[PASTE YOUTUBE/LOOM VIDEO LINK HERE]";
+txt(s, [{ text: "Demo video (4:10): " }, { text: VIDEO, options: { bold: true, color: "F2B33D", ...(VIDEO.startsWith("https://") ? { hyperlink: { url: VIDEO } } : {}) } }], { x: 0.8, y: 5.55, w: 5.6, h: 0.45, fontSize: 14, color: "D6E4E2" });
 s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 6.75, y: 4.0, w: 5.95, h: 2.2, rectRadius: 0.12, fill: { color: "14494B" }, line: { color: "2A6062", width: 1 } });
 txt(s, "60-second judge replay, offline, no key", { x: 6.95, y: 4.15, w: 5.5, h: 0.4, fontSize: 17, bold: true, color: "F2F7F6" });
 txt(s, "git clone https://github.com/swaritbkp/Inferathon\nuv sync\nSIE_FIXTURES=live SIE_MODE=replay uv run surya demo --all", { x: 6.95, y: 4.6, w: 5.6, h: 1.3, fontSize: 12, color: "D6E4E2", fontFace: "Courier New" });

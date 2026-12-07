@@ -3,7 +3,9 @@
 Built by **Swarit Sharma · Team BilotaAI (Solo Developer)** for the Superlinked × GeekRoom Infer-a-Thon, Track 1.
 Landing page: https://swaritbkp.github.io/Inferathon/ · Repository: https://github.com/swaritbkp/Inferathon (MIT) · Scheme reference: https://swaritbkp.github.io/Inferathon/scheme.html (`docs/PM_SURYA_GHAR_SCHEME.md`)
 
-<!-- VIDEO_URL_START -->Demo video (2:47): link publishing shortly. The file is `artifacts/surya-desk-demo.mp4` in a local build.<!-- VIDEO_URL_END -->
+<!-- VIDEO_URL_START -->Demo video (4:10): https://youtu.be/YcDigfrVUgY<!-- VIDEO_URL_END -->
+
+The 4:10 film opens on a fresh live SIE Serverless run of C4 and C5 (7 Dec 2026: 350 calls across 11 models, $0.0102), separate from the 16-case live eval, then walks through all 15 models and the interactive workbench.
 
 Everything in this repository is synthetic: every document, photo, name and number is forged, every voice note is synthetic text-to-speech, and every form, quote and message is a MOCK.
 
@@ -30,7 +32,7 @@ Surya Desk is a subsidy desk for small PM Surya Ghar rooftop-solar installers. I
 1. Open the landing page: https://swaritbkp.github.io/Inferathon/
 2. Click **Open Interactive Workbench** (https://swaritbkp.github.io/Inferathon/runs/report/index.html). Tab 1 **Design Studio**: pick "C4" under "Or import a case" to see the **Non-ALMM Auto-Rescue** badge, then try the 2 / 3 / 5 kW presets and **Print or save the quote**.
 3. Tab 2 **Verify & fraud**: the C2 callout shows the name score 0.899 against the 0.90 bar (it asks instead of passing); the C5 callout toggles **Before / After** `surya approve C5 C5-A-bank-change --reject`.
-4. Tab 4 **SIE trace & scale**: per-stage SIE calls, cost and latency for C1–C5, the ablations, and the scale projection. Then open the **10-slide deck**: https://swaritbkp.github.io/Inferathon/deck.html
+4. Tab 4 **SIE trace & scale**: per-stage SIE calls, cost and latency for C1–C5, the ablations, and the scale projection. Then open the **11-slide deck** (slide 6 lists all 15 models, their role and why each was selected): https://swaritbkp.github.io/Inferathon/deck.html
 
 ### Offline, about 60 seconds, no key
 PowerShell:
@@ -60,6 +62,8 @@ start runs/report/index.html   # macOS: open, Linux: xdg-open
 | Every SIE call with stage, model, latency, cost, cache hit | `runs/<case>/sie_calls.jsonl` |
 | Every rule and its source | `rules/claims/*.yaml` |
 | Only one module touches the network | `tests/test_no_network.py` |
+| No model sees the full dossier: stateless per-call inference, `superlinked/pii-redact` first, no portal egress | `src/surya/sie_client.py`, `tools/scan_pii.py` (= 0) |
+| Fresh live C4 + C5 capture shown in the demo video | `video/data/live_telemetry.json` |
 
 ## 3. Installer guide
 

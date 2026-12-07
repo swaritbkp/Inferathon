@@ -57,7 +57,7 @@ def test_build_site_pages_are_single_file_with_working_links(tmp_path):
         assert "{{" not in page
     page = index.read_text(encoding="utf-8")
     assert index.stat().st_size < 800 * 1024
-    for kpi in ("238/238", "0/65", "9/9", "₹0.42", "3.6 s", "206+"):
+    for kpi in ("238/238", "0/65", "9/9", "₹0.42", "3.6 s", "226 · 0"):
         assert kpi in page
     assert page.count('class="kpi"') == 6
     assert "projection" in page.lower()
@@ -83,20 +83,36 @@ def test_scheme_page_is_offline_safe_cited_and_never_links_the_portal(tmp_path):
     assert "scheme.html" in deploy_pages.SITE_PAGES
 
 
-def test_deck_has_ten_slides_and_video_url_lands_on_slide_10(tmp_path, monkeypatch):
+SERVED_MODEL_IDS = (
+    "google/siglip-so400m-patch14-384", "zai-org/GLM-OCR", "lightonai/LightOnOCR-2-1B",
+    "IDEA-Research/grounding-dino-base", "google/owlv2-base-patch16-ensemble", "openai/whisper-large-v3-turbo",
+    "google/madlad400-3b-mt", "tencent/Hy-MT2-1.8B", "superlinked/pii-redact",
+    "knowledgator/gliclass-instruct-large-v1.0", "fastino/gliner2-large-v1", "BAAI/bge-m3",
+    "Qwen/Qwen3-Reranker-0.6B", "Qwen/Qwen3.8-27B-FP8", "Qwen/Qwen3Guard-Gen-4B",
+)
+
+
+def test_deck_has_eleven_slides_and_video_url_lands_on_slide_11(tmp_path, monkeypatch):
     monkeypatch.setattr(build_deck, "OUT", tmp_path / "deck.html")
-    url = "https://youtu.be/deckSlide10"
+    url = "https://youtu.be/deckSlide11"
     html = build_deck.build(video_url=url).read_text(encoding="utf-8")
     slides = re.findall(r'<section class="slide[^"]*"[^>]*>(.*?)</section>', html, flags=re.DOTALL)
-    assert len(slides) == 10
-    assert all(f"{i} / 10" in sl for i, sl in enumerate(slides[1:], 2)), "slides 2..10 carry N / 10 (cover has none)"
-    assert "/ 9<" not in html
-    assert url in slides[9] and all(url not in sl for sl in slides[:9])
-    assert "scheme.html" in slides[9] and "guide.html" in slides[9]
+    assert len(slides) == 11
+    assert "/ 11" not in slides[0], "the cover has no counter"
+    assert all(f"{i} / 11" in sl for i, sl in enumerate(slides[1:], 2)), "slides 2..11 carry N / 11 (cover has none)"
+    assert "/ 10<" not in html and "/ 9<" not in html
+    assert url in slides[10] and all(url not in sl for sl in slides[:10])
+    assert "scheme.html" in slides[10] and "guide.html" in slides[10]
     assert "PM Surya Ghar: Muft Bijli Yojana" in slides[1] and "CC BY-SA 4.0" in slides[1]
+    for i in (1, 2, 9):  # slides 2, 3 and 10 quote rupee figures
+        assert "₹" in slides[i]
+    assert all(m in slides[5] for m in SERVED_MODEL_IDS), "slide 6 names all 15 served model ids"
+    assert "chosen over Docling" in slides[5] and "beat Docling" not in html
+    assert "No model sees the full dossier" in slides[7]
     assert not re.search(r'src="https?://', html), "deck images must be inlined"
     pptx = (ROOT / "tools" / "build_pptx.cjs").read_text(encoding="utf-8")
-    assert pptx.index("process.env.VIDEO_URL") > pptx.index("// 10 close")
+    assert pptx.index("process.env.VIDEO_URL") > pptx.index("// 11 close")
+    assert all(m in pptx[pptx.index("// 6 all 15 models"):pptx.index("// 7 specialists")] for m in SERVED_MODEL_IDS)
 
 
 def test_empty_video_url_renders_a_non_broken_badge(tmp_path):

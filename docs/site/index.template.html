@@ -184,7 +184,7 @@ footer nav{display:flex;gap:18px;margin-left:auto}
       <p class="sub"><b>Design → Quote → Verify → Protect.</b> A desk for small PM Surya Ghar installers that sizes the rooftop plant, checks the messy WhatsApp inspection evidence with 15 live Superlinked SIE models, and stops paperwork delays and bank-change fraud before the DISCOM inspection.</p>
       <div class="ctas">
         <a class="btn primary" href="./runs/report/index.html">Open interactive workbench</a>
-        <a class="btn ghost" href="./deck.html">View the 10-slide deck</a>
+        <a class="btn ghost" href="./deck.html">View the 11-slide deck</a>
         <a class="btn ghost" href="./guide.html">Read the user guide</a>
         {{VIDEO_CTA}}
       </div>
@@ -215,7 +215,7 @@ footer nav{display:flex;gap:18px;margin-left:auto}
       <div class="kpi"><b>0/65</b><span>wrong matches accepted</span></div>
       <div class="kpi"><b>9/9</b><span>expected holds caught</span></div>
       <div class="kpi"><b>₹0.42 · 3.6 s</b><span>SIE cost and time per case</span></div>
-      <div class="kpi"><b>206+ · 0</b><span>tests passing, PII leaks</span></div>
+      <div class="kpi"><b>226 · 0</b><span>tests passing, PII leaks</span></div>
     </div>
     <p class="src">Live run on 7 Dec 2026, unedited: <code>docs/eval-live.json</code>. 14 of 16 cases reached the right readiness; the miss that matters is shown below.</p>
   </div>
@@ -284,7 +284,7 @@ footer nav{display:flex;gap:18px;margin-left:auto}
       <p class="lede">Four properties any installer or state desk would need.</p>
       <dl>
         <dt>Security</dt><dd>One network module, enforced by a test. No portal, WhatsApp, SMS or email code exists. Aadhaar is masked to the last 4 everywhere.</dd>
-        <dt>Four-layer guardrails</dt><dd>PII masked first; cited deterministic rules that ask instead of guessing; a drafter checked by a separate guard (30/30 legitimate replies passed, 2/2 bait texts blocked in the T00 probe); a human lock on money.</dd>
+        <dt>Four-layer guardrails</dt><dd>No model sees the full dossier: stateless per-call inference, PII masked first by pii-redact, one test-enforced network module, zero portal egress; cited deterministic rules that ask instead of guessing; a drafter checked by a separate guard (30/30 legitimate replies passed, 2/2 bait texts blocked in the T00 probe); a human lock on money.</dd>
         <dt>Observability</dt><dd>Every SIE call is logged to <code>runs/&lt;case&gt;/sie_calls.jsonl</code> with stage, model, latency, cost and cache hit, and traced per stage in the workbench.</dd>
         <dt>Scalability, projected</dt><dd>Stateless per-case runs and a digest-keyed cache. At the measured $0.00496 per case and 40 cases per installer a month:
           <table class="scale"><thead><tr><th>Scale</th><th>Cases / month</th><th>SIE / month</th></tr></thead>

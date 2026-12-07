@@ -6,7 +6,7 @@
 2. Saves it as video_url in docs/site/site_config.json.
 3. Rewrites the text between <!-- VIDEO_URL_START --> and <!-- VIDEO_URL_END --> in README.md,
    docs/submission/GEEK_SPACE_SUBMISSION.md and docs/USER_GUIDE.md.
-4. Rebuilds docs/site/dist/{index,guide}.html, docs/submission/PITCH_DECK.html (slide 9),
+4. Rebuilds docs/site/dist/{index,guide}.html, docs/submission/PITCH_DECK.html (slide 11 of 11),
    artifacts/Surya-Desk-Pitch-Deck.pdf (needs Chrome + puppeteer-core) and
    artifacts/Surya-Desk-Pitch-Deck.pptx (needs pptxgenjs + the pptx skill's apply_theme.js).
    A missing optional tool is reported with the exact step to run; nothing else is skipped.
@@ -33,7 +33,7 @@ sys.path.insert(0, str(TOOLS))
 import build_site
 
 START, END = build_site.VIDEO_START, build_site.VIDEO_END
-LENGTH = "2:47"
+LENGTH = "4:10"
 DOCS = {
     "README.md": (lambda u: f"Demo video ({LENGTH}): {u}", f"Demo video ({LENGTH}): link publishing shortly"),
     "docs/submission/GEEK_SPACE_SUBMISSION.md": (lambda u: f"**Demo video ({LENGTH}):** {u}",
