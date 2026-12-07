@@ -1,0 +1,29 @@
+{
+ "method": "extract",
+ "model": "gliner2",
+ "replay_source": "synthetic_offline_fixture_D008",
+ "response": {
+  "fields": {
+   "name": {
+    "value": "Vikramjeet Singh",
+    "confidence": 0.96
+   },
+   "consumer_no": {
+    "value": "3006000110",
+    "confidence": 0.96
+   },
+   "meter_no": {
+    "value": "HR0600110",
+    "confidence": 0.96
+   },
+   "category": {
+    "value": "DS (Domestic Supply)",
+    "confidence": 0.96
+   },
+   "sanctioned_load_kw": {
+    "value": "5 kW",
+    "confidence": 0.96
+   }
+  }
+ }
+}

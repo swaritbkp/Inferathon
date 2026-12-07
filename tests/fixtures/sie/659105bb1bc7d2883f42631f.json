@@ -1,0 +1,21 @@
+{
+ "method": "extract",
+ "model": "gliner2",
+ "replay_source": "synthetic_offline_fixture_D008",
+ "response": {
+  "fields": {
+   "holder_name": {
+    "value": "Sunita Devi Verma",
+    "confidence": 0.95
+   },
+   "account_last4": {
+    "value": "XXXX6630",
+    "confidence": 0.95
+   },
+   "ifsc": {
+    "value": "MOCK0004221",
+    "confidence": 0.97
+   }
+  }
+ }
+}

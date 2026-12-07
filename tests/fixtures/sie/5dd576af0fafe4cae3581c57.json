@@ -1,0 +1,10 @@
+{
+ "method": "ocr",
+ "model": "glm-ocr",
+ "replay_source": "synthetic_offline_fixture_D008",
+ "response": {
+  "text": "SOLAR GRID-TIE INVERTER\nMODEL: MOCK-3K-1PH\nRATING: 3.24 kW AC\nS/N: INV3K-24-0605",
+  "markdown": "SOLAR GRID-TIE INVERTER\nMODEL: MOCK-3K-1PH\nRATING: 3.24 kW AC\nS/N: INV3K-24-0605",
+  "confidence": 0.95
+ }
+}

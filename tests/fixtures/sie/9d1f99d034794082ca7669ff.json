@@ -1,0 +1,18 @@
+{
+ "method": "classify_image",
+ "model": "siglip",
+ "replay_source": "synthetic_offline_fixture_D008",
+ "response": {
+  "electricity bill": 0.01,
+  "aadhaar card": 0.01,
+  "bank passbook": 0.01,
+  "cancelled cheque": 0.01,
+  "dcr undertaking": 0.01,
+  "roof photo": 0.01,
+  "solar array photo": 0.01,
+  "inverter nameplate": 0.01,
+  "net meter": 0.93,
+  "selfie with solar plant": 0.01,
+  "photo of a screen": 0.01
+ }
+}

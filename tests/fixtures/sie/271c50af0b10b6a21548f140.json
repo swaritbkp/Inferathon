@@ -1,0 +1,6 @@
+{
+ "method": "translate",
+ "model": "madlad400-3b-mt",
+ "replay_source": "synthetic_offline_fixture_D008",
+ "response": "6 panels have been installed on the roof, inverter is also installed, check the serial number from the sticker"
+}

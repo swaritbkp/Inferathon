@@ -1,0 +1,17 @@
+{
+ "method": "extract",
+ "model": "gliner2",
+ "replay_source": "synthetic_offline_fixture_D008",
+ "response": {
+  "fields": {
+   "module_count": {
+    "value": "6 panels",
+    "confidence": 0.95
+   },
+   "status": {
+    "value": "installed",
+    "confidence": 0.92
+   }
+  }
+ }
+}

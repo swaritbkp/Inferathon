@@ -1,0 +1,9 @@
+{
+ "method": "redact",
+ "model": "superlinked/pii-redact",
+ "replay_source": "synthetic_offline_fixture_D008",
+ "response": {
+  "masked_text": "please put the subsidy in this account",
+  "entities": []
+ }
+}

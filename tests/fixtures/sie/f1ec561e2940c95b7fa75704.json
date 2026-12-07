@@ -1,0 +1,10 @@
+{
+ "method": "ocr",
+ "model": "glm-ocr",
+ "replay_source": "synthetic_offline_fixture_D008",
+ "response": {
+  "text": "NORTH ZONE MOCK ELECTRICITY BOARD - DOMESTIC BILL\nConsumer Name: Sunita Devi Verma\nConsumer No: 3004000812\nMeter No: HR0456789\nTariff Category: DS (Domestic Supply)\nSanctioned Load: 4 kW\nSupply District: Panipat",
+  "markdown": "NORTH ZONE MOCK ELECTRICITY BOARD - DOMESTIC BILL\nConsumer Name: Sunita Devi Verma\nConsumer No: 3004000812\nMeter No: HR0456789\nTariff Category: DS (Domestic Supply)\nSanctioned Load: 4 kW\nSupply District: Panipat",
+  "confidence": 0.94
+ }
+}

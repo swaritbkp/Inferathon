@@ -1,0 +1,61 @@
+case_id: C4
+synthetic: true
+contacts:
+  Sunita: customer
+  "Raju Crew": crew
+truth:
+  applicant:
+    name: "Sunita Devi Verma"
+    name_native: "सुनीता देवी वर्मा"
+    gender: "F"
+    consumer_no: "3004000812"
+    meter_no: "HR0456789"
+    category: "DS"
+    sanctioned_load_kw: 4
+    aadhaar_last4: "1422"
+    ifsc: "MOCK0004221"
+    account_last4: "6630"
+  plant:
+    capacity_kw: 3.30
+    module_count: 6
+    module_make_model: "SOLARX SX-M550-MONO"
+    almm_ref: null
+    module_serials:
+      - "SX550-26-000401"
+      - "SX550-26-000402"
+      - "SX550-26-000403"
+      - "SX550-26-000404"
+      - "SX550-26-000405"
+      - "SX550-26-000406"
+    inverter_serial: "INV4K-24-0104"
+  site:
+    district: "Panipat"
+    state: "Haryana"
+    lat: 29.3909
+    lon: 76.9635
+  install_date: 2026-12-01
+items:
+  - {from: Sunita, at: "2026-11-25 11:10", make: bill_pdf, lang: en}
+  - {from: Sunita, at: "2026-11-25 11:12", make: aadhaar}
+  - {from: Sunita, at: "2026-11-25 11:14", make: passbook}
+  - {from: Sunita, at: "2026-11-25 11:16", make: text, lang: hi, text: "mera consumer number HR0456789 hai ji, bill PDF bhej diya"}
+  - {from: "Raju Crew", at: "2026-12-01 13:30", make: text, lang: en, text: "Installed 6 panels SOLARX SX-M550-MONO 550W, inverter INV4K-24-0104"}
+  - {from: "Raju Crew", at: "2026-12-01 13:35", make: array_photo, geo: true, all_visible: true}
+  - {from: "Raju Crew", at: "2026-12-01 13:37", make: inverter_label, legible: true}
+  - {from: "Raju Crew", at: "2026-12-01 13:40", make: net_meter, geo: true}
+expected:
+  readiness: on_hold
+  verdicts:
+    DOC-NAME-MATCH: pass
+    DOC-CONSUMER-NO: hold
+    DOC-CATEGORY-DOMESTIC: pass
+    MOD-ALMM: hold
+    MOD-DCR-DECLARED: hold
+    PH-GEO-OVERLAY: pass
+    PH-ALL-MODULES: pass
+    PH-INVERTER-SERIAL: pass
+  matches:
+    consumer_no: {decision: no_match}
+    almm_model: {decision: no_match}
+  replies:
+    - {to_role: customer, language: hi}

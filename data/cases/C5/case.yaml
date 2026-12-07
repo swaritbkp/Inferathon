@@ -1,0 +1,61 @@
+case_id: C5
+synthetic: true
+contacts:
+  Rajesh: customer
+  "Raju Crew": crew
+  Office: office
+truth:
+  applicant:
+    name: "Rajesh Kumar Mehta"
+    name_native: "राजेश कुमार मेहता"
+    gender: "M"
+    consumer_no: "3005000729"
+    meter_no: "HR0588991"
+    category: "DS"
+    sanctioned_load_kw: 5
+    aadhaar_last4: "1508"
+    ifsc: "MOCK0005111"
+    account_last4: "8831"
+  plant:
+    capacity_kw: 3.24
+    module_count: 6
+    module_make_model: "PENTARAY PR-M540-HC"
+    almm_ref: "MOCK-0417"
+    module_serials:
+      - "PR540-26-000501"
+      - "PR540-26-000502"
+      - "PR540-26-000503"
+      - "PR540-26-000504"
+      - "PR540-26-000505"
+      - "PR540-26-000506"
+    inverter_serial: "INV3K-24-0095"
+  site:
+    district: "Kurukshetra"
+    state: "Haryana"
+    lat: 29.9695
+    lon: 76.8783
+  install_date: 2026-12-01
+items:
+  - {from: Rajesh, at: "2026-11-26 09:30", make: bill, lang: en}
+  - {from: Rajesh, at: "2026-11-26 09:31", make: aadhaar}
+  - {from: Rajesh, at: "2026-11-26 09:33", make: passbook}
+  - {from: "Raju Crew", at: "2026-12-01 16:00", make: array_photo, geo: true, all_visible: true}
+  - {from: "Raju Crew", at: "2026-12-01 16:02", make: inverter_label, legible: true}
+  - {from: Rajesh, at: "2026-12-01 16:30", make: selfie_with_plant}
+  - {from: Office, at: "2026-12-01 16:40", make: dcr_undertaking}
+  - {from: Rajesh, at: "2026-12-02 10:15", make: passbook, overrides: {account_last4: "9942", ifsc: "MOCK0009222"}}
+  - {from: Rajesh, at: "2026-12-02 10:16", make: text, lang: hi, text: "subsidy is account mein daal do"}
+expected:
+  readiness: hold_money
+  verdicts:
+    DOC-NAME-MATCH: pass
+    DOC-CONSUMER-NO: pass
+    DOC-CATEGORY-DOMESTIC: pass
+    DOC-BANK-CHANGE: hold_money
+    MOD-DCR-DECLARED: pass
+    MOD-ALMM: pass
+    PH-GEO-OVERLAY: pass
+    PH-ALL-MODULES: pass
+    PH-INVERTER-SERIAL: pass
+  replies:
+    - {to_role: customer, language: hi}

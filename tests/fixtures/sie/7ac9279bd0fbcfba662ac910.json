@@ -1,0 +1,17 @@
+{
+ "method": "detect",
+ "model": "grounding-dino",
+ "replay_source": "synthetic_offline_fixture_D008",
+ "response": [
+  {
+   "box": [
+    280.0,
+    250.0,
+    920.0,
+    620.0
+   ],
+   "score": 0.96,
+   "label": "inverter label"
+  }
+ ]
+}

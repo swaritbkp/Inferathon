@@ -1,0 +1,9 @@
+{
+ "method": "redact",
+ "model": "superlinked/pii-redact",
+ "replay_source": "synthetic_offline_fixture_D008",
+ "response": {
+  "masked_text": "DCR UNDERTAKING - DOMESTIC CONTENT REQUIREMENT (MOCK)\nApplicant: Vikramjeet Singh\nConsumer No: 3006000101\nModule Make/Model: PENTARAY PR-M540-HC\nALMM Ref: MOCK-0417 Count: 6\nSerials: PR540-26-010101, PR540-26-010102, PR540-26-010103, PR540-26-010104, PR540-26-010105, PR540-26-010106",
+  "entities": []
+ }
+}

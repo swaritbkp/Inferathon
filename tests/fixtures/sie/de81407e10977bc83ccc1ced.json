@@ -1,0 +1,6 @@
+{
+ "method": "translate",
+ "model": "madlad400-3b-mt",
+ "replay_source": "synthetic_offline_fixture_D008",
+ "response": "my consumer number is HR0456789, sent the bill PDF"
+}

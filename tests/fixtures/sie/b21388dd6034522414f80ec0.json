@@ -1,0 +1,17 @@
+{
+ "method": "detect",
+ "model": "grounding-dino",
+ "replay_source": "synthetic_offline_fixture_D008",
+ "response": [
+  {
+   "box": [
+    340.0,
+    420.0,
+    860.0,
+    560.0
+   ],
+   "score": 0.94,
+   "label": "electricity meter"
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+{
+ "method": "ocr",
+ "model": "glm-ocr",
+ "replay_source": "synthetic_offline_fixture_D008",
+ "response": {
+  "text": "NORTH ZONE MOCK ELECTRICITY BOARD - DOMESTIC BILL\nConsumer Name: Vikramjeet Singh\nConsumer No: 3006000110\nMeter No: HR0600110\nTariff Category: DS (Domestic Supply)\nSanctioned Load: 5 kW\nSupply District: Hisar",
+  "markdown": "NORTH ZONE MOCK ELECTRICITY BOARD - DOMESTIC BILL\nConsumer Name: Vikramjeet Singh\nConsumer No: 3006000110\nMeter No: HR0600110\nTariff Category: DS (Domestic Supply)\nSanctioned Load: 5 kW\nSupply District: Hisar",
+  "confidence": 0.94
+ }
+}

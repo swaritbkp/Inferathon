@@ -1,0 +1,25 @@
+{
+ "method": "extract",
+ "model": "gliner2",
+ "replay_source": "synthetic_offline_fixture_D008",
+ "response": {
+  "fields": {
+   "module_count": {
+    "value": "6",
+    "confidence": 0.94
+   },
+   "module_make": {
+    "value": "SOLARX",
+    "confidence": 0.94
+   },
+   "module_model": {
+    "value": "SX-M550-MONO",
+    "confidence": 0.94
+   },
+   "inverter_serial": {
+    "value": "INV4K-24-0104",
+    "confidence": 0.94
+   }
+  }
+ }
+}

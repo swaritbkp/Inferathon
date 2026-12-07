@@ -1,0 +1,10 @@
+{
+ "method": "ocr",
+ "model": "glm-ocr",
+ "replay_source": "synthetic_offline_fixture_D008",
+ "response": {
+  "text": "SYNTHETIC RURAL BANK - PASSBOOK FIRST PAGE\nAccount Holder: Mohan Lal Sharma\nAccount No: XXXX XXXX 4418\nIFSC Code: MOCK0003112\nBranch: Karnal Main (Mock)",
+  "markdown": "SYNTHETIC RURAL BANK - PASSBOOK FIRST PAGE\nAccount Holder: Mohan Lal Sharma\nAccount No: XXXX XXXX 4418\nIFSC Code: MOCK0003112\nBranch: Karnal Main (Mock)",
+  "confidence": 0.94
+ }
+}

@@ -1,0 +1,10 @@
+{
+ "method": "ocr",
+ "model": "glm-ocr",
+ "replay_source": "synthetic_offline_fixture_D008",
+ "response": {
+  "text": "GPS Map Camera\nKarnal, Haryana, India\nLat 29.6857 deg Long 76.9905 deg\n30/11/2026 14:15 IST",
+  "markdown": "GPS Map Camera\nKarnal, Haryana, India\nLat 29.6857 deg Long 76.9905 deg",
+  "confidence": 0.93
+ }
+}

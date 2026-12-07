@@ -1,0 +1,9 @@
+{
+ "method": "redact",
+ "model": "superlinked/pii-redact",
+ "replay_source": "synthetic_offline_fixture_D008",
+ "response": {
+  "masked_text": "SYNTHETIC RURAL BANK - PASSBOOK FIRST PAGE\nAccount Holder: Vikramjeet Singh\nAccount No: XXXX XXXX 7101\nIFSC Code: MOCK0006100\nBranch: Hisar Main (Mock)",
+  "entities": []
+ }
+}

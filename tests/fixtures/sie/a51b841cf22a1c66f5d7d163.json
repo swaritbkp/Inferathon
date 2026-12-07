@@ -1,0 +1,17 @@
+{
+ "method": "extract",
+ "model": "gliner2",
+ "replay_source": "synthetic_offline_fixture_D008",
+ "response": {
+  "fields": {
+   "name": {
+    "value": "Vikramjeet Singh",
+    "confidence": 0.97
+   },
+   "aadhaar_last4": {
+    "value": "XXXX XXXX 1604",
+    "confidence": 0.96
+   }
+  }
+ }
+}

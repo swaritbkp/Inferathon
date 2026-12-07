@@ -1,0 +1,10 @@
+{
+ "method": "classify_image",
+ "model": "siglip",
+ "replay_source": "synthetic_offline_fixture_D008",
+ "response": {
+  "person standing next to solar panels": 0.92,
+  "person alone": 0.05,
+  "empty roof": 0.03
+ }
+}

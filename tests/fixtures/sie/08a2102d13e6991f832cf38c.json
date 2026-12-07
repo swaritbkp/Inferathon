@@ -1,0 +1,9 @@
+{
+ "method": "redact",
+ "model": "superlinked/pii-redact",
+ "replay_source": "synthetic_offline_fixture_D008",
+ "response": {
+  "masked_text": "NORTH ZONE MOCK ELECTRICITY BOARD - DOMESTIC BILL\nConsumer Name: Vikramjeet Singh\nConsumer No: 3006000106\nMeter No: HR0600106\nTariff Category: NRS (Non-Domestic Supply)\nSanctioned Load: 5 kW\nSupply District: Hisar",
+  "entities": []
+ }
+}

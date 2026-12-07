@@ -128,6 +128,22 @@ def _ocr_one(
     }
 
 
+def _is_ocr_target(item: dict[str, Any], wa_dir: Path) -> bool:
+    if item.get("doc_type") not in DOCUMENT_TYPES:
+        return False
+    kind = item.get("kind")
+    if kind == "image":
+        return True
+    if kind == "pdf":
+        raw_path = str(item.get("path") or "")
+        if not raw_path or Path(raw_path).is_absolute():
+            return False
+        base = wa_dir.resolve()
+        target = (base / raw_path).resolve()
+        return target.is_relative_to(base) and target.is_file()
+    return False
+
+
 def ocr_case(
     case_id: str,
     whatsapp_dir: Path | None = None,
@@ -150,10 +166,7 @@ def ocr_case(
     classified = json.loads(src_classified.read_text(encoding="utf-8"))
     if not isinstance(classified, list):
         raise TypeError(f"Expected JSON list of classified items in {src_classified}")
-    doc_items = [
-        item for item in classified
-        if item.get("kind") == "image" and item.get("doc_type") in DOCUMENT_TYPES
-    ]
+    doc_items = [item for item in classified if _is_ocr_target(item, wa_dir)]
 
     sie = SIE(case_id=case_id, stage="ocr")
     readings = [_ocr_one(item, wa_dir, sie, min_conf, ocr_lang) for item in doc_items]

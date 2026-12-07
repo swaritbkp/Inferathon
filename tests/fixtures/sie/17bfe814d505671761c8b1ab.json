@@ -1,0 +1,10 @@
+{
+ "method": "ocr",
+ "model": "glm-ocr",
+ "replay_source": "synthetic_offline_fixture_D008",
+ "response": {
+  "text": "BI-DIRECTIONAL NET METER\nEXPORT: 0012.4 kWh\nMTR NO: HR0456789",
+  "markdown": "MTR NO: HR0456789",
+  "confidence": 0.94
+ }
+}

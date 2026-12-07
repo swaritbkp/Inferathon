@@ -1,0 +1,10 @@
+{
+ "method": "ocr",
+ "model": "glm-ocr",
+ "replay_source": "synthetic_offline_fixture_D008",
+ "response": {
+  "text": "SYNTHETIC IDENTITY CARD (SPECIMEN)\nName: Vikramjeet Singh\nAddress: Model Street 12, Hisar\nDOB: 01/01/1980 Gender: M\nID No: 0100 0000 1602",
+  "markdown": "SYNTHETIC IDENTITY CARD (SPECIMEN)\nName: Vikramjeet Singh\nAddress: Model Street 12, Hisar\nDOB: 01/01/1980 Gender: M\nID No: 0100 0000 1602",
+  "confidence": 0.94
+ }
+}

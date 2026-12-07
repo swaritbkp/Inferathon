@@ -1,0 +1,21 @@
+{
+ "method": "extract",
+ "model": "gliner2",
+ "replay_source": "synthetic_offline_fixture_D008",
+ "response": {
+  "fields": {
+   "holder_name": {
+    "value": "Vikramjeet Singh",
+    "confidence": 0.95
+   },
+   "account_last4": {
+    "value": "XXXX7110",
+    "confidence": 0.95
+   },
+   "ifsc": {
+    "value": "MOCK0006100",
+    "confidence": 0.97
+   }
+  }
+ }
+}

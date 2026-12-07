@@ -1,0 +1,9 @@
+{
+ "method": "redact",
+ "model": "superlinked/pii-redact",
+ "replay_source": "synthetic_offline_fixture_D008",
+ "response": {
+  "masked_text": "NORTH ZONE MOCK ELECTRICITY BOARD - DOMESTIC BILL\nConsumer Name: Rajesh Kumar Mehta\nConsumer No: 3005000729\nMeter No: HR0588991\nTariff Category: DS (Domestic Supply)\nSanctioned Load: 5 kW\nSupply District: Kurukshetra",
+  "entities": []
+ }
+}

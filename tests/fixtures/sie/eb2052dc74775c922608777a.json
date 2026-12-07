@@ -1,0 +1,67 @@
+{
+ "method": "detect",
+ "model": "grounding-dino",
+ "replay_source": "synthetic_offline_fixture_D008",
+ "response": [
+  {
+   "box": [
+    840.0,
+    260.0,
+    1120.0,
+    430.0
+   ],
+   "score": 0.93,
+   "label": "solar panel"
+  },
+  {
+   "box": [
+    1148.0,
+    260.0,
+    1278.0,
+    430.0
+   ],
+   "score": 0.91,
+   "label": "solar panel"
+  },
+  {
+   "box": [
+    840.0,
+    456.0,
+    1120.0,
+    626.0
+   ],
+   "score": 0.9,
+   "label": "solar panel"
+  },
+  {
+   "box": [
+    1148.0,
+    456.0,
+    1278.0,
+    626.0
+   ],
+   "score": 0.89,
+   "label": "solar panel"
+  },
+  {
+   "box": [
+    840.0,
+    652.0,
+    1120.0,
+    822.0
+   ],
+   "score": 0.88,
+   "label": "solar panel"
+  },
+  {
+   "box": [
+    1148.0,
+    652.0,
+    1278.0,
+    822.0
+   ],
+   "score": 0.87,
+   "label": "solar panel"
+  }
+ ]
+}

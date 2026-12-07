@@ -1,0 +1,16 @@
+{
+ "method": "redact",
+ "model": "superlinked/pii-redact",
+ "replay_source": "synthetic_offline_fixture_D008",
+ "response": {
+  "masked_text": "SYNTHETIC IDENTITY CARD (SPECIMEN)\nName: Vikramjeet Singh\nAddress: Model Street 12, Hisar\nDOB: 01/01/1980 Gender: M\nID No: XXXX XXXX 1611",
+  "entities": [
+   {
+    "entity_type": "aadhaar",
+    "start": 123,
+    "end": 137,
+    "masked": "XXXX XXXX 1611"
+   }
+  ]
+ }
+}

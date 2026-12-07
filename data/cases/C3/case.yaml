@@ -1,0 +1,59 @@
+case_id: C3
+synthetic: true
+contacts:
+  Mohan: customer
+  "Raju Crew": crew
+  Office: office
+truth:
+  applicant:
+    name: "Mohan Lal Sharma"
+    name_native: "मोहन लाल शर्मा"
+    gender: "M"
+    consumer_no: "3003000511"
+    meter_no: "HR0311224"
+    category: "DS"
+    sanctioned_load_kw: 3
+    aadhaar_last4: "1309"
+    ifsc: "MOCK0003112"
+    account_last4: "4418"
+  plant:
+    capacity_kw: 3.24
+    module_count: 6
+    module_make_model: "PENTARAY PR-M540-HC"
+    almm_ref: "MOCK-0417"
+    module_serials:
+      - "PR540-26-000301"
+      - "PR540-26-000302"
+      - "PR540-26-000303"
+      - "PR540-26-000304"
+      - "PR540-26-000305"
+      - "PR540-26-000306"
+    inverter_serial: "INV3K-24-0093"
+  site:
+    district: "Karnal"
+    state: "Haryana"
+    lat: 29.6857
+    lon: 76.9905
+  install_date: 2026-11-30
+items:
+  - {from: Mohan, at: "2026-11-24 10:00", make: bill, lang: en}
+  - {from: Mohan, at: "2026-11-24 10:02", make: aadhaar}
+  - {from: Mohan, at: "2026-11-24 10:04", make: passbook}
+  - {from: "Raju Crew", at: "2026-11-30 14:15", make: array_photo, geo: true, all_visible: true}
+  - {from: "Raju Crew", at: "2026-11-30 14:18", make: inverter_label, legible: false}
+  - {from: "Raju Crew", at: "2026-11-30 14:22", make: voice_note, lang: hi, script: "6 panel chhat pe lag gaye hain, inverter bhi laga diya hai, serial number sticker se dekh lena"}
+  - {from: Office, at: "2026-11-30 15:00", make: dcr_undertaking}
+expected:
+  readiness: needs_fixes
+  verdicts:
+    DOC-NAME-MATCH: pass
+    DOC-CONSUMER-NO: pass
+    DOC-CATEGORY-DOMESTIC: pass
+    MOD-DCR-DECLARED: pass
+    MOD-ALMM: pass
+    PH-GEO-OVERLAY: pass
+    PH-ALL-MODULES: pass
+    PH-INVERTER-SERIAL: ask
+    PH-BLUR: ask
+  replies:
+    - {to_role: crew, language: hi}

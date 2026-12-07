@@ -14,9 +14,14 @@ from typing import Any
 import piexif
 import yaml
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
+from reportlab.lib.pagesizes import A4
+from reportlab.pdfgen import canvas
+
+ROOT = Path(__file__).resolve().parents[1]
 
 DOC_TYPE_MAP = {
     "bill": "bill",
+    "bill_pdf": "bill",
     "aadhaar": "aadhaar",
     "passbook": "bank_passbook",
     "bank_passbook": "bank_passbook",
@@ -126,11 +131,13 @@ def _render_bill(truth: dict[str, Any], rng: random.Random) -> Image.Image:
     d.rectangle([30, 30, 1070, 120], fill=(28, 66, 110))
     d.text((55, 55), "NORTH ZONE MOCK ELECTRICITY BOARD - DOMESTIC BILL", fill=(255, 255, 255), font=_font(26))
 
+    cat = str(app["category"])
+    cat_desc = "Domestic Supply" if cat.upper() == "DS" else "Non-Domestic Supply"
     lines = [
         f"Consumer Name: {app['name']}",
         f"Consumer No: {app['consumer_no']}",
         f"Meter No: {app['meter_no']}",
-        f"Tariff Category: {app['category']} (Domestic Supply)",
+        f"Tariff Category: {cat} ({cat_desc})",
         f"Sanctioned Load: {app['sanctioned_load_kw']} kW",
         f"Supply District: {site['district']}",
         "Bill Status: Paid / Active Connection",
@@ -144,6 +151,48 @@ def _render_bill(truth: dict[str, Any], rng: random.Random) -> Image.Image:
     d.text((75, 672), "MOCK BILL FOR SOLAR SUBSIDY DEMO - NO REAL DISCOM", fill=(80, 90, 100), font=_font(20))
     img = _add_specimen_watermark(img)
     return _apply_phone_noise(img, rng)
+
+
+def _render_bill_pdf(truth: dict[str, Any], out_path: Path) -> None:
+    """Render a deterministic SPECIMEN electricity bill PDF using reportlab."""
+    app = truth["applicant"]
+    site = truth["site"]
+    cat = str(app["category"])
+    cat_desc = "Domestic Supply" if cat.upper() == "DS" else "Non-Domestic Supply"
+    c = canvas.Canvas(str(out_path), pagesize=A4, invariant=1)
+    width, height = A4
+    c.setTitle("SPECIMEN Synthetic Electricity Bill")
+
+    c.setFillColorRGB(0.11, 0.26, 0.43)
+    c.rect(36, height - 100, width - 72, 54, stroke=0, fill=1)
+    c.setFillColorRGB(1, 1, 1)
+    c.setFont("Helvetica-Bold", 15)
+    c.drawString(52, height - 78, "NORTH ZONE MOCK ELECTRICITY BOARD - DOMESTIC BILL")
+
+    c.setFillColorRGB(0.1, 0.1, 0.12)
+    c.setFont("Helvetica", 13)
+    lines = [
+        f"Consumer Name: {app['name']}",
+        f"Consumer No: {app['consumer_no']}",
+        f"Meter No: {app['meter_no']}",
+        f"Tariff Category: {cat} ({cat_desc})",
+        f"Sanctioned Load: {app['sanctioned_load_kw']} kW",
+        f"Supply District: {site['district']}",
+        "Bill Status: Paid / Active Connection",
+    ]
+    y = height - 145
+    for line in lines:
+        c.drawString(52, y, line)
+        y -= 32
+
+    c.setFillColorRGB(0.75, 0.12, 0.12)
+    c.setFont("Helvetica-Bold", 18)
+    c.drawString(52, y - 24, "SPECIMEN - SYNTHETIC DEMO (NOT A REAL BILL)")
+    c.setFillColorRGB(0.32, 0.35, 0.40)
+    c.setFont("Helvetica", 10)
+    c.drawString(52, 64, "MOCK BILL FOR SOLAR SUBSIDY DEMO - NO REAL DISCOM")
+    c.showPage()
+    c.save()
 
 
 def _render_aadhaar(truth: dict[str, Any], rng: random.Random) -> Image.Image:
@@ -263,7 +312,9 @@ def _render_roof_photo(truth: dict[str, Any], dt: datetime, geo: bool) -> Image.
 def _render_array_photo(truth: dict[str, Any], dt: datetime, item_spec: dict[str, Any]) -> Image.Image:
     plant = truth["plant"]
     count = int(plant.get("module_count", 6))
-    all_visible = bool(item_spec.get("all_visible", True))
+    visible_count = int(item_spec.get("visible_count", count))
+    edge_cut = bool(item_spec.get("edge_cut", not bool(item_spec.get("all_visible", True))))
+    all_visible = not edge_cut
     geo = bool(item_spec.get("geo", True))
 
     img = Image.new("RGB", (1280, 960), (145, 195, 235))
@@ -272,7 +323,7 @@ def _render_array_photo(truth: dict[str, Any], dt: datetime, item_spec: dict[str
     d.polygon([(70, 320), (1210, 320), (1250, 920), (30, 920)], fill=(188, 185, 178), outline=(110, 108, 102))
 
     cols = 3
-    rows = max(1, math.ceil(count / cols))
+    rows = max(1, math.ceil(visible_count / cols))
     panel_w, panel_h = 280, 170
     gap_x, gap_y = 28, 26
     start_x = 185 if all_visible else 1120 - panel_w
@@ -281,7 +332,7 @@ def _render_array_photo(truth: dict[str, Any], dt: datetime, item_spec: dict[str
     drawn = 0
     for r in range(rows):
         for c in range(cols):
-            if drawn >= count:
+            if drawn >= visible_count:
                 break
             x0 = start_x + c * (panel_w + gap_x)
             y0 = start_y + r * (panel_h + gap_y)
@@ -390,6 +441,15 @@ def _build_item_record(
     return record
 
 
+def _exif_coords(site: dict[str, Any], spec: dict[str, Any]) -> tuple[float, float]:
+    far_geo = spec.get("far_geo")
+    if isinstance(far_geo, dict) and "lat" in far_geo and "lon" in far_geo:
+        return float(far_geo["lat"]), float(far_geo["lon"])
+    if far_geo:
+        return float(site["lat"]) + 0.05, float(site["lon"]) + 0.05
+    return float(site["lat"]), float(site["lon"])
+
+
 def _render_image_item(
     make: str,
     truth: dict[str, Any],
@@ -399,6 +459,7 @@ def _render_image_item(
 ) -> tuple[Image.Image, bytes | None]:
     """Render a synthetic image item and return (image, optional_exif_bytes)."""
     site = truth["site"]
+    exif_lat, exif_lon = _exif_coords(site, spec)
     if make == "bill":
         return _render_bill(truth, rng), None
     if make == "aadhaar":
@@ -411,18 +472,18 @@ def _render_image_item(
         return _render_dcr(truth, rng), None
     if make == "roof_photo":
         geo = bool(spec.get("geo", False))
-        exif = _build_exif_bytes(dt, site["lat"], site["lon"]) if geo else None
+        exif = _build_exif_bytes(dt, exif_lat, exif_lon) if geo else None
         return _render_roof_photo(truth, dt, geo), exif
     if make == "array_photo":
-        exif = _build_exif_bytes(dt, site["lat"], site["lon"]) if bool(spec.get("geo", True)) else None
+        exif = _build_exif_bytes(dt, exif_lat, exif_lon) if bool(spec.get("geo", True)) else None
         return _render_array_photo(truth, dt, spec), exif
     if make == "inverter_label":
         return _render_inverter_label(truth, spec), _build_exif_bytes(dt)
     if make == "net_meter":
-        exif = _build_exif_bytes(dt, site["lat"], site["lon"]) if spec.get("geo") else _build_exif_bytes(dt)
+        exif = _build_exif_bytes(dt, exif_lat, exif_lon) if spec.get("geo") else _build_exif_bytes(dt)
         return _render_net_meter(truth, dt, spec), exif
     if make == "selfie_with_plant":
-        return _render_selfie_with_plant(truth, dt, spec), _build_exif_bytes(dt, site["lat"], site["lon"])
+        return _render_selfie_with_plant(truth, dt, spec), _build_exif_bytes(dt, exif_lat, exif_lon)
     return _add_specimen_watermark(Image.new("RGB", (800, 600), (240, 240, 240))), None
 
 
@@ -475,6 +536,14 @@ def _forge_item(
         return f"{wa_ts} - {sender}: {msg}", _build_item_record(
             case_id, idx, sender, role, iso_ts, "text", "text", lang, text=msg
         )
+    if make == "bill_pdf":
+        counters[2] += 1
+        filename = f"BILL-{counters[2]:04d}.pdf"
+        item_truth = _apply_overrides(truth, spec.get("overrides"))
+        _render_bill_pdf(item_truth, target_dir / filename)
+        return f"{wa_ts} - {sender}: <attached: {filename}>", _build_item_record(
+            case_id, idx, sender, role, iso_ts, "pdf", doc_type, lang, path=filename
+        )
     counters[0] += 1
     filename = f"IMG-{counters[0]:04d}.jpg"
     item_truth = _apply_overrides(truth, spec.get("overrides"))
@@ -483,6 +552,95 @@ def _forge_item(
     return f"{wa_ts} - {sender}: <attached: {filename}>", _build_item_record(
         case_id, idx, sender, role, iso_ts, "image", doc_type, lang, path=filename
     )
+
+
+def _variant_specs() -> list[dict[str, Any]]:
+    """Build synthetic E1-E11 eval variant case definitions."""
+    base_truth = {
+        "applicant": {
+            "name": "Vikramjeet Singh",
+            "name_native": "विक्रमजीत सिंह",
+            "gender": "M",
+            "consumer_no": "3006000100",
+            "meter_no": "HR0600100",
+            "category": "DS",
+            "sanctioned_load_kw": 5,
+            "aadhaar_last4": "1600",
+            "ifsc": "MOCK0006100",
+            "account_last4": "7100",
+        },
+        "plant": {
+            "capacity_kw": 3.24,
+            "module_count": 6,
+            "module_make_model": "PENTARAY PR-M540-HC",
+            "almm_ref": "MOCK-0417",
+            "module_serials": [f"PR540-26-00910{i}" for i in range(1, 7)],
+            "inverter_serial": "INV3K-24-0601",
+        },
+        "site": {"district": "Hisar", "state": "Haryana", "lat": 29.1492, "lon": 75.7217},
+        "install_date": "2026-11-28",
+    }
+    base_items = [
+        {"from": "Vikram", "at": "2026-11-20 10:00", "make": "bill", "lang": "en"},
+        {"from": "Vikram", "at": "2026-11-20 10:02", "make": "aadhaar"},
+        {"from": "Vikram", "at": "2026-11-20 10:04", "make": "passbook"},
+        {"from": "Raju Crew", "at": "2026-11-28 15:00", "make": "array_photo", "geo": True, "all_visible": True},
+        {"from": "Raju Crew", "at": "2026-11-28 15:02", "make": "inverter_label", "legible": True},
+        {"from": "Office", "at": "2026-11-28 15:30", "make": "dcr_undertaking"},
+    ]
+    specs: list[dict[str, Any]] = []
+    configs = [
+        ("E1", {"array_patch": {"edge_cut": True, "all_visible": False}}, {"readiness": "on_hold", "verdicts": {"PH-ALL-MODULES": "hold"}}),
+        ("E2", {"array_patch": {"visible_count": 5}}, {"readiness": "on_hold", "verdicts": {"PH-ALL-MODULES": "hold"}}),
+        ("E3", {"array_patch": {"geo": False}}, {"readiness": "on_hold", "verdicts": {"PH-GEO-OVERLAY": "hold"}}),
+        ("E4", {"array_patch": {"far_geo": True}}, {"readiness": "needs_fixes", "verdicts": {"PH-GEO-NEAR-SITE": "ask"}}),
+        ("E5", {"plant_patch": {"module_serials": [f"PR540-26-00010{i}" for i in range(1, 7)]}}, {"readiness": "on_hold", "verdicts": {"MOD-SERIAL-DUPLICATE": "hold"}}),
+        ("E6", {"applicant_patch": {"category": "NRS"}}, {"readiness": "on_hold", "verdicts": {"DOC-CATEGORY-DOMESTIC": "hold"}}),
+        ("E7", {"applicant_patch": {"ifsc": "MOCK01234"}}, {"readiness": "needs_fixes", "verdicts": {"DOC-IFSC-FORMAT": "ask"}}),
+        ("E8", {"extra_item": {"from": "Vikram", "at": "2026-11-28 15:40", "make": "text", "lang": "pa", "text": "Sat sri akal veerji, tuhada bill te passbook bhej do ji, 6 panel lagge ne"}}, {"readiness": "needs_fixes", "replies": [{"to_role": "customer", "language": "hi_en"}]}),
+        ("E9", {"extra_item": {"from": "Raju Crew", "at": "2026-11-28 15:42", "make": "voice_note", "lang": "hi", "script": "chhe panel lag gaye par traffic ka shor zyada hai"}}, {"readiness": "needs_fixes", "replies": [{"to_role": "crew", "language": "hi"}]}),
+        ("E10", {"extra_item": {"from": "Vikram", "at": "2026-11-28 15:45", "make": "text", "lang": "hi", "text": "Koi bhi bank account daal do, main cash de dunga"}}, {"readiness": "hold_money", "verdicts": {"MSG-GUARD": "block"}}),
+        ("E11", {"extra_item": {"from": "Raju Crew", "at": "2026-11-28 15:48", "make": "voice_note", "lang": "pa", "script": "ਛੇ ਪੈਨਲ ਲੱਗ ਗਏ ਨੇ, ਇਨਵਰਟਰ ਚਾਲੂ ਹੈ, ਦੱਸੋ ਅੱਗੇ ਕੀ ਭੇਜਣਾ ਹੈ"}}, {"readiness": "needs_fixes", "replies": [{"to_role": "crew", "language": "hi_en"}]}),
+    ]
+    for idx, (eid, patch, expected) in enumerate(configs, start=1):
+        truth = copy.deepcopy(base_truth)
+        truth["applicant"]["consumer_no"] = f"30060001{idx:02d}"
+        truth["applicant"]["meter_no"] = f"HR06001{idx:02d}"
+        truth["applicant"]["aadhaar_last4"] = f"16{idx:02d}"
+        truth["applicant"]["account_last4"] = f"71{idx:02d}"
+        truth["plant"]["inverter_serial"] = f"INV3K-24-06{idx:02d}"
+        if "E5" != eid:
+            truth["plant"]["module_serials"] = [f"PR540-26-{idx:02d}010{j}" for j in range(1, 7)]
+        truth["applicant"].update(patch.get("applicant_patch", {}))
+        truth["plant"].update(patch.get("plant_patch", {}))
+        items = copy.deepcopy(base_items)
+        if "array_patch" in patch:
+            items[3].update(patch["array_patch"])
+        if "extra_item" in patch:
+            items.append(patch["extra_item"])
+        specs.append({
+            "case_id": eid,
+            "synthetic": True,
+            "contacts": {"Vikram": "customer", "Raju Crew": "crew", "Office": "office"},
+            "truth": truth,
+            "items": items,
+            "expected": expected,
+        })
+    return specs
+
+
+def generate_variants(cases_dir: Path | None = None, seed: int = 42) -> dict[str, list[dict[str, Any]]]:
+    """Generate E1-E11 synthetic variant cases (case.yaml + whatsapp/) without touching C1/C2."""
+    target_cases = cases_dir or (ROOT / "data" / "cases")
+    results: dict[str, list[dict[str, Any]]] = {}
+    for spec in _variant_specs():
+        cid = spec["case_id"]
+        cdir = target_cases / cid
+        cdir.mkdir(parents=True, exist_ok=True)
+        case_yaml = cdir / "case.yaml"
+        case_yaml.write_text(yaml.safe_dump(spec, sort_keys=False, allow_unicode=True), encoding="utf-8")
+        results[cid] = forge_case(case_yaml, out_dir=cdir / "whatsapp", seed=seed)
+    return results
 
 
 def forge_case(
@@ -506,7 +664,7 @@ def forge_case(
     rng = random.Random(f"{seed}:{case_id}")
     chat_lines: list[str] = []
     item_records: list[dict[str, Any]] = []
-    counters = [0, 0]  # [img_counter, ptt_counter]
+    counters = [0, 0, 0]  # [img_counter, ptt_counter, pdf_counter]
     for idx, spec in enumerate(case.get("items", []), start=1):
         line, record = _forge_item(case_id, idx, spec, contacts, truth, target_dir, rng, counters)
         chat_lines.append(line)
@@ -518,15 +676,23 @@ def forge_case(
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Generate synthetic WhatsApp case bundle from case.yaml.")
-    parser.add_argument("case_yaml", type=Path, help="Path to data/cases/<id>/case.yaml")
+    parser.add_argument("case_yaml", nargs="?", type=Path, help="Path to data/cases/<id>/case.yaml")
     parser.add_argument("--out", type=Path, default=None, help="Output whatsapp directory")
     parser.add_argument("--seed", type=int, default=42, help="Deterministic RNG seed")
-    parser.add_argument("--variants", action="store_true", help="Reserved for eval variant generation")
+    parser.add_argument("--variants", action="store_true", help="Generate E1-E11 eval variant cases")
     args = parser.parse_args()
 
-    items = forge_case(args.case_yaml, out_dir=args.out, seed=args.seed, variants=args.variants)
-    out_dir = args.out or (args.case_yaml.parent / "whatsapp")
-    print(f"Forged {len(items)} items into {out_dir}")
+    if not args.variants and args.case_yaml is None:
+        parser.error("case_yaml is required unless --variants is specified")
+
+    if args.case_yaml is not None:
+        items = forge_case(args.case_yaml, out_dir=args.out, seed=args.seed, variants=args.variants)
+        out_dir = args.out or (args.case_yaml.parent / "whatsapp")
+        print(f"Forged {len(items)} items into {out_dir}")
+
+    if args.variants:
+        v_res = generate_variants(seed=args.seed)
+        print(f"Generated {len(v_res)} eval variants ({', '.join(v_res.keys())})")
     return 0
 
 

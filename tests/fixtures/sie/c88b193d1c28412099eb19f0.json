@@ -1,0 +1,10 @@
+{
+ "method": "ocr",
+ "model": "glm-ocr",
+ "replay_source": "synthetic_offline_fixture_D008",
+ "response": {
+  "text": "SYNTHETIC RURAL BANK - PASSBOOK FIRST PAGE\nAccount Holder: Sunita Devi Verma\nAccount No: XXXX XXXX 6630\nIFSC Code: MOCK0004221\nBranch: Panipat Main (Mock)",
+  "markdown": "SYNTHETIC RURAL BANK - PASSBOOK FIRST PAGE\nAccount Holder: Sunita Devi Verma\nAccount No: XXXX XXXX 6630\nIFSC Code: MOCK0004221\nBranch: Panipat Main (Mock)",
+  "confidence": 0.94
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "method": "transcribe",
+ "model": "openai/whisper-large-v3-turbo",
+ "replay_source": "synthetic_offline_fixture_D008",
+ "response": {
+  "text": "ਛੇ ਪੈਨਲ ਲੱਗ ਗਏ ਨੇ, ਇਨਵਰਟਰ ਚਾਲੂ ਹੈ, ਦੱਸੋ ਅੱਗੇ ਕੀ ਭੇਜਣਾ ਹੈ",
+  "language": "pa",
+  "language_conf": 0.94,
+  "confidence": 0.9,
+  "segments": [
+   {
+    "start": 0.0,
+    "end": 3.0,
+    "text": "ਛੇ ਪੈਨਲ ਲੱਗ ਗਏ ਨੇ, ਇਨਵਰਟਰ ਚਾਲੂ ਹੈ, ਦੱਸੋ ਅੱਗੇ ਕੀ ਭੇਜਣਾ ਹੈ",
+    "confidence": 0.9
+   }
+  ]
+ }
+}

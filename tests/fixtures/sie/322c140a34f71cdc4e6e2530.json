@@ -1,0 +1,19 @@
+{
+ "method": "transcribe",
+ "model": "openai/whisper-large-v3-turbo",
+ "replay_source": "synthetic_offline_fixture_D008",
+ "response": {
+  "text": "chhe panel lag gaye par traffic ka shor zyada hai",
+  "language": "hi",
+  "language_conf": 0.65,
+  "confidence": 0.42,
+  "segments": [
+   {
+    "start": 0.0,
+    "end": 2.4,
+    "text": "chhe panel lag gaye par traffic ka shor zyada hai",
+    "confidence": 0.42
+   }
+  ]
+ }
+}
