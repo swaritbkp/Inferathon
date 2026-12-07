@@ -1,0 +1,70 @@
+<template>
+  <style>
+#root{position:absolute;inset:0;background:#07090C;overflow:hidden;font-family:Inter,sans-serif;color:#E9EEF2}
+#root .mono{font-family:'JetBrains Mono',monospace;font-variant-numeric:tabular-nums}
+#root .callout{position:absolute;left:72px;top:56px;font-weight:900;letter-spacing:.08em;font-size:30px;color:#E9EEF2;
+  padding:10px 22px 10px 18px;border-left:6px solid #F2B33D;background:rgba(7,9,12,.82);white-space:nowrap}
+#root .kicker{font-weight:700;letter-spacing:.22em;font-size:20px;color:#F2B33D;text-transform:uppercase}
+#root .rail{position:absolute;left:1306px;top:0;width:614px;height:1080px;background:#090C10;border-left:1px solid #1F2937}
+#root .rail .rh{position:absolute;left:28px;right:28px;top:30px;height:44px;display:flex;align-items:center;gap:14px;font-size:17px;color:#8B98A5}
+#root .rail .live{display:flex;align-items:center;gap:10px;color:#34D399;font-weight:700;letter-spacing:.12em;font-size:16px}
+#root .rail .dot{width:12px;height:12px;border-radius:50%;background:#34D399;box-shadow:0 0 12px #34D399}
+#root .rail .badge{margin-left:auto;border:1px solid #1F2937;border-radius:6px;padding:4px 10px;font-size:14px;color:#E9EEF2;letter-spacing:.06em}
+#root .rail .meta{position:absolute;left:28px;right:28px;top:84px;font-size:15px;color:#8B98A5}
+#root .rail .stage{position:absolute;left:28px;top:122px;display:flex;gap:8px;flex-wrap:wrap;width:560px}
+#root .rail .pill{font-size:14px;padding:5px 10px;border-radius:999px;border:1px solid #1F2937;color:#8B98A5;letter-spacing:.04em}
+#root .rail .win{position:absolute;left:20px;right:20px;top:208px;bottom:118px;overflow:hidden;border-top:1px solid #1F2937;border-bottom:1px solid #1F2937}
+#root .rail .list{position:absolute;left:0;right:0;top:0}
+#root .rail .row{position:absolute;left:0;right:0;height:56px;padding:6px 10px;font-size:15px;line-height:22px;color:#C9D3DC;border-left:3px solid transparent;opacity:0}
+#root .rail .row b{color:#2DD4BF;font-weight:400}
+#root .rail .row i{font-style:normal;color:#F2B33D}
+#root .rail .row .ok{color:#34D399}
+#root .rail .row .tg{color:#fff;background:#1A2430;border-radius:4px;padding:0 6px}
+#root .rail .ft{position:absolute;left:28px;right:28px;bottom:26px;height:72px;display:flex;align-items:center;justify-content:space-between}
+#root .rail .ft .lbl{font-size:15px;color:#8B98A5;letter-spacing:.08em}
+#root .rail .ft .big{font-size:34px;font-weight:700;color:#E9EEF2}
+#root .rail .note{position:absolute;left:28px;right:28px;top:230px;font-size:17px;line-height:26px;color:#8B98A5;opacity:0}
+
+#hook-ph{position:absolute;left:72px;top:170px;width:1040px;height:600px;border-radius:22px;overflow:hidden;border:1px solid #1F2937}
+#hook-ph img{position:absolute;left:0;top:0;width:1040px;height:571px;object-fit:cover}
+#hook-cr{position:absolute;left:72px;top:786px;font-size:16px;color:#8B98A5}
+#hook-wa{position:absolute;left:1170px;top:170px;width:680px;height:600px;border-radius:22px;background:#0B141A;border:1px solid #1F2937}
+#hook-wa .hd{height:64px;border-bottom:1px solid #1E2A30;display:flex;align-items:center;padding:0 24px;font-size:22px;font-weight:700;color:#DDE6EA}
+#root .bub{position:absolute;left:24px;max-width:560px;font-size:24px;line-height:32px;padding:14px 18px;border-radius:14px;opacity:0}
+#root .customer{background:#1F2C33;color:#E9EEF2}
+#root .crew{background:#005C4B;color:#E9EEF2;left:auto;right:24px}
+#root .who{display:block;font-size:18px;color:#D5E6E0;margin-bottom:2px;letter-spacing:.04em}
+#hook-q{position:absolute;left:72px;top:880px;font-size:46px;font-weight:900;letter-spacing:-.01em}
+#hook-q span{color:#F2B33D}
+</style>
+  <div id="root" data-composition-id="hook" data-width="1920" data-height="1080">
+    <div id="hook-all" style="position:absolute;inset:0">
+    <div id="hook-ph"><img id="hook-img" src="assets/images/rooftop-mehsana-wide.jpg" alt=""></div>
+    <div id="hook-cr">Photo: rooftop solar in Mehsana, Gujarat · Nizil Shah, Wikimedia Commons, CC BY-SA 4.0</div>
+    <div id="hook-wa"><div class="hd">Installer WhatsApp · Case files</div>
+      <div id="hook-b0" class="bub customer" style="top:96px"><span class="who">customer</span>Bill attached. Name on it: Harprit Kaur</div>
+      <div id="hook-b1" class="bub crew" style="top:218px"><span class="who">crew</span>Inverter sticker photo, a bit blurry 🙏</div>
+      <div id="hook-b2" class="bub crew" style="top:340px"><span class="who">crew</span>Panels: SOLARX SX-M550-MONO</div>
+      <div id="hook-b3" class="bub customer" style="top:462px"><span class="who">customer</span>Please use my NEW bank account for the subsidy</div>
+    </div>
+    <div id="hook-q">Panels up. <span>₹78,000 subsidy stuck.</span></div>
+    <div id="hook-co0" class="callout">PANELS UP. SUBSIDY STUCK.</div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#hook-img",{scale:1.0,x:0,y:0},{scale:1.16,x:-40,y:-10,duration:10.76,ease:"none"},0);
+    tl.fromTo("#hook-b0",{opacity:0,y:18,scale:.97},{opacity:1,y:0,scale:1,duration:0.45,ease:"back.out(1.6)"},1.94);
+    tl.fromTo("#hook-b1",{opacity:0,y:18,scale:.97},{opacity:1,y:0,scale:1,duration:0.45,ease:"back.out(1.6)"},3.87);
+    tl.fromTo("#hook-b2",{opacity:0,y:18,scale:.97},{opacity:1,y:0,scale:1,duration:0.45,ease:"back.out(1.6)"},5.81);
+    tl.fromTo("#hook-b3",{opacity:0,y:18,scale:.97},{opacity:1,y:0,scale:1,duration:0.45,ease:"back.out(1.6)"},7.74);
+    tl.fromTo("#hook-q",{opacity:0,y:20},{opacity:1,y:0,duration:0.6,ease:"power3.out"},4.52);
+    tl.fromTo("#hook-co0",{opacity:0,x:-28},{opacity:1,x:0,duration:0.45,ease:"power3.out"},0.500);
+tl.to("#hook-co0",{opacity:0,x:-12,duration:0.3,ease:"power2.in"},10.155);
+
+    tl.set("#hook-all",{opacity:1},0);
+    tl.to("#hook-all",{opacity:0,duration:0.35,ease:"power1.in"},10.385);
+    window.__timelines["hook"] = tl;
+  </script>
+</template>

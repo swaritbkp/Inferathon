@@ -8,6 +8,7 @@ runs/
 .ruff_cache/
 
 artifacts/*.mp4
+artifacts/voice_audition.wav
 video/.hyperframes/
 video/node_modules/
 

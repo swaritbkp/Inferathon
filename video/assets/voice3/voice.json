@@ -1,0 +1,26 @@
+{
+ "voice": "Sulafat",
+ "style": "warm, soothing, articulate Indian woman documentary narrator, calm steady pace",
+ "models": {
+  "b04": "gemini-3.8-flash-tts+style",
+  "b06": "gemini-3.8-flash-tts+style",
+  "b07": "gemini-3.8-flash-tts+style",
+  "b08": "gemini-3.8-flash-tts+style",
+  "b09": "gemini-3.8-flash-tts+style",
+  "b10": "gemini-3.8-flash-tts+style",
+  "b11": "gemini-3.8-flash-tts+style",
+  "b12": "gemini-3.8-flash-tts+style",
+  "b13": "gemini-3.8-flash-tts+style",
+  "b14": "gemini-3.8-flash-tts+style",
+  "b15": "gemini-3.8-flash-tts+style",
+  "b16": "gemini-3.8-flash-tts+style",
+  "b17": "gemini-3.8-flash-tts+style",
+  "b18": "gemini-3.8-flash-tts+style",
+  "b19": "gemini-3.8-flash-tts+style",
+  "b20": "gemini-3.8-flash-tts+style",
+  "b21": "gemini-3.8-flash-tts+style",
+  "b01": "gemini-3.8-flash-tts+style",
+  "b02": "gemini-3.8-flash-tts+style",
+  "b05": "gemini-3.8-flash-tts+style"
+ }
+}

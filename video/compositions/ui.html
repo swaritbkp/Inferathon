@@ -1,0 +1,320 @@
+<template>
+  <style>
+#root{position:absolute;inset:0;background:#07090C;overflow:hidden;font-family:Inter,sans-serif;color:#E9EEF2}
+#root .mono{font-family:'JetBrains Mono',monospace;font-variant-numeric:tabular-nums}
+#root .callout{position:absolute;left:72px;top:56px;font-weight:900;letter-spacing:.08em;font-size:30px;color:#E9EEF2;
+  padding:10px 22px 10px 18px;border-left:6px solid #F2B33D;background:rgba(7,9,12,.82);white-space:nowrap}
+#root .kicker{font-weight:700;letter-spacing:.22em;font-size:20px;color:#F2B33D;text-transform:uppercase}
+#root .rail{position:absolute;left:1306px;top:0;width:614px;height:1080px;background:#090C10;border-left:1px solid #1F2937}
+#root .rail .rh{position:absolute;left:28px;right:28px;top:30px;height:44px;display:flex;align-items:center;gap:14px;font-size:17px;color:#8B98A5}
+#root .rail .live{display:flex;align-items:center;gap:10px;color:#34D399;font-weight:700;letter-spacing:.12em;font-size:16px}
+#root .rail .dot{width:12px;height:12px;border-radius:50%;background:#34D399;box-shadow:0 0 12px #34D399}
+#root .rail .badge{margin-left:auto;border:1px solid #1F2937;border-radius:6px;padding:4px 10px;font-size:14px;color:#E9EEF2;letter-spacing:.06em}
+#root .rail .meta{position:absolute;left:28px;right:28px;top:84px;font-size:15px;color:#8B98A5}
+#root .rail .stage{position:absolute;left:28px;top:122px;display:flex;gap:8px;flex-wrap:wrap;width:560px}
+#root .rail .pill{font-size:14px;padding:5px 10px;border-radius:999px;border:1px solid #1F2937;color:#8B98A5;letter-spacing:.04em}
+#root .rail .win{position:absolute;left:20px;right:20px;top:208px;bottom:118px;overflow:hidden;border-top:1px solid #1F2937;border-bottom:1px solid #1F2937}
+#root .rail .list{position:absolute;left:0;right:0;top:0}
+#root .rail .row{position:absolute;left:0;right:0;height:56px;padding:6px 10px;font-size:15px;line-height:22px;color:#C9D3DC;border-left:3px solid transparent;opacity:0}
+#root .rail .row b{color:#2DD4BF;font-weight:400}
+#root .rail .row i{font-style:normal;color:#F2B33D}
+#root .rail .row .ok{color:#34D399}
+#root .rail .row .tg{color:#fff;background:#1A2430;border-radius:4px;padding:0 6px}
+#root .rail .ft{position:absolute;left:28px;right:28px;bottom:26px;height:72px;display:flex;align-items:center;justify-content:space-between}
+#root .rail .ft .lbl{font-size:15px;color:#8B98A5;letter-spacing:.08em}
+#root .rail .ft .big{font-size:34px;font-weight:700;color:#E9EEF2}
+#root .rail .note{position:absolute;left:28px;right:28px;top:230px;font-size:17px;line-height:26px;color:#8B98A5;opacity:0}
+
+#root .win{position:absolute;left:32px;top:66px;width:1242px;height:983px;border-radius:14px;border:1px solid #1F2937;background:#0D1117;overflow:hidden}
+#root .win .bar{position:absolute;left:0;right:0;top:0;height:52px;background:#161B22;display:flex;align-items:center;gap:10px;padding:0 18px}
+#root .win .bar .l{width:13px;height:13px;border-radius:50%;background:#2A323C}
+#root .win .url{margin-left:18px;height:32px;flex:1;border-radius:8px;background:#0D1117;color:#C9D3DC;font-size:16px;display:flex;align-items:center;padding:0 14px}
+#root .vp{position:absolute;left:33px;top:118px;width:1240px;height:930px;overflow:hidden}
+#root .cam{position:absolute;left:0;top:0;width:1240px;height:930px;transform-origin:0 0}
+#root .cam video{position:absolute;left:0;top:0;width:1240px;height:930px}
+#root .callout{left:57px;top:964px;font-size:26px;background:rgba(7,9,12,.9)}
+#root .pp{position:relative;display:inline-block;width:760px;height:20px}
+#root .up{position:absolute;left:0;top:0;opacity:0;white-space:nowrap;color:#8B98A5}
+</style>
+  <div id="root" data-composition-id="ui" data-width="1920" data-height="1080">
+    <div id="ui-all" style="position:absolute;inset:0">
+    <div class="win"><div class="bar"><span class="l"></span><span class="l"></span><span class="l"></span><div class="url mono">swaritbkp.github.io<span class="pp"><span id="ui-u0" class="up">/Inferathon/</span><span id="ui-u1" class="up">/Inferathon/guide.html</span><span id="ui-u2" class="up">/Inferathon/runs/report/C5.html</span><span id="ui-u3" class="up">/Inferathon/runs/report/index.html</span><span id="ui-u4" class="up">/Inferathon/runs/report/index.html#comms</span><span id="ui-u5" class="up">/Inferathon/runs/report/index.html#trace</span><span id="ui-u6" class="up">/Inferathon/runs/report/index.html#verify</span><span id="ui-u7" class="up">/Inferathon/scheme.html</span></span></div></div></div>
+    <div class="vp"><div id="ui-cam" class="cam">
+      <video id="ui-vb14" class="clip" src="assets/ui/b14.mp4" muted playsinline data-start="0.000" data-duration="9.601" data-track-index="1"></video>
+      <video id="ui-vb15" class="clip" src="assets/ui/b15.mp4" muted playsinline data-start="9.601" data-duration="11.350" data-track-index="1"></video>
+      <video id="ui-vb16" class="clip" src="assets/ui/b16.mp4" muted playsinline data-start="20.951" data-duration="12.785" data-track-index="1"></video>
+      <video id="ui-vb17" class="clip" src="assets/ui/b17.mp4" muted playsinline data-start="33.736" data-duration="13.312" data-track-index="1"></video>
+      <video id="ui-vb18" class="clip" src="assets/ui/b18.mp4" muted playsinline data-start="47.048" data-duration="12.818" data-track-index="1"></video>
+      <video id="ui-vb19" class="clip" src="assets/ui/b19.mp4" muted playsinline data-start="59.866" data-duration="6.252" data-track-index="1"></video>
+      <video id="ui-vb20" class="clip" src="assets/ui/b20.mp4" muted playsinline data-start="66.118" data-duration="12.354" data-track-index="1"></video>
+    </div></div>
+    <div id="ui-cob14" class="callout">LIVE SITE · ONE CLICK</div>
+    <div id="ui-cob15" class="callout">DESIGN STUDIO · LIVE</div>
+    <div id="ui-cob16" class="callout">C4 AUTO-RESCUE</div>
+    <div id="ui-cob17" class="callout">0.899 &lt; 0.90: ASK</div>
+    <div id="ui-cob18" class="callout">INSTALLER REJECTS · MONEY WAITS</div>
+    <div id="ui-cob19" class="callout">4-LAYER GUARDRAILS</div>
+    <div id="ui-cob20" class="callout">TRACE EVERY CALL</div>
+    <div id="ui-rail" class="rail">
+      <div class="rh"><span class="live"><span id="ui-dot" class="dot"></span>LIVE</span><span class="mono" style="color:#E9EEF2">SIE Serverless telemetry</span><span class="badge mono">LIVE SIE SERVERLESS</span></div>
+      <div class="meta mono">captured 2026-12-07 · 19:43:50–19:46:34 IST · C4 + C5</div>
+      <div class="stage"><span id="ui-st-classify" class="pill mono">classify</span><span id="ui-st-ocr" class="pill mono">ocr</span><span id="ui-st-translate" class="pill mono">translate</span><span id="ui-st-redact" class="pill mono">redact</span><span id="ui-st-extract" class="pill mono">extract</span><span id="ui-st-photo_check" class="pill mono">photo_check</span><span id="ui-st-match" class="pill mono">match</span><span id="ui-st-decide" class="pill mono">decide</span><span id="ui-st-reply" class="pill mono">reply</span><span id="ui-st-guard" class="pill mono">guard</span></div>
+      <div class="win" style="bottom:118px"><div id="ui-list" class="list">
+        <div id="ui-r0" class="row mono" style="top:0px">[19:43:50.274] POST /sie · <b>google/siglip-so400m-patch14-384</b><br>&nbsp;&nbsp;classify · <i>2509 ms</i> · <span class="ok">200 OK</span> · $0.00006 · <span class="tg">DOC_TYPED</span></div>
+        <div id="ui-r1" class="row mono" style="top:60px">[19:44:57.707] POST /sie · <b>IDEA-Research/grounding-dino-base</b><br>&nbsp;&nbsp;photo_check · <i>691 ms</i> · <span class="ok">200 OK</span> · $0.00031 · <span class="tg">BOXES</span></div>
+        <div id="ui-r2" class="row mono" style="top:120px">[19:46:05.248] POST /sie · <b>google/siglip-so400m-patch14-384</b><br>&nbsp;&nbsp;classify · <i>438 ms</i> · <span class="ok">200 OK</span> · $0.00003 · <span class="tg">DOC_TYPED</span></div>
+        <div id="ui-r3" class="row mono" style="top:180px">[19:46:21.522] POST /sie · <b>zai-org/GLM-OCR</b><br>&nbsp;&nbsp;photo_check · <i>505 ms</i> · <span class="ok">200 OK</span> · $0.00025 · <span class="tg">TEXT_READ</span></div>
+        <div id="ui-r4" class="row mono" style="top:240px">[19:44:59.394] POST /sie · <b>BAAI/bge-m3</b><br>&nbsp;&nbsp;match · <i>847 ms</i> · <span class="ok">200 OK</span> · $0.00001 · <span class="tg">VECTORS</span></div>
+        <div id="ui-r5" class="row mono" style="top:300px">[19:45:17.883] POST /sie · <b>BAAI/bge-m3</b><br>&nbsp;&nbsp;match · <i>336 ms</i> · <span class="ok">200 OK</span> · $0.00001 · <span class="tg">VECTORS</span></div>
+        <div id="ui-r6" class="row mono" style="top:360px">[19:45:36.429] POST /sie · <b>BAAI/bge-m3</b><br>&nbsp;&nbsp;match · <i>317 ms</i> · <span class="ok">200 OK</span> · $0.00001 · <span class="tg">VECTORS</span></div>
+        <div id="ui-r7" class="row mono" style="top:420px">[19:46:25.810] POST /sie · <b>BAAI/bge-m3</b><br>&nbsp;&nbsp;match · <i>10 ms</i> · <span class="ok">cache</span> · $0.00001 · cache · <span class="tg">VECTORS</span></div>
+        <div id="ui-r8" class="row mono" style="top:480px">[19:46:26.584] POST /sie · <b>BAAI/bge-m3</b><br>&nbsp;&nbsp;match · <i>8 ms</i> · <span class="ok">cache</span> · $0.00001 · cache · <span class="tg">VECTORS</span></div>
+        <div id="ui-r9" class="row mono" style="top:540px">[19:45:00.081] POST /sie · <b>BAAI/bge-m3</b><br>&nbsp;&nbsp;match · <i>350 ms</i> · <span class="ok">200 OK</span> · $0.00001 · <span class="tg">VECTORS</span></div>
+        <div id="ui-r10" class="row mono" style="top:600px">[19:45:08.980] POST /sie · <b>BAAI/bge-m3</b><br>&nbsp;&nbsp;match · <i>326 ms</i> · <span class="ok">200 OK</span> · $0.00001 · <span class="tg">VECTORS</span></div>
+        <div id="ui-r11" class="row mono" style="top:660px">[19:45:18.539] POST /sie · <b>BAAI/bge-m3</b><br>&nbsp;&nbsp;match · <i>316 ms</i> · <span class="ok">200 OK</span> · $0.00001 · <span class="tg">VECTORS</span></div>
+        <div id="ui-r12" class="row mono" style="top:720px">[19:45:28.227] POST /sie · <b>BAAI/bge-m3</b><br>&nbsp;&nbsp;match · <i>321 ms</i> · <span class="ok">200 OK</span> · $0.00001 · <span class="tg">VECTORS</span></div>
+        <div id="ui-r13" class="row mono" style="top:780px">[19:45:37.901] POST /sie · <b>BAAI/bge-m3</b><br>&nbsp;&nbsp;match · <i>471 ms</i> · <span class="ok">200 OK</span> · $0.00001 · <span class="tg">VECTORS</span></div>
+        <div id="ui-r14" class="row mono" style="top:840px">[19:43:55.859] POST /sie · <b>zai-org/GLM-OCR</b><br>&nbsp;&nbsp;ocr · <i>2553 ms</i> · <span class="ok">200 OK</span> · $0.00025 · <span class="tg">TEXT_READ</span></div>
+        <div id="ui-r15" class="row mono" style="top:900px">[19:45:14.905] POST /sie · <b>BAAI/bge-m3</b><br>&nbsp;&nbsp;match · <i>314 ms</i> · <span class="ok">200 OK</span> · $0.00001 · <span class="tg">VECTORS</span></div>
+        <div id="ui-r16" class="row mono" style="top:960px">[19:45:34.124] POST /sie · <b>BAAI/bge-m3</b><br>&nbsp;&nbsp;match · <i>313 ms</i> · <span class="ok">200 OK</span> · $0.00001 · <span class="tg">VECTORS</span></div>
+        <div id="ui-r17" class="row mono" style="top:1020px">[19:46:25.752] POST /sie · <b>BAAI/bge-m3</b><br>&nbsp;&nbsp;match · <i>5 ms</i> · <span class="ok">cache</span> · $0.00001 · cache · <span class="tg">VECTORS</span></div>
+        <div id="ui-r18" class="row mono" style="top:1080px">[19:46:26.537] POST /sie · <b>BAAI/bge-m3</b><br>&nbsp;&nbsp;match · <i>18 ms</i> · <span class="ok">cache</span> · $0.00001 · cache · <span class="tg">VECTORS</span></div>
+        <div id="ui-r19" class="row mono" style="top:1140px">[19:46:04.311] POST /sie · <b>google/siglip-so400m-patch14-384</b><br>&nbsp;&nbsp;classify · <i>1711 ms</i> · <span class="ok">200 OK</span> · $0.00003 · <span class="tg">DOC_TYPED</span></div>
+        <div id="ui-r20" class="row mono" style="top:1200px">[19:46:12.476] POST /sie · <b>zai-org/GLM-OCR</b><br>&nbsp;&nbsp;ocr · <i>567 ms</i> · <span class="ok">200 OK</span> · $0.00025 · <span class="tg">TEXT_READ</span></div>
+        <div id="ui-r21" class="row mono" style="top:1260px">[19:46:21.005] POST /sie · <b>IDEA-Research/grounding-dino-base</b><br>&nbsp;&nbsp;photo_check · <i>1778 ms</i> · <span class="ok">200 OK</span> · $0.00031 · <span class="tg">BOXES</span></div>
+        <div id="ui-r22" class="row mono" style="top:1320px">[19:46:26.662] POST /sie · <b>BAAI/bge-m3</b><br>&nbsp;&nbsp;match · <i>17 ms</i> · <span class="ok">cache</span> · $0.00001 · cache · <span class="tg">VECTORS</span></div>
+        <div id="ui-r23" class="row mono" style="top:1380px">[19:44:45.762] POST /sie · <b>google/madlad400-3b-mt</b><br>&nbsp;&nbsp;translate · <i>48543 ms</i> · <span class="ok">200 OK</span> · $0.00013 · <span class="tg">HI&lt;-&gt;EN</span></div>
+        <div id="ui-r24" class="row mono" style="top:1440px">[19:44:49.222] POST /sie · <b>superlinked/pii-redact</b><br>&nbsp;&nbsp;redact · <i>530 ms</i> · <span class="ok">200 OK</span> · $0.00001 · <span class="tg">KYC_MASKED</span></div>
+        <div id="ui-r25" class="row mono" style="top:1500px">[19:45:53.543] POST /sie · <b>Qwen/Qwen3Guard-Gen-4B</b><br>&nbsp;&nbsp;guard · <i>489 ms</i> · <span class="ok">200 OK</span> · $0.00002 · <span class="tg">GUARD_SAFE</span></div>
+        <div id="ui-r26" class="row mono" style="top:1560px">[19:46:14.880] POST /sie · <b>superlinked/pii-redact</b><br>&nbsp;&nbsp;redact · <i>389 ms</i> · <span class="ok">200 OK</span> · $0.00002 · <span class="tg">KYC_MASKED</span></div>
+        <div id="ui-r27" class="row mono" style="top:1620px">[19:46:16.477] POST /sie · <b>superlinked/pii-redact</b><br>&nbsp;&nbsp;redact · <i>396 ms</i> · <span class="ok">200 OK</span> · $0.00001 · <span class="tg">KYC_MASKED</span></div>
+        <div id="ui-r28" class="row mono" style="top:1680px">[19:43:50.786] POST /sie · <b>google/siglip-so400m-patch14-384</b><br>&nbsp;&nbsp;classify · <i>504 ms</i> · <span class="ok">200 OK</span> · $0.00003 · <span class="tg">DOC_TYPED</span></div>
+        <div id="ui-r29" class="row mono" style="top:1740px">[19:44:55.945] POST /sie · <b>IDEA-Research/grounding-dino-base</b><br>&nbsp;&nbsp;photo_check · <i>849 ms</i> · <span class="ok">200 OK</span> · $0.00031 · <span class="tg">BOXES</span></div>
+        <div id="ui-r30" class="row mono" style="top:1800px">[19:46:06.725] POST /sie · <b>google/siglip-so400m-patch14-384</b><br>&nbsp;&nbsp;classify · <i>502 ms</i> · <span class="ok">200 OK</span> · $0.00003 · <span class="tg">DOC_TYPED</span></div>
+        <div id="ui-r31" class="row mono" style="top:1860px">[19:46:24.433] POST /sie · <b>google/siglip-so400m-patch14-384</b><br>&nbsp;&nbsp;photo_check · <i>1130 ms</i> · <span class="ok">200 OK</span> · $0.00004 · <span class="tg">PHOTO_TYPED</span></div>
+      </div></div>
+      <div class="ft"><span class="lbl mono">SHOWN CALLS · COST</span><span id="ui-cost" class="big mono">$0.00000</span></div>
+    </div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#ui-r0",{opacity:0,x:16,borderLeftColor:"#2DD4BF",backgroundColor:"rgba(45,212,191,.12)"},{opacity:1,x:0,duration:0.22,ease:"power2.out"},0.400);
+    tl.to("#ui-r0",{borderLeftColor:"rgba(0,0,0,0)",backgroundColor:"rgba(0,0,0,0)",duration:0.5},0.700);
+    tl.set("#ui-rail .stage .pill",{color:"#8B98A5",borderColor:"#1F2937",backgroundColor:"rgba(0,0,0,0)"},0.400);
+    tl.set("#ui-st-classify",{color:"#06110F",borderColor:"#2DD4BF",backgroundColor:"#2DD4BF"},0.400);
+    tl.fromTo("#ui-r1",{opacity:0,x:16,borderLeftColor:"#2DD4BF",backgroundColor:"rgba(45,212,191,.12)"},{opacity:1,x:0,duration:0.22,ease:"power2.out"},2.550);
+    tl.to("#ui-r1",{borderLeftColor:"rgba(0,0,0,0)",backgroundColor:"rgba(0,0,0,0)",duration:0.5},2.850);
+    tl.set("#ui-rail .stage .pill",{color:"#8B98A5",borderColor:"#1F2937",backgroundColor:"rgba(0,0,0,0)"},2.550);
+    tl.set("#ui-st-photo_check",{color:"#06110F",borderColor:"#2DD4BF",backgroundColor:"#2DD4BF"},2.550);
+    tl.fromTo("#ui-r2",{opacity:0,x:16,borderLeftColor:"#2DD4BF",backgroundColor:"rgba(45,212,191,.12)"},{opacity:1,x:0,duration:0.22,ease:"power2.out"},4.701);
+    tl.to("#ui-r2",{borderLeftColor:"rgba(0,0,0,0)",backgroundColor:"rgba(0,0,0,0)",duration:0.5},5.001);
+    tl.set("#ui-rail .stage .pill",{color:"#8B98A5",borderColor:"#1F2937",backgroundColor:"rgba(0,0,0,0)"},4.701);
+    tl.set("#ui-st-classify",{color:"#06110F",borderColor:"#2DD4BF",backgroundColor:"#2DD4BF"},4.701);
+    tl.fromTo("#ui-r3",{opacity:0,x:16,borderLeftColor:"#2DD4BF",backgroundColor:"rgba(45,212,191,.12)"},{opacity:1,x:0,duration:0.22,ease:"power2.out"},6.851);
+    tl.to("#ui-r3",{borderLeftColor:"rgba(0,0,0,0)",backgroundColor:"rgba(0,0,0,0)",duration:0.5},7.151);
+    tl.set("#ui-rail .stage .pill",{color:"#8B98A5",borderColor:"#1F2937",backgroundColor:"rgba(0,0,0,0)"},6.851);
+    tl.set("#ui-st-photo_check",{color:"#06110F",borderColor:"#2DD4BF",backgroundColor:"#2DD4BF"},6.851);
+    tl.fromTo("#ui-r4",{opacity:0,x:16,borderLeftColor:"#2DD4BF",backgroundColor:"rgba(45,212,191,.12)"},{opacity:1,x:0,duration:0.22,ease:"power2.out"},10.001);
+    tl.to("#ui-r4",{borderLeftColor:"rgba(0,0,0,0)",backgroundColor:"rgba(0,0,0,0)",duration:0.5},10.301);
+    tl.set("#ui-rail .stage .pill",{color:"#8B98A5",borderColor:"#1F2937",backgroundColor:"rgba(0,0,0,0)"},10.001);
+    tl.set("#ui-st-match",{color:"#06110F",borderColor:"#2DD4BF",backgroundColor:"#2DD4BF"},10.001);
+    tl.fromTo("#ui-r5",{opacity:0,x:16,borderLeftColor:"#2DD4BF",backgroundColor:"rgba(45,212,191,.12)"},{opacity:1,x:0,duration:0.22,ease:"power2.out"},12.071);
+    tl.to("#ui-r5",{borderLeftColor:"rgba(0,0,0,0)",backgroundColor:"rgba(0,0,0,0)",duration:0.5},12.371);
+    tl.set("#ui-rail .stage .pill",{color:"#8B98A5",borderColor:"#1F2937",backgroundColor:"rgba(0,0,0,0)"},12.071);
+    tl.set("#ui-st-match",{color:"#06110F",borderColor:"#2DD4BF",backgroundColor:"#2DD4BF"},12.071);
+    tl.fromTo("#ui-r6",{opacity:0,x:16,borderLeftColor:"#2DD4BF",backgroundColor:"rgba(45,212,191,.12)"},{opacity:1,x:0,duration:0.22,ease:"power2.out"},14.141);
+    tl.to("#ui-r6",{borderLeftColor:"rgba(0,0,0,0)",backgroundColor:"rgba(0,0,0,0)",duration:0.5},14.441);
+    tl.set("#ui-rail .stage .pill",{color:"#8B98A5",borderColor:"#1F2937",backgroundColor:"rgba(0,0,0,0)"},14.141);
+    tl.set("#ui-st-match",{color:"#06110F",borderColor:"#2DD4BF",backgroundColor:"#2DD4BF"},14.141);
+    tl.fromTo("#ui-r7",{opacity:0,x:16,borderLeftColor:"#2DD4BF",backgroundColor:"rgba(45,212,191,.12)"},{opacity:1,x:0,duration:0.22,ease:"power2.out"},16.211);
+    tl.to("#ui-r7",{borderLeftColor:"rgba(0,0,0,0)",backgroundColor:"rgba(0,0,0,0)",duration:0.5},16.511);
+    tl.set("#ui-rail .stage .pill",{color:"#8B98A5",borderColor:"#1F2937",backgroundColor:"rgba(0,0,0,0)"},16.211);
+    tl.set("#ui-st-match",{color:"#06110F",borderColor:"#2DD4BF",backgroundColor:"#2DD4BF"},16.211);
+    tl.fromTo("#ui-r8",{opacity:0,x:16,borderLeftColor:"#2DD4BF",backgroundColor:"rgba(45,212,191,.12)"},{opacity:1,x:0,duration:0.22,ease:"power2.out"},18.281);
+    tl.to("#ui-r8",{borderLeftColor:"rgba(0,0,0,0)",backgroundColor:"rgba(0,0,0,0)",duration:0.5},18.581);
+    tl.set("#ui-rail .stage .pill",{color:"#8B98A5",borderColor:"#1F2937",backgroundColor:"rgba(0,0,0,0)"},18.281);
+    tl.set("#ui-st-match",{color:"#06110F",borderColor:"#2DD4BF",backgroundColor:"#2DD4BF"},18.281);
+    tl.fromTo("#ui-r9",{opacity:0,x:16,borderLeftColor:"#2DD4BF",backgroundColor:"rgba(45,212,191,.12)"},{opacity:1,x:0,duration:0.22,ease:"power2.out"},21.351);
+    tl.to("#ui-r9",{borderLeftColor:"rgba(0,0,0,0)",backgroundColor:"rgba(0,0,0,0)",duration:0.5},21.651);
+    tl.set("#ui-rail .stage .pill",{color:"#8B98A5",borderColor:"#1F2937",backgroundColor:"rgba(0,0,0,0)"},21.351);
+    tl.set("#ui-st-match",{color:"#06110F",borderColor:"#2DD4BF",backgroundColor:"#2DD4BF"},21.351);
+    tl.fromTo("#ui-r10",{opacity:0,x:16,borderLeftColor:"#2DD4BF",backgroundColor:"rgba(45,212,191,.12)"},{opacity:1,x:0,duration:0.22,ease:"power2.out"},23.708);
+    tl.to("#ui-r10",{borderLeftColor:"rgba(0,0,0,0)",backgroundColor:"rgba(0,0,0,0)",duration:0.5},24.008);
+    tl.set("#ui-rail .stage .pill",{color:"#8B98A5",borderColor:"#1F2937",backgroundColor:"rgba(0,0,0,0)"},23.708);
+    tl.set("#ui-st-match",{color:"#06110F",borderColor:"#2DD4BF",backgroundColor:"#2DD4BF"},23.708);
+    tl.fromTo("#ui-r11",{opacity:0,x:16,borderLeftColor:"#2DD4BF",backgroundColor:"rgba(45,212,191,.12)"},{opacity:1,x:0,duration:0.22,ease:"power2.out"},26.065);
+    tl.to("#ui-r11",{borderLeftColor:"rgba(0,0,0,0)",backgroundColor:"rgba(0,0,0,0)",duration:0.5},26.365);
+    tl.set("#ui-rail .stage .pill",{color:"#8B98A5",borderColor:"#1F2937",backgroundColor:"rgba(0,0,0,0)"},26.065);
+    tl.set("#ui-st-match",{color:"#06110F",borderColor:"#2DD4BF",backgroundColor:"#2DD4BF"},26.065);
+    tl.fromTo("#ui-r12",{opacity:0,x:16,borderLeftColor:"#2DD4BF",backgroundColor:"rgba(45,212,191,.12)"},{opacity:1,x:0,duration:0.22,ease:"power2.out"},28.422);
+    tl.to("#ui-r12",{borderLeftColor:"rgba(0,0,0,0)",backgroundColor:"rgba(0,0,0,0)",duration:0.5},28.722);
+    tl.to("#ui-list",{y:-60,duration:0.22,ease:"power2.out"},28.422);
+    tl.set("#ui-rail .stage .pill",{color:"#8B98A5",borderColor:"#1F2937",backgroundColor:"rgba(0,0,0,0)"},28.422);
+    tl.set("#ui-st-match",{color:"#06110F",borderColor:"#2DD4BF",backgroundColor:"#2DD4BF"},28.422);
+    tl.fromTo("#ui-r13",{opacity:0,x:16,borderLeftColor:"#2DD4BF",backgroundColor:"rgba(45,212,191,.12)"},{opacity:1,x:0,duration:0.22,ease:"power2.out"},30.779);
+    tl.to("#ui-r13",{borderLeftColor:"rgba(0,0,0,0)",backgroundColor:"rgba(0,0,0,0)",duration:0.5},31.079);
+    tl.to("#ui-list",{y:-120,duration:0.22,ease:"power2.out"},30.779);
+    tl.set("#ui-rail .stage .pill",{color:"#8B98A5",borderColor:"#1F2937",backgroundColor:"rgba(0,0,0,0)"},30.779);
+    tl.set("#ui-st-match",{color:"#06110F",borderColor:"#2DD4BF",backgroundColor:"#2DD4BF"},30.779);
+    tl.fromTo("#ui-r14",{opacity:0,x:16,borderLeftColor:"#2DD4BF",backgroundColor:"rgba(45,212,191,.12)"},{opacity:1,x:0,duration:0.22,ease:"power2.out"},34.136);
+    tl.to("#ui-r14",{borderLeftColor:"rgba(0,0,0,0)",backgroundColor:"rgba(0,0,0,0)",duration:0.5},34.436);
+    tl.to("#ui-list",{y:-180,duration:0.22,ease:"power2.out"},34.136);
+    tl.set("#ui-rail .stage .pill",{color:"#8B98A5",borderColor:"#1F2937",backgroundColor:"rgba(0,0,0,0)"},34.136);
+    tl.set("#ui-st-ocr",{color:"#06110F",borderColor:"#2DD4BF",backgroundColor:"#2DD4BF"},34.136);
+    tl.fromTo("#ui-r15",{opacity:0,x:16,borderLeftColor:"#2DD4BF",backgroundColor:"rgba(45,212,191,.12)"},{opacity:1,x:0,duration:0.22,ease:"power2.out"},36.598);
+    tl.to("#ui-r15",{borderLeftColor:"rgba(0,0,0,0)",backgroundColor:"rgba(0,0,0,0)",duration:0.5},36.898);
+    tl.to("#ui-list",{y:-240,duration:0.22,ease:"power2.out"},36.598);
+    tl.set("#ui-rail .stage .pill",{color:"#8B98A5",borderColor:"#1F2937",backgroundColor:"rgba(0,0,0,0)"},36.598);
+    tl.set("#ui-st-match",{color:"#06110F",borderColor:"#2DD4BF",backgroundColor:"#2DD4BF"},36.598);
+    tl.fromTo("#ui-r16",{opacity:0,x:16,borderLeftColor:"#2DD4BF",backgroundColor:"rgba(45,212,191,.12)"},{opacity:1,x:0,duration:0.22,ease:"power2.out"},39.061);
+    tl.to("#ui-r16",{borderLeftColor:"rgba(0,0,0,0)",backgroundColor:"rgba(0,0,0,0)",duration:0.5},39.361);
+    tl.to("#ui-list",{y:-300,duration:0.22,ease:"power2.out"},39.061);
+    tl.set("#ui-rail .stage .pill",{color:"#8B98A5",borderColor:"#1F2937",backgroundColor:"rgba(0,0,0,0)"},39.061);
+    tl.set("#ui-st-match",{color:"#06110F",borderColor:"#2DD4BF",backgroundColor:"#2DD4BF"},39.061);
+    tl.fromTo("#ui-r17",{opacity:0,x:16,borderLeftColor:"#2DD4BF",backgroundColor:"rgba(45,212,191,.12)"},{opacity:1,x:0,duration:0.22,ease:"power2.out"},41.523);
+    tl.to("#ui-r17",{borderLeftColor:"rgba(0,0,0,0)",backgroundColor:"rgba(0,0,0,0)",duration:0.5},41.823);
+    tl.to("#ui-list",{y:-360,duration:0.22,ease:"power2.out"},41.523);
+    tl.set("#ui-rail .stage .pill",{color:"#8B98A5",borderColor:"#1F2937",backgroundColor:"rgba(0,0,0,0)"},41.523);
+    tl.set("#ui-st-match",{color:"#06110F",borderColor:"#2DD4BF",backgroundColor:"#2DD4BF"},41.523);
+    tl.fromTo("#ui-r18",{opacity:0,x:16,borderLeftColor:"#2DD4BF",backgroundColor:"rgba(45,212,191,.12)"},{opacity:1,x:0,duration:0.22,ease:"power2.out"},43.986);
+    tl.to("#ui-r18",{borderLeftColor:"rgba(0,0,0,0)",backgroundColor:"rgba(0,0,0,0)",duration:0.5},44.286);
+    tl.to("#ui-list",{y:-420,duration:0.22,ease:"power2.out"},43.986);
+    tl.set("#ui-rail .stage .pill",{color:"#8B98A5",borderColor:"#1F2937",backgroundColor:"rgba(0,0,0,0)"},43.986);
+    tl.set("#ui-st-match",{color:"#06110F",borderColor:"#2DD4BF",backgroundColor:"#2DD4BF"},43.986);
+    tl.fromTo("#ui-r19",{opacity:0,x:16,borderLeftColor:"#2DD4BF",backgroundColor:"rgba(45,212,191,.12)"},{opacity:1,x:0,duration:0.22,ease:"power2.out"},47.448);
+    tl.to("#ui-r19",{borderLeftColor:"rgba(0,0,0,0)",backgroundColor:"rgba(0,0,0,0)",duration:0.5},47.748);
+    tl.to("#ui-list",{y:-480,duration:0.22,ease:"power2.out"},47.448);
+    tl.set("#ui-rail .stage .pill",{color:"#8B98A5",borderColor:"#1F2937",backgroundColor:"rgba(0,0,0,0)"},47.448);
+    tl.set("#ui-st-classify",{color:"#06110F",borderColor:"#2DD4BF",backgroundColor:"#2DD4BF"},47.448);
+    tl.fromTo("#ui-r20",{opacity:0,x:16,borderLeftColor:"#2DD4BF",backgroundColor:"rgba(45,212,191,.12)"},{opacity:1,x:0,duration:0.22,ease:"power2.out"},50.403);
+    tl.to("#ui-r20",{borderLeftColor:"rgba(0,0,0,0)",backgroundColor:"rgba(0,0,0,0)",duration:0.5},50.703);
+    tl.to("#ui-list",{y:-540,duration:0.22,ease:"power2.out"},50.403);
+    tl.set("#ui-rail .stage .pill",{color:"#8B98A5",borderColor:"#1F2937",backgroundColor:"rgba(0,0,0,0)"},50.403);
+    tl.set("#ui-st-ocr",{color:"#06110F",borderColor:"#2DD4BF",backgroundColor:"#2DD4BF"},50.403);
+    tl.fromTo("#ui-r21",{opacity:0,x:16,borderLeftColor:"#2DD4BF",backgroundColor:"rgba(45,212,191,.12)"},{opacity:1,x:0,duration:0.22,ease:"power2.out"},53.357);
+    tl.to("#ui-r21",{borderLeftColor:"rgba(0,0,0,0)",backgroundColor:"rgba(0,0,0,0)",duration:0.5},53.657);
+    tl.to("#ui-list",{y:-600,duration:0.22,ease:"power2.out"},53.357);
+    tl.set("#ui-rail .stage .pill",{color:"#8B98A5",borderColor:"#1F2937",backgroundColor:"rgba(0,0,0,0)"},53.357);
+    tl.set("#ui-st-photo_check",{color:"#06110F",borderColor:"#2DD4BF",backgroundColor:"#2DD4BF"},53.357);
+    tl.fromTo("#ui-r22",{opacity:0,x:16,borderLeftColor:"#2DD4BF",backgroundColor:"rgba(45,212,191,.12)"},{opacity:1,x:0,duration:0.22,ease:"power2.out"},56.311);
+    tl.to("#ui-r22",{borderLeftColor:"rgba(0,0,0,0)",backgroundColor:"rgba(0,0,0,0)",duration:0.5},56.611);
+    tl.to("#ui-list",{y:-660,duration:0.22,ease:"power2.out"},56.311);
+    tl.set("#ui-rail .stage .pill",{color:"#8B98A5",borderColor:"#1F2937",backgroundColor:"rgba(0,0,0,0)"},56.311);
+    tl.set("#ui-st-match",{color:"#06110F",borderColor:"#2DD4BF",backgroundColor:"#2DD4BF"},56.311);
+    tl.fromTo("#ui-r23",{opacity:0,x:16,borderLeftColor:"#2DD4BF",backgroundColor:"rgba(45,212,191,.12)"},{opacity:1,x:0,duration:0.22,ease:"power2.out"},60.266);
+    tl.to("#ui-r23",{borderLeftColor:"rgba(0,0,0,0)",backgroundColor:"rgba(0,0,0,0)",duration:0.5},60.566);
+    tl.to("#ui-list",{y:-720,duration:0.22,ease:"power2.out"},60.266);
+    tl.set("#ui-rail .stage .pill",{color:"#8B98A5",borderColor:"#1F2937",backgroundColor:"rgba(0,0,0,0)"},60.266);
+    tl.set("#ui-st-translate",{color:"#06110F",borderColor:"#2DD4BF",backgroundColor:"#2DD4BF"},60.266);
+    tl.fromTo("#ui-r24",{opacity:0,x:16,borderLeftColor:"#2DD4BF",backgroundColor:"rgba(45,212,191,.12)"},{opacity:1,x:0,duration:0.22,ease:"power2.out"},61.316);
+    tl.to("#ui-r24",{borderLeftColor:"rgba(0,0,0,0)",backgroundColor:"rgba(0,0,0,0)",duration:0.5},61.616);
+    tl.to("#ui-list",{y:-780,duration:0.22,ease:"power2.out"},61.316);
+    tl.set("#ui-rail .stage .pill",{color:"#8B98A5",borderColor:"#1F2937",backgroundColor:"rgba(0,0,0,0)"},61.316);
+    tl.set("#ui-st-redact",{color:"#06110F",borderColor:"#2DD4BF",backgroundColor:"#2DD4BF"},61.316);
+    tl.fromTo("#ui-r25",{opacity:0,x:16,borderLeftColor:"#2DD4BF",backgroundColor:"rgba(45,212,191,.12)"},{opacity:1,x:0,duration:0.22,ease:"power2.out"},62.367);
+    tl.to("#ui-r25",{borderLeftColor:"rgba(0,0,0,0)",backgroundColor:"rgba(0,0,0,0)",duration:0.5},62.667);
+    tl.to("#ui-list",{y:-840,duration:0.22,ease:"power2.out"},62.367);
+    tl.set("#ui-rail .stage .pill",{color:"#8B98A5",borderColor:"#1F2937",backgroundColor:"rgba(0,0,0,0)"},62.367);
+    tl.set("#ui-st-guard",{color:"#06110F",borderColor:"#2DD4BF",backgroundColor:"#2DD4BF"},62.367);
+    tl.fromTo("#ui-r26",{opacity:0,x:16,borderLeftColor:"#2DD4BF",backgroundColor:"rgba(45,212,191,.12)"},{opacity:1,x:0,duration:0.22,ease:"power2.out"},63.417);
+    tl.to("#ui-r26",{borderLeftColor:"rgba(0,0,0,0)",backgroundColor:"rgba(0,0,0,0)",duration:0.5},63.717);
+    tl.to("#ui-list",{y:-900,duration:0.22,ease:"power2.out"},63.417);
+    tl.set("#ui-rail .stage .pill",{color:"#8B98A5",borderColor:"#1F2937",backgroundColor:"rgba(0,0,0,0)"},63.417);
+    tl.set("#ui-st-redact",{color:"#06110F",borderColor:"#2DD4BF",backgroundColor:"#2DD4BF"},63.417);
+    tl.fromTo("#ui-r27",{opacity:0,x:16,borderLeftColor:"#2DD4BF",backgroundColor:"rgba(45,212,191,.12)"},{opacity:1,x:0,duration:0.22,ease:"power2.out"},64.468);
+    tl.to("#ui-r27",{borderLeftColor:"rgba(0,0,0,0)",backgroundColor:"rgba(0,0,0,0)",duration:0.5},64.768);
+    tl.to("#ui-list",{y:-960,duration:0.22,ease:"power2.out"},64.468);
+    tl.set("#ui-rail .stage .pill",{color:"#8B98A5",borderColor:"#1F2937",backgroundColor:"rgba(0,0,0,0)"},64.468);
+    tl.set("#ui-st-redact",{color:"#06110F",borderColor:"#2DD4BF",backgroundColor:"#2DD4BF"},64.468);
+    tl.fromTo("#ui-r28",{opacity:0,x:16,borderLeftColor:"#2DD4BF",backgroundColor:"rgba(45,212,191,.12)"},{opacity:1,x:0,duration:0.22,ease:"power2.out"},66.518);
+    tl.to("#ui-r28",{borderLeftColor:"rgba(0,0,0,0)",backgroundColor:"rgba(0,0,0,0)",duration:0.5},66.818);
+    tl.to("#ui-list",{y:-1020,duration:0.22,ease:"power2.out"},66.518);
+    tl.set("#ui-rail .stage .pill",{color:"#8B98A5",borderColor:"#1F2937",backgroundColor:"rgba(0,0,0,0)"},66.518);
+    tl.set("#ui-st-classify",{color:"#06110F",borderColor:"#2DD4BF",backgroundColor:"#2DD4BF"},66.518);
+    tl.fromTo("#ui-r29",{opacity:0,x:16,borderLeftColor:"#2DD4BF",backgroundColor:"rgba(45,212,191,.12)"},{opacity:1,x:0,duration:0.22,ease:"power2.out"},69.356);
+    tl.to("#ui-r29",{borderLeftColor:"rgba(0,0,0,0)",backgroundColor:"rgba(0,0,0,0)",duration:0.5},69.656);
+    tl.to("#ui-list",{y:-1080,duration:0.22,ease:"power2.out"},69.356);
+    tl.set("#ui-rail .stage .pill",{color:"#8B98A5",borderColor:"#1F2937",backgroundColor:"rgba(0,0,0,0)"},69.356);
+    tl.set("#ui-st-photo_check",{color:"#06110F",borderColor:"#2DD4BF",backgroundColor:"#2DD4BF"},69.356);
+    tl.fromTo("#ui-r30",{opacity:0,x:16,borderLeftColor:"#2DD4BF",backgroundColor:"rgba(45,212,191,.12)"},{opacity:1,x:0,duration:0.22,ease:"power2.out"},72.195);
+    tl.to("#ui-r30",{borderLeftColor:"rgba(0,0,0,0)",backgroundColor:"rgba(0,0,0,0)",duration:0.5},72.495);
+    tl.to("#ui-list",{y:-1140,duration:0.22,ease:"power2.out"},72.195);
+    tl.set("#ui-rail .stage .pill",{color:"#8B98A5",borderColor:"#1F2937",backgroundColor:"rgba(0,0,0,0)"},72.195);
+    tl.set("#ui-st-classify",{color:"#06110F",borderColor:"#2DD4BF",backgroundColor:"#2DD4BF"},72.195);
+    tl.fromTo("#ui-r31",{opacity:0,x:16,borderLeftColor:"#2DD4BF",backgroundColor:"rgba(45,212,191,.12)"},{opacity:1,x:0,duration:0.22,ease:"power2.out"},75.034);
+    tl.to("#ui-r31",{borderLeftColor:"rgba(0,0,0,0)",backgroundColor:"rgba(0,0,0,0)",duration:0.5},75.334);
+    tl.to("#ui-list",{y:-1200,duration:0.22,ease:"power2.out"},75.034);
+    tl.set("#ui-rail .stage .pill",{color:"#8B98A5",borderColor:"#1F2937",backgroundColor:"rgba(0,0,0,0)"},75.034);
+    tl.set("#ui-st-photo_check",{color:"#06110F",borderColor:"#2DD4BF",backgroundColor:"#2DD4BF"},75.034);
+    tl.fromTo("#ui-dot",{opacity:1},{opacity:0.25,duration:0.6,ease:"sine.inOut",yoyo:true,repeat:130},0);
+    const uc={v:0};tl.to(uc,{v:0.0022400000000000002,duration:77.47,ease:"none",onUpdate:()=>{document.querySelector("#ui-cost").textContent="$"+uc.v.toFixed(5);}},0.4);
+    tl.fromTo("#ui-cob14",{opacity:0,x:-28},{opacity:1,x:0,duration:0.45,ease:"power3.out"},0.300);
+tl.to("#ui-cob14",{opacity:0,x:-12,duration:0.3,ease:"power2.in"},9.101);
+
+    tl.fromTo("#ui-cob15",{opacity:0,x:-28},{opacity:1,x:0,duration:0.45,ease:"power3.out"},9.901);
+tl.to("#ui-cob15",{opacity:0,x:-12,duration:0.3,ease:"power2.in"},20.451);
+
+    tl.fromTo("#ui-cob16",{opacity:0,x:-28},{opacity:1,x:0,duration:0.45,ease:"power3.out"},21.251);
+tl.to("#ui-cob16",{opacity:0,x:-12,duration:0.3,ease:"power2.in"},33.236);
+
+    tl.fromTo("#ui-cob17",{opacity:0,x:-28},{opacity:1,x:0,duration:0.45,ease:"power3.out"},34.036);
+tl.to("#ui-cob17",{opacity:0,x:-12,duration:0.3,ease:"power2.in"},46.548);
+
+    tl.fromTo("#ui-cob18",{opacity:0,x:-28},{opacity:1,x:0,duration:0.45,ease:"power3.out"},47.348);
+tl.to("#ui-cob18",{opacity:0,x:-12,duration:0.3,ease:"power2.in"},59.366);
+
+    tl.fromTo("#ui-cob19",{opacity:0,x:-28},{opacity:1,x:0,duration:0.45,ease:"power3.out"},60.166);
+tl.to("#ui-cob19",{opacity:0,x:-12,duration:0.3,ease:"power2.in"},65.618);
+
+    tl.fromTo("#ui-cob20",{opacity:0,x:-28},{opacity:1,x:0,duration:0.45,ease:"power3.out"},66.418);
+tl.to("#ui-cob20",{opacity:0,x:-12,duration:0.3,ease:"power2.in"},77.972);
+
+    tl.set("#ui-all .up",{opacity:0},0.000);
+    tl.set("#ui-u0",{opacity:1},0.000);
+    tl.set("#ui-all .up",{opacity:0},2.859);
+    tl.set("#ui-u7",{opacity:1},2.859);
+    tl.set("#ui-all .up",{opacity:0},4.559);
+    tl.set("#ui-u1",{opacity:1},4.559);
+    tl.set("#ui-all .up",{opacity:0},6.921);
+    tl.set("#ui-u0",{opacity:1},6.921);
+    tl.set("#ui-all .up",{opacity:0},8.987);
+    tl.set("#ui-u3",{opacity:1},8.987);
+    tl.set("#ui-all .up",{opacity:0},9.601);
+    tl.set("#ui-u3",{opacity:1},9.601);
+    tl.set("#ui-all .up",{opacity:0},20.951);
+    tl.set("#ui-u3",{opacity:1},20.951);
+    tl.set("#ui-all .up",{opacity:0},33.736);
+    tl.set("#ui-u6",{opacity:1},33.736);
+    tl.set("#ui-all .up",{opacity:0},47.048);
+    tl.set("#ui-u6",{opacity:1},47.048);
+    tl.set("#ui-all .up",{opacity:0},55.111);
+    tl.set("#ui-u2",{opacity:1},55.111);
+    tl.set("#ui-all .up",{opacity:0},59.866);
+    tl.set("#ui-u4",{opacity:1},59.866);
+    tl.set("#ui-all .up",{opacity:0},66.118);
+    tl.set("#ui-u5",{opacity:1},66.118);
+    tl.to("#ui-cam",{scale:1.22,x:0.0,y:-5.6,duration:0.9,ease:"power3.inOut"},12.235);
+    tl.to("#ui-cam",{scale:1.22,x:0.0,y:-204.6,duration:0.9,ease:"power3.inOut"},13.678);
+    tl.to("#ui-cam",{scale:1,x:0,y:0,duration:0.8,ease:"power3.inOut"},17.278);
+    tl.to("#ui-cam",{scale:1.45,x:0.0,y:0.0,duration:0.9,ease:"power3.inOut"},24.361);
+    tl.to("#ui-cam",{scale:1.25,x:-310.0,y:-232.5,duration:0.9,ease:"power3.inOut"},28.608);
+    tl.to("#ui-cam",{scale:1,x:0,y:0,duration:0.8,ease:"power3.inOut"},32.208);
+    tl.to("#ui-cam",{scale:1.45,x:0.0,y:-217.0,duration:0.9,ease:"power3.inOut"},38.996);
+    tl.to("#ui-cam",{scale:1,x:0,y:0,duration:0.8,ease:"power3.inOut"},42.596);
+    tl.to("#ui-cam",{scale:1.4,x:-496.0,y:-44.1,duration:0.9,ease:"power3.inOut"},51.725);
+    tl.to("#ui-cam",{scale:1,x:0,y:0,duration:0.8,ease:"power3.inOut"},55.325);
+    tl.to("#ui-cam",{scale:1.2,x:-124.0,y:-12.1,duration:0.9,ease:"power3.inOut"},62.250);
+    tl.to("#ui-cam",{scale:1,x:0,y:0,duration:0.8,ease:"power3.inOut"},65.718);
+    tl.to("#ui-cam",{scale:1.12,x:-74.4,y:0.0,duration:0.9,ease:"power3.inOut"},69.349);
+    tl.to("#ui-cam",{scale:1,x:0,y:0,duration:0.8,ease:"power3.inOut"},72.949);
+    tl.to("#ui-cam",{scale:1.3,x:-372.0,y:0.0,duration:0.9,ease:"power3.inOut"},76.029);
+    tl.to("#ui-cam",{scale:1,x:0,y:0,duration:0.8,ease:"power3.inOut"},78.072);
+    tl.set("#ui-cam",{scale:1,x:0,y:0},0);
+    tl.fromTo("#ui-all",{opacity:0},{opacity:1,duration:0.35,ease:"power1.out"},0);
+tl.to("#ui-all",{opacity:0,duration:0.35,ease:"power1.in"},78.102);
+
+    window.__timelines["ui"] = tl;
+  </script>
+</template>

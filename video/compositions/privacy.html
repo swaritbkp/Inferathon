@@ -1,0 +1,219 @@
+<template>
+  <style>
+#root{position:absolute;inset:0;background:#07090C;overflow:hidden;font-family:Inter,sans-serif;color:#E9EEF2}
+#root .mono{font-family:'JetBrains Mono',monospace;font-variant-numeric:tabular-nums}
+#root .callout{position:absolute;left:72px;top:56px;font-weight:900;letter-spacing:.08em;font-size:30px;color:#E9EEF2;
+  padding:10px 22px 10px 18px;border-left:6px solid #F2B33D;background:rgba(7,9,12,.82);white-space:nowrap}
+#root .kicker{font-weight:700;letter-spacing:.22em;font-size:20px;color:#F2B33D;text-transform:uppercase}
+#root .rail{position:absolute;left:1306px;top:0;width:614px;height:1080px;background:#090C10;border-left:1px solid #1F2937}
+#root .rail .rh{position:absolute;left:28px;right:28px;top:30px;height:44px;display:flex;align-items:center;gap:14px;font-size:17px;color:#8B98A5}
+#root .rail .live{display:flex;align-items:center;gap:10px;color:#34D399;font-weight:700;letter-spacing:.12em;font-size:16px}
+#root .rail .dot{width:12px;height:12px;border-radius:50%;background:#34D399;box-shadow:0 0 12px #34D399}
+#root .rail .badge{margin-left:auto;border:1px solid #1F2937;border-radius:6px;padding:4px 10px;font-size:14px;color:#E9EEF2;letter-spacing:.06em}
+#root .rail .meta{position:absolute;left:28px;right:28px;top:84px;font-size:15px;color:#8B98A5}
+#root .rail .stage{position:absolute;left:28px;top:122px;display:flex;gap:8px;flex-wrap:wrap;width:560px}
+#root .rail .pill{font-size:14px;padding:5px 10px;border-radius:999px;border:1px solid #1F2937;color:#8B98A5;letter-spacing:.04em}
+#root .rail .win{position:absolute;left:20px;right:20px;top:208px;bottom:118px;overflow:hidden;border-top:1px solid #1F2937;border-bottom:1px solid #1F2937}
+#root .rail .list{position:absolute;left:0;right:0;top:0}
+#root .rail .row{position:absolute;left:0;right:0;height:56px;padding:6px 10px;font-size:15px;line-height:22px;color:#C9D3DC;border-left:3px solid transparent;opacity:0}
+#root .rail .row b{color:#2DD4BF;font-weight:400}
+#root .rail .row i{font-style:normal;color:#F2B33D}
+#root .rail .row .ok{color:#34D399}
+#root .rail .row .tg{color:#fff;background:#1A2430;border-radius:4px;padding:0 6px}
+#root .rail .ft{position:absolute;left:28px;right:28px;bottom:26px;height:72px;display:flex;align-items:center;justify-content:space-between}
+#root .rail .ft .lbl{font-size:15px;color:#8B98A5;letter-spacing:.08em}
+#root .rail .ft .big{font-size:34px;font-weight:700;color:#E9EEF2}
+#root .rail .note{position:absolute;left:28px;right:28px;top:230px;font-size:17px;line-height:26px;color:#8B98A5;opacity:0}
+
+#root .dos{position:absolute;left:72px;top:190px;width:400px;height:640px;border-radius:20px;background:#0F141A;border:1px solid #1F2937;padding:26px}
+#root .dos .h{font-size:22px;font-weight:900} #root .dos .s{font-size:16px;color:#8B98A5;margin-top:4px}
+#root .tk{position:absolute;left:26px;width:348px;height:96px;border-radius:12px;background:#141B23;border:1px solid #1F2937;padding:14px 18px}
+#root .tk .k{font-size:15px;color:#8B98A5;letter-spacing:.12em} #root .tk .v{position:absolute;left:18px;top:44px;font-size:26px;color:#E9EEF2}
+#root .tk .m{position:absolute;left:18px;top:44px;font-size:26px;color:#34D399;opacity:0}
+#root .gate{position:absolute;left:540px;top:170px;width:120px;height:680px;border-radius:16px;border:2px solid #34D399;background:rgba(52,211,153,.07)}
+#root .gate .l{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-90deg);white-space:nowrap;font-size:22px;font-weight:700;color:#34D399;letter-spacing:.1em}
+#root .cham{position:absolute;left:730px;width:500px;height:92px;border-radius:14px;border:1px solid #1F2937;background:#0F141A;padding:14px 22px;opacity:0}
+#root .cham .n{font-size:26px;font-weight:900} #root .cham .s{font-size:19px;color:#AAB6C2;margin-top:2px}
+#root .pk{position:absolute;width:26px;height:18px;border-radius:4px;background:#F2B33D;box-shadow:0 0 14px #F2B33D;opacity:0}
+#root .shield{position:absolute;left:72px;top:170px;width:1160px;height:700px;border-radius:28px;background:#0B1013;border:2px solid #34D399;opacity:0;padding:46px 56px}
+#root .shield .t{font-size:44px;font-weight:900} #root .shield .t span{color:#34D399}
+#root .shield .it{margin-top:26px;font-size:28px;line-height:40px;color:#D5DEE6;display:flex;gap:18px;align-items:flex-start;opacity:0}
+#root .shield .it b{color:#34D399;font-weight:900;min-width:30px}
+#root .shield .it small{display:block;font-size:19px;color:#8B98A5}
+</style>
+  <div id="root" data-composition-id="privacy" data-width="1920" data-height="1080">
+    <div id="privacy-all" style="position:absolute;inset:0">
+    <div id="privacy-dos" class="dos"><div class="h">Customer dossier</div><div class="s">synthetic · WhatsApp trail</div>
+      <div class="tk" style="top:100px"><div class="k mono">Aadhaar</div><div id="privacy-tv0" class="v mono">1821 6630 9184</div><div id="privacy-tm0" class="m mono">XXXX XXXX 9184</div></div>
+      <div class="tk" style="top:222px"><div class="k mono">Mobile</div><div id="privacy-tv1" class="v mono">98000 00751</div><div id="privacy-tm1" class="m mono">XXXXX XX751</div></div>
+      <div class="tk" style="top:344px"><div class="k mono">A/c no.</div><div id="privacy-tv2" class="v mono">0810 0045 7762</div><div id="privacy-tm2" class="m mono">XXXX XXXX 7762</div></div>
+      <div class="tk" style="top:466px"><div class="k mono">Name</div><div id="privacy-tv3" class="v mono">Harpreet Kaur Sandhu</div><div id="privacy-tm3" class="m mono">[PERSON]</div></div>
+    </div>
+    <div id="privacy-gate" class="gate"><div class="l mono">superlinked/pii-redact</div></div>
+    <div id="privacy-c0" class="cham" style="top:170px"><div class="n">SigLIP</div><div class="s">sees: one image → its type</div></div>
+    <div id="privacy-c1" class="cham" style="top:286px"><div class="n">GLM-OCR</div><div class="s">sees: one document crop</div></div>
+    <div id="privacy-c2" class="cham" style="top:402px"><div class="n">GLiNER2</div><div class="s">sees: redacted text</div></div>
+    <div id="privacy-c3" class="cham" style="top:518px"><div class="n">BGE-M3</div><div class="s">sees: one name string</div></div>
+    <div id="privacy-c4" class="cham" style="top:634px"><div class="n">Qwen3.8</div><div class="s">sees: verified, redacted facts</div></div>
+    <div id="privacy-c5" class="cham" style="top:750px"><div class="n">Qwen3Guard</div><div class="s">sees: one draft message</div></div>
+    <div id="privacy-pk0" class="pk"></div>
+    <div id="privacy-pk1" class="pk"></div>
+    <div id="privacy-pk2" class="pk"></div>
+    <div id="privacy-pk3" class="pk"></div>
+    <div id="privacy-pk4" class="pk"></div>
+    <div id="privacy-pk5" class="pk"></div>
+    <div id="privacy-pk6" class="pk"></div>
+    <div id="privacy-pk7" class="pk"></div>
+    <div id="privacy-sh" class="shield"><div class="t">Private <span>by structure</span></div>
+      <div id="privacy-it0" class="it"><b>✓</b><div>Stateless calls<small class="mono">each call gets one input and returns one result</small></div></div>
+      <div id="privacy-it1" class="it"><b>✓</b><div>One network module, test-enforced<small class="mono">src/surya/sie_client.py · tests/test_no_network.py</small></div></div>
+      <div id="privacy-it2" class="it"><b>✓</b><div>No portal egress<small class="mono">every form stamped MOCK · nothing submitted</small></div></div>
+      <div id="privacy-it3" class="it"><b>✓</b><div>Self-hostable<small class="mono">open-source SIE (Apache-2.0) can run in an Indian VPC</small></div></div>
+    </div>
+    <div id="privacy-co0" class="callout" style="top:60px">NO MODEL SEES THE FULL DOSSIER.</div>
+    <div id="privacy-co1" class="callout" style="top:60px">STATELESS · ONE EGRESS · NO PORTAL</div>
+    <div id="privacy-rail" class="rail">
+      <div class="rh"><span class="live"><span id="privacy-dot" class="dot"></span>LIVE</span><span class="mono" style="color:#E9EEF2">SIE Serverless telemetry</span><span class="badge mono">LIVE SIE SERVERLESS</span></div>
+      <div class="meta mono">captured 2026-12-07 · 19:43:50–19:46:34 IST · C4 + C5</div>
+      <div class="stage"><span id="privacy-st-classify" class="pill mono">classify</span><span id="privacy-st-ocr" class="pill mono">ocr</span><span id="privacy-st-translate" class="pill mono">translate</span><span id="privacy-st-redact" class="pill mono">redact</span><span id="privacy-st-extract" class="pill mono">extract</span><span id="privacy-st-photo_check" class="pill mono">photo_check</span><span id="privacy-st-match" class="pill mono">match</span><span id="privacy-st-decide" class="pill mono">decide</span><span id="privacy-st-reply" class="pill mono">reply</span><span id="privacy-st-guard" class="pill mono">guard</span></div>
+      <div class="win" style="bottom:118px"><div id="privacy-list" class="list">
+        <div id="privacy-r0" class="row mono" style="top:0px">[19:44:47.602] POST /sie · <b>superlinked/pii-redact</b><br>&nbsp;&nbsp;redact · <i>1822 ms</i> · <span class="ok">200 OK</span> · $0.00002 · <span class="tg">KYC_MASKED</span></div>
+        <div id="privacy-r1" class="row mono" style="top:60px">[19:44:48.152] POST /sie · <b>superlinked/pii-redact</b><br>&nbsp;&nbsp;redact · <i>549 ms</i> · <span class="ok">200 OK</span> · $0.00002 · <span class="tg">KYC_MASKED</span></div>
+        <div id="privacy-r2" class="row mono" style="top:120px">[19:44:48.691] POST /sie · <b>superlinked/pii-redact</b><br>&nbsp;&nbsp;redact · <i>539 ms</i> · <span class="ok">200 OK</span> · $0.00002 · <span class="tg">KYC_MASKED</span></div>
+        <div id="privacy-r3" class="row mono" style="top:180px">[19:44:49.222] POST /sie · <b>superlinked/pii-redact</b><br>&nbsp;&nbsp;redact · <i>530 ms</i> · <span class="ok">200 OK</span> · $0.00001 · <span class="tg">KYC_MASKED</span></div>
+        <div id="privacy-r4" class="row mono" style="top:240px">[19:44:49.763] POST /sie · <b>superlinked/pii-redact</b><br>&nbsp;&nbsp;redact · <i>540 ms</i> · <span class="ok">200 OK</span> · $0.00001 · <span class="tg">KYC_MASKED</span></div>
+        <div id="privacy-r5" class="row mono" style="top:300px">[19:46:14.490] POST /sie · <b>superlinked/pii-redact</b><br>&nbsp;&nbsp;redact · <i>900 ms</i> · <span class="ok">200 OK</span> · $0.00002 · <span class="tg">KYC_MASKED</span></div>
+        <div id="privacy-r6" class="row mono" style="top:360px">[19:46:14.880] POST /sie · <b>superlinked/pii-redact</b><br>&nbsp;&nbsp;redact · <i>389 ms</i> · <span class="ok">200 OK</span> · $0.00002 · <span class="tg">KYC_MASKED</span></div>
+        <div id="privacy-r7" class="row mono" style="top:420px">[19:46:15.291] POST /sie · <b>superlinked/pii-redact</b><br>&nbsp;&nbsp;redact · <i>410 ms</i> · <span class="ok">200 OK</span> · $0.00002 · <span class="tg">KYC_MASKED</span></div>
+        <div id="privacy-r8" class="row mono" style="top:480px">[19:46:15.687] POST /sie · <b>superlinked/pii-redact</b><br>&nbsp;&nbsp;redact · <i>396 ms</i> · <span class="ok">200 OK</span> · $0.00002 · <span class="tg">KYC_MASKED</span></div>
+        <div id="privacy-r9" class="row mono" style="top:540px">[19:46:16.081] POST /sie · <b>superlinked/pii-redact</b><br>&nbsp;&nbsp;redact · <i>393 ms</i> · <span class="ok">200 OK</span> · $0.00002 · <span class="tg">KYC_MASKED</span></div>
+        <div id="privacy-r10" class="row mono" style="top:600px">[19:46:16.477] POST /sie · <b>superlinked/pii-redact</b><br>&nbsp;&nbsp;redact · <i>396 ms</i> · <span class="ok">200 OK</span> · $0.00001 · <span class="tg">KYC_MASKED</span></div>
+      </div></div>
+      <div class="ft"><span class="lbl mono">PII-REDACT · COST</span><span id="privacy-cost" class="big mono">$0.00000</span></div>
+    </div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#privacy-dos",{opacity:0,x:-30},{opacity:1,x:0,duration:0.5},0.2);
+    tl.fromTo("#privacy-gate",{opacity:0,scaleY:.6},{opacity:1,scaleY:1,duration:0.6,ease:"power3.out"},0.5);
+    tl.fromTo("#privacy-c0",{opacity:0,x:30},{opacity:1,x:0,duration:0.4,ease:"power3.out"},0.80);
+    tl.fromTo("#privacy-c1",{opacity:0,x:30},{opacity:1,x:0,duration:0.4,ease:"power3.out"},1.05);
+    tl.fromTo("#privacy-c2",{opacity:0,x:30},{opacity:1,x:0,duration:0.4,ease:"power3.out"},1.30);
+    tl.fromTo("#privacy-c3",{opacity:0,x:30},{opacity:1,x:0,duration:0.4,ease:"power3.out"},1.55);
+    tl.fromTo("#privacy-c4",{opacity:0,x:30},{opacity:1,x:0,duration:0.4,ease:"power3.out"},1.80);
+    tl.fromTo("#privacy-c5",{opacity:0,x:30},{opacity:1,x:0,duration:0.4,ease:"power3.out"},2.05);
+    tl.to("#privacy-tv0",{opacity:0,duration:0.25},4.71);
+    tl.fromTo("#privacy-tm0",{opacity:0},{opacity:1,duration:0.3},4.86);
+    tl.to("#privacy-tv1",{opacity:0,duration:0.25},5.06);
+    tl.fromTo("#privacy-tm1",{opacity:0},{opacity:1,duration:0.3},5.21);
+    tl.to("#privacy-tv2",{opacity:0,duration:0.25},5.41);
+    tl.fromTo("#privacy-tm2",{opacity:0},{opacity:1,duration:0.3},5.56);
+    tl.to("#privacy-tv3",{opacity:0,duration:0.25},5.76);
+    tl.fromTo("#privacy-tm3",{opacity:0},{opacity:1,duration:0.3},5.91);
+    tl.fromTo("#privacy-pk0",{opacity:0,x:470,y:250},{opacity:1,x:588,y:250,duration:0.5,ease:"power1.in"},1.40);
+    tl.to("#privacy-pk0",{x:712,y:207,backgroundColor:"#34D399",boxShadow:"0 0 14px #34D399",duration:0.6,ease:"power2.out"},1.90);
+    tl.to("#privacy-pk0",{opacity:0,duration:0.25},2.55);
+    tl.set("#privacy-c0",{borderColor:"#34D399"},2.45);
+    tl.to("#privacy-c0",{borderColor:"#1F2937",duration:0.9},2.47);
+    tl.fromTo("#privacy-pk1",{opacity:0,x:470,y:372},{opacity:1,x:588,y:372,duration:0.5,ease:"power1.in"},2.46);
+    tl.to("#privacy-pk1",{x:712,y:323,backgroundColor:"#34D399",boxShadow:"0 0 14px #34D399",duration:0.6,ease:"power2.out"},2.96);
+    tl.to("#privacy-pk1",{opacity:0,duration:0.25},3.61);
+    tl.set("#privacy-c1",{borderColor:"#34D399"},3.51);
+    tl.to("#privacy-c1",{borderColor:"#1F2937",duration:0.9},3.53);
+    tl.fromTo("#privacy-pk2",{opacity:0,x:470,y:494},{opacity:1,x:588,y:494,duration:0.5,ease:"power1.in"},3.52);
+    tl.to("#privacy-pk2",{x:712,y:439,backgroundColor:"#34D399",boxShadow:"0 0 14px #34D399",duration:0.6,ease:"power2.out"},4.02);
+    tl.to("#privacy-pk2",{opacity:0,duration:0.25},4.67);
+    tl.set("#privacy-c2",{borderColor:"#34D399"},4.57);
+    tl.to("#privacy-c2",{borderColor:"#1F2937",duration:0.9},4.59);
+    tl.fromTo("#privacy-pk3",{opacity:0,x:470,y:616},{opacity:1,x:588,y:616,duration:0.5,ease:"power1.in"},4.59);
+    tl.to("#privacy-pk3",{x:712,y:555,backgroundColor:"#34D399",boxShadow:"0 0 14px #34D399",duration:0.6,ease:"power2.out"},5.09);
+    tl.to("#privacy-pk3",{opacity:0,duration:0.25},5.74);
+    tl.set("#privacy-c3",{borderColor:"#34D399"},5.64);
+    tl.to("#privacy-c3",{borderColor:"#1F2937",duration:0.9},5.66);
+    tl.fromTo("#privacy-pk4",{opacity:0,x:470,y:250},{opacity:1,x:588,y:250,duration:0.5,ease:"power1.in"},5.65);
+    tl.to("#privacy-pk4",{x:712,y:671,backgroundColor:"#34D399",boxShadow:"0 0 14px #34D399",duration:0.6,ease:"power2.out"},6.15);
+    tl.to("#privacy-pk4",{opacity:0,duration:0.25},6.80);
+    tl.set("#privacy-c4",{borderColor:"#34D399"},6.70);
+    tl.to("#privacy-c4",{borderColor:"#1F2937",duration:0.9},6.72);
+    tl.fromTo("#privacy-pk5",{opacity:0,x:470,y:372},{opacity:1,x:588,y:372,duration:0.5,ease:"power1.in"},6.71);
+    tl.to("#privacy-pk5",{x:712,y:787,backgroundColor:"#34D399",boxShadow:"0 0 14px #34D399",duration:0.6,ease:"power2.out"},7.21);
+    tl.to("#privacy-pk5",{opacity:0,duration:0.25},7.86);
+    tl.set("#privacy-c5",{borderColor:"#34D399"},7.76);
+    tl.to("#privacy-c5",{borderColor:"#1F2937",duration:0.9},7.78);
+    tl.fromTo("#privacy-pk6",{opacity:0,x:470,y:494},{opacity:1,x:588,y:494,duration:0.5,ease:"power1.in"},7.77);
+    tl.to("#privacy-pk6",{x:712,y:207,backgroundColor:"#34D399",boxShadow:"0 0 14px #34D399",duration:0.6,ease:"power2.out"},8.27);
+    tl.to("#privacy-pk6",{opacity:0,duration:0.25},8.92);
+    tl.set("#privacy-c0",{borderColor:"#34D399"},8.82);
+    tl.to("#privacy-c0",{borderColor:"#1F2937",duration:0.9},8.84);
+    tl.fromTo("#privacy-pk7",{opacity:0,x:470,y:616},{opacity:1,x:588,y:616,duration:0.5,ease:"power1.in"},8.83);
+    tl.to("#privacy-pk7",{x:712,y:323,backgroundColor:"#34D399",boxShadow:"0 0 14px #34D399",duration:0.6,ease:"power2.out"},9.33);
+    tl.to("#privacy-pk7",{opacity:0,duration:0.25},9.98);
+    tl.set("#privacy-c1",{borderColor:"#34D399"},9.88);
+    tl.to("#privacy-c1",{borderColor:"#1F2937",duration:0.9},9.90);
+    tl.to(["#privacy-dos","#privacy-gate","#privacy-c0","#privacy-c1","#privacy-c2","#privacy-c3","#privacy-c4","#privacy-c5"],{opacity:0,duration:0.4},11.29);
+    tl.fromTo("#privacy-sh",{opacity:0,scale:.96},{opacity:1,scale:1,duration:0.6,ease:"power3.out"},11.59);
+    tl.fromTo("#privacy-it0",{opacity:0,x:-20},{opacity:1,x:0,duration:0.4},12.16);
+    tl.fromTo("#privacy-it1",{opacity:0,x:-20},{opacity:1,x:0,duration:0.4},14.58);
+    tl.fromTo("#privacy-it2",{opacity:0,x:-20},{opacity:1,x:0,duration:0.4},17.71);
+    tl.fromTo("#privacy-it3",{opacity:0,x:-20},{opacity:1,x:0,duration:0.4},19.34);
+    tl.fromTo("#privacy-co0",{opacity:0,x:-28},{opacity:1,x:0,duration:0.45,ease:"power3.out"},0.300);
+tl.to("#privacy-co0",{opacity:0,x:-12,duration:0.3,ease:"power2.in"},11.195);
+
+    tl.fromTo("#privacy-co1",{opacity:0,x:-28},{opacity:1,x:0,duration:0.45,ease:"power3.out"},11.595);
+tl.to("#privacy-co1",{opacity:0,x:-12,duration:0.3,ease:"power2.in"},22.301);
+
+    tl.fromTo("#privacy-dot",{opacity:1},{opacity:0.25,duration:0.6,ease:"sine.inOut",yoyo:true,repeat:10},0);
+    tl.fromTo("#privacy-r0",{opacity:0,x:16,borderLeftColor:"#2DD4BF",backgroundColor:"rgba(45,212,191,.12)"},{opacity:1,x:0,duration:0.22,ease:"power2.out"},0.800);
+    tl.to("#privacy-r0",{borderLeftColor:"rgba(0,0,0,0)",backgroundColor:"rgba(0,0,0,0)",duration:0.5},1.100);
+    tl.set("#privacy-rail .stage .pill",{color:"#8B98A5",borderColor:"#1F2937",backgroundColor:"rgba(0,0,0,0)"},0.800);
+    tl.set("#privacy-st-redact",{color:"#06110F",borderColor:"#2DD4BF",backgroundColor:"#2DD4BF"},0.800);
+    tl.fromTo("#privacy-r1",{opacity:0,x:16,borderLeftColor:"#2DD4BF",backgroundColor:"rgba(45,212,191,.12)"},{opacity:1,x:0,duration:0.22,ease:"power2.out"},1.727);
+    tl.to("#privacy-r1",{borderLeftColor:"rgba(0,0,0,0)",backgroundColor:"rgba(0,0,0,0)",duration:0.5},2.027);
+    tl.set("#privacy-rail .stage .pill",{color:"#8B98A5",borderColor:"#1F2937",backgroundColor:"rgba(0,0,0,0)"},1.727);
+    tl.set("#privacy-st-redact",{color:"#06110F",borderColor:"#2DD4BF",backgroundColor:"#2DD4BF"},1.727);
+    tl.fromTo("#privacy-r2",{opacity:0,x:16,borderLeftColor:"#2DD4BF",backgroundColor:"rgba(45,212,191,.12)"},{opacity:1,x:0,duration:0.22,ease:"power2.out"},2.654);
+    tl.to("#privacy-r2",{borderLeftColor:"rgba(0,0,0,0)",backgroundColor:"rgba(0,0,0,0)",duration:0.5},2.954);
+    tl.set("#privacy-rail .stage .pill",{color:"#8B98A5",borderColor:"#1F2937",backgroundColor:"rgba(0,0,0,0)"},2.654);
+    tl.set("#privacy-st-redact",{color:"#06110F",borderColor:"#2DD4BF",backgroundColor:"#2DD4BF"},2.654);
+    tl.fromTo("#privacy-r3",{opacity:0,x:16,borderLeftColor:"#2DD4BF",backgroundColor:"rgba(45,212,191,.12)"},{opacity:1,x:0,duration:0.22,ease:"power2.out"},3.580);
+    tl.to("#privacy-r3",{borderLeftColor:"rgba(0,0,0,0)",backgroundColor:"rgba(0,0,0,0)",duration:0.5},3.880);
+    tl.set("#privacy-rail .stage .pill",{color:"#8B98A5",borderColor:"#1F2937",backgroundColor:"rgba(0,0,0,0)"},3.580);
+    tl.set("#privacy-st-redact",{color:"#06110F",borderColor:"#2DD4BF",backgroundColor:"#2DD4BF"},3.580);
+    tl.fromTo("#privacy-r4",{opacity:0,x:16,borderLeftColor:"#2DD4BF",backgroundColor:"rgba(45,212,191,.12)"},{opacity:1,x:0,duration:0.22,ease:"power2.out"},4.507);
+    tl.to("#privacy-r4",{borderLeftColor:"rgba(0,0,0,0)",backgroundColor:"rgba(0,0,0,0)",duration:0.5},4.807);
+    tl.set("#privacy-rail .stage .pill",{color:"#8B98A5",borderColor:"#1F2937",backgroundColor:"rgba(0,0,0,0)"},4.507);
+    tl.set("#privacy-st-redact",{color:"#06110F",borderColor:"#2DD4BF",backgroundColor:"#2DD4BF"},4.507);
+    tl.fromTo("#privacy-r5",{opacity:0,x:16,borderLeftColor:"#2DD4BF",backgroundColor:"rgba(45,212,191,.12)"},{opacity:1,x:0,duration:0.22,ease:"power2.out"},5.434);
+    tl.to("#privacy-r5",{borderLeftColor:"rgba(0,0,0,0)",backgroundColor:"rgba(0,0,0,0)",duration:0.5},5.734);
+    tl.set("#privacy-rail .stage .pill",{color:"#8B98A5",borderColor:"#1F2937",backgroundColor:"rgba(0,0,0,0)"},5.434);
+    tl.set("#privacy-st-redact",{color:"#06110F",borderColor:"#2DD4BF",backgroundColor:"#2DD4BF"},5.434);
+    tl.fromTo("#privacy-r6",{opacity:0,x:16,borderLeftColor:"#2DD4BF",backgroundColor:"rgba(45,212,191,.12)"},{opacity:1,x:0,duration:0.22,ease:"power2.out"},6.361);
+    tl.to("#privacy-r6",{borderLeftColor:"rgba(0,0,0,0)",backgroundColor:"rgba(0,0,0,0)",duration:0.5},6.661);
+    tl.set("#privacy-rail .stage .pill",{color:"#8B98A5",borderColor:"#1F2937",backgroundColor:"rgba(0,0,0,0)"},6.361);
+    tl.set("#privacy-st-redact",{color:"#06110F",borderColor:"#2DD4BF",backgroundColor:"#2DD4BF"},6.361);
+    tl.fromTo("#privacy-r7",{opacity:0,x:16,borderLeftColor:"#2DD4BF",backgroundColor:"rgba(45,212,191,.12)"},{opacity:1,x:0,duration:0.22,ease:"power2.out"},7.288);
+    tl.to("#privacy-r7",{borderLeftColor:"rgba(0,0,0,0)",backgroundColor:"rgba(0,0,0,0)",duration:0.5},7.588);
+    tl.set("#privacy-rail .stage .pill",{color:"#8B98A5",borderColor:"#1F2937",backgroundColor:"rgba(0,0,0,0)"},7.288);
+    tl.set("#privacy-st-redact",{color:"#06110F",borderColor:"#2DD4BF",backgroundColor:"#2DD4BF"},7.288);
+    tl.fromTo("#privacy-r8",{opacity:0,x:16,borderLeftColor:"#2DD4BF",backgroundColor:"rgba(45,212,191,.12)"},{opacity:1,x:0,duration:0.22,ease:"power2.out"},8.215);
+    tl.to("#privacy-r8",{borderLeftColor:"rgba(0,0,0,0)",backgroundColor:"rgba(0,0,0,0)",duration:0.5},8.515);
+    tl.set("#privacy-rail .stage .pill",{color:"#8B98A5",borderColor:"#1F2937",backgroundColor:"rgba(0,0,0,0)"},8.215);
+    tl.set("#privacy-st-redact",{color:"#06110F",borderColor:"#2DD4BF",backgroundColor:"#2DD4BF"},8.215);
+    tl.fromTo("#privacy-r9",{opacity:0,x:16,borderLeftColor:"#2DD4BF",backgroundColor:"rgba(45,212,191,.12)"},{opacity:1,x:0,duration:0.22,ease:"power2.out"},9.141);
+    tl.to("#privacy-r9",{borderLeftColor:"rgba(0,0,0,0)",backgroundColor:"rgba(0,0,0,0)",duration:0.5},9.441);
+    tl.set("#privacy-rail .stage .pill",{color:"#8B98A5",borderColor:"#1F2937",backgroundColor:"rgba(0,0,0,0)"},9.141);
+    tl.set("#privacy-st-redact",{color:"#06110F",borderColor:"#2DD4BF",backgroundColor:"#2DD4BF"},9.141);
+    tl.fromTo("#privacy-r10",{opacity:0,x:16,borderLeftColor:"#2DD4BF",backgroundColor:"rgba(45,212,191,.12)"},{opacity:1,x:0,duration:0.22,ease:"power2.out"},10.068);
+    tl.to("#privacy-r10",{borderLeftColor:"rgba(0,0,0,0)",backgroundColor:"rgba(0,0,0,0)",duration:0.5},10.368);
+    tl.set("#privacy-rail .stage .pill",{color:"#8B98A5",borderColor:"#1F2937",backgroundColor:"rgba(0,0,0,0)"},10.068);
+    tl.set("#privacy-st-redact",{color:"#06110F",borderColor:"#2DD4BF",backgroundColor:"#2DD4BF"},10.068);
+    const privacy_c={v:0};
+    tl.to(privacy_c,{v:0.00019,duration:10.195,ease:"none",onUpdate:()=>{document.querySelector("#privacy-cost").textContent="$"+privacy_c.v.toFixed(5);}},0.800);
+    tl.fromTo("#privacy-all",{opacity:0},{opacity:1,duration:0.4,ease:"power1.out"},0);
+tl.to("#privacy-all",{opacity:0,duration:0.35,ease:"power1.in"},22.531);
+
+    window.__timelines["privacy"] = tl;
+  </script>
+</template>

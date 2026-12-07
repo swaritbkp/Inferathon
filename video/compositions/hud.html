@@ -1,0 +1,349 @@
+<template>
+  <style>
+#root{position:absolute;inset:0;background:#07090C;overflow:hidden;font-family:Inter,sans-serif;color:#E9EEF2}
+#root .mono{font-family:'JetBrains Mono',monospace;font-variant-numeric:tabular-nums}
+#root .callout{position:absolute;left:72px;top:56px;font-weight:900;letter-spacing:.08em;font-size:30px;color:#E9EEF2;
+  padding:10px 22px 10px 18px;border-left:6px solid #F2B33D;background:rgba(7,9,12,.82);white-space:nowrap}
+#root .kicker{font-weight:700;letter-spacing:.22em;font-size:20px;color:#F2B33D;text-transform:uppercase}
+#root .rail{position:absolute;left:1306px;top:0;width:614px;height:1080px;background:#090C10;border-left:1px solid #1F2937}
+#root .rail .rh{position:absolute;left:28px;right:28px;top:30px;height:44px;display:flex;align-items:center;gap:14px;font-size:17px;color:#8B98A5}
+#root .rail .live{display:flex;align-items:center;gap:10px;color:#34D399;font-weight:700;letter-spacing:.12em;font-size:16px}
+#root .rail .dot{width:12px;height:12px;border-radius:50%;background:#34D399;box-shadow:0 0 12px #34D399}
+#root .rail .badge{margin-left:auto;border:1px solid #1F2937;border-radius:6px;padding:4px 10px;font-size:14px;color:#E9EEF2;letter-spacing:.06em}
+#root .rail .meta{position:absolute;left:28px;right:28px;top:84px;font-size:15px;color:#8B98A5}
+#root .rail .stage{position:absolute;left:28px;top:122px;display:flex;gap:8px;flex-wrap:wrap;width:560px}
+#root .rail .pill{font-size:14px;padding:5px 10px;border-radius:999px;border:1px solid #1F2937;color:#8B98A5;letter-spacing:.04em}
+#root .rail .win{position:absolute;left:20px;right:20px;top:208px;bottom:118px;overflow:hidden;border-top:1px solid #1F2937;border-bottom:1px solid #1F2937}
+#root .rail .list{position:absolute;left:0;right:0;top:0}
+#root .rail .row{position:absolute;left:0;right:0;height:56px;padding:6px 10px;font-size:15px;line-height:22px;color:#C9D3DC;border-left:3px solid transparent;opacity:0}
+#root .rail .row b{color:#2DD4BF;font-weight:400}
+#root .rail .row i{font-style:normal;color:#F2B33D}
+#root .rail .row .ok{color:#34D399}
+#root .rail .row .tg{color:#fff;background:#1A2430;border-radius:4px;padding:0 6px}
+#root .rail .ft{position:absolute;left:28px;right:28px;bottom:26px;height:72px;display:flex;align-items:center;justify-content:space-between}
+#root .rail .ft .lbl{font-size:15px;color:#8B98A5;letter-spacing:.08em}
+#root .rail .ft .big{font-size:34px;font-weight:700;color:#E9EEF2}
+#root .rail .note{position:absolute;left:28px;right:28px;top:230px;font-size:17px;line-height:26px;color:#8B98A5;opacity:0}
+
+#root .term{position:absolute;left:60px;top:150px;width:1160px;height:870px;background:#090C10;border:1px solid #1F2937;border-radius:16px;overflow:hidden}
+#root .term .bar{height:52px;border-bottom:1px solid #1F2937;display:flex;align-items:center;gap:12px;padding:0 20px;font-size:16px;color:#8B98A5}
+#root .term .bar .l{width:13px;height:13px;border-radius:50%;background:#2A323C}
+#root .term .win{position:absolute;left:0;right:0;top:100px;bottom:70px;overflow:hidden}
+#root .term .hdr{position:absolute;left:22px;right:22px;top:64px;font-size:14px;color:#8B98A5;letter-spacing:.1em;white-space:pre}
+#root .term .row{position:absolute;left:22px;right:22px;height:31px;font-size:16px;line-height:31px;white-space:pre;color:#C9D3DC;opacity:0}
+#root .term .row b{font-weight:400;color:#2DD4BF} #root .term .row i{font-style:normal;color:#F2B33D} #root .term .row u{text-decoration:none;color:#34D399}
+#root .term .ft{position:absolute;left:22px;right:22px;bottom:0;height:64px;border-top:1px solid #1F2937;display:flex;align-items:center;gap:30px;font-size:18px;color:#8B98A5}
+#root .term .ft .v{color:#E9EEF2;font-size:26px;font-weight:700}
+#root .live{display:flex;align-items:center;gap:10px;color:#34D399;font-weight:700;letter-spacing:.12em}
+#root .dot{width:12px;height:12px;border-radius:50%;background:#34D399;box-shadow:0 0 12px #34D399}
+#root .vc{position:absolute;left:1250px;width:610px;border-radius:14px;background:#0F141A;border:1px solid #1F2937;padding:18px 22px;opacity:0}
+#root .vc .r{font-size:16px;color:#8B98A5;letter-spacing:.06em}
+#root .vc .s{font-size:28px;font-weight:900;margin-top:4px}
+#root .vc .c{font-size:18px;color:#C9D3DC;margin-top:4px}
+#root .hold{border-left:6px solid #F2B33D} #root .fraud{border-left:6px solid #F87171} #root .ask{border-left:6px solid #2DD4BF}
+#root .tot{position:absolute;left:1250px;top:880px;width:610px;height:140px;border-radius:14px;border:1px solid #34D399;background:rgba(52,211,153,.08);padding:20px 24px;opacity:0}
+#root .tot .a{font-size:44px;font-weight:900;color:#E9EEF2} #root .tot .b{font-size:18px;color:#8B98A5;margin-top:4px}
+#root .vh{position:absolute;left:1250px;top:150px;font-size:18px;color:#8B98A5;letter-spacing:.16em}
+</style>
+  <div id="root" data-composition-id="hud" data-width="1920" data-height="1080">
+    <div id="hud-all" style="position:absolute;inset:0">
+    <div class="term"><div class="bar"><span class="l"></span><span class="l"></span><span class="l"></span><span class="live" style="margin-left:14px"><span id="hud-dot" class="dot"></span>LIVE</span><span class="mono" style="color:#E9EEF2">POST /sie · Superlinked SIE Serverless</span><span class="mono" style="margin-left:auto">LIVE SIE SERVERLESS · captured 2026-12-07 · replayed ~6×</span></div>
+      <div class="hdr mono">TIME (IST)      CASE  STAGE        SIE SERVERLESS MODEL                          LATENCY  HTTP         COST  RESULT</div><div class="win"><div id="hud-list" style="position:absolute;left:0;right:0;top:0">
+        <div id="hud-r0" class="row mono" style="top:0px">[19:43:50.274]  C4    classify     <b>google/siglip-so400m-patch14-384           </b><i>  2509 ms</i>  <u>200 OK  </u> $0.00006  DOC_TYPED</div>
+        <div id="hud-r1" class="row mono" style="top:31px">[19:43:50.786]  C4    classify     <b>google/siglip-so400m-patch14-384           </b><i>   504 ms</i>  <u>200 OK  </u> $0.00003  DOC_TYPED</div>
+        <div id="hud-r2" class="row mono" style="top:62px">[19:43:51.257]  C4    classify     <b>knowledgator/gliclass-instruct-large-v1.0  </b><i>   470 ms</i>  <u>200 OK  </u> $0.00001  INTENT</div>
+        <div id="hud-r3" class="row mono" style="top:93px">[19:43:51.720]  C4    classify     <b>knowledgator/gliclass-instruct-large-v1.0  </b><i>   463 ms</i>  <u>200 OK  </u> $0.00001  INTENT</div>
+        <div id="hud-r4" class="row mono" style="top:124px">[19:43:52.301]  C4    classify     <b>google/siglip-so400m-patch14-384           </b><i>   575 ms</i>  <u>200 OK  </u> $0.00003  DOC_TYPED</div>
+        <div id="hud-r5" class="row mono" style="top:155px">[19:43:52.817]  C4    classify     <b>google/siglip-so400m-patch14-384           </b><i>   507 ms</i>  <u>200 OK  </u> $0.00003  DOC_TYPED</div>
+        <div id="hud-r6" class="row mono" style="top:186px">[19:43:53.281]  C4    classify     <b>google/siglip-so400m-patch14-384           </b><i>   458 ms</i>  <u>200 OK  </u> $0.00003  DOC_TYPED</div>
+        <div id="hud-r7" class="row mono" style="top:217px">[19:43:55.859]  C4    ocr          <b>zai-org/GLM-OCR                            </b><i>  2553 ms</i>  <u>200 OK  </u> $0.00025  TEXT_READ</div>
+        <div id="hud-r8" class="row mono" style="top:248px">[19:43:56.566]  C4    ocr          <b>zai-org/GLM-OCR                            </b><i>   706 ms</i>  <u>200 OK  </u> $0.00025  TEXT_READ</div>
+        <div id="hud-r9" class="row mono" style="top:279px">[19:43:57.197]  C4    ocr          <b>zai-org/GLM-OCR                            </b><i>   630 ms</i>  <u>200 OK  </u> $0.00025  TEXT_READ</div>
+        <div id="hud-r10" class="row mono" style="top:310px">[19:44:45.762]  C4    translate    <b>google/madlad400-3b-mt                     </b><i> 48543 ms</i>  <u>200 OK  </u> $0.00013  HI&lt;-&gt;EN</div>
+        <div id="hud-r11" class="row mono" style="top:341px">[19:44:47.602]  C4    redact       <b>superlinked/pii-redact                     </b><i>  1822 ms</i>  <u>200 OK  </u> $0.00002  KYC_MASKED</div>
+        <div id="hud-r12" class="row mono" style="top:372px">[19:44:48.152]  C4    redact       <b>superlinked/pii-redact                     </b><i>   549 ms</i>  <u>200 OK  </u> $0.00002  KYC_MASKED</div>
+        <div id="hud-r13" class="row mono" style="top:403px">[19:44:48.691]  C4    redact       <b>superlinked/pii-redact                     </b><i>   539 ms</i>  <u>200 OK  </u> $0.00002  KYC_MASKED</div>
+        <div id="hud-r14" class="row mono" style="top:434px">[19:44:49.222]  C4    redact       <b>superlinked/pii-redact                     </b><i>   530 ms</i>  <u>200 OK  </u> $0.00001  KYC_MASKED</div>
+        <div id="hud-r15" class="row mono" style="top:465px">[19:44:49.763]  C4    redact       <b>superlinked/pii-redact                     </b><i>   540 ms</i>  <u>200 OK  </u> $0.00001  KYC_MASKED</div>
+        <div id="hud-r16" class="row mono" style="top:496px">[19:44:50.701]  C4    extract      <b>fastino/gliner2-large-v1                   </b><i>   921 ms</i>  <u>200 OK  </u> $0.00002  SPANS</div>
+        <div id="hud-r17" class="row mono" style="top:527px">[19:44:51.235]  C4    extract      <b>fastino/gliner2-large-v1                   </b><i>   533 ms</i>  <u>200 OK  </u> $0.00002  SPANS</div>
+        <div id="hud-r18" class="row mono" style="top:558px">[19:44:51.791]  C4    extract      <b>fastino/gliner2-large-v1                   </b><i>   556 ms</i>  <u>200 OK  </u> $0.00002  SPANS</div>
+        <div id="hud-r19" class="row mono" style="top:589px">[19:44:52.213]  C4    extract      <b>fastino/gliner2-large-v1                   </b><i>   422 ms</i>  <u>200 OK  </u> $0.00001  SPANS</div>
+        <div id="hud-r20" class="row mono" style="top:620px">[19:44:52.656]  C4    extract      <b>fastino/gliner2-large-v1                   </b><i>   442 ms</i>  <u>200 OK  </u> $0.00001  SPANS</div>
+        <div id="hud-r21" class="row mono" style="top:651px">[19:44:54.569]  C4    photo_check  <b>IDEA-Research/grounding-dino-base          </b><i>  1870 ms</i>  <u>200 OK  </u> $0.00031  BOXES</div>
+        <div id="hud-r22" class="row mono" style="top:682px">[19:44:55.084]  C4    photo_check  <b>zai-org/GLM-OCR                            </b><i>   507 ms</i>  <u>200 OK  </u> $0.00025  TEXT_READ</div>
+        <div id="hud-r23" class="row mono" style="top:713px">[19:44:55.945]  C4    photo_check  <b>IDEA-Research/grounding-dino-base          </b><i>   849 ms</i>  <u>200 OK  </u> $0.00031  BOXES</div>
+        <div id="hud-r24" class="row mono" style="top:744px">[19:44:57.007]  C4    photo_check  <b>zai-org/GLM-OCR                            </b><i>  1015 ms</i>  <u>200 OK  </u> $0.00025  TEXT_READ</div>
+        <div id="hud-r25" class="row mono" style="top:775px">[19:44:57.707]  C4    photo_check  <b>IDEA-Research/grounding-dino-base          </b><i>   691 ms</i>  <u>200 OK  </u> $0.00031  BOXES</div>
+        <div id="hud-r26" class="row mono" style="top:806px">[19:44:58.470]  C4    photo_check  <b>zai-org/GLM-OCR                            </b><i>   717 ms</i>  <u>200 OK  </u> $0.00025  TEXT_READ</div>
+        <div id="hud-r27" class="row mono" style="top:837px">[19:45:01.393]  C4    match        <b>BAAI/bge-m3                                </b><i>   327 ms</i>  <u>200 OK  </u> $0.00001  VECTORS</div>
+        <div id="hud-r28" class="row mono" style="top:868px">[19:45:03.715]  C4    match        <b>BAAI/bge-m3                                </b><i>   320 ms</i>  <u>200 OK  </u> $0.00001  VECTORS</div>
+        <div id="hud-r29" class="row mono" style="top:899px">[19:45:06.032]  C4    match        <b>BAAI/bge-m3                                </b><i>   318 ms</i>  <u>200 OK  </u> $0.00001  VECTORS</div>
+        <div id="hud-r30" class="row mono" style="top:930px">[19:45:08.336]  C4    match        <b>BAAI/bge-m3                                </b><i>   332 ms</i>  <u>200 OK  </u> $0.00001  VECTORS</div>
+        <div id="hud-r31" class="row mono" style="top:961px">[19:45:10.621]  C4    match        <b>BAAI/bge-m3                                </b><i>   318 ms</i>  <u>200 OK  </u> $0.00001  VECTORS</div>
+        <div id="hud-r32" class="row mono" style="top:992px">[19:45:12.958]  C4    match        <b>BAAI/bge-m3                                </b><i>   318 ms</i>  <u>200 OK  </u> $0.00001  VECTORS</div>
+        <div id="hud-r33" class="row mono" style="top:1023px">[19:45:15.242]  C4    match        <b>BAAI/bge-m3                                </b><i>   336 ms</i>  <u>200 OK  </u> $0.00001  VECTORS</div>
+        <div id="hud-r34" class="row mono" style="top:1054px">[19:45:17.545]  C4    match        <b>BAAI/bge-m3                                </b><i>   326 ms</i>  <u>200 OK  </u> $0.00001  VECTORS</div>
+        <div id="hud-r35" class="row mono" style="top:1085px">[19:45:19.867]  C4    match        <b>BAAI/bge-m3                                </b><i>   319 ms</i>  <u>200 OK  </u> $0.00001  VECTORS</div>
+        <div id="hud-r36" class="row mono" style="top:1116px">[19:45:22.166]  C4    match        <b>BAAI/bge-m3                                </b><i>   337 ms</i>  <u>200 OK  </u> $0.00001  VECTORS</div>
+        <div id="hud-r37" class="row mono" style="top:1147px">[19:45:24.543]  C4    match        <b>BAAI/bge-m3                                </b><i>   373 ms</i>  <u>200 OK  </u> $0.00001  VECTORS</div>
+        <div id="hud-r38" class="row mono" style="top:1178px">[19:45:26.944]  C4    match        <b>BAAI/bge-m3                                </b><i>   343 ms</i>  <u>200 OK  </u> $0.00001  VECTORS</div>
+        <div id="hud-r39" class="row mono" style="top:1209px">[19:45:29.186]  C4    match        <b>BAAI/bge-m3                                </b><i>   315 ms</i>  <u>200 OK  </u> $0.00001  VECTORS</div>
+        <div id="hud-r40" class="row mono" style="top:1240px">[19:45:31.473]  C4    match        <b>BAAI/bge-m3                                </b><i>   325 ms</i>  <u>200 OK  </u> $0.00001  VECTORS</div>
+        <div id="hud-r41" class="row mono" style="top:1271px">[19:45:33.810]  C4    match        <b>BAAI/bge-m3                                </b><i>   399 ms</i>  <u>200 OK  </u> $0.00001  VECTORS</div>
+        <div id="hud-r42" class="row mono" style="top:1302px">[19:45:36.111]  C4    match        <b>BAAI/bge-m3                                </b><i>   331 ms</i>  <u>200 OK  </u> $0.00001  VECTORS</div>
+        <div id="hud-r43" class="row mono" style="top:1333px">[19:45:38.574]  C4    match        <b>BAAI/bge-m3                                </b><i>   322 ms</i>  <u>200 OK  </u> $0.00001  VECTORS</div>
+        <div id="hud-r44" class="row mono" style="top:1364px">[19:45:40.913]  C4    match        <b>BAAI/bge-m3                                </b><i>   351 ms</i>  <u>200 OK  </u> $0.00001  VECTORS</div>
+        <div id="hud-r45" class="row mono" style="top:1395px">[19:45:43.192]  C4    match        <b>BAAI/bge-m3                                </b><i>   320 ms</i>  <u>200 OK  </u> $0.00001  VECTORS</div>
+        <div id="hud-r46" class="row mono" style="top:1426px">[19:45:45.689]  C4    match        <b>Qwen/Qwen3-Reranker-0.6B                   </b><i>   413 ms</i>  <u>200 OK  </u> $0.00002  RERANKED</div>
+        <div id="hud-r47" class="row mono" style="top:1457px">[19:45:49.137]  C4    reply        <b>Qwen/Qwen3.8-27B-FP8                       </b><i>  3268 ms</i>  <u>200 OK  </u> $0.00030  DRAFT</div>
+        <div id="hud-r48" class="row mono" style="top:1488px">[19:45:50.105]  C4    reply        <b>google/madlad400-3b-mt                     </b><i>   968 ms</i>  <u>200 OK  </u> $0.00024  HI&lt;-&gt;EN</div>
+        <div id="hud-r49" class="row mono" style="top:1519px">[19:45:51.913]  C4    reply        <b>Qwen/Qwen3.8-27B-FP8                       </b><i>  1806 ms</i>  <u>200 OK  </u> $0.00023  DRAFT</div>
+        <div id="hud-r50" class="row mono" style="top:1550px">[19:45:53.053]  C4    guard        <b>Qwen/Qwen3Guard-Gen-4B                     </b><i>  1118 ms</i>  <u>200 OK  </u> $0.00003  GUARD_SAFE</div>
+        <div id="hud-r51" class="row mono" style="top:1581px">[19:45:53.543]  C4    guard        <b>Qwen/Qwen3Guard-Gen-4B                     </b><i>   489 ms</i>  <u>200 OK  </u> $0.00002  GUARD_SAFE</div>
+        <div id="hud-r52" class="row mono" style="top:1612px">[19:45:53.985]  C4    guard        <b>Qwen/Qwen3Guard-Gen-4B                     </b><i>   441 ms</i>  <u>200 OK  </u> $0.00002  GUARD_SAFE</div>
+        <div id="hud-r53" class="row mono" style="top:1643px">[19:46:04.311]  C5    classify     <b>google/siglip-so400m-patch14-384           </b><i>  1711 ms</i>  <u>200 OK  </u> $0.00003  DOC_TYPED</div>
+        <div id="hud-r54" class="row mono" style="top:1674px">[19:46:04.805]  C5    classify     <b>google/siglip-so400m-patch14-384           </b><i>   484 ms</i>  <u>200 OK  </u> $0.00003  DOC_TYPED</div>
+        <div id="hud-r55" class="row mono" style="top:1705px">[19:46:05.248]  C5    classify     <b>google/siglip-so400m-patch14-384           </b><i>   438 ms</i>  <u>200 OK  </u> $0.00003  DOC_TYPED</div>
+        <div id="hud-r56" class="row mono" style="top:1736px">[19:46:06.215]  C5    classify     <b>google/siglip-so400m-patch14-384           </b><i>   458 ms</i>  <u>200 OK  </u> $0.00003  DOC_TYPED</div>
+        <div id="hud-r57" class="row mono" style="top:1767px">[19:46:06.725]  C5    classify     <b>google/siglip-so400m-patch14-384           </b><i>   502 ms</i>  <u>200 OK  </u> $0.00003  DOC_TYPED</div>
+        <div id="hud-r58" class="row mono" style="top:1798px">[19:46:07.684]  C5    classify     <b>google/siglip-so400m-patch14-384           </b><i>   480 ms</i>  <u>200 OK  </u> $0.00003  DOC_TYPED</div>
+        <div id="hud-r59" class="row mono" style="top:1829px">[19:46:08.128]  C5    classify     <b>knowledgator/gliclass-instruct-large-v1.0  </b><i>   443 ms</i>  <u>200 OK  </u> $0.00001  INTENT</div>
+        <div id="hud-r60" class="row mono" style="top:1860px">[19:46:09.999]  C5    ocr          <b>zai-org/GLM-OCR                            </b><i>  1845 ms</i>  <u>200 OK  </u> $0.00025  TEXT_READ</div>
+        <div id="hud-r61" class="row mono" style="top:1891px">[19:46:11.173]  C5    ocr          <b>zai-org/GLM-OCR                            </b><i>   587 ms</i>  <u>200 OK  </u> $0.00025  TEXT_READ</div>
+        <div id="hud-r62" class="row mono" style="top:1922px">[19:46:11.907]  C5    ocr          <b>zai-org/GLM-OCR                            </b><i>   732 ms</i>  <u>200 OK  </u> $0.00025  TEXT_READ</div>
+        <div id="hud-r63" class="row mono" style="top:1953px">[19:46:13.573]  C5    translate    <b>google/madlad400-3b-mt                     </b><i>  1068 ms</i>  <u>200 OK  </u> $0.00005  HI&lt;-&gt;EN</div>
+        <div id="hud-r64" class="row mono" style="top:1984px">[19:46:14.490]  C5    redact       <b>superlinked/pii-redact                     </b><i>   900 ms</i>  <u>200 OK  </u> $0.00002  KYC_MASKED</div>
+        <div id="hud-r65" class="row mono" style="top:2015px">[19:46:15.291]  C5    redact       <b>superlinked/pii-redact                     </b><i>   410 ms</i>  <u>200 OK  </u> $0.00002  KYC_MASKED</div>
+        <div id="hud-r66" class="row mono" style="top:2046px">[19:46:15.687]  C5    redact       <b>superlinked/pii-redact                     </b><i>   396 ms</i>  <u>200 OK  </u> $0.00002  KYC_MASKED</div>
+        <div id="hud-r67" class="row mono" style="top:2077px">[19:46:16.081]  C5    redact       <b>superlinked/pii-redact                     </b><i>   393 ms</i>  <u>200 OK  </u> $0.00002  KYC_MASKED</div>
+        <div id="hud-r68" class="row mono" style="top:2108px">[19:46:17.414]  C5    extract      <b>fastino/gliner2-large-v1                   </b><i>   918 ms</i>  <u>200 OK  </u> $0.00002  SPANS</div>
+        <div id="hud-r69" class="row mono" style="top:2139px">[19:46:17.848]  C5    extract      <b>fastino/gliner2-large-v1                   </b><i>   433 ms</i>  <u>200 OK  </u> $0.00002  SPANS</div>
+        <div id="hud-r70" class="row mono" style="top:2170px">[19:46:18.712]  C5    extract      <b>fastino/gliner2-large-v1                   </b><i>   441 ms</i>  <u>200 OK  </u> $0.00002  SPANS</div>
+        <div id="hud-r71" class="row mono" style="top:2201px">[19:46:19.196]  C5    extract      <b>fastino/gliner2-large-v1                   </b><i>   484 ms</i>  <u>200 OK  </u> $0.00002  SPANS</div>
+        <div id="hud-r72" class="row mono" style="top:2232px">[19:46:21.522]  C5    photo_check  <b>zai-org/GLM-OCR                            </b><i>   505 ms</i>  <u>200 OK  </u> $0.00025  TEXT_READ</div>
+        <div id="hud-r73" class="row mono" style="top:2263px">[19:46:22.233]  C5    photo_check  <b>IDEA-Research/grounding-dino-base          </b><i>   692 ms</i>  <u>200 OK  </u> $0.00031  BOXES</div>
+        <div id="hud-r74" class="row mono" style="top:2294px">[19:46:23.284]  C5    photo_check  <b>zai-org/GLM-OCR                            </b><i>  1008 ms</i>  <u>200 OK  </u> $0.00025  TEXT_READ</div>
+        <div id="hud-r75" class="row mono" style="top:2325px">[19:46:25.659]  C5    match        <b>BAAI/bge-m3                                </b><i>     4 ms</i>  <u>200 OK  </u> $0.00001  VECTORS ·cache</div>
+        <div id="hud-r76" class="row mono" style="top:2356px">[19:46:25.700]  C5    match        <b>BAAI/bge-m3                                </b><i>     5 ms</i>  <u>200 OK  </u> $0.00001  VECTORS ·cache</div>
+        <div id="hud-r77" class="row mono" style="top:2387px">[19:46:25.799]  C5    match        <b>BAAI/bge-m3                                </b><i>    11 ms</i>  <u>200 OK  </u> $0.00001  VECTORS ·cache</div>
+        <div id="hud-r78" class="row mono" style="top:2418px">[19:46:25.887]  C5    match        <b>BAAI/bge-m3                                </b><i>    12 ms</i>  <u>200 OK  </u> $0.00001  VECTORS ·cache</div>
+        <div id="hud-r79" class="row mono" style="top:2449px">[19:46:26.055]  C5    match        <b>BAAI/bge-m3                                </b><i>    14 ms</i>  <u>200 OK  </u> $0.00001  VECTORS ·cache</div>
+        <div id="hud-r80" class="row mono" style="top:2480px">[19:46:26.163]  C5    match        <b>BAAI/bge-m3                                </b><i>    16 ms</i>  <u>200 OK  </u> $0.00001  VECTORS ·cache</div>
+        <div id="hud-r81" class="row mono" style="top:2511px">[19:46:26.253]  C5    match        <b>BAAI/bge-m3                                </b><i>    12 ms</i>  <u>200 OK  </u> $0.00001  VECTORS ·cache</div>
+        <div id="hud-r82" class="row mono" style="top:2542px">[19:46:26.466]  C5    match        <b>BAAI/bge-m3                                </b><i>    17 ms</i>  <u>200 OK  </u> $0.00001  VECTORS ·cache</div>
+        <div id="hud-r83" class="row mono" style="top:2573px">[19:46:26.574]  C5    match        <b>BAAI/bge-m3                                </b><i>    10 ms</i>  <u>200 OK  </u> $0.00001  VECTORS ·cache</div>
+        <div id="hud-r84" class="row mono" style="top:2604px">[19:46:26.787]  C5    match        <b>BAAI/bge-m3                                </b><i>    14 ms</i>  <u>200 OK  </u> $0.00001  VECTORS ·cache</div>
+        <div id="hud-r85" class="row mono" style="top:2635px">[19:46:26.891]  C5    match        <b>BAAI/bge-m3                                </b><i>    16 ms</i>  <u>200 OK  </u> $0.00001  VECTORS ·cache</div>
+        <div id="hud-r86" class="row mono" style="top:2666px">[19:46:27.093]  C5    match        <b>BAAI/bge-m3                                </b><i>    14 ms</i>  <u>200 OK  </u> $0.00001  VECTORS ·cache</div>
+        <div id="hud-r87" class="row mono" style="top:2697px">[19:46:27.174]  C5    match        <b>BAAI/bge-m3                                </b><i>    12 ms</i>  <u>200 OK  </u> $0.00001  VECTORS ·cache</div>
+        <div id="hud-r88" class="row mono" style="top:2728px">[19:46:27.271]  C5    match        <b>BAAI/bge-m3                                </b><i>    15 ms</i>  <u>200 OK  </u> $0.00001  VECTORS ·cache</div>
+        <div id="hud-r89" class="row mono" style="top:2759px">[19:46:30.341]  C5    reply        <b>Qwen/Qwen3.8-27B-FP8                       </b><i>  2452 ms</i>  <u>200 OK  </u> $0.00023  DRAFT</div>
+        <div id="hud-r90" class="row mono" style="top:2790px">[19:46:31.288]  C5    reply        <b>google/madlad400-3b-mt                     </b><i>   946 ms</i>  <u>200 OK  </u> $0.00023  HI&lt;-&gt;EN</div>
+        <div id="hud-r91" class="row mono" style="top:2821px">[19:46:33.440]  C5    guard        <b>Qwen/Qwen3Guard-Gen-4B                     </b><i>   957 ms</i>  <u>200 OK  </u> $0.00003  GUARD_SAFE</div>
+        <div id="hud-r92" class="row mono" style="top:2852px">[19:46:33.930]  C5    guard        <b>Qwen/Qwen3Guard-Gen-4B                     </b><i>   490 ms</i>  <u>200 OK  </u> $0.00002  GUARD_SAFE</div>
+      </div></div>
+      <div class="ft mono"><span>CASE</span><span id="hud-case" class="v">C4</span><span>CALLS</span><span id="hud-calls" class="v">0</span><span>COST</span><span id="hud-cost" class="v">$0.00000</span><span id="hud-inr" style="margin-left:auto">≈ ₹0.00</span></div></div>
+    <div class="vh mono">LIVE VERDICTS · rules/claims</div>
+    <div id="hud-v0" class="vc hold" style="top:196px"><div class="r mono">C4 · MOD-ALMM</div><div class="s" style="color:#F2B33D">HOLD</div><div class="c mono">ALMM_NOT_LISTED · SOLARX SX-M550-MONO → no match</div></div>
+    <div id="hud-v1" class="vc hold" style="top:356px"><div class="r mono">C4 · MOD-DCR-DECLARED</div><div class="s" style="color:#F2B33D">HOLD</div><div class="c mono">DCR_MISSING</div></div>
+    <div id="hud-v2" class="vc hold" style="top:516px"><div class="r mono">C4 · DOC-CONSUMER-NO</div><div class="s" style="color:#F2B33D">HOLD</div><div class="c mono">METER_NUMBER_SWAP</div></div>
+    <div id="hud-v3" class="vc fraud" style="top:676px"><div class="r mono">C5 · DOC-BANK-CHANGE</div><div class="s" style="color:#F87171">FRAUD HOLD</div><div class="c mono">BANK_ACCOUNT_CHANGED · fraud_flag · approval pending</div></div>
+    <div id="hud-tot" class="tot"><div class="a mono">350 calls · 11 models</div><div class="b mono">$0.0101 metered for both cases · ≈ $0.005 / ₹0.42 per case</div></div>
+    <div id="hud-co0" class="callout" style="top:60px">REAL CALLS. REAL TIMESTAMPS.</div>
+    <div id="hud-co1" class="callout" style="top:60px">SOLARX: BLOCKED · BANK SWAP: FRAUD HOLD</div>
+    <div id="hud-co2" class="callout" style="top:60px">350 CALLS · 11 MODELS · $0.010</div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#hud-dot",{opacity:1},{opacity:0.25,duration:0.6,ease:"sine.inOut",yoyo:true,repeat:53},0);
+    tl.fromTo("#hud-r0",{opacity:0,color:"#FFFFFF"},{opacity:1,color:"#C9D3DC",duration:0.5,ease:"power1.out"},0.800);
+    tl.fromTo("#hud-r1",{opacity:0,color:"#FFFFFF"},{opacity:1,color:"#C9D3DC",duration:0.5,ease:"power1.out"},1.200);
+    tl.fromTo("#hud-r2",{opacity:0,color:"#FFFFFF"},{opacity:1,color:"#C9D3DC",duration:0.5,ease:"power1.out"},1.600);
+    tl.fromTo("#hud-r3",{opacity:0,color:"#FFFFFF"},{opacity:1,color:"#C9D3DC",duration:0.5,ease:"power1.out"},2.000);
+    tl.fromTo("#hud-r4",{opacity:0,color:"#FFFFFF"},{opacity:1,color:"#C9D3DC",duration:0.5,ease:"power1.out"},2.400);
+    tl.fromTo("#hud-r5",{opacity:0,color:"#FFFFFF"},{opacity:1,color:"#C9D3DC",duration:0.5,ease:"power1.out"},2.800);
+    tl.fromTo("#hud-r6",{opacity:0,color:"#FFFFFF"},{opacity:1,color:"#C9D3DC",duration:0.5,ease:"power1.out"},3.200);
+    tl.fromTo("#hud-r7",{opacity:0,color:"#FFFFFF"},{opacity:1,color:"#C9D3DC",duration:0.5,ease:"power1.out"},3.600);
+    tl.fromTo("#hud-r8",{opacity:0,color:"#FFFFFF"},{opacity:1,color:"#C9D3DC",duration:0.5,ease:"power1.out"},4.000);
+    tl.fromTo("#hud-r9",{opacity:0,color:"#FFFFFF"},{opacity:1,color:"#C9D3DC",duration:0.5,ease:"power1.out"},4.400);
+    tl.fromTo("#hud-r10",{opacity:0,color:"#FFFFFF"},{opacity:1,color:"#C9D3DC",duration:0.5,ease:"power1.out"},4.800);
+    tl.fromTo("#hud-r11",{opacity:0,color:"#FFFFFF"},{opacity:1,color:"#C9D3DC",duration:0.5,ease:"power1.out"},5.201);
+    tl.fromTo("#hud-r12",{opacity:0,color:"#FFFFFF"},{opacity:1,color:"#C9D3DC",duration:0.5,ease:"power1.out"},5.601);
+    tl.fromTo("#hud-r13",{opacity:0,color:"#FFFFFF"},{opacity:1,color:"#C9D3DC",duration:0.5,ease:"power1.out"},6.001);
+    tl.fromTo("#hud-r14",{opacity:0,color:"#FFFFFF"},{opacity:1,color:"#C9D3DC",duration:0.5,ease:"power1.out"},6.401);
+    tl.fromTo("#hud-r15",{opacity:0,color:"#FFFFFF"},{opacity:1,color:"#C9D3DC",duration:0.5,ease:"power1.out"},6.801);
+    tl.fromTo("#hud-r16",{opacity:0,color:"#FFFFFF"},{opacity:1,color:"#C9D3DC",duration:0.5,ease:"power1.out"},7.201);
+    tl.fromTo("#hud-r17",{opacity:0,color:"#FFFFFF"},{opacity:1,color:"#C9D3DC",duration:0.5,ease:"power1.out"},7.601);
+    tl.fromTo("#hud-r18",{opacity:0,color:"#FFFFFF"},{opacity:1,color:"#C9D3DC",duration:0.5,ease:"power1.out"},8.001);
+    tl.fromTo("#hud-r19",{opacity:0,color:"#FFFFFF"},{opacity:1,color:"#C9D3DC",duration:0.5,ease:"power1.out"},8.401);
+    tl.fromTo("#hud-r20",{opacity:0,color:"#FFFFFF"},{opacity:1,color:"#C9D3DC",duration:0.5,ease:"power1.out"},8.801);
+    tl.fromTo("#hud-r21",{opacity:0,color:"#FFFFFF"},{opacity:1,color:"#C9D3DC",duration:0.5,ease:"power1.out"},9.201);
+    tl.fromTo("#hud-r22",{opacity:0,color:"#FFFFFF"},{opacity:1,color:"#C9D3DC",duration:0.5,ease:"power1.out"},9.601);
+    tl.to("#hud-list",{y:-31,duration:0.18,ease:"power1.out"},9.601);
+    tl.fromTo("#hud-r23",{opacity:0,color:"#FFFFFF"},{opacity:1,color:"#C9D3DC",duration:0.5,ease:"power1.out"},10.001);
+    tl.to("#hud-list",{y:-62,duration:0.18,ease:"power1.out"},10.001);
+    tl.fromTo("#hud-r24",{opacity:0,color:"#FFFFFF"},{opacity:1,color:"#C9D3DC",duration:0.5,ease:"power1.out"},10.401);
+    tl.to("#hud-list",{y:-93,duration:0.18,ease:"power1.out"},10.401);
+    tl.fromTo("#hud-r25",{opacity:0,color:"#FFFFFF"},{opacity:1,color:"#C9D3DC",duration:0.5,ease:"power1.out"},10.801);
+    tl.to("#hud-list",{y:-124,duration:0.18,ease:"power1.out"},10.801);
+    tl.fromTo("#hud-r26",{opacity:0,color:"#FFFFFF"},{opacity:1,color:"#C9D3DC",duration:0.5,ease:"power1.out"},11.201);
+    tl.to("#hud-list",{y:-155,duration:0.18,ease:"power1.out"},11.201);
+    tl.fromTo("#hud-r27",{opacity:0,color:"#FFFFFF"},{opacity:1,color:"#C9D3DC",duration:0.5,ease:"power1.out"},11.601);
+    tl.to("#hud-list",{y:-186,duration:0.18,ease:"power1.out"},11.601);
+    tl.fromTo("#hud-r28",{opacity:0,color:"#FFFFFF"},{opacity:1,color:"#C9D3DC",duration:0.5,ease:"power1.out"},12.001);
+    tl.to("#hud-list",{y:-217,duration:0.18,ease:"power1.out"},12.001);
+    tl.fromTo("#hud-r29",{opacity:0,color:"#FFFFFF"},{opacity:1,color:"#C9D3DC",duration:0.5,ease:"power1.out"},12.401);
+    tl.to("#hud-list",{y:-248,duration:0.18,ease:"power1.out"},12.401);
+    tl.fromTo("#hud-r30",{opacity:0,color:"#FFFFFF"},{opacity:1,color:"#C9D3DC",duration:0.5,ease:"power1.out"},12.801);
+    tl.to("#hud-list",{y:-279,duration:0.18,ease:"power1.out"},12.801);
+    tl.fromTo("#hud-r31",{opacity:0,color:"#FFFFFF"},{opacity:1,color:"#C9D3DC",duration:0.5,ease:"power1.out"},13.202);
+    tl.to("#hud-list",{y:-310,duration:0.18,ease:"power1.out"},13.202);
+    tl.fromTo("#hud-r32",{opacity:0,color:"#FFFFFF"},{opacity:1,color:"#C9D3DC",duration:0.5,ease:"power1.out"},13.602);
+    tl.to("#hud-list",{y:-341,duration:0.18,ease:"power1.out"},13.602);
+    tl.fromTo("#hud-r33",{opacity:0,color:"#FFFFFF"},{opacity:1,color:"#C9D3DC",duration:0.5,ease:"power1.out"},14.002);
+    tl.to("#hud-list",{y:-372,duration:0.18,ease:"power1.out"},14.002);
+    tl.fromTo("#hud-r34",{opacity:0,color:"#FFFFFF"},{opacity:1,color:"#C9D3DC",duration:0.5,ease:"power1.out"},14.402);
+    tl.to("#hud-list",{y:-403,duration:0.18,ease:"power1.out"},14.402);
+    tl.fromTo("#hud-r35",{opacity:0,color:"#FFFFFF"},{opacity:1,color:"#C9D3DC",duration:0.5,ease:"power1.out"},14.802);
+    tl.to("#hud-list",{y:-434,duration:0.18,ease:"power1.out"},14.802);
+    tl.fromTo("#hud-r36",{opacity:0,color:"#FFFFFF"},{opacity:1,color:"#C9D3DC",duration:0.5,ease:"power1.out"},15.202);
+    tl.to("#hud-list",{y:-465,duration:0.18,ease:"power1.out"},15.202);
+    tl.fromTo("#hud-r37",{opacity:0,color:"#FFFFFF"},{opacity:1,color:"#C9D3DC",duration:0.5,ease:"power1.out"},15.602);
+    tl.to("#hud-list",{y:-496,duration:0.18,ease:"power1.out"},15.602);
+    tl.fromTo("#hud-r38",{opacity:0,color:"#FFFFFF"},{opacity:1,color:"#C9D3DC",duration:0.5,ease:"power1.out"},16.002);
+    tl.to("#hud-list",{y:-527,duration:0.18,ease:"power1.out"},16.002);
+    tl.fromTo("#hud-r39",{opacity:0,color:"#FFFFFF"},{opacity:1,color:"#C9D3DC",duration:0.5,ease:"power1.out"},16.402);
+    tl.to("#hud-list",{y:-558,duration:0.18,ease:"power1.out"},16.402);
+    tl.fromTo("#hud-r40",{opacity:0,color:"#FFFFFF"},{opacity:1,color:"#C9D3DC",duration:0.5,ease:"power1.out"},16.802);
+    tl.to("#hud-list",{y:-589,duration:0.18,ease:"power1.out"},16.802);
+    tl.fromTo("#hud-r41",{opacity:0,color:"#FFFFFF"},{opacity:1,color:"#C9D3DC",duration:0.5,ease:"power1.out"},17.202);
+    tl.to("#hud-list",{y:-620,duration:0.18,ease:"power1.out"},17.202);
+    tl.fromTo("#hud-r42",{opacity:0,color:"#FFFFFF"},{opacity:1,color:"#C9D3DC",duration:0.5,ease:"power1.out"},17.602);
+    tl.to("#hud-list",{y:-651,duration:0.18,ease:"power1.out"},17.602);
+    tl.fromTo("#hud-r43",{opacity:0,color:"#FFFFFF"},{opacity:1,color:"#C9D3DC",duration:0.5,ease:"power1.out"},18.002);
+    tl.to("#hud-list",{y:-682,duration:0.18,ease:"power1.out"},18.002);
+    tl.fromTo("#hud-r44",{opacity:0,color:"#FFFFFF"},{opacity:1,color:"#C9D3DC",duration:0.5,ease:"power1.out"},18.402);
+    tl.to("#hud-list",{y:-713,duration:0.18,ease:"power1.out"},18.402);
+    tl.fromTo("#hud-r45",{opacity:0,color:"#FFFFFF"},{opacity:1,color:"#C9D3DC",duration:0.5,ease:"power1.out"},18.802);
+    tl.to("#hud-list",{y:-744,duration:0.18,ease:"power1.out"},18.802);
+    tl.fromTo("#hud-r46",{opacity:0,color:"#FFFFFF"},{opacity:1,color:"#C9D3DC",duration:0.5,ease:"power1.out"},19.202);
+    tl.to("#hud-list",{y:-775,duration:0.18,ease:"power1.out"},19.202);
+    tl.fromTo("#hud-r47",{opacity:0,color:"#FFFFFF"},{opacity:1,color:"#C9D3DC",duration:0.5,ease:"power1.out"},19.602);
+    tl.to("#hud-list",{y:-806,duration:0.18,ease:"power1.out"},19.602);
+    tl.fromTo("#hud-r48",{opacity:0,color:"#FFFFFF"},{opacity:1,color:"#C9D3DC",duration:0.5,ease:"power1.out"},20.002);
+    tl.to("#hud-list",{y:-837,duration:0.18,ease:"power1.out"},20.002);
+    tl.fromTo("#hud-r49",{opacity:0,color:"#FFFFFF"},{opacity:1,color:"#C9D3DC",duration:0.5,ease:"power1.out"},20.402);
+    tl.to("#hud-list",{y:-868,duration:0.18,ease:"power1.out"},20.402);
+    tl.fromTo("#hud-r50",{opacity:0,color:"#FFFFFF"},{opacity:1,color:"#C9D3DC",duration:0.5,ease:"power1.out"},20.802);
+    tl.to("#hud-list",{y:-899,duration:0.18,ease:"power1.out"},20.802);
+    tl.fromTo("#hud-r51",{opacity:0,color:"#FFFFFF"},{opacity:1,color:"#C9D3DC",duration:0.5,ease:"power1.out"},21.202);
+    tl.to("#hud-list",{y:-930,duration:0.18,ease:"power1.out"},21.202);
+    tl.fromTo("#hud-r52",{opacity:0,color:"#FFFFFF"},{opacity:1,color:"#C9D3DC",duration:0.5,ease:"power1.out"},21.603);
+    tl.to("#hud-list",{y:-961,duration:0.18,ease:"power1.out"},21.603);
+    tl.fromTo("#hud-r53",{opacity:0,color:"#FFFFFF"},{opacity:1,color:"#C9D3DC",duration:0.5,ease:"power1.out"},22.303);
+    tl.to("#hud-list",{y:-992,duration:0.18,ease:"power1.out"},22.303);
+    tl.fromTo("#hud-r54",{opacity:0,color:"#FFFFFF"},{opacity:1,color:"#C9D3DC",duration:0.5,ease:"power1.out"},22.509);
+    tl.to("#hud-list",{y:-1023,duration:0.18,ease:"power1.out"},22.509);
+    tl.fromTo("#hud-r55",{opacity:0,color:"#FFFFFF"},{opacity:1,color:"#C9D3DC",duration:0.5,ease:"power1.out"},22.715);
+    tl.to("#hud-list",{y:-1054,duration:0.18,ease:"power1.out"},22.715);
+    tl.fromTo("#hud-r56",{opacity:0,color:"#FFFFFF"},{opacity:1,color:"#C9D3DC",duration:0.5,ease:"power1.out"},22.922);
+    tl.to("#hud-list",{y:-1085,duration:0.18,ease:"power1.out"},22.922);
+    tl.fromTo("#hud-r57",{opacity:0,color:"#FFFFFF"},{opacity:1,color:"#C9D3DC",duration:0.5,ease:"power1.out"},23.128);
+    tl.to("#hud-list",{y:-1116,duration:0.18,ease:"power1.out"},23.128);
+    tl.fromTo("#hud-r58",{opacity:0,color:"#FFFFFF"},{opacity:1,color:"#C9D3DC",duration:0.5,ease:"power1.out"},23.334);
+    tl.to("#hud-list",{y:-1147,duration:0.18,ease:"power1.out"},23.334);
+    tl.fromTo("#hud-r59",{opacity:0,color:"#FFFFFF"},{opacity:1,color:"#C9D3DC",duration:0.5,ease:"power1.out"},23.540);
+    tl.to("#hud-list",{y:-1178,duration:0.18,ease:"power1.out"},23.540);
+    tl.fromTo("#hud-r60",{opacity:0,color:"#FFFFFF"},{opacity:1,color:"#C9D3DC",duration:0.5,ease:"power1.out"},23.747);
+    tl.to("#hud-list",{y:-1209,duration:0.18,ease:"power1.out"},23.747);
+    tl.fromTo("#hud-r61",{opacity:0,color:"#FFFFFF"},{opacity:1,color:"#C9D3DC",duration:0.5,ease:"power1.out"},23.953);
+    tl.to("#hud-list",{y:-1240,duration:0.18,ease:"power1.out"},23.953);
+    tl.fromTo("#hud-r62",{opacity:0,color:"#FFFFFF"},{opacity:1,color:"#C9D3DC",duration:0.5,ease:"power1.out"},24.159);
+    tl.to("#hud-list",{y:-1271,duration:0.18,ease:"power1.out"},24.159);
+    tl.fromTo("#hud-r63",{opacity:0,color:"#FFFFFF"},{opacity:1,color:"#C9D3DC",duration:0.5,ease:"power1.out"},24.366);
+    tl.to("#hud-list",{y:-1302,duration:0.18,ease:"power1.out"},24.366);
+    tl.fromTo("#hud-r64",{opacity:0,color:"#FFFFFF"},{opacity:1,color:"#C9D3DC",duration:0.5,ease:"power1.out"},24.572);
+    tl.to("#hud-list",{y:-1333,duration:0.18,ease:"power1.out"},24.572);
+    tl.fromTo("#hud-r65",{opacity:0,color:"#FFFFFF"},{opacity:1,color:"#C9D3DC",duration:0.5,ease:"power1.out"},24.778);
+    tl.to("#hud-list",{y:-1364,duration:0.18,ease:"power1.out"},24.778);
+    tl.fromTo("#hud-r66",{opacity:0,color:"#FFFFFF"},{opacity:1,color:"#C9D3DC",duration:0.5,ease:"power1.out"},24.985);
+    tl.to("#hud-list",{y:-1395,duration:0.18,ease:"power1.out"},24.985);
+    tl.fromTo("#hud-r67",{opacity:0,color:"#FFFFFF"},{opacity:1,color:"#C9D3DC",duration:0.5,ease:"power1.out"},25.191);
+    tl.to("#hud-list",{y:-1426,duration:0.18,ease:"power1.out"},25.191);
+    tl.fromTo("#hud-r68",{opacity:0,color:"#FFFFFF"},{opacity:1,color:"#C9D3DC",duration:0.5,ease:"power1.out"},25.397);
+    tl.to("#hud-list",{y:-1457,duration:0.18,ease:"power1.out"},25.397);
+    tl.fromTo("#hud-r69",{opacity:0,color:"#FFFFFF"},{opacity:1,color:"#C9D3DC",duration:0.5,ease:"power1.out"},25.604);
+    tl.to("#hud-list",{y:-1488,duration:0.18,ease:"power1.out"},25.604);
+    tl.fromTo("#hud-r70",{opacity:0,color:"#FFFFFF"},{opacity:1,color:"#C9D3DC",duration:0.5,ease:"power1.out"},25.810);
+    tl.to("#hud-list",{y:-1519,duration:0.18,ease:"power1.out"},25.810);
+    tl.fromTo("#hud-r71",{opacity:0,color:"#FFFFFF"},{opacity:1,color:"#C9D3DC",duration:0.5,ease:"power1.out"},26.016);
+    tl.to("#hud-list",{y:-1550,duration:0.18,ease:"power1.out"},26.016);
+    tl.fromTo("#hud-r72",{opacity:0,color:"#FFFFFF"},{opacity:1,color:"#C9D3DC",duration:0.5,ease:"power1.out"},26.222);
+    tl.to("#hud-list",{y:-1581,duration:0.18,ease:"power1.out"},26.222);
+    tl.fromTo("#hud-r73",{opacity:0,color:"#FFFFFF"},{opacity:1,color:"#C9D3DC",duration:0.5,ease:"power1.out"},26.429);
+    tl.to("#hud-list",{y:-1612,duration:0.18,ease:"power1.out"},26.429);
+    tl.fromTo("#hud-r74",{opacity:0,color:"#FFFFFF"},{opacity:1,color:"#C9D3DC",duration:0.5,ease:"power1.out"},26.635);
+    tl.to("#hud-list",{y:-1643,duration:0.18,ease:"power1.out"},26.635);
+    tl.fromTo("#hud-r75",{opacity:0,color:"#FFFFFF"},{opacity:1,color:"#C9D3DC",duration:0.5,ease:"power1.out"},26.841);
+    tl.to("#hud-list",{y:-1674,duration:0.18,ease:"power1.out"},26.841);
+    tl.fromTo("#hud-r76",{opacity:0,color:"#FFFFFF"},{opacity:1,color:"#C9D3DC",duration:0.5,ease:"power1.out"},27.048);
+    tl.to("#hud-list",{y:-1705,duration:0.18,ease:"power1.out"},27.048);
+    tl.fromTo("#hud-r77",{opacity:0,color:"#FFFFFF"},{opacity:1,color:"#C9D3DC",duration:0.5,ease:"power1.out"},27.254);
+    tl.to("#hud-list",{y:-1736,duration:0.18,ease:"power1.out"},27.254);
+    tl.fromTo("#hud-r78",{opacity:0,color:"#FFFFFF"},{opacity:1,color:"#C9D3DC",duration:0.5,ease:"power1.out"},27.460);
+    tl.to("#hud-list",{y:-1767,duration:0.18,ease:"power1.out"},27.460);
+    tl.fromTo("#hud-r79",{opacity:0,color:"#FFFFFF"},{opacity:1,color:"#C9D3DC",duration:0.5,ease:"power1.out"},27.667);
+    tl.to("#hud-list",{y:-1798,duration:0.18,ease:"power1.out"},27.667);
+    tl.fromTo("#hud-r80",{opacity:0,color:"#FFFFFF"},{opacity:1,color:"#C9D3DC",duration:0.5,ease:"power1.out"},27.873);
+    tl.to("#hud-list",{y:-1829,duration:0.18,ease:"power1.out"},27.873);
+    tl.fromTo("#hud-r81",{opacity:0,color:"#FFFFFF"},{opacity:1,color:"#C9D3DC",duration:0.5,ease:"power1.out"},28.079);
+    tl.to("#hud-list",{y:-1860,duration:0.18,ease:"power1.out"},28.079);
+    tl.fromTo("#hud-r82",{opacity:0,color:"#FFFFFF"},{opacity:1,color:"#C9D3DC",duration:0.5,ease:"power1.out"},28.286);
+    tl.to("#hud-list",{y:-1891,duration:0.18,ease:"power1.out"},28.286);
+    tl.fromTo("#hud-r83",{opacity:0,color:"#FFFFFF"},{opacity:1,color:"#C9D3DC",duration:0.5,ease:"power1.out"},28.492);
+    tl.to("#hud-list",{y:-1922,duration:0.18,ease:"power1.out"},28.492);
+    tl.fromTo("#hud-r84",{opacity:0,color:"#FFFFFF"},{opacity:1,color:"#C9D3DC",duration:0.5,ease:"power1.out"},28.698);
+    tl.to("#hud-list",{y:-1953,duration:0.18,ease:"power1.out"},28.698);
+    tl.fromTo("#hud-r85",{opacity:0,color:"#FFFFFF"},{opacity:1,color:"#C9D3DC",duration:0.5,ease:"power1.out"},28.905);
+    tl.to("#hud-list",{y:-1984,duration:0.18,ease:"power1.out"},28.905);
+    tl.fromTo("#hud-r86",{opacity:0,color:"#FFFFFF"},{opacity:1,color:"#C9D3DC",duration:0.5,ease:"power1.out"},29.111);
+    tl.to("#hud-list",{y:-2015,duration:0.18,ease:"power1.out"},29.111);
+    tl.fromTo("#hud-r87",{opacity:0,color:"#FFFFFF"},{opacity:1,color:"#C9D3DC",duration:0.5,ease:"power1.out"},29.317);
+    tl.to("#hud-list",{y:-2046,duration:0.18,ease:"power1.out"},29.317);
+    tl.fromTo("#hud-r88",{opacity:0,color:"#FFFFFF"},{opacity:1,color:"#C9D3DC",duration:0.5,ease:"power1.out"},29.523);
+    tl.to("#hud-list",{y:-2077,duration:0.18,ease:"power1.out"},29.523);
+    tl.fromTo("#hud-r89",{opacity:0,color:"#FFFFFF"},{opacity:1,color:"#C9D3DC",duration:0.5,ease:"power1.out"},29.730);
+    tl.to("#hud-list",{y:-2108,duration:0.18,ease:"power1.out"},29.730);
+    tl.fromTo("#hud-r90",{opacity:0,color:"#FFFFFF"},{opacity:1,color:"#C9D3DC",duration:0.5,ease:"power1.out"},29.936);
+    tl.to("#hud-list",{y:-2139,duration:0.18,ease:"power1.out"},29.936);
+    tl.fromTo("#hud-r91",{opacity:0,color:"#FFFFFF"},{opacity:1,color:"#C9D3DC",duration:0.5,ease:"power1.out"},30.142);
+    tl.to("#hud-list",{y:-2170,duration:0.18,ease:"power1.out"},30.142);
+    tl.fromTo("#hud-r92",{opacity:0,color:"#FFFFFF"},{opacity:1,color:"#C9D3DC",duration:0.5,ease:"power1.out"},30.349);
+    tl.to("#hud-list",{y:-2201,duration:0.18,ease:"power1.out"},30.349);
+    const k4={c:0,v:0},k5={c:0,v:0};
+    tl.to(k4,{c:173,v:0.00517,duration:21.203,ease:"none",onUpdate:()=>{document.querySelector("#hud-calls").textContent=Math.round(k4.c);document.querySelector("#hud-cost").textContent="$"+k4.v.toFixed(5);document.querySelector("#hud-inr").textContent="≈ ₹"+(k4.v*85).toFixed(2);}},0.800);
+    tl.set("#hud-case",{textContent:"C5"},22.303);
+    tl.to(k5,{c:177,v:0.00498,duration:8.252,ease:"none",onUpdate:()=>{document.querySelector("#hud-calls").textContent=Math.round(k5.c);document.querySelector("#hud-cost").textContent="$"+k5.v.toFixed(5);document.querySelector("#hud-inr").textContent="≈ ₹"+(k5.v*85).toFixed(2);}},22.303);
+    tl.fromTo("#hud-v0",{opacity:0,x:60},{opacity:1,x:0,duration:0.45,ease:"power3.out"},13.978);
+    tl.fromTo("#hud-v1",{opacity:0,x:60},{opacity:1,x:0,duration:0.45,ease:"power3.out"},15.584);
+    tl.fromTo("#hud-v2",{opacity:0,x:60},{opacity:1,x:0,duration:0.45,ease:"power3.out"},17.410);
+    tl.fromTo("#hud-v3",{opacity:0,x:60},{opacity:1,x:0,duration:0.45,ease:"power3.out"},25.662);
+    tl.fromTo("#hud-tot",{opacity:0,y:20},{opacity:1,y:0,duration:0.5,ease:"power3.out"},26.965);
+    tl.fromTo("#hud-co0",{opacity:0,x:-28},{opacity:1,x:0,duration:0.45,ease:"power3.out"},0.400);
+tl.to("#hud-co0",{opacity:0,x:-12,duration:0.3,ease:"power2.in"},11.191);
+
+    tl.fromTo("#hud-co1",{opacity:0,x:-28},{opacity:1,x:0,duration:0.45,ease:"power3.out"},11.591);
+tl.to("#hud-co1",{opacity:0,x:-12,duration:0.3,ease:"power2.in"},26.465);
+
+    tl.fromTo("#hud-co2",{opacity:0,x:-28},{opacity:1,x:0,duration:0.45,ease:"power3.out"},26.865);
+tl.to("#hud-co2",{opacity:0,x:-12,duration:0.3,ease:"power2.in"},31.655);
+
+    tl.fromTo("#hud-all",{opacity:0},{opacity:1,duration:0.4,ease:"power1.out"},0);
+tl.to("#hud-all",{opacity:0,duration:0.35,ease:"power1.in"},31.785);
+
+    window.__timelines["hud"] = tl;
+  </script>
+</template>

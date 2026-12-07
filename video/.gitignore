@@ -1,0 +1,11 @@
+# scratch / QA output
+.check.json
+.qa/
+.frames/
+.thumbnails/
+.waveform-cache/
+# regenerable media (build_v3.py synthesizes the bed; record_walkthrough.mjs re-records the UI clips)
+assets/music/bed.wav
+assets/ui/*.mp4
+# un-normalized TTS takes (normalized b01..b21.wav are kept)
+assets/voice3/raw/

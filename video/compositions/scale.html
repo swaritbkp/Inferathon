@@ -1,0 +1,88 @@
+<template>
+  <style>
+#root{position:absolute;inset:0;background:#07090C;overflow:hidden;font-family:Inter,sans-serif;color:#E9EEF2}
+#root .mono{font-family:'JetBrains Mono',monospace;font-variant-numeric:tabular-nums}
+#root .callout{position:absolute;left:72px;top:56px;font-weight:900;letter-spacing:.08em;font-size:30px;color:#E9EEF2;
+  padding:10px 22px 10px 18px;border-left:6px solid #F2B33D;background:rgba(7,9,12,.82);white-space:nowrap}
+#root .kicker{font-weight:700;letter-spacing:.22em;font-size:20px;color:#F2B33D;text-transform:uppercase}
+#root .rail{position:absolute;left:1306px;top:0;width:614px;height:1080px;background:#090C10;border-left:1px solid #1F2937}
+#root .rail .rh{position:absolute;left:28px;right:28px;top:30px;height:44px;display:flex;align-items:center;gap:14px;font-size:17px;color:#8B98A5}
+#root .rail .live{display:flex;align-items:center;gap:10px;color:#34D399;font-weight:700;letter-spacing:.12em;font-size:16px}
+#root .rail .dot{width:12px;height:12px;border-radius:50%;background:#34D399;box-shadow:0 0 12px #34D399}
+#root .rail .badge{margin-left:auto;border:1px solid #1F2937;border-radius:6px;padding:4px 10px;font-size:14px;color:#E9EEF2;letter-spacing:.06em}
+#root .rail .meta{position:absolute;left:28px;right:28px;top:84px;font-size:15px;color:#8B98A5}
+#root .rail .stage{position:absolute;left:28px;top:122px;display:flex;gap:8px;flex-wrap:wrap;width:560px}
+#root .rail .pill{font-size:14px;padding:5px 10px;border-radius:999px;border:1px solid #1F2937;color:#8B98A5;letter-spacing:.04em}
+#root .rail .win{position:absolute;left:20px;right:20px;top:208px;bottom:118px;overflow:hidden;border-top:1px solid #1F2937;border-bottom:1px solid #1F2937}
+#root .rail .list{position:absolute;left:0;right:0;top:0}
+#root .rail .row{position:absolute;left:0;right:0;height:56px;padding:6px 10px;font-size:15px;line-height:22px;color:#C9D3DC;border-left:3px solid transparent;opacity:0}
+#root .rail .row b{color:#2DD4BF;font-weight:400}
+#root .rail .row i{font-style:normal;color:#F2B33D}
+#root .rail .row .ok{color:#34D399}
+#root .rail .row .tg{color:#fff;background:#1A2430;border-radius:4px;padding:0 6px}
+#root .rail .ft{position:absolute;left:28px;right:28px;bottom:26px;height:72px;display:flex;align-items:center;justify-content:space-between}
+#root .rail .ft .lbl{font-size:15px;color:#8B98A5;letter-spacing:.08em}
+#root .rail .ft .big{font-size:34px;font-weight:700;color:#E9EEF2}
+#root .rail .note{position:absolute;left:28px;right:28px;top:230px;font-size:17px;line-height:26px;color:#8B98A5;opacity:0}
+
+#root .st{position:absolute;top:210px;width:400px;height:250px;border-radius:18px;background:#0F141A;border:1px solid #1F2937;padding:34px 30px}
+#root .st .n{font-size:64px;font-weight:900;letter-spacing:-.02em;color:#E9EEF2}
+#root .st .l{font-size:22px;color:#8B98A5;margin-top:10px}
+#root .cfa{position:absolute;top:520px;width:540px;height:120px;border-radius:16px;border:1px solid #1F2937;padding:22px 28px}
+#root .cfa .k{font-size:22px;color:#8B98A5} #root .cfa .v{font-size:40px;font-weight:900;color:#F2B33D;margin-top:4px}
+#root .pb{position:absolute;top:720px;height:64px;padding:0 26px;border-radius:999px;border:2px solid #F87171;color:#FFD8D8;font-size:26px;font-weight:700;display:flex;align-items:center}
+#root .src{position:absolute;left:96px;bottom:44px;font-size:17px;color:#8B98A5}
+#root .ttl{position:absolute;left:96px;top:120px}
+</style>
+  <div id="root" data-composition-id="scale" data-width="1920" data-height="1080">
+    <div id="scale-all" style="position:absolute;inset:0">
+    <div class="ttl kicker">PM Surya Ghar: Muft Bijli Yojana</div>
+    <div id="scale-s0" class="st" style="left:96px"><div id="scale-n0" class="n mono">0</div><div class="l">homes benefiting (2 Nov 2026)</div></div>
+    <div id="scale-s1" class="st" style="left:532px"><div id="scale-n1" class="n mono">0</div><div class="l">scheme outlay</div></div>
+    <div id="scale-s2" class="st" style="left:968px"><div id="scale-n2" class="n mono">0</div><div class="l">subsidy transferred</div></div>
+    <div id="scale-s3" class="st" style="left:1404px"><div id="scale-n3" class="n mono">0</div><div class="l">rooftop capacity commissioned</div></div>
+    <div id="scale-c0" class="cfa" style="left:96px"><div class="k">CFA subsidy · 1 kW</div><div class="v mono">₹30,000</div></div>
+    <div id="scale-c1" class="cfa" style="left:680px"><div class="k">CFA subsidy · 2 kW</div><div class="v mono">₹60,000</div></div>
+    <div id="scale-c2" class="cfa" style="left:1264px"><div class="k">CFA subsidy · 3 kW+</div><div class="v mono">₹78,000 cap</div></div>
+    <div id="scale-p0" class="pb" style="left:96px">Name spelled 3 ways</div>
+    <div id="scale-p1" class="pb" style="left:473px">Serial unreadable</div>
+    <div id="scale-p2" class="pb" style="left:820px">Module not on ALMM</div>
+    <div id="scale-p3" class="pb" style="left:1182px">Bank account swapped</div>
+    <div class="src">Sources: PIB factsheet, 13 Nov 2026 · MNRE CFA guidelines · docs/PM_SURYA_GHAR_SCHEME.md</div>
+    <div id="scale-co0" class="callout">65.26 LAKH HOMES</div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#scale-s0",{opacity:0,y:30},{opacity:1,y:0,duration:0.5,ease:"power3.out"},0.30);
+    {const o={v:0};tl.to(o,{v:6526,duration:1.4,ease:"power2.out",onUpdate:()=>{document.querySelector("#scale-n0").textContent=""+(o.v/100).toFixed(2)+" lakh";}},0.30);}
+    tl.fromTo("#scale-s1",{opacity:0,y:30},{opacity:1,y:0,duration:0.5,ease:"power3.out"},0.65);
+    {const o={v:0};tl.to(o,{v:75021,duration:1.4,ease:"power2.out",onUpdate:()=>{document.querySelector("#scale-n1").textContent="₹"+Math.round(o.v).toLocaleString('en-IN')+" Cr";}},0.65);}
+    tl.fromTo("#scale-s2",{opacity:0,y:30},{opacity:1,y:0,duration:0.5,ease:"power3.out"},1.00);
+    {const o={v:0};tl.to(o,{v:35800,duration:1.4,ease:"power2.out",onUpdate:()=>{document.querySelector("#scale-n2").textContent="₹"+Math.round(o.v).toLocaleString('en-IN')+" Cr";}},1.00);}
+    tl.fromTo("#scale-s3",{opacity:0,y:30},{opacity:1,y:0,duration:0.5,ease:"power3.out"},1.35);
+    {const o={v:0};tl.to(o,{v:191,duration:1.4,ease:"power2.out",onUpdate:()=>{document.querySelector("#scale-n3").textContent=""+(o.v/10).toFixed(1)+" GW";}},1.35);}
+    tl.fromTo("#scale-c0",{opacity:0,y:24},{opacity:1,y:0,duration:0.45,ease:"power3.out"},2.20);
+    tl.fromTo("#scale-c1",{opacity:0,y:24},{opacity:1,y:0,duration:0.45,ease:"power3.out"},2.50);
+    tl.fromTo("#scale-c2",{opacity:0,y:24},{opacity:1,y:0,duration:0.45,ease:"power3.out"},2.80);
+    tl.fromTo("#scale-p0",{opacity:0,scale:.9},{opacity:1,scale:1,duration:0.35,ease:"back.out(2)"},6.31);
+    tl.fromTo("#scale-p1",{opacity:0,scale:.9},{opacity:1,scale:1,duration:0.35,ease:"back.out(2)"},7.06);
+    tl.fromTo("#scale-p2",{opacity:0,scale:.9},{opacity:1,scale:1,duration:0.35,ease:"back.out(2)"},7.81);
+    tl.fromTo("#scale-p3",{opacity:0,scale:.9},{opacity:1,scale:1,duration:0.35,ease:"back.out(2)"},8.56);
+    tl.fromTo("#scale-co0",{opacity:0,x:-28},{opacity:1,x:0,duration:0.45,ease:"power3.out"},0.400);
+tl.to("#scale-co0",{opacity:0,x:-12,duration:0.3,ease:"power2.in"},11.548);
+
+    tl.to("#scale-s0",{y:-8,duration:9.65,ease:"sine.inOut"},2.0);
+    tl.to("#scale-s1",{y:-8,duration:9.65,ease:"sine.inOut"},2.0);
+    tl.to("#scale-s2",{y:-8,duration:9.65,ease:"sine.inOut"},2.0);
+    tl.to("#scale-s3",{y:-8,duration:9.65,ease:"sine.inOut"},2.0);
+    tl.to("#scale-c0",{y:-6,duration:7.95,ease:"sine.inOut"},3.7);
+    tl.to("#scale-c1",{y:-6,duration:7.95,ease:"sine.inOut"},3.7);
+    tl.to("#scale-c2",{y:-6,duration:7.95,ease:"sine.inOut"},3.7);
+    tl.fromTo("#scale-all",{opacity:0},{opacity:1,duration:0.4,ease:"power1.out"},0);
+tl.to("#scale-all",{opacity:0,duration:0.35,ease:"power1.in"},11.778);
+
+    window.__timelines["scale"] = tl;
+  </script>
+</template>

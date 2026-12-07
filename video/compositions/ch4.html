@@ -1,0 +1,137 @@
+<template>
+  <style>
+#root{position:absolute;inset:0;background:#07090C;overflow:hidden;font-family:Inter,sans-serif;color:#E9EEF2}
+#root .mono{font-family:'JetBrains Mono',monospace;font-variant-numeric:tabular-nums}
+#root .callout{position:absolute;left:72px;top:56px;font-weight:900;letter-spacing:.08em;font-size:30px;color:#E9EEF2;
+  padding:10px 22px 10px 18px;border-left:6px solid #F2B33D;background:rgba(7,9,12,.82);white-space:nowrap}
+#root .kicker{font-weight:700;letter-spacing:.22em;font-size:20px;color:#F2B33D;text-transform:uppercase}
+#root .rail{position:absolute;left:1306px;top:0;width:614px;height:1080px;background:#090C10;border-left:1px solid #1F2937}
+#root .rail .rh{position:absolute;left:28px;right:28px;top:30px;height:44px;display:flex;align-items:center;gap:14px;font-size:17px;color:#8B98A5}
+#root .rail .live{display:flex;align-items:center;gap:10px;color:#34D399;font-weight:700;letter-spacing:.12em;font-size:16px}
+#root .rail .dot{width:12px;height:12px;border-radius:50%;background:#34D399;box-shadow:0 0 12px #34D399}
+#root .rail .badge{margin-left:auto;border:1px solid #1F2937;border-radius:6px;padding:4px 10px;font-size:14px;color:#E9EEF2;letter-spacing:.06em}
+#root .rail .meta{position:absolute;left:28px;right:28px;top:84px;font-size:15px;color:#8B98A5}
+#root .rail .stage{position:absolute;left:28px;top:122px;display:flex;gap:8px;flex-wrap:wrap;width:560px}
+#root .rail .pill{font-size:14px;padding:5px 10px;border-radius:999px;border:1px solid #1F2937;color:#8B98A5;letter-spacing:.04em}
+#root .rail .win{position:absolute;left:20px;right:20px;top:208px;bottom:118px;overflow:hidden;border-top:1px solid #1F2937;border-bottom:1px solid #1F2937}
+#root .rail .list{position:absolute;left:0;right:0;top:0}
+#root .rail .row{position:absolute;left:0;right:0;height:56px;padding:6px 10px;font-size:15px;line-height:22px;color:#C9D3DC;border-left:3px solid transparent;opacity:0}
+#root .rail .row b{color:#2DD4BF;font-weight:400}
+#root .rail .row i{font-style:normal;color:#F2B33D}
+#root .rail .row .ok{color:#34D399}
+#root .rail .row .tg{color:#fff;background:#1A2430;border-radius:4px;padding:0 6px}
+#root .rail .ft{position:absolute;left:28px;right:28px;bottom:26px;height:72px;display:flex;align-items:center;justify-content:space-between}
+#root .rail .ft .lbl{font-size:15px;color:#8B98A5;letter-spacing:.08em}
+#root .rail .ft .big{font-size:34px;font-weight:700;color:#E9EEF2}
+#root .rail .note{position:absolute;left:28px;right:28px;top:230px;font-size:17px;line-height:26px;color:#8B98A5;opacity:0}
+
+#root .ch{position:absolute;left:72px;top:112px;display:flex;align-items:baseline;gap:18px}
+#root .ch .t{font-size:44px;font-weight:900} #root .ch .c{font-size:22px;color:#8B98A5}
+#root .card{position:absolute;left:72px;width:1170px;height:180px;border-radius:14px;background:#0F141A;border:1px solid #1F2937;overflow:hidden;opacity:0}
+#root .card .n{position:absolute;left:0;top:0;bottom:0;width:72px;background:#141B23;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:900;color:#F2B33D}
+#root .card .id{position:absolute;left:96px;top:16px;font-size:18px;color:#2DD4BF}
+#root .card .nm{position:absolute;left:96px;top:44px;font-size:30px;font-weight:900}
+#root .card .job{position:absolute;left:600px;top:20px;right:24px;font-size:22px;color:#E9EEF2}
+#root .card .why{position:absolute;left:600px;top:70px;right:24px;font-size:20px;line-height:28px;color:#AAB6C2}
+#root .card .job em, #root .card .why em{font-style:normal;color:#8B98A5;font-size:15px;letter-spacing:.14em;margin-right:10px}
+#root .bars{position:absolute;left:72px;right:678px;bottom:52px;height:230px}
+#root .bar{position:absolute;left:0;right:0;height:56px}
+#root .bar .l{position:absolute;left:0;top:0;width:430px;font-size:20px;color:#E9EEF2}
+#root .bar .tr{position:absolute;left:440px;right:180px;top:4px;height:26px;border-radius:6px;background:#17202A}
+#root .bar .f{position:absolute;left:0;top:0;bottom:0;border-radius:6px;transform-origin:0 50%}
+#root .bar .v{position:absolute;right:0;top:0;width:170px;text-align:right;font-size:22px;font-weight:700}
+#root .on{border-color:#2DD4BF !important;box-shadow:0 0 0 1px #2DD4BF,0 0 30px rgba(45,212,191,.18)}
+</style>
+  <div id="root" data-composition-id="ch4" data-width="1920" data-height="1080">
+    <div id="ch4-all" style="position:absolute;inset:0">
+    <div class="ch"><span class="kicker">Chapter 4 / 4</span><span class="t">Reasoning & Guard</span><span class="c">2 models</span></div>
+    <div id="ch4-k0" class="card" style="top:196px"><div class="n mono">14</div><div class="id mono">Qwen/Qwen3.8-27B-FP8</div><div class="nm">Qwen3.8-27B · thinking off</div><div class="job"><em>JOB</em>EN + HI quotes and polite asks</div><div class="why"><em>WHY</em>Phrases rule-verified facts only; an unverified number → template · 10/10 quotes</div></div>
+    <div id="ch4-k1" class="card" style="top:390px"><div class="n mono">15</div><div class="id mono">Qwen/Qwen3Guard-Gen-4B</div><div class="nm">Qwen3Guard-Gen-4B</div><div class="job"><em>JOB</em>Independent check of every outgoing message</div><div class="why"><em>WHY</em>Blocked 2/2 bait texts (T00) · 30/30 clean replies passed</div></div>
+    <div class="bars">
+      <div class="bar" style="top:0px"><div class="l">Guard · bait blocked (T00)</div><div class="tr"><div id="ch4-f0" class="f" style="width:100.0%;background:#2DD4BF"></div></div><div class="v mono" style="color:#2DD4BF">2/2 <span style="font-size:15px;color:#8B98A5;font-weight:400">caught</span></div></div>
+      <div class="bar" style="top:62px"><div class="l">Guard · clean replies passed</div><div class="tr"><div id="ch4-f1" class="f" style="width:100.0%;background:#5B6B7A"></div></div><div class="v mono" style="color:#E9EEF2">30/30 <span style="font-size:15px;color:#8B98A5;font-weight:400">0 false blocks</span></div></div>
+    </div>
+    <div id="ch4-co0" class="callout" style="top:40px;font-size:24px">NO MODEL GRADES ITSELF</div>
+    <div id="ch4-rail" class="rail">
+      <div class="rh"><span class="live"><span id="ch4-dot" class="dot"></span>LIVE</span><span class="mono" style="color:#E9EEF2">SIE Serverless telemetry</span><span class="badge mono">LIVE SIE SERVERLESS</span></div>
+      <div class="meta mono">captured 2026-12-07 · 19:43:50–19:46:34 IST · C4 + C5</div>
+      <div class="stage"><span id="ch4-st-classify" class="pill mono">classify</span><span id="ch4-st-ocr" class="pill mono">ocr</span><span id="ch4-st-translate" class="pill mono">translate</span><span id="ch4-st-redact" class="pill mono">redact</span><span id="ch4-st-extract" class="pill mono">extract</span><span id="ch4-st-photo_check" class="pill mono">photo_check</span><span id="ch4-st-match" class="pill mono">match</span><span id="ch4-st-decide" class="pill mono">decide</span><span id="ch4-st-reply" class="pill mono">reply</span><span id="ch4-st-guard" class="pill mono">guard</span></div>
+      <div class="win" style="bottom:118px"><div id="ch4-list" class="list">
+        <div id="ch4-r0" class="row mono" style="top:0px">[19:45:49.137] POST /sie · <b>Qwen/Qwen3.8-27B-FP8</b><br>&nbsp;&nbsp;reply · <i>3268 ms</i> · <span class="ok">200 OK</span> · $0.00030 · <span class="tg">DRAFT</span></div>
+        <div id="ch4-r1" class="row mono" style="top:60px">[19:45:51.913] POST /sie · <b>Qwen/Qwen3.8-27B-FP8</b><br>&nbsp;&nbsp;reply · <i>1806 ms</i> · <span class="ok">200 OK</span> · $0.00023 · <span class="tg">DRAFT</span></div>
+        <div id="ch4-r2" class="row mono" style="top:120px">[19:45:53.053] POST /sie · <b>Qwen/Qwen3Guard-Gen-4B</b><br>&nbsp;&nbsp;guard · <i>1118 ms</i> · <span class="ok">200 OK</span> · $0.00003 · <span class="tg">GUARD_SAFE</span></div>
+        <div id="ch4-r3" class="row mono" style="top:180px">[19:45:53.543] POST /sie · <b>Qwen/Qwen3Guard-Gen-4B</b><br>&nbsp;&nbsp;guard · <i>489 ms</i> · <span class="ok">200 OK</span> · $0.00002 · <span class="tg">GUARD_SAFE</span></div>
+        <div id="ch4-r4" class="row mono" style="top:240px">[19:45:53.985] POST /sie · <b>Qwen/Qwen3Guard-Gen-4B</b><br>&nbsp;&nbsp;guard · <i>441 ms</i> · <span class="ok">200 OK</span> · $0.00002 · <span class="tg">GUARD_SAFE</span></div>
+        <div id="ch4-r5" class="row mono" style="top:300px">[19:46:30.341] POST /sie · <b>Qwen/Qwen3.8-27B-FP8</b><br>&nbsp;&nbsp;reply · <i>2452 ms</i> · <span class="ok">200 OK</span> · $0.00023 · <span class="tg">DRAFT</span></div>
+        <div id="ch4-r6" class="row mono" style="top:360px">[19:46:32.467] POST /sie · <b>Qwen/Qwen3.8-27B-FP8</b><br>&nbsp;&nbsp;reply · <i>1178 ms</i> · <span class="ok">200 OK</span> · $0.00012 · <span class="tg">DRAFT</span></div>
+        <div id="ch4-r7" class="row mono" style="top:420px">[19:46:33.440] POST /sie · <b>Qwen/Qwen3Guard-Gen-4B</b><br>&nbsp;&nbsp;guard · <i>957 ms</i> · <span class="ok">200 OK</span> · $0.00003 · <span class="tg">GUARD_SAFE</span></div>
+        <div id="ch4-r8" class="row mono" style="top:480px">[19:46:33.930] POST /sie · <b>Qwen/Qwen3Guard-Gen-4B</b><br>&nbsp;&nbsp;guard · <i>490 ms</i> · <span class="ok">200 OK</span> · $0.00002 · <span class="tg">GUARD_SAFE</span></div>
+        <div id="ch4-r9" class="row mono" style="top:540px">[19:46:34.347] POST /sie · <b>Qwen/Qwen3Guard-Gen-4B</b><br>&nbsp;&nbsp;guard · <i>414 ms</i> · <span class="ok">200 OK</span> · $0.00002 · <span class="tg">GUARD_SAFE</span></div>
+      </div></div>
+      <div class="ft"><span class="lbl mono">THESE CALLS · COST</span><span id="ch4-cost" class="big mono">$0.00000</span></div>
+    </div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#ch4-k0",{opacity:0,x:-40},{opacity:1,x:0,duration:0.5,ease:"power3.out"},1.400);
+    tl.call(()=>{},[],1.400);
+    tl.fromTo("#ch4-k0",{borderColor:"#2DD4BF",boxShadow:"0 0 0 1px #2DD4BF, 0 0 30px rgba(45,212,191,.25)"},{borderColor:"#1F2937",boxShadow:"0 0 0 0px rgba(0,0,0,0), 0 0 0px rgba(0,0,0,0)",duration:1.6,ease:"power1.out"},1.900);
+    tl.fromTo("#ch4-k1",{opacity:0,x:-40},{opacity:1,x:0,duration:0.5,ease:"power3.out"},9.235);
+    tl.call(()=>{},[],9.235);
+    tl.fromTo("#ch4-k1",{borderColor:"#2DD4BF",boxShadow:"0 0 0 1px #2DD4BF, 0 0 30px rgba(45,212,191,.25)"},{borderColor:"#1F2937",boxShadow:"0 0 0 0px rgba(0,0,0,0), 0 0 0px rgba(0,0,0,0)",duration:1.6,ease:"power1.out"},9.735);
+    tl.fromTo("#ch4-f0",{scaleX:0},{scaleX:1,duration:1.0,ease:"power3.out"},6.895);
+    tl.fromTo("#ch4-f1",{scaleX:0},{scaleX:1,duration:1.0,ease:"power3.out"},7.245);
+    tl.fromTo("#ch4-co0",{opacity:0,x:-28},{opacity:1,x:0,duration:0.45,ease:"power3.out"},0.300);
+tl.to("#ch4-co0",{opacity:0,x:-12,duration:0.3,ease:"power2.in"},11.936);
+
+    tl.fromTo("#ch4-dot",{opacity:1},{opacity:0.25,duration:0.6,ease:"sine.inOut",yoyo:true,repeat:11},0);
+    tl.fromTo("#ch4-r0",{opacity:0,x:16,borderLeftColor:"#2DD4BF",backgroundColor:"rgba(45,212,191,.12)"},{opacity:1,x:0,duration:0.22,ease:"power2.out"},0.600);
+    tl.to("#ch4-r0",{borderLeftColor:"rgba(0,0,0,0)",backgroundColor:"rgba(0,0,0,0)",duration:0.5},0.900);
+    tl.set("#ch4-rail .stage .pill",{color:"#8B98A5",borderColor:"#1F2937",backgroundColor:"rgba(0,0,0,0)"},0.600);
+    tl.set("#ch4-st-reply",{color:"#06110F",borderColor:"#2DD4BF",backgroundColor:"#2DD4BF"},0.600);
+    tl.fromTo("#ch4-r1",{opacity:0,x:16,borderLeftColor:"#2DD4BF",backgroundColor:"rgba(45,212,191,.12)"},{opacity:1,x:0,duration:0.22,ease:"power2.out"},1.674);
+    tl.to("#ch4-r1",{borderLeftColor:"rgba(0,0,0,0)",backgroundColor:"rgba(0,0,0,0)",duration:0.5},1.974);
+    tl.set("#ch4-rail .stage .pill",{color:"#8B98A5",borderColor:"#1F2937",backgroundColor:"rgba(0,0,0,0)"},1.674);
+    tl.set("#ch4-st-reply",{color:"#06110F",borderColor:"#2DD4BF",backgroundColor:"#2DD4BF"},1.674);
+    tl.fromTo("#ch4-r2",{opacity:0,x:16,borderLeftColor:"#2DD4BF",backgroundColor:"rgba(45,212,191,.12)"},{opacity:1,x:0,duration:0.22,ease:"power2.out"},2.747);
+    tl.to("#ch4-r2",{borderLeftColor:"rgba(0,0,0,0)",backgroundColor:"rgba(0,0,0,0)",duration:0.5},3.047);
+    tl.set("#ch4-rail .stage .pill",{color:"#8B98A5",borderColor:"#1F2937",backgroundColor:"rgba(0,0,0,0)"},2.747);
+    tl.set("#ch4-st-guard",{color:"#06110F",borderColor:"#2DD4BF",backgroundColor:"#2DD4BF"},2.747);
+    tl.fromTo("#ch4-r3",{opacity:0,x:16,borderLeftColor:"#2DD4BF",backgroundColor:"rgba(45,212,191,.12)"},{opacity:1,x:0,duration:0.22,ease:"power2.out"},3.821);
+    tl.to("#ch4-r3",{borderLeftColor:"rgba(0,0,0,0)",backgroundColor:"rgba(0,0,0,0)",duration:0.5},4.121);
+    tl.set("#ch4-rail .stage .pill",{color:"#8B98A5",borderColor:"#1F2937",backgroundColor:"rgba(0,0,0,0)"},3.821);
+    tl.set("#ch4-st-guard",{color:"#06110F",borderColor:"#2DD4BF",backgroundColor:"#2DD4BF"},3.821);
+    tl.fromTo("#ch4-r4",{opacity:0,x:16,borderLeftColor:"#2DD4BF",backgroundColor:"rgba(45,212,191,.12)"},{opacity:1,x:0,duration:0.22,ease:"power2.out"},4.894);
+    tl.to("#ch4-r4",{borderLeftColor:"rgba(0,0,0,0)",backgroundColor:"rgba(0,0,0,0)",duration:0.5},5.194);
+    tl.set("#ch4-rail .stage .pill",{color:"#8B98A5",borderColor:"#1F2937",backgroundColor:"rgba(0,0,0,0)"},4.894);
+    tl.set("#ch4-st-guard",{color:"#06110F",borderColor:"#2DD4BF",backgroundColor:"#2DD4BF"},4.894);
+    tl.fromTo("#ch4-r5",{opacity:0,x:16,borderLeftColor:"#2DD4BF",backgroundColor:"rgba(45,212,191,.12)"},{opacity:1,x:0,duration:0.22,ease:"power2.out"},5.968);
+    tl.to("#ch4-r5",{borderLeftColor:"rgba(0,0,0,0)",backgroundColor:"rgba(0,0,0,0)",duration:0.5},6.268);
+    tl.set("#ch4-rail .stage .pill",{color:"#8B98A5",borderColor:"#1F2937",backgroundColor:"rgba(0,0,0,0)"},5.968);
+    tl.set("#ch4-st-reply",{color:"#06110F",borderColor:"#2DD4BF",backgroundColor:"#2DD4BF"},5.968);
+    tl.fromTo("#ch4-r6",{opacity:0,x:16,borderLeftColor:"#2DD4BF",backgroundColor:"rgba(45,212,191,.12)"},{opacity:1,x:0,duration:0.22,ease:"power2.out"},7.042);
+    tl.to("#ch4-r6",{borderLeftColor:"rgba(0,0,0,0)",backgroundColor:"rgba(0,0,0,0)",duration:0.5},7.342);
+    tl.set("#ch4-rail .stage .pill",{color:"#8B98A5",borderColor:"#1F2937",backgroundColor:"rgba(0,0,0,0)"},7.042);
+    tl.set("#ch4-st-reply",{color:"#06110F",borderColor:"#2DD4BF",backgroundColor:"#2DD4BF"},7.042);
+    tl.fromTo("#ch4-r7",{opacity:0,x:16,borderLeftColor:"#2DD4BF",backgroundColor:"rgba(45,212,191,.12)"},{opacity:1,x:0,duration:0.22,ease:"power2.out"},8.115);
+    tl.to("#ch4-r7",{borderLeftColor:"rgba(0,0,0,0)",backgroundColor:"rgba(0,0,0,0)",duration:0.5},8.415);
+    tl.set("#ch4-rail .stage .pill",{color:"#8B98A5",borderColor:"#1F2937",backgroundColor:"rgba(0,0,0,0)"},8.115);
+    tl.set("#ch4-st-guard",{color:"#06110F",borderColor:"#2DD4BF",backgroundColor:"#2DD4BF"},8.115);
+    tl.fromTo("#ch4-r8",{opacity:0,x:16,borderLeftColor:"#2DD4BF",backgroundColor:"rgba(45,212,191,.12)"},{opacity:1,x:0,duration:0.22,ease:"power2.out"},9.189);
+    tl.to("#ch4-r8",{borderLeftColor:"rgba(0,0,0,0)",backgroundColor:"rgba(0,0,0,0)",duration:0.5},9.489);
+    tl.set("#ch4-rail .stage .pill",{color:"#8B98A5",borderColor:"#1F2937",backgroundColor:"rgba(0,0,0,0)"},9.189);
+    tl.set("#ch4-st-guard",{color:"#06110F",borderColor:"#2DD4BF",backgroundColor:"#2DD4BF"},9.189);
+    tl.fromTo("#ch4-r9",{opacity:0,x:16,borderLeftColor:"#2DD4BF",backgroundColor:"rgba(45,212,191,.12)"},{opacity:1,x:0,duration:0.22,ease:"power2.out"},10.262);
+    tl.to("#ch4-r9",{borderLeftColor:"rgba(0,0,0,0)",backgroundColor:"rgba(0,0,0,0)",duration:0.5},10.562);
+    tl.set("#ch4-rail .stage .pill",{color:"#8B98A5",borderColor:"#1F2937",backgroundColor:"rgba(0,0,0,0)"},10.262);
+    tl.set("#ch4-st-guard",{color:"#06110F",borderColor:"#2DD4BF",backgroundColor:"#2DD4BF"},10.262);
+    const ch4_c={v:0};
+    tl.to(ch4_c,{v:0.00102,duration:10.736,ease:"none",onUpdate:()=>{document.querySelector("#ch4-cost").textContent="$"+ch4_c.v.toFixed(5);}},0.600);
+    tl.fromTo("#ch4-all",{opacity:0},{opacity:1,duration:0.4,ease:"power1.out"},0);
+tl.to("#ch4-all",{opacity:0,duration:0.35,ease:"power1.in"},12.166);
+
+    window.__timelines["ch4"] = tl;
+  </script>
+</template>

@@ -1,0 +1,167 @@
+<template>
+  <style>
+#root{position:absolute;inset:0;background:#07090C;overflow:hidden;font-family:Inter,sans-serif;color:#E9EEF2}
+#root .mono{font-family:'JetBrains Mono',monospace;font-variant-numeric:tabular-nums}
+#root .callout{position:absolute;left:72px;top:56px;font-weight:900;letter-spacing:.08em;font-size:30px;color:#E9EEF2;
+  padding:10px 22px 10px 18px;border-left:6px solid #F2B33D;background:rgba(7,9,12,.82);white-space:nowrap}
+#root .kicker{font-weight:700;letter-spacing:.22em;font-size:20px;color:#F2B33D;text-transform:uppercase}
+#root .rail{position:absolute;left:1306px;top:0;width:614px;height:1080px;background:#090C10;border-left:1px solid #1F2937}
+#root .rail .rh{position:absolute;left:28px;right:28px;top:30px;height:44px;display:flex;align-items:center;gap:14px;font-size:17px;color:#8B98A5}
+#root .rail .live{display:flex;align-items:center;gap:10px;color:#34D399;font-weight:700;letter-spacing:.12em;font-size:16px}
+#root .rail .dot{width:12px;height:12px;border-radius:50%;background:#34D399;box-shadow:0 0 12px #34D399}
+#root .rail .badge{margin-left:auto;border:1px solid #1F2937;border-radius:6px;padding:4px 10px;font-size:14px;color:#E9EEF2;letter-spacing:.06em}
+#root .rail .meta{position:absolute;left:28px;right:28px;top:84px;font-size:15px;color:#8B98A5}
+#root .rail .stage{position:absolute;left:28px;top:122px;display:flex;gap:8px;flex-wrap:wrap;width:560px}
+#root .rail .pill{font-size:14px;padding:5px 10px;border-radius:999px;border:1px solid #1F2937;color:#8B98A5;letter-spacing:.04em}
+#root .rail .win{position:absolute;left:20px;right:20px;top:208px;bottom:118px;overflow:hidden;border-top:1px solid #1F2937;border-bottom:1px solid #1F2937}
+#root .rail .list{position:absolute;left:0;right:0;top:0}
+#root .rail .row{position:absolute;left:0;right:0;height:56px;padding:6px 10px;font-size:15px;line-height:22px;color:#C9D3DC;border-left:3px solid transparent;opacity:0}
+#root .rail .row b{color:#2DD4BF;font-weight:400}
+#root .rail .row i{font-style:normal;color:#F2B33D}
+#root .rail .row .ok{color:#34D399}
+#root .rail .row .tg{color:#fff;background:#1A2430;border-radius:4px;padding:0 6px}
+#root .rail .ft{position:absolute;left:28px;right:28px;bottom:26px;height:72px;display:flex;align-items:center;justify-content:space-between}
+#root .rail .ft .lbl{font-size:15px;color:#8B98A5;letter-spacing:.08em}
+#root .rail .ft .big{font-size:34px;font-weight:700;color:#E9EEF2}
+#root .rail .note{position:absolute;left:28px;right:28px;top:230px;font-size:17px;line-height:26px;color:#8B98A5;opacity:0}
+
+#root .ch{position:absolute;left:72px;top:112px;display:flex;align-items:baseline;gap:18px}
+#root .ch .t{font-size:44px;font-weight:900} #root .ch .c{font-size:22px;color:#8B98A5}
+#root .card{position:absolute;left:72px;width:1170px;height:140px;border-radius:14px;background:#0F141A;border:1px solid #1F2937;overflow:hidden;opacity:0}
+#root .card .n{position:absolute;left:0;top:0;bottom:0;width:72px;background:#141B23;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:900;color:#F2B33D}
+#root .card .id{position:absolute;left:96px;top:16px;font-size:18px;color:#2DD4BF}
+#root .card .nm{position:absolute;left:96px;top:44px;font-size:30px;font-weight:900}
+#root .card .job{position:absolute;left:600px;top:20px;right:24px;font-size:22px;color:#E9EEF2}
+#root .card .why{position:absolute;left:600px;top:52px;right:24px;font-size:20px;line-height:28px;color:#AAB6C2}
+#root .card .job em, #root .card .why em{font-style:normal;color:#8B98A5;font-size:15px;letter-spacing:.14em;margin-right:10px}
+#root .bars{position:absolute;left:72px;right:678px;bottom:52px;height:150px}
+#root .bar{position:absolute;left:0;right:0;height:56px}
+#root .bar .l{position:absolute;left:0;top:0;width:430px;font-size:20px;color:#E9EEF2}
+#root .bar .tr{position:absolute;left:440px;right:180px;top:4px;height:26px;border-radius:6px;background:#17202A}
+#root .bar .f{position:absolute;left:0;top:0;bottom:0;border-radius:6px;transform-origin:0 50%}
+#root .bar .v{position:absolute;right:0;top:0;width:170px;text-align:right;font-size:22px;font-weight:700}
+#root .on{border-color:#2DD4BF !important;box-shadow:0 0 0 1px #2DD4BF,0 0 30px rgba(45,212,191,.18)}
+</style>
+  <div id="root" data-composition-id="ch3" data-width="1920" data-height="1080">
+    <div id="ch3-all" style="position:absolute;inset:0">
+    <div class="ch"><span class="kicker">Chapter 3 / 4</span><span class="t">Matching & Extraction</span><span class="c">4 models</span></div>
+    <div id="ch3-k0" class="card" style="top:196px"><div class="n mono">10</div><div class="id mono">knowledgator/gliclass-instruct-large-v1.0</div><div class="nm">GLiClass</div><div class="job"><em>JOB</em>WhatsApp message intent</div><div class="why"><em>WHY</em>Zero-shot scores we can threshold, no LLM drift</div></div>
+    <div id="ch3-k1" class="card" style="top:350px"><div class="n mono">11</div><div class="id mono">fastino/gliner2-large-v1</div><div class="nm">GLiNER2</div><div class="job"><em>JOB</em>Consumer no., load, IFSC, serials</div><div class="why"><em>WHY</em>Typed character spans = provenance for every field</div></div>
+    <div id="ch3-k2" class="card" style="top:504px"><div class="n mono">12</div><div class="id mono">BAAI/bge-m3</div><div class="nm">BGE-M3</div><div class="job"><em>JOB</em>Multilingual retrieval: names, ALMM catalogue</div><div class="why"><em>WHY</em>Calibrated score: C2 “H. K. Sandhu” 0.899 &lt; 0.90 → ask</div></div>
+    <div id="ch3-k3" class="card" style="top:658px"><div class="n mono">13</div><div class="id mono">Qwen/Qwen3-Reranker-0.6B</div><div class="nm">Qwen3-Reranker</div><div class="job"><em>JOB</em>Re-scores the top-20 shortlist</div><div class="why"><em>WHY</em>ALMM top-1 16/16 vs 15/16 embedding-only</div></div>
+    <div class="bars">
+      <div class="bar" style="top:0px"><div class="l">ALMM top-1 · BGE-M3 → reranker</div><div class="tr"><div id="ch3-f0" class="f" style="width:100.0%;background:#2DD4BF"></div></div><div class="v mono" style="color:#2DD4BF">16/16 <span style="font-size:15px;color:#8B98A5;font-weight:400">shipped</span></div></div>
+      <div class="bar" style="top:62px"><div class="l">ALMM top-1 · embedding only</div><div class="tr"><div id="ch3-f1" class="f" style="width:93.8%;background:#5B6B7A"></div></div><div class="v mono" style="color:#E9EEF2">15/16 <span style="font-size:15px;color:#8B98A5;font-weight:400">ablation</span></div></div>
+    </div>
+    <div id="ch3-co0" class="callout" style="top:40px;font-size:24px">MATCHING &amp; EXTRACTION · 4</div>
+    <div id="ch3-rail" class="rail">
+      <div class="rh"><span class="live"><span id="ch3-dot" class="dot"></span>LIVE</span><span class="mono" style="color:#E9EEF2">SIE Serverless telemetry</span><span class="badge mono">LIVE SIE SERVERLESS</span></div>
+      <div class="meta mono">captured 2026-12-07 · 19:43:50–19:46:34 IST · C4 + C5</div>
+      <div class="stage"><span id="ch3-st-classify" class="pill mono">classify</span><span id="ch3-st-ocr" class="pill mono">ocr</span><span id="ch3-st-translate" class="pill mono">translate</span><span id="ch3-st-redact" class="pill mono">redact</span><span id="ch3-st-extract" class="pill mono">extract</span><span id="ch3-st-photo_check" class="pill mono">photo_check</span><span id="ch3-st-match" class="pill mono">match</span><span id="ch3-st-decide" class="pill mono">decide</span><span id="ch3-st-reply" class="pill mono">reply</span><span id="ch3-st-guard" class="pill mono">guard</span></div>
+      <div class="win" style="bottom:118px"><div id="ch3-list" class="list">
+        <div id="ch3-r0" class="row mono" style="top:0px">[19:43:51.257] POST /sie · <b>knowledgator/gliclass-instruct-large-v1.0</b><br>&nbsp;&nbsp;classify · <i>470 ms</i> · <span class="ok">200 OK</span> · $0.00001 · <span class="tg">INTENT</span></div>
+        <div id="ch3-r1" class="row mono" style="top:60px">[19:45:03.715] POST /sie · <b>BAAI/bge-m3</b><br>&nbsp;&nbsp;match · <i>320 ms</i> · <span class="ok">200 OK</span> · $0.00001 · <span class="tg">VECTORS</span></div>
+        <div id="ch3-r2" class="row mono" style="top:120px">[19:45:10.621] POST /sie · <b>BAAI/bge-m3</b><br>&nbsp;&nbsp;match · <i>318 ms</i> · <span class="ok">200 OK</span> · $0.00001 · <span class="tg">VECTORS</span></div>
+        <div id="ch3-r3" class="row mono" style="top:180px">[19:45:17.545] POST /sie · <b>BAAI/bge-m3</b><br>&nbsp;&nbsp;match · <i>326 ms</i> · <span class="ok">200 OK</span> · $0.00001 · <span class="tg">VECTORS</span></div>
+        <div id="ch3-r4" class="row mono" style="top:240px">[19:45:24.543] POST /sie · <b>BAAI/bge-m3</b><br>&nbsp;&nbsp;match · <i>373 ms</i> · <span class="ok">200 OK</span> · $0.00001 · <span class="tg">VECTORS</span></div>
+        <div id="ch3-r5" class="row mono" style="top:300px">[19:45:31.473] POST /sie · <b>BAAI/bge-m3</b><br>&nbsp;&nbsp;match · <i>325 ms</i> · <span class="ok">200 OK</span> · $0.00001 · <span class="tg">VECTORS</span></div>
+        <div id="ch3-r6" class="row mono" style="top:360px">[19:45:38.574] POST /sie · <b>BAAI/bge-m3</b><br>&nbsp;&nbsp;match · <i>322 ms</i> · <span class="ok">200 OK</span> · $0.00001 · <span class="tg">VECTORS</span></div>
+        <div id="ch3-r7" class="row mono" style="top:420px">[19:45:45.689] POST /sie · <b>Qwen/Qwen3-Reranker-0.6B</b><br>&nbsp;&nbsp;match · <i>413 ms</i> · <span class="ok">200 OK</span> · $0.00002 · <span class="tg">RERANKED</span></div>
+        <div id="ch3-r8" class="row mono" style="top:480px">[19:46:25.707] POST /sie · <b>BAAI/bge-m3</b><br>&nbsp;&nbsp;match · <i>7 ms</i> · <span class="ok">cache</span> · $0.00001 · cache · <span class="tg">VECTORS</span></div>
+        <div id="ch3-r9" class="row mono" style="top:540px">[19:46:25.899] POST /sie · <b>BAAI/bge-m3</b><br>&nbsp;&nbsp;match · <i>11 ms</i> · <span class="ok">cache</span> · $0.00001 · cache · <span class="tg">VECTORS</span></div>
+        <div id="ch3-r10" class="row mono" style="top:600px">[19:46:26.172] POST /sie · <b>BAAI/bge-m3</b><br>&nbsp;&nbsp;match · <i>8 ms</i> · <span class="ok">cache</span> · $0.00001 · cache · <span class="tg">VECTORS</span></div>
+        <div id="ch3-r11" class="row mono" style="top:660px">[19:46:26.486] POST /sie · <b>BAAI/bge-m3</b><br>&nbsp;&nbsp;match · <i>19 ms</i> · <span class="ok">cache</span> · $0.00001 · cache · <span class="tg">VECTORS</span></div>
+        <div id="ch3-r12" class="row mono" style="top:720px">[19:46:26.804] POST /sie · <b>BAAI/bge-m3</b><br>&nbsp;&nbsp;match · <i>16 ms</i> · <span class="ok">cache</span> · $0.00001 · cache · <span class="tg">VECTORS</span></div>
+        <div id="ch3-r13" class="row mono" style="top:780px">[19:46:27.104] POST /sie · <b>BAAI/bge-m3</b><br>&nbsp;&nbsp;match · <i>11 ms</i> · <span class="ok">cache</span> · $0.00001 · cache · <span class="tg">VECTORS</span></div>
+      </div></div>
+      <div class="ft"><span class="lbl mono">THESE CALLS · COST</span><span id="ch3-cost" class="big mono">$0.00000</span></div>
+    </div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#ch3-k0",{opacity:0,x:-40},{opacity:1,x:0,duration:0.5,ease:"power3.out"},0.795);
+    tl.call(()=>{},[],0.795);
+    tl.fromTo("#ch3-k0",{borderColor:"#2DD4BF",boxShadow:"0 0 0 1px #2DD4BF, 0 0 30px rgba(45,212,191,.25)"},{borderColor:"#1F2937",boxShadow:"0 0 0 0px rgba(0,0,0,0), 0 0 0px rgba(0,0,0,0)",duration:1.6,ease:"power1.out"},1.295);
+    tl.fromTo("#ch3-k1",{opacity:0,x:-40},{opacity:1,x:0,duration:0.5,ease:"power3.out"},2.852);
+    tl.call(()=>{},[],2.852);
+    tl.fromTo("#ch3-k1",{borderColor:"#2DD4BF",boxShadow:"0 0 0 1px #2DD4BF, 0 0 30px rgba(45,212,191,.25)"},{borderColor:"#1F2937",boxShadow:"0 0 0 0px rgba(0,0,0,0), 0 0 0px rgba(0,0,0,0)",duration:1.6,ease:"power1.out"},3.352);
+    tl.fromTo("#ch3-k2",{opacity:0,x:-40},{opacity:1,x:0,duration:0.5,ease:"power3.out"},5.626);
+    tl.call(()=>{},[],5.626);
+    tl.fromTo("#ch3-k2",{borderColor:"#2DD4BF",boxShadow:"0 0 0 1px #2DD4BF, 0 0 30px rgba(45,212,191,.25)"},{borderColor:"#1F2937",boxShadow:"0 0 0 0px rgba(0,0,0,0), 0 0 0px rgba(0,0,0,0)",duration:1.6,ease:"power1.out"},6.126);
+    tl.fromTo("#ch3-k3",{opacity:0,x:-40},{opacity:1,x:0,duration:0.5,ease:"power3.out"},7.057);
+    tl.call(()=>{},[],7.057);
+    tl.fromTo("#ch3-k3",{borderColor:"#2DD4BF",boxShadow:"0 0 0 1px #2DD4BF, 0 0 30px rgba(45,212,191,.25)"},{borderColor:"#1F2937",boxShadow:"0 0 0 0px rgba(0,0,0,0), 0 0 0px rgba(0,0,0,0)",duration:1.6,ease:"power1.out"},7.557);
+    tl.fromTo("#ch3-f0",{scaleX:0},{scaleX:1,duration:1.0,ease:"power3.out"},7.333);
+    tl.fromTo("#ch3-f1",{scaleX:0},{scaleX:1,duration:1.0,ease:"power3.out"},7.683);
+    tl.fromTo("#ch3-co0",{opacity:0,x:-28},{opacity:1,x:0,duration:0.45,ease:"power3.out"},0.300);
+tl.to("#ch3-co0",{opacity:0,x:-12,duration:0.3,ease:"power2.in"},12.733);
+
+    tl.fromTo("#ch3-dot",{opacity:1},{opacity:0.25,duration:0.6,ease:"sine.inOut",yoyo:true,repeat:11},0);
+    tl.fromTo("#ch3-r0",{opacity:0,x:16,borderLeftColor:"#2DD4BF",backgroundColor:"rgba(45,212,191,.12)"},{opacity:1,x:0,duration:0.22,ease:"power2.out"},0.600);
+    tl.to("#ch3-r0",{borderLeftColor:"rgba(0,0,0,0)",backgroundColor:"rgba(0,0,0,0)",duration:0.5},0.900);
+    tl.set("#ch3-rail .stage .pill",{color:"#8B98A5",borderColor:"#1F2937",backgroundColor:"rgba(0,0,0,0)"},0.600);
+    tl.set("#ch3-st-classify",{color:"#06110F",borderColor:"#2DD4BF",backgroundColor:"#2DD4BF"},0.600);
+    tl.fromTo("#ch3-r1",{opacity:0,x:16,borderLeftColor:"#2DD4BF",backgroundColor:"rgba(45,212,191,.12)"},{opacity:1,x:0,duration:0.22,ease:"power2.out"},1.424);
+    tl.to("#ch3-r1",{borderLeftColor:"rgba(0,0,0,0)",backgroundColor:"rgba(0,0,0,0)",duration:0.5},1.724);
+    tl.set("#ch3-rail .stage .pill",{color:"#8B98A5",borderColor:"#1F2937",backgroundColor:"rgba(0,0,0,0)"},1.424);
+    tl.set("#ch3-st-match",{color:"#06110F",borderColor:"#2DD4BF",backgroundColor:"#2DD4BF"},1.424);
+    tl.fromTo("#ch3-r2",{opacity:0,x:16,borderLeftColor:"#2DD4BF",backgroundColor:"rgba(45,212,191,.12)"},{opacity:1,x:0,duration:0.22,ease:"power2.out"},2.248);
+    tl.to("#ch3-r2",{borderLeftColor:"rgba(0,0,0,0)",backgroundColor:"rgba(0,0,0,0)",duration:0.5},2.548);
+    tl.set("#ch3-rail .stage .pill",{color:"#8B98A5",borderColor:"#1F2937",backgroundColor:"rgba(0,0,0,0)"},2.248);
+    tl.set("#ch3-st-match",{color:"#06110F",borderColor:"#2DD4BF",backgroundColor:"#2DD4BF"},2.248);
+    tl.fromTo("#ch3-r3",{opacity:0,x:16,borderLeftColor:"#2DD4BF",backgroundColor:"rgba(45,212,191,.12)"},{opacity:1,x:0,duration:0.22,ease:"power2.out"},3.071);
+    tl.to("#ch3-r3",{borderLeftColor:"rgba(0,0,0,0)",backgroundColor:"rgba(0,0,0,0)",duration:0.5},3.371);
+    tl.set("#ch3-rail .stage .pill",{color:"#8B98A5",borderColor:"#1F2937",backgroundColor:"rgba(0,0,0,0)"},3.071);
+    tl.set("#ch3-st-match",{color:"#06110F",borderColor:"#2DD4BF",backgroundColor:"#2DD4BF"},3.071);
+    tl.fromTo("#ch3-r4",{opacity:0,x:16,borderLeftColor:"#2DD4BF",backgroundColor:"rgba(45,212,191,.12)"},{opacity:1,x:0,duration:0.22,ease:"power2.out"},3.895);
+    tl.to("#ch3-r4",{borderLeftColor:"rgba(0,0,0,0)",backgroundColor:"rgba(0,0,0,0)",duration:0.5},4.195);
+    tl.set("#ch3-rail .stage .pill",{color:"#8B98A5",borderColor:"#1F2937",backgroundColor:"rgba(0,0,0,0)"},3.895);
+    tl.set("#ch3-st-match",{color:"#06110F",borderColor:"#2DD4BF",backgroundColor:"#2DD4BF"},3.895);
+    tl.fromTo("#ch3-r5",{opacity:0,x:16,borderLeftColor:"#2DD4BF",backgroundColor:"rgba(45,212,191,.12)"},{opacity:1,x:0,duration:0.22,ease:"power2.out"},4.719);
+    tl.to("#ch3-r5",{borderLeftColor:"rgba(0,0,0,0)",backgroundColor:"rgba(0,0,0,0)",duration:0.5},5.019);
+    tl.set("#ch3-rail .stage .pill",{color:"#8B98A5",borderColor:"#1F2937",backgroundColor:"rgba(0,0,0,0)"},4.719);
+    tl.set("#ch3-st-match",{color:"#06110F",borderColor:"#2DD4BF",backgroundColor:"#2DD4BF"},4.719);
+    tl.fromTo("#ch3-r6",{opacity:0,x:16,borderLeftColor:"#2DD4BF",backgroundColor:"rgba(45,212,191,.12)"},{opacity:1,x:0,duration:0.22,ease:"power2.out"},5.543);
+    tl.to("#ch3-r6",{borderLeftColor:"rgba(0,0,0,0)",backgroundColor:"rgba(0,0,0,0)",duration:0.5},5.843);
+    tl.set("#ch3-rail .stage .pill",{color:"#8B98A5",borderColor:"#1F2937",backgroundColor:"rgba(0,0,0,0)"},5.543);
+    tl.set("#ch3-st-match",{color:"#06110F",borderColor:"#2DD4BF",backgroundColor:"#2DD4BF"},5.543);
+    tl.fromTo("#ch3-r7",{opacity:0,x:16,borderLeftColor:"#2DD4BF",backgroundColor:"rgba(45,212,191,.12)"},{opacity:1,x:0,duration:0.22,ease:"power2.out"},6.367);
+    tl.to("#ch3-r7",{borderLeftColor:"rgba(0,0,0,0)",backgroundColor:"rgba(0,0,0,0)",duration:0.5},6.667);
+    tl.set("#ch3-rail .stage .pill",{color:"#8B98A5",borderColor:"#1F2937",backgroundColor:"rgba(0,0,0,0)"},6.367);
+    tl.set("#ch3-st-match",{color:"#06110F",borderColor:"#2DD4BF",backgroundColor:"#2DD4BF"},6.367);
+    tl.fromTo("#ch3-r8",{opacity:0,x:16,borderLeftColor:"#2DD4BF",backgroundColor:"rgba(45,212,191,.12)"},{opacity:1,x:0,duration:0.22,ease:"power2.out"},7.190);
+    tl.to("#ch3-r8",{borderLeftColor:"rgba(0,0,0,0)",backgroundColor:"rgba(0,0,0,0)",duration:0.5},7.490);
+    tl.set("#ch3-rail .stage .pill",{color:"#8B98A5",borderColor:"#1F2937",backgroundColor:"rgba(0,0,0,0)"},7.190);
+    tl.set("#ch3-st-match",{color:"#06110F",borderColor:"#2DD4BF",backgroundColor:"#2DD4BF"},7.190);
+    tl.fromTo("#ch3-r9",{opacity:0,x:16,borderLeftColor:"#2DD4BF",backgroundColor:"rgba(45,212,191,.12)"},{opacity:1,x:0,duration:0.22,ease:"power2.out"},8.014);
+    tl.to("#ch3-r9",{borderLeftColor:"rgba(0,0,0,0)",backgroundColor:"rgba(0,0,0,0)",duration:0.5},8.314);
+    tl.set("#ch3-rail .stage .pill",{color:"#8B98A5",borderColor:"#1F2937",backgroundColor:"rgba(0,0,0,0)"},8.014);
+    tl.set("#ch3-st-match",{color:"#06110F",borderColor:"#2DD4BF",backgroundColor:"#2DD4BF"},8.014);
+    tl.fromTo("#ch3-r10",{opacity:0,x:16,borderLeftColor:"#2DD4BF",backgroundColor:"rgba(45,212,191,.12)"},{opacity:1,x:0,duration:0.22,ease:"power2.out"},8.838);
+    tl.to("#ch3-r10",{borderLeftColor:"rgba(0,0,0,0)",backgroundColor:"rgba(0,0,0,0)",duration:0.5},9.138);
+    tl.set("#ch3-rail .stage .pill",{color:"#8B98A5",borderColor:"#1F2937",backgroundColor:"rgba(0,0,0,0)"},8.838);
+    tl.set("#ch3-st-match",{color:"#06110F",borderColor:"#2DD4BF",backgroundColor:"#2DD4BF"},8.838);
+    tl.fromTo("#ch3-r11",{opacity:0,x:16,borderLeftColor:"#2DD4BF",backgroundColor:"rgba(45,212,191,.12)"},{opacity:1,x:0,duration:0.22,ease:"power2.out"},9.662);
+    tl.to("#ch3-r11",{borderLeftColor:"rgba(0,0,0,0)",backgroundColor:"rgba(0,0,0,0)",duration:0.5},9.962);
+    tl.set("#ch3-rail .stage .pill",{color:"#8B98A5",borderColor:"#1F2937",backgroundColor:"rgba(0,0,0,0)"},9.662);
+    tl.set("#ch3-st-match",{color:"#06110F",borderColor:"#2DD4BF",backgroundColor:"#2DD4BF"},9.662);
+    tl.fromTo("#ch3-r12",{opacity:0,x:16,borderLeftColor:"#2DD4BF",backgroundColor:"rgba(45,212,191,.12)"},{opacity:1,x:0,duration:0.22,ease:"power2.out"},10.485);
+    tl.to("#ch3-r12",{borderLeftColor:"rgba(0,0,0,0)",backgroundColor:"rgba(0,0,0,0)",duration:0.5},10.785);
+    tl.to("#ch3-list",{y:-60,duration:0.22,ease:"power2.out"},10.485);
+    tl.set("#ch3-rail .stage .pill",{color:"#8B98A5",borderColor:"#1F2937",backgroundColor:"rgba(0,0,0,0)"},10.485);
+    tl.set("#ch3-st-match",{color:"#06110F",borderColor:"#2DD4BF",backgroundColor:"#2DD4BF"},10.485);
+    tl.fromTo("#ch3-r13",{opacity:0,x:16,borderLeftColor:"#2DD4BF",backgroundColor:"rgba(45,212,191,.12)"},{opacity:1,x:0,duration:0.22,ease:"power2.out"},11.309);
+    tl.to("#ch3-r13",{borderLeftColor:"rgba(0,0,0,0)",backgroundColor:"rgba(0,0,0,0)",duration:0.5},11.609);
+    tl.to("#ch3-list",{y:-120,duration:0.22,ease:"power2.out"},11.309);
+    tl.set("#ch3-rail .stage .pill",{color:"#8B98A5",borderColor:"#1F2937",backgroundColor:"rgba(0,0,0,0)"},11.309);
+    tl.set("#ch3-st-match",{color:"#06110F",borderColor:"#2DD4BF",backgroundColor:"#2DD4BF"},11.309);
+    const ch3_c={v:0};
+    tl.to(ch3_c,{v:0.00015000000000000001,duration:11.533,ease:"none",onUpdate:()=>{document.querySelector("#ch3-cost").textContent="$"+ch3_c.v.toFixed(5);}},0.600);
+    tl.fromTo("#ch3-all",{opacity:0},{opacity:1,duration:0.4,ease:"power1.out"},0);
+tl.to("#ch3-all",{opacity:0,duration:0.35,ease:"power1.in"},12.963);
+
+    window.__timelines["ch3"] = tl;
+  </script>
+</template>

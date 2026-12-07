@@ -1,0 +1,69 @@
+<template>
+  <style>
+#root{position:absolute;inset:0;background:#07090C;overflow:hidden;font-family:Inter,sans-serif;color:#E9EEF2}
+#root .mono{font-family:'JetBrains Mono',monospace;font-variant-numeric:tabular-nums}
+#root .callout{position:absolute;left:72px;top:56px;font-weight:900;letter-spacing:.08em;font-size:30px;color:#E9EEF2;
+  padding:10px 22px 10px 18px;border-left:6px solid #F2B33D;background:rgba(7,9,12,.82);white-space:nowrap}
+#root .kicker{font-weight:700;letter-spacing:.22em;font-size:20px;color:#F2B33D;text-transform:uppercase}
+#root .rail{position:absolute;left:1306px;top:0;width:614px;height:1080px;background:#090C10;border-left:1px solid #1F2937}
+#root .rail .rh{position:absolute;left:28px;right:28px;top:30px;height:44px;display:flex;align-items:center;gap:14px;font-size:17px;color:#8B98A5}
+#root .rail .live{display:flex;align-items:center;gap:10px;color:#34D399;font-weight:700;letter-spacing:.12em;font-size:16px}
+#root .rail .dot{width:12px;height:12px;border-radius:50%;background:#34D399;box-shadow:0 0 12px #34D399}
+#root .rail .badge{margin-left:auto;border:1px solid #1F2937;border-radius:6px;padding:4px 10px;font-size:14px;color:#E9EEF2;letter-spacing:.06em}
+#root .rail .meta{position:absolute;left:28px;right:28px;top:84px;font-size:15px;color:#8B98A5}
+#root .rail .stage{position:absolute;left:28px;top:122px;display:flex;gap:8px;flex-wrap:wrap;width:560px}
+#root .rail .pill{font-size:14px;padding:5px 10px;border-radius:999px;border:1px solid #1F2937;color:#8B98A5;letter-spacing:.04em}
+#root .rail .win{position:absolute;left:20px;right:20px;top:208px;bottom:118px;overflow:hidden;border-top:1px solid #1F2937;border-bottom:1px solid #1F2937}
+#root .rail .list{position:absolute;left:0;right:0;top:0}
+#root .rail .row{position:absolute;left:0;right:0;height:56px;padding:6px 10px;font-size:15px;line-height:22px;color:#C9D3DC;border-left:3px solid transparent;opacity:0}
+#root .rail .row b{color:#2DD4BF;font-weight:400}
+#root .rail .row i{font-style:normal;color:#F2B33D}
+#root .rail .row .ok{color:#34D399}
+#root .rail .row .tg{color:#fff;background:#1A2430;border-radius:4px;padding:0 6px}
+#root .rail .ft{position:absolute;left:28px;right:28px;bottom:26px;height:72px;display:flex;align-items:center;justify-content:space-between}
+#root .rail .ft .lbl{font-size:15px;color:#8B98A5;letter-spacing:.08em}
+#root .rail .ft .big{font-size:34px;font-weight:700;color:#E9EEF2}
+#root .rail .note{position:absolute;left:28px;right:28px;top:230px;font-size:17px;line-height:26px;color:#8B98A5;opacity:0}
+
+#root .nm{position:absolute;left:96px;top:120px;font-size:96px;font-weight:900;letter-spacing:-.03em} #root .nm span{color:#F2B33D}
+#root .by{position:absolute;left:100px;top:250px;font-size:30px;color:#C9D3DC}
+#root .kp{position:absolute;top:340px;width:400px;height:170px;border-radius:18px;border:1px solid #1F2937;background:#0F141A;padding:26px 28px;opacity:0}
+#root .kp .n{font-size:56px;font-weight:900} #root .kp .l{font-size:20px;color:#8B98A5;margin-top:6px}
+#root .ln{position:absolute;left:96px;font-size:30px;color:#E9EEF2;opacity:0} #root .ln b{color:#2DD4BF;font-weight:400}
+#root .cmd{position:absolute;left:96px;top:800px;width:1728px;height:84px;border-radius:14px;background:#090C10;border:1px solid #1F2937;display:flex;align-items:center;padding:0 30px;font-size:26px;color:#34D399;opacity:0}
+#root .ft{position:absolute;left:96px;bottom:60px;font-size:20px;color:#8B98A5}
+</style>
+  <div id="root" data-composition-id="close" data-width="1920" data-height="1080">
+    <div id="close-all" style="position:absolute;inset:0">
+    <div id="close-nm" class="nm">Surya <span>Desk</span></div>
+    <div id="close-by" class="by">Swarit Sharma · Team BilotaAI (Solo Developer)</div>
+    <div id="close-k0" class="kp" style="left:96px"><div class="n mono">238/238</div><div class="l">document fields read, live</div></div>
+    <div id="close-k1" class="kp" style="left:532px"><div class="n mono">0/65</div><div class="l">wrong matches accepted</div></div>
+    <div id="close-k2" class="kp" style="left:968px"><div class="n mono">9/9</div><div class="l">expected holds caught</div></div>
+    <div id="close-k3" class="kp" style="left:1404px"><div class="n mono">226</div><div class="l">tests green · scan_pii = 0</div></div>
+    <div id="close-l0" class="ln mono" style="top:580px"><b>▶</b> swaritbkp.github.io/Inferathon</div>
+    <div id="close-l1" class="ln mono" style="top:640px"><b>⌥</b> github.com/swaritbkp/Inferathon</div>
+    <div id="close-l2" class="ln" style="top:710px;font-size:24px;color:#8B98A5">Replay every case offline, no key, ~60 seconds:</div>
+    <div id="close-cmd" class="cmd mono">uv sync &amp;&amp; SIE_FIXTURES=live SIE_MODE=replay uv run surya demo --all</div>
+    <div class="ft">Superlinked × GeekRoom Infer-a-Thon · Track 1 · synthetic data · MOCK forms and messages only</div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#close-nm",{opacity:0,y:20},{opacity:1,y:0,duration:0.6,ease:"power3.out"},0.2);
+    tl.fromTo("#close-by",{opacity:0},{opacity:1,duration:0.5},0.6);
+    tl.fromTo("#close-k0",{opacity:0,y:24},{opacity:1,y:0,duration:0.45,ease:"power3.out"},1.13);
+    tl.fromTo("#close-k1",{opacity:0,y:24},{opacity:1,y:0,duration:0.45,ease:"power3.out"},6.92);
+    tl.fromTo("#close-k2",{opacity:0,y:24},{opacity:1,y:0,duration:0.45,ease:"power3.out"},8.55);
+    tl.fromTo("#close-k3",{opacity:0,y:24},{opacity:1,y:0,duration:0.45,ease:"power3.out"},11.32);
+    tl.fromTo("#close-l0",{opacity:0,x:-16},{opacity:1,x:0,duration:0.4},9.15);
+    tl.fromTo("#close-l1",{opacity:0,x:-16},{opacity:1,x:0,duration:0.4},9.45);
+    tl.fromTo("#close-l2",{opacity:0,x:-16},{opacity:1,x:0,duration:0.4},9.75);
+    tl.fromTo("#close-cmd",{opacity:0,y:12},{opacity:1,y:0,duration:0.5},10.05);
+    tl.fromTo("#close-nm",{scale:1},{scale:1.02,duration:16.19,ease:"none"},0);
+    tl.to("#close-all",{opacity:0,duration:0.8},15.34);
+    tl.fromTo("#close-all",{opacity:0},{opacity:1,duration:0.4},0);
+    window.__timelines["close"] = tl;
+  </script>
+</template>

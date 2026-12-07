@@ -1,0 +1,61 @@
+<template>
+  <style>
+#root{position:absolute;inset:0;background:#07090C;overflow:hidden;font-family:Inter,sans-serif;color:#E9EEF2}
+#root .mono{font-family:'JetBrains Mono',monospace;font-variant-numeric:tabular-nums}
+#root .callout{position:absolute;left:72px;top:56px;font-weight:900;letter-spacing:.08em;font-size:30px;color:#E9EEF2;
+  padding:10px 22px 10px 18px;border-left:6px solid #F2B33D;background:rgba(7,9,12,.82);white-space:nowrap}
+#root .kicker{font-weight:700;letter-spacing:.22em;font-size:20px;color:#F2B33D;text-transform:uppercase}
+#root .rail{position:absolute;left:1306px;top:0;width:614px;height:1080px;background:#090C10;border-left:1px solid #1F2937}
+#root .rail .rh{position:absolute;left:28px;right:28px;top:30px;height:44px;display:flex;align-items:center;gap:14px;font-size:17px;color:#8B98A5}
+#root .rail .live{display:flex;align-items:center;gap:10px;color:#34D399;font-weight:700;letter-spacing:.12em;font-size:16px}
+#root .rail .dot{width:12px;height:12px;border-radius:50%;background:#34D399;box-shadow:0 0 12px #34D399}
+#root .rail .badge{margin-left:auto;border:1px solid #1F2937;border-radius:6px;padding:4px 10px;font-size:14px;color:#E9EEF2;letter-spacing:.06em}
+#root .rail .meta{position:absolute;left:28px;right:28px;top:84px;font-size:15px;color:#8B98A5}
+#root .rail .stage{position:absolute;left:28px;top:122px;display:flex;gap:8px;flex-wrap:wrap;width:560px}
+#root .rail .pill{font-size:14px;padding:5px 10px;border-radius:999px;border:1px solid #1F2937;color:#8B98A5;letter-spacing:.04em}
+#root .rail .win{position:absolute;left:20px;right:20px;top:208px;bottom:118px;overflow:hidden;border-top:1px solid #1F2937;border-bottom:1px solid #1F2937}
+#root .rail .list{position:absolute;left:0;right:0;top:0}
+#root .rail .row{position:absolute;left:0;right:0;height:56px;padding:6px 10px;font-size:15px;line-height:22px;color:#C9D3DC;border-left:3px solid transparent;opacity:0}
+#root .rail .row b{color:#2DD4BF;font-weight:400}
+#root .rail .row i{font-style:normal;color:#F2B33D}
+#root .rail .row .ok{color:#34D399}
+#root .rail .row .tg{color:#fff;background:#1A2430;border-radius:4px;padding:0 6px}
+#root .rail .ft{position:absolute;left:28px;right:28px;bottom:26px;height:72px;display:flex;align-items:center;justify-content:space-between}
+#root .rail .ft .lbl{font-size:15px;color:#8B98A5;letter-spacing:.08em}
+#root .rail .ft .big{font-size:34px;font-weight:700;color:#E9EEF2}
+#root .rail .note{position:absolute;left:28px;right:28px;top:230px;font-size:17px;line-height:26px;color:#8B98A5;opacity:0}
+
+#root .nm{position:absolute;left:0;right:0;top:250px;text-align:center;font-size:132px;font-weight:900;letter-spacing:-.03em}
+#root .nm span{color:#F2B33D}
+#root .by{position:absolute;left:0;right:0;top:430px;text-align:center;font-size:34px;color:#C9D3DC}
+#root .eq{position:absolute;left:0;right:0;top:580px;display:flex;justify-content:center;align-items:center;gap:56px}
+#root .eq .a{font-size:92px;font-weight:900;color:#2DD4BF} #root .eq .b{font-size:92px;font-weight:900;color:#F2B33D}
+#root .eq .m{font-size:30px;color:#8B98A5;letter-spacing:.2em}
+#root .eq small{display:block;font-size:22px;color:#8B98A5;font-weight:400;text-align:center;letter-spacing:0}
+</style>
+  <div id="root" data-composition-id="intro" data-width="1920" data-height="1080">
+    <div id="intro-all" style="position:absolute;inset:0">
+    <div id="intro-nm" class="nm">Surya <span>Desk</span></div>
+    <div id="intro-by" class="by">Swarit Sharma · Team BilotaAI (Solo Developer)</div>
+    <div class="eq"><div id="intro-a" class="a mono">₹0.42<small>SIE per case ($0.005)</small></div><div id="intro-m" class="m">PROTECTS</div><div id="intro-b" class="b mono">₹78,000<small>subsidy per home</small></div></div>
+    <div id="intro-co0" class="callout">₹0.42 PROTECTS ₹78,000</div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#intro-nm",{opacity:0,y:30,scale:1.06},{opacity:1,y:0,scale:1,duration:0.9,ease:"power3.out"},0.2);
+    tl.fromTo("#intro-by",{opacity:0,y:16},{opacity:1,y:0,duration:0.6,ease:"power2.out"},2.63);
+    tl.fromTo("#intro-a",{opacity:0,x:-40},{opacity:1,x:0,duration:0.5,ease:"power3.out"},5.04);
+    tl.fromTo("#intro-m",{opacity:0},{opacity:1,duration:0.4},5.64);
+    tl.fromTo("#intro-b",{opacity:0,x:40},{opacity:1,x:0,duration:0.5,ease:"power3.out"},8.18);
+    tl.to("#intro-nm",{scale:1.03,duration:10.70,ease:"none"},1.1);
+    tl.fromTo("#intro-co0",{opacity:0,x:-28},{opacity:1,x:0,duration:0.45,ease:"power3.out"},4.838);
+tl.to("#intro-co0",{opacity:0,x:-12,duration:0.3,ease:"power2.in"},11.304);
+
+    tl.fromTo("#intro-all",{opacity:0},{opacity:1,duration:0.4,ease:"power1.out"},0);
+tl.to("#intro-all",{opacity:0,duration:0.35,ease:"power1.in"},11.534);
+
+    window.__timelines["intro"] = tl;
+  </script>
+</template>

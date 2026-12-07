@@ -1,0 +1,152 @@
+{
+ "total": 250.746,
+ "beats": [
+  {
+   "beat": "b01",
+   "scene": "hook",
+   "start": 0.0,
+   "voice_start": 0.15,
+   "dur": 10.755
+  },
+  {
+   "beat": "b02",
+   "scene": "scale",
+   "start": 10.755,
+   "voice_start": 10.905,
+   "dur": 12.148
+  },
+  {
+   "beat": "b03",
+   "scene": "intro",
+   "start": 22.903,
+   "voice_start": 23.053,
+   "dur": 11.904
+  },
+  {
+   "beat": "b04",
+   "scene": "hud",
+   "start": 34.807,
+   "voice_start": 34.957,
+   "dur": 11.491
+  },
+  {
+   "beat": "b05",
+   "scene": "hud",
+   "start": 46.298,
+   "voice_start": 46.448,
+   "dur": 15.274
+  },
+  {
+   "beat": "b06",
+   "scene": "hud",
+   "start": 61.572,
+   "voice_start": 61.722,
+   "dur": 5.39
+  },
+  {
+   "beat": "b07",
+   "scene": "why",
+   "start": 66.962,
+   "voice_start": 67.112,
+   "dur": 10.575
+  },
+  {
+   "beat": "b08",
+   "scene": "ch1",
+   "start": 77.537,
+   "voice_start": 77.687,
+   "dur": 18.264
+  },
+  {
+   "beat": "b09",
+   "scene": "ch2",
+   "start": 95.801,
+   "voice_start": 95.951,
+   "dur": 11.517
+  },
+  {
+   "beat": "b10",
+   "scene": "ch3",
+   "start": 107.318,
+   "voice_start": 107.468,
+   "dur": 13.333
+  },
+  {
+   "beat": "b11",
+   "scene": "ch4",
+   "start": 120.651,
+   "voice_start": 120.801,
+   "dur": 12.536
+  },
+  {
+   "beat": "b12",
+   "scene": "privacy",
+   "start": 133.187,
+   "voice_start": 133.337,
+   "dur": 11.495
+  },
+  {
+   "beat": "b13",
+   "scene": "privacy",
+   "start": 144.682,
+   "voice_start": 144.832,
+   "dur": 11.406
+  },
+  {
+   "beat": "b14",
+   "scene": "ui",
+   "start": 156.088,
+   "voice_start": 156.238,
+   "dur": 9.601
+  },
+  {
+   "beat": "b15",
+   "scene": "ui",
+   "start": 165.689,
+   "voice_start": 165.839,
+   "dur": 11.35
+  },
+  {
+   "beat": "b16",
+   "scene": "ui",
+   "start": 177.039,
+   "voice_start": 177.189,
+   "dur": 12.785
+  },
+  {
+   "beat": "b17",
+   "scene": "ui",
+   "start": 189.824,
+   "voice_start": 189.974,
+   "dur": 13.312
+  },
+  {
+   "beat": "b18",
+   "scene": "ui",
+   "start": 203.136,
+   "voice_start": 203.286,
+   "dur": 12.818
+  },
+  {
+   "beat": "b19",
+   "scene": "ui",
+   "start": 215.954,
+   "voice_start": 216.104,
+   "dur": 6.252
+  },
+  {
+   "beat": "b20",
+   "scene": "ui",
+   "start": 222.206,
+   "voice_start": 222.356,
+   "dur": 12.354
+  },
+  {
+   "beat": "b21",
+   "scene": "close",
+   "start": 234.56,
+   "voice_start": 234.71,
+   "dur": 14.686
+  }
+ ]
+}

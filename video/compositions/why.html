@@ -1,0 +1,184 @@
+<template>
+  <style>
+#root{position:absolute;inset:0;background:#07090C;overflow:hidden;font-family:Inter,sans-serif;color:#E9EEF2}
+#root .mono{font-family:'JetBrains Mono',monospace;font-variant-numeric:tabular-nums}
+#root .callout{position:absolute;left:72px;top:56px;font-weight:900;letter-spacing:.08em;font-size:30px;color:#E9EEF2;
+  padding:10px 22px 10px 18px;border-left:6px solid #F2B33D;background:rgba(7,9,12,.82);white-space:nowrap}
+#root .kicker{font-weight:700;letter-spacing:.22em;font-size:20px;color:#F2B33D;text-transform:uppercase}
+#root .rail{position:absolute;left:1306px;top:0;width:614px;height:1080px;background:#090C10;border-left:1px solid #1F2937}
+#root .rail .rh{position:absolute;left:28px;right:28px;top:30px;height:44px;display:flex;align-items:center;gap:14px;font-size:17px;color:#8B98A5}
+#root .rail .live{display:flex;align-items:center;gap:10px;color:#34D399;font-weight:700;letter-spacing:.12em;font-size:16px}
+#root .rail .dot{width:12px;height:12px;border-radius:50%;background:#34D399;box-shadow:0 0 12px #34D399}
+#root .rail .badge{margin-left:auto;border:1px solid #1F2937;border-radius:6px;padding:4px 10px;font-size:14px;color:#E9EEF2;letter-spacing:.06em}
+#root .rail .meta{position:absolute;left:28px;right:28px;top:84px;font-size:15px;color:#8B98A5}
+#root .rail .stage{position:absolute;left:28px;top:122px;display:flex;gap:8px;flex-wrap:wrap;width:560px}
+#root .rail .pill{font-size:14px;padding:5px 10px;border-radius:999px;border:1px solid #1F2937;color:#8B98A5;letter-spacing:.04em}
+#root .rail .win{position:absolute;left:20px;right:20px;top:208px;bottom:118px;overflow:hidden;border-top:1px solid #1F2937;border-bottom:1px solid #1F2937}
+#root .rail .list{position:absolute;left:0;right:0;top:0}
+#root .rail .row{position:absolute;left:0;right:0;height:56px;padding:6px 10px;font-size:15px;line-height:22px;color:#C9D3DC;border-left:3px solid transparent;opacity:0}
+#root .rail .row b{color:#2DD4BF;font-weight:400}
+#root .rail .row i{font-style:normal;color:#F2B33D}
+#root .rail .row .ok{color:#34D399}
+#root .rail .row .tg{color:#fff;background:#1A2430;border-radius:4px;padding:0 6px}
+#root .rail .ft{position:absolute;left:28px;right:28px;bottom:26px;height:72px;display:flex;align-items:center;justify-content:space-between}
+#root .rail .ft .lbl{font-size:15px;color:#8B98A5;letter-spacing:.08em}
+#root .rail .ft .big{font-size:34px;font-weight:700;color:#E9EEF2}
+#root .rail .note{position:absolute;left:28px;right:28px;top:230px;font-size:17px;line-height:26px;color:#8B98A5;opacity:0}
+
+#root .mono1{position:absolute;left:72px;top:190px;width:560px;height:560px;border-radius:24px;background:#1A1F26;border:1px solid #1F2937;
+  display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:900;color:#8B98A5;text-align:center;line-height:1.2}
+#root .tile{position:absolute;width:132px;height:132px;border-radius:14px;background:#0F141A;border:1px solid #1F2937;display:flex;align-items:center;justify-content:center;
+  font-size:15px;font-weight:700;color:#2DD4BF;text-align:center;padding:8px;opacity:0}
+#root .pf{position:absolute;left:800px;width:440px;height:128px;border-radius:14px;border:1px solid #1F2937;background:#0F141A;padding:18px 22px;opacity:0}
+#root .pf .k{font-size:16px;color:#F2B33D;letter-spacing:.16em} #root .pf .v{font-size:21px;margin-top:8px;line-height:1.3}
+#root .pr{position:absolute;top:700px;height:56px;padding:0 22px;border-radius:28px;border:1px solid #2DD4BF;color:#2DD4BF;
+  font-size:20px;font-weight:700;display:flex;align-items:center;opacity:0}
+#root .q{position:absolute;left:72px;top:110px;font-size:44px;font-weight:900}
+</style>
+  <div id="root" data-composition-id="why" data-width="1920" data-height="1080">
+    <div id="why-all" style="position:absolute;inset:0">
+    <div id="why-q" class="q">15 specialists, not one frontier model</div>
+    <div id="why-mono" class="mono1">one frontier LLM<br><span style="font-size:24px;font-weight:400">opaque · self-graded</span></div>
+    <div id="why-t0" class="tile" style="left:72px;top:190px">SigLIP</div>
+    <div id="why-t1" class="tile" style="left:220px;top:190px">GLM-OCR</div>
+    <div id="why-t2" class="tile" style="left:368px;top:190px">LightOnOCR-2</div>
+    <div id="why-t3" class="tile" style="left:516px;top:190px">Grounding DINO</div>
+    <div id="why-t4" class="tile" style="left:664px;top:190px">OWLv2</div>
+    <div id="why-t5" class="tile" style="left:72px;top:338px">Whisper</div>
+    <div id="why-t6" class="tile" style="left:220px;top:338px">MADLAD-400</div>
+    <div id="why-t7" class="tile" style="left:368px;top:338px">Hy-MT2</div>
+    <div id="why-t8" class="tile" style="left:516px;top:338px">PII Redact</div>
+    <div id="why-t9" class="tile" style="left:664px;top:338px">GLiClass</div>
+    <div id="why-t10" class="tile" style="left:72px;top:486px">GLiNER2</div>
+    <div id="why-t11" class="tile" style="left:220px;top:486px">BGE-M3</div>
+    <div id="why-t12" class="tile" style="left:368px;top:486px">Qwen3 Reranker</div>
+    <div id="why-t13" class="tile" style="left:516px;top:486px">Qwen3.8</div>
+    <div id="why-t14" class="tile" style="left:664px;top:486px">Qwen3Guard</div>
+    <div id="why-p0" class="pf" style="top:190px"><div class="k mono">PIXEL BOX</div><div class="v mono">Grounding DINO · [412, 188, 96, 141]</div></div>
+    <div id="why-p1" class="pf" style="top:338px"><div class="k mono">CHARACTER SPAN</div><div class="v mono">GLiNER2 · consumer_no chars 118–130</div></div>
+    <div id="why-p2" class="pf" style="top:486px"><div class="k mono">CALIBRATED SCORE</div><div class="v mono">BGE-M3 · 0.899 vs 0.90 bar → ask</div></div>
+    <div id="why-r0" class="pr" style="left:72px">Independent cross-checks</div>
+    <div id="why-r1" class="pr" style="left:470px">One stage ablated at a time</div>
+    <div id="why-r2" class="pr" style="left:924px">₹0.42 per case</div>
+    <div id="why-co0" class="callout" style="top:40px;font-size:24px">AUDITABLE BY DESIGN</div>
+    <div id="why-rail" class="rail">
+      <div class="rh"><span class="live"><span id="why-dot" class="dot"></span>LIVE</span><span class="mono" style="color:#E9EEF2">SIE Serverless telemetry</span><span class="badge mono">LIVE SIE SERVERLESS</span></div>
+      <div class="meta mono">captured 2026-12-07 · 19:43:50–19:46:34 IST · C4 + C5</div>
+      <div class="stage"><span id="why-st-classify" class="pill mono">classify</span><span id="why-st-ocr" class="pill mono">ocr</span><span id="why-st-translate" class="pill mono">translate</span><span id="why-st-redact" class="pill mono">redact</span><span id="why-st-extract" class="pill mono">extract</span><span id="why-st-photo_check" class="pill mono">photo_check</span><span id="why-st-match" class="pill mono">match</span><span id="why-st-decide" class="pill mono">decide</span><span id="why-st-reply" class="pill mono">reply</span><span id="why-st-guard" class="pill mono">guard</span></div>
+      <div class="win" style="bottom:118px"><div id="why-list" class="list">
+        <div id="why-r0" class="row mono" style="top:0px">[19:43:50.274] POST /sie · <b>google/siglip-so400m-patch14-384</b><br>&nbsp;&nbsp;classify · <i>2509 ms</i> · <span class="ok">200 OK</span> · $0.00006 · <span class="tg">DOC_TYPED</span></div>
+        <div id="why-r1" class="row mono" style="top:60px">[19:43:53.281] POST /sie · <b>google/siglip-so400m-patch14-384</b><br>&nbsp;&nbsp;classify · <i>458 ms</i> · <span class="ok">200 OK</span> · $0.00003 · <span class="tg">DOC_TYPED</span></div>
+        <div id="why-r2" class="row mono" style="top:120px">[19:44:48.691] POST /sie · <b>superlinked/pii-redact</b><br>&nbsp;&nbsp;redact · <i>539 ms</i> · <span class="ok">200 OK</span> · $0.00002 · <span class="tg">KYC_MASKED</span></div>
+        <div id="why-r3" class="row mono" style="top:180px">[19:44:52.656] POST /sie · <b>fastino/gliner2-large-v1</b><br>&nbsp;&nbsp;extract · <i>442 ms</i> · <span class="ok">200 OK</span> · $0.00001 · <span class="tg">SPANS</span></div>
+        <div id="why-r4" class="row mono" style="top:240px">[19:45:03.056] POST /sie · <b>BAAI/bge-m3</b><br>&nbsp;&nbsp;match · <i>319 ms</i> · <span class="ok">200 OK</span> · $0.00001 · <span class="tg">VECTORS</span></div>
+        <div id="why-r5" class="row mono" style="top:300px">[19:45:26.944] POST /sie · <b>BAAI/bge-m3</b><br>&nbsp;&nbsp;match · <i>343 ms</i> · <span class="ok">200 OK</span> · $0.00001 · <span class="tg">VECTORS</span></div>
+        <div id="why-r6" class="row mono" style="top:360px">[19:45:50.105] POST /sie · <b>google/madlad400-3b-mt</b><br>&nbsp;&nbsp;reply · <i>968 ms</i> · <span class="ok">200 OK</span> · $0.00024 · <span class="tg">HI&lt;-&gt;EN</span></div>
+        <div id="why-r7" class="row mono" style="top:420px">[19:46:05.248] POST /sie · <b>google/siglip-so400m-patch14-384</b><br>&nbsp;&nbsp;classify · <i>438 ms</i> · <span class="ok">200 OK</span> · $0.00003 · <span class="tg">DOC_TYPED</span></div>
+        <div id="why-r8" class="row mono" style="top:480px">[19:46:09.999] POST /sie · <b>zai-org/GLM-OCR</b><br>&nbsp;&nbsp;ocr · <i>1845 ms</i> · <span class="ok">200 OK</span> · $0.00025 · <span class="tg">TEXT_READ</span></div>
+        <div id="why-r9" class="row mono" style="top:540px">[19:46:14.880] POST /sie · <b>superlinked/pii-redact</b><br>&nbsp;&nbsp;redact · <i>389 ms</i> · <span class="ok">200 OK</span> · $0.00002 · <span class="tg">KYC_MASKED</span></div>
+        <div id="why-r10" class="row mono" style="top:600px">[19:46:17.848] POST /sie · <b>fastino/gliner2-large-v1</b><br>&nbsp;&nbsp;extract · <i>433 ms</i> · <span class="ok">200 OK</span> · $0.00002 · <span class="tg">SPANS</span></div>
+        <div id="why-r11" class="row mono" style="top:660px">[19:46:23.284] POST /sie · <b>zai-org/GLM-OCR</b><br>&nbsp;&nbsp;photo_check · <i>1008 ms</i> · <span class="ok">200 OK</span> · $0.00025 · <span class="tg">TEXT_READ</span></div>
+        <div id="why-r12" class="row mono" style="top:720px">[19:46:26.279] POST /sie · <b>BAAI/bge-m3</b><br>&nbsp;&nbsp;match · <i>13 ms</i> · <span class="ok">cache</span> · $0.00001 · cache · <span class="tg">VECTORS</span></div>
+        <div id="why-r13" class="row mono" style="top:780px">[19:46:27.806] POST /sie · <b>Qwen/Qwen3-Reranker-0.6B</b><br>&nbsp;&nbsp;match · <i>425 ms</i> · <span class="ok">200 OK</span> · $0.00002 · <span class="tg">RERANKED</span></div>
+      </div></div>
+      <div class="ft"><span class="lbl mono">RUNNING COST</span><span id="why-cost" class="big mono">$0.00000</span></div>
+    </div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#why-q",{opacity:0,y:16},{opacity:1,y:0,duration:0.5},0.2);
+    tl.fromTo("#why-mono",{opacity:0,scale:.94},{opacity:1,scale:1,duration:0.6,ease:"power3.out"},0.3);
+    tl.to("#why-mono",{opacity:0,scale:1.08,duration:0.5,ease:"power2.in"},4.25);
+    tl.fromTo("#why-t0",{opacity:0,scale:.6},{opacity:1,scale:1,duration:0.4,ease:"back.out(2)"},4.45);
+    tl.fromTo("#why-t1",{opacity:0,scale:.6},{opacity:1,scale:1,duration:0.4,ease:"back.out(2)"},4.52);
+    tl.fromTo("#why-t2",{opacity:0,scale:.6},{opacity:1,scale:1,duration:0.4,ease:"back.out(2)"},4.59);
+    tl.fromTo("#why-t3",{opacity:0,scale:.6},{opacity:1,scale:1,duration:0.4,ease:"back.out(2)"},4.66);
+    tl.fromTo("#why-t4",{opacity:0,scale:.6},{opacity:1,scale:1,duration:0.4,ease:"back.out(2)"},4.73);
+    tl.fromTo("#why-t5",{opacity:0,scale:.6},{opacity:1,scale:1,duration:0.4,ease:"back.out(2)"},4.80);
+    tl.fromTo("#why-t6",{opacity:0,scale:.6},{opacity:1,scale:1,duration:0.4,ease:"back.out(2)"},4.87);
+    tl.fromTo("#why-t7",{opacity:0,scale:.6},{opacity:1,scale:1,duration:0.4,ease:"back.out(2)"},4.94);
+    tl.fromTo("#why-t8",{opacity:0,scale:.6},{opacity:1,scale:1,duration:0.4,ease:"back.out(2)"},5.01);
+    tl.fromTo("#why-t9",{opacity:0,scale:.6},{opacity:1,scale:1,duration:0.4,ease:"back.out(2)"},5.08);
+    tl.fromTo("#why-t10",{opacity:0,scale:.6},{opacity:1,scale:1,duration:0.4,ease:"back.out(2)"},5.15);
+    tl.fromTo("#why-t11",{opacity:0,scale:.6},{opacity:1,scale:1,duration:0.4,ease:"back.out(2)"},5.22);
+    tl.fromTo("#why-t12",{opacity:0,scale:.6},{opacity:1,scale:1,duration:0.4,ease:"back.out(2)"},5.29);
+    tl.fromTo("#why-t13",{opacity:0,scale:.6},{opacity:1,scale:1,duration:0.4,ease:"back.out(2)"},5.36);
+    tl.fromTo("#why-t14",{opacity:0,scale:.6},{opacity:1,scale:1,duration:0.4,ease:"back.out(2)"},5.43);
+    tl.fromTo("#why-p0",{opacity:0,x:-30},{opacity:1,x:0,duration:0.45,ease:"power3.out"},7.43);
+    tl.fromTo("#why-p1",{opacity:0,x:-30},{opacity:1,x:0,duration:0.45,ease:"power3.out"},8.23);
+    tl.fromTo("#why-p2",{opacity:0,x:-30},{opacity:1,x:0,duration:0.45,ease:"power3.out"},9.03);
+    tl.fromTo("#why-r0",{opacity:0,y:14},{opacity:1,y:0,duration:0.4,ease:"power3.out"},9.38);
+    tl.fromTo("#why-r1",{opacity:0,y:14},{opacity:1,y:0,duration:0.4,ease:"power3.out"},9.38);
+    tl.fromTo("#why-r2",{opacity:0,y:14},{opacity:1,y:0,duration:0.4,ease:"power3.out"},9.38);
+    tl.fromTo("#why-co0",{opacity:0,x:-28},{opacity:1,x:0,duration:0.45,ease:"power3.out"},7.130);
+tl.to("#why-co0",{opacity:0,x:-12,duration:0.3,ease:"power2.in"},9.975);
+
+    tl.fromTo("#why-dot",{opacity:1},{opacity:0.25,duration:0.6,ease:"sine.inOut",yoyo:true,repeat:9},0);
+    tl.fromTo("#why-r0",{opacity:0,x:16,borderLeftColor:"#2DD4BF",backgroundColor:"rgba(45,212,191,.12)"},{opacity:1,x:0,duration:0.22,ease:"power2.out"},0.500);
+    tl.to("#why-r0",{borderLeftColor:"rgba(0,0,0,0)",backgroundColor:"rgba(0,0,0,0)",duration:0.5},0.800);
+    tl.set("#why-rail .stage .pill",{color:"#8B98A5",borderColor:"#1F2937",backgroundColor:"rgba(0,0,0,0)"},0.500);
+    tl.set("#why-st-classify",{color:"#06110F",borderColor:"#2DD4BF",backgroundColor:"#2DD4BF"},0.500);
+    tl.fromTo("#why-r1",{opacity:0,x:16,borderLeftColor:"#2DD4BF",backgroundColor:"rgba(45,212,191,.12)"},{opacity:1,x:0,duration:0.22,ease:"power2.out"},1.148);
+    tl.to("#why-r1",{borderLeftColor:"rgba(0,0,0,0)",backgroundColor:"rgba(0,0,0,0)",duration:0.5},1.448);
+    tl.set("#why-rail .stage .pill",{color:"#8B98A5",borderColor:"#1F2937",backgroundColor:"rgba(0,0,0,0)"},1.148);
+    tl.set("#why-st-classify",{color:"#06110F",borderColor:"#2DD4BF",backgroundColor:"#2DD4BF"},1.148);
+    tl.fromTo("#why-r2",{opacity:0,x:16,borderLeftColor:"#2DD4BF",backgroundColor:"rgba(45,212,191,.12)"},{opacity:1,x:0,duration:0.22,ease:"power2.out"},1.796);
+    tl.to("#why-r2",{borderLeftColor:"rgba(0,0,0,0)",backgroundColor:"rgba(0,0,0,0)",duration:0.5},2.096);
+    tl.set("#why-rail .stage .pill",{color:"#8B98A5",borderColor:"#1F2937",backgroundColor:"rgba(0,0,0,0)"},1.796);
+    tl.set("#why-st-redact",{color:"#06110F",borderColor:"#2DD4BF",backgroundColor:"#2DD4BF"},1.796);
+    tl.fromTo("#why-r3",{opacity:0,x:16,borderLeftColor:"#2DD4BF",backgroundColor:"rgba(45,212,191,.12)"},{opacity:1,x:0,duration:0.22,ease:"power2.out"},2.445);
+    tl.to("#why-r3",{borderLeftColor:"rgba(0,0,0,0)",backgroundColor:"rgba(0,0,0,0)",duration:0.5},2.745);
+    tl.set("#why-rail .stage .pill",{color:"#8B98A5",borderColor:"#1F2937",backgroundColor:"rgba(0,0,0,0)"},2.445);
+    tl.set("#why-st-extract",{color:"#06110F",borderColor:"#2DD4BF",backgroundColor:"#2DD4BF"},2.445);
+    tl.fromTo("#why-r4",{opacity:0,x:16,borderLeftColor:"#2DD4BF",backgroundColor:"rgba(45,212,191,.12)"},{opacity:1,x:0,duration:0.22,ease:"power2.out"},3.093);
+    tl.to("#why-r4",{borderLeftColor:"rgba(0,0,0,0)",backgroundColor:"rgba(0,0,0,0)",duration:0.5},3.393);
+    tl.set("#why-rail .stage .pill",{color:"#8B98A5",borderColor:"#1F2937",backgroundColor:"rgba(0,0,0,0)"},3.093);
+    tl.set("#why-st-match",{color:"#06110F",borderColor:"#2DD4BF",backgroundColor:"#2DD4BF"},3.093);
+    tl.fromTo("#why-r5",{opacity:0,x:16,borderLeftColor:"#2DD4BF",backgroundColor:"rgba(45,212,191,.12)"},{opacity:1,x:0,duration:0.22,ease:"power2.out"},3.741);
+    tl.to("#why-r5",{borderLeftColor:"rgba(0,0,0,0)",backgroundColor:"rgba(0,0,0,0)",duration:0.5},4.041);
+    tl.set("#why-rail .stage .pill",{color:"#8B98A5",borderColor:"#1F2937",backgroundColor:"rgba(0,0,0,0)"},3.741);
+    tl.set("#why-st-match",{color:"#06110F",borderColor:"#2DD4BF",backgroundColor:"#2DD4BF"},3.741);
+    tl.fromTo("#why-r6",{opacity:0,x:16,borderLeftColor:"#2DD4BF",backgroundColor:"rgba(45,212,191,.12)"},{opacity:1,x:0,duration:0.22,ease:"power2.out"},4.389);
+    tl.to("#why-r6",{borderLeftColor:"rgba(0,0,0,0)",backgroundColor:"rgba(0,0,0,0)",duration:0.5},4.689);
+    tl.set("#why-rail .stage .pill",{color:"#8B98A5",borderColor:"#1F2937",backgroundColor:"rgba(0,0,0,0)"},4.389);
+    tl.set("#why-st-reply",{color:"#06110F",borderColor:"#2DD4BF",backgroundColor:"#2DD4BF"},4.389);
+    tl.fromTo("#why-r7",{opacity:0,x:16,borderLeftColor:"#2DD4BF",backgroundColor:"rgba(45,212,191,.12)"},{opacity:1,x:0,duration:0.22,ease:"power2.out"},5.037);
+    tl.to("#why-r7",{borderLeftColor:"rgba(0,0,0,0)",backgroundColor:"rgba(0,0,0,0)",duration:0.5},5.337);
+    tl.set("#why-rail .stage .pill",{color:"#8B98A5",borderColor:"#1F2937",backgroundColor:"rgba(0,0,0,0)"},5.037);
+    tl.set("#why-st-classify",{color:"#06110F",borderColor:"#2DD4BF",backgroundColor:"#2DD4BF"},5.037);
+    tl.fromTo("#why-r8",{opacity:0,x:16,borderLeftColor:"#2DD4BF",backgroundColor:"rgba(45,212,191,.12)"},{opacity:1,x:0,duration:0.22,ease:"power2.out"},5.686);
+    tl.to("#why-r8",{borderLeftColor:"rgba(0,0,0,0)",backgroundColor:"rgba(0,0,0,0)",duration:0.5},5.986);
+    tl.set("#why-rail .stage .pill",{color:"#8B98A5",borderColor:"#1F2937",backgroundColor:"rgba(0,0,0,0)"},5.686);
+    tl.set("#why-st-ocr",{color:"#06110F",borderColor:"#2DD4BF",backgroundColor:"#2DD4BF"},5.686);
+    tl.fromTo("#why-r9",{opacity:0,x:16,borderLeftColor:"#2DD4BF",backgroundColor:"rgba(45,212,191,.12)"},{opacity:1,x:0,duration:0.22,ease:"power2.out"},6.334);
+    tl.to("#why-r9",{borderLeftColor:"rgba(0,0,0,0)",backgroundColor:"rgba(0,0,0,0)",duration:0.5},6.634);
+    tl.set("#why-rail .stage .pill",{color:"#8B98A5",borderColor:"#1F2937",backgroundColor:"rgba(0,0,0,0)"},6.334);
+    tl.set("#why-st-redact",{color:"#06110F",borderColor:"#2DD4BF",backgroundColor:"#2DD4BF"},6.334);
+    tl.fromTo("#why-r10",{opacity:0,x:16,borderLeftColor:"#2DD4BF",backgroundColor:"rgba(45,212,191,.12)"},{opacity:1,x:0,duration:0.22,ease:"power2.out"},6.982);
+    tl.to("#why-r10",{borderLeftColor:"rgba(0,0,0,0)",backgroundColor:"rgba(0,0,0,0)",duration:0.5},7.282);
+    tl.set("#why-rail .stage .pill",{color:"#8B98A5",borderColor:"#1F2937",backgroundColor:"rgba(0,0,0,0)"},6.982);
+    tl.set("#why-st-extract",{color:"#06110F",borderColor:"#2DD4BF",backgroundColor:"#2DD4BF"},6.982);
+    tl.fromTo("#why-r11",{opacity:0,x:16,borderLeftColor:"#2DD4BF",backgroundColor:"rgba(45,212,191,.12)"},{opacity:1,x:0,duration:0.22,ease:"power2.out"},7.630);
+    tl.to("#why-r11",{borderLeftColor:"rgba(0,0,0,0)",backgroundColor:"rgba(0,0,0,0)",duration:0.5},7.930);
+    tl.set("#why-rail .stage .pill",{color:"#8B98A5",borderColor:"#1F2937",backgroundColor:"rgba(0,0,0,0)"},7.630);
+    tl.set("#why-st-photo_check",{color:"#06110F",borderColor:"#2DD4BF",backgroundColor:"#2DD4BF"},7.630);
+    tl.fromTo("#why-r12",{opacity:0,x:16,borderLeftColor:"#2DD4BF",backgroundColor:"rgba(45,212,191,.12)"},{opacity:1,x:0,duration:0.22,ease:"power2.out"},8.279);
+    tl.to("#why-r12",{borderLeftColor:"rgba(0,0,0,0)",backgroundColor:"rgba(0,0,0,0)",duration:0.5},8.579);
+    tl.to("#why-list",{y:-60,duration:0.22,ease:"power2.out"},8.279);
+    tl.set("#why-rail .stage .pill",{color:"#8B98A5",borderColor:"#1F2937",backgroundColor:"rgba(0,0,0,0)"},8.279);
+    tl.set("#why-st-match",{color:"#06110F",borderColor:"#2DD4BF",backgroundColor:"#2DD4BF"},8.279);
+    tl.fromTo("#why-r13",{opacity:0,x:16,borderLeftColor:"#2DD4BF",backgroundColor:"rgba(45,212,191,.12)"},{opacity:1,x:0,duration:0.22,ease:"power2.out"},8.927);
+    tl.to("#why-r13",{borderLeftColor:"rgba(0,0,0,0)",backgroundColor:"rgba(0,0,0,0)",duration:0.5},9.227);
+    tl.to("#why-list",{y:-120,duration:0.22,ease:"power2.out"},8.927);
+    tl.set("#why-rail .stage .pill",{color:"#8B98A5",borderColor:"#1F2937",backgroundColor:"rgba(0,0,0,0)"},8.927);
+    tl.set("#why-st-match",{color:"#06110F",borderColor:"#2DD4BF",backgroundColor:"#2DD4BF"},8.927);
+    const why_c={v:0};
+    tl.to(why_c,{v:0.00098,duration:9.075,ease:"none",onUpdate:()=>{document.querySelector("#why-cost").textContent="$"+why_c.v.toFixed(5);}},0.500);
+    tl.fromTo("#why-all",{opacity:0},{opacity:1,duration:0.4,ease:"power1.out"},0);
+tl.to("#why-all",{opacity:0,duration:0.35,ease:"power1.in"},10.205);
+
+    window.__timelines["why"] = tl;
+  </script>
+</template>

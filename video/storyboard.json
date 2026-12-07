@@ -1,0 +1,582 @@
+{
+ "title": "Surya Desk: keynote demo v3",
+ "by": "Swarit Sharma · Team BilotaAI (Solo Developer)",
+ "voice": {
+  "model": "gemini-3.8-flash-tts",
+  "voice": "Sulafat",
+  "style": "warm, soothing, articulate Indian woman documentary narrator, calm steady pace"
+ },
+ "breath_s": 0.45,
+ "sources": {
+  "eval": "docs/eval-latest.md, docs/eval-live.json (live SIE Serverless, 7 Dec 2026)",
+  "scheme": "docs/PM_SURYA_GHAR_SCHEME.md (PIB factsheet 13 Nov 2026; MNRE CFA guidelines)",
+  "telemetry": "video/data/live_telemetry.json (fresh isolated live C4 + C5 run, 7 Dec 2026)",
+  "models": "config/models.yaml (sie ids, verified live, D-015)",
+  "ablations": "docs/eval-latest.md ablation table; README T00 language table"
+ },
+ "acts": [
+  {
+   "act": 1,
+   "name": "Panels up, subsidy stuck",
+   "beats": [
+    "b01",
+    "b02",
+    "b03"
+   ]
+  },
+  {
+   "act": 2,
+   "name": "Live proof",
+   "beats": [
+    "b04",
+    "b05",
+    "b06"
+   ]
+  },
+  {
+   "act": 3,
+   "name": "Fifteen specialists",
+   "beats": [
+    "b07",
+    "b08",
+    "b09",
+    "b10",
+    "b11"
+   ]
+  },
+  {
+   "act": 4,
+   "name": "Private by structure",
+   "beats": [
+    "b12",
+    "b13"
+   ]
+  },
+  {
+   "act": 5,
+   "name": "Workbench: design and rescue",
+   "beats": [
+    "b14",
+    "b15",
+    "b16"
+   ]
+  },
+  {
+   "act": 6,
+   "name": "Workbench: verify, protect, trace",
+   "beats": [
+    "b17",
+    "b18",
+    "b19",
+    "b20"
+   ]
+  },
+  {
+   "act": 7,
+   "name": "Close",
+   "beats": [
+    "b21"
+   ]
+  }
+ ],
+ "beats": [
+  {
+   "beat_id": "b01",
+   "act": 1,
+   "scene": "hook",
+   "text": "A family in Ludhiana has just gone solar. The panels already make power, but their seventy-eight thousand rupee subsidy, and the installer's payment, are stuck in WhatsApp.",
+   "callout": "PANELS UP. SUBSIDY STUCK.",
+   "visual": "Mehsana rooftop photo, slow Ken Burns push; WhatsApp bubbles drift in with the real problems.",
+   "telemetry": null,
+   "ui": null
+  },
+  {
+   "beat_id": "b02",
+   "act": 1,
+   "scene": "scale",
+   "text": "Sixty-five lakh homes have joined PM Surya Ghar. What holds the money back is paperwork: misspelled names, unreadable serials, unapproved modules, swapped bank accounts.",
+   "callout": "65.26 LAKH HOMES",
+   "visual": "Stat reveal: 65.26 lakh homes · ₹75,021 Cr outlay · ₹35,800 Cr disbursed · 19.1 GW · ₹30k / ₹60k / ₹78k CFA. Four problem chips.",
+   "telemetry": null,
+   "ui": null
+  },
+  {
+   "beat_id": "b03",
+   "act": 1,
+   "scene": "intro",
+   "text": "This is Surya Desk, built solo by Swarit Sharma of Team Bilota AI: forty-two paise of specialist AI per case, protecting up to seventy-eight thousand rupees.",
+   "callout": "₹0.42 PROTECTS ₹78,000",
+   "visual": "Title card: Surya Desk · Swarit Sharma · Team BilotaAI (Solo Developer); ₹0.42 vs ₹78,000 balance.",
+   "telemetry": null,
+   "ui": null
+  },
+  {
+   "beat_id": "b04",
+   "act": 2,
+   "scene": "hud",
+   "text": "Not a mock-up: two real cases, run live on Superlinked's SIE Serverless today. Every line is one real model call, with its timestamp, latency and cost.",
+   "tts_text": "Not a mock-up: two real cases, run live on Superlinked's S-I-E Serverless today. Every line is one real model call, with its timestamp, latency and cost.",
+   "callout": "REAL CALLS. REAL TIMESTAMPS.",
+   "visual": "Full-stage black telemetry window: C4 rows stream with real HH:MM:SS.mmm, model id, ms, 200 OK, cost; ticker climbs.",
+   "telemetry": {
+    "cases": [
+     "C4"
+    ],
+    "mode": "stream"
+   },
+   "ui": null
+  },
+  {
+   "beat_id": "b05",
+   "act": 2,
+   "scene": "hud",
+   "text": "Case four's module isn't on the approved list, has no DCR declaration, and the meter number sits in the consumer field: each held, with its rule. Case five swaps the bank account mid-claim: a fraud hold.",
+   "tts_text": "Case four's module isn't on the approved list, has no D-C-R declaration, and the meter number sits in the consumer field: each held, with its rule. Case five swaps the bank account mid-claim: a fraud hold.",
+   "callout": "SOLARX: BLOCKED · BANK SWAP: FRAUD HOLD",
+   "visual": "Verdict cards snap in beside the stream: MOD-ALMM hold ALMM_NOT_LISTED, MOD-DCR-DECLARED hold DCR_MISSING, DOC-CONSUMER-NO hold METER_NUMBER_SWAP; then C5 DOC-BANK-CHANGE hold_money BANK_ACCOUNT_CHANGED + fraud flag.",
+   "telemetry": {
+    "cases": [
+     "C4",
+     "C5"
+    ],
+    "mode": "stream"
+   },
+   "ui": null
+  },
+  {
+   "beat_id": "b06",
+   "act": 2,
+   "scene": "hud",
+   "text": "Three hundred and fifty calls, eleven models, about one cent.",
+   "callout": "350 CALLS · 11 MODELS · $0.010",
+   "visual": "Ticker lands on $0.0102; totals card.",
+   "telemetry": {
+    "cases": [
+     "C5"
+    ],
+    "mode": "stream"
+   },
+   "ui": null
+  },
+  {
+   "beat_id": "b07",
+   "act": 3,
+   "scene": "why",
+   "text": "Why fifteen specialists, not one frontier model? Each returns something you can audit: a box, a span, a calibrated score.",
+   "callout": "AUDITABLE BY DESIGN",
+   "visual": "One monolith block splits into 15 tiles; three proof chips: pixel box, character span, 0.899 vs 0.90.",
+   "telemetry": {
+    "mode": "rail",
+    "models": []
+   },
+   "ui": null
+  },
+  {
+   "beat_id": "b08",
+   "act": 3,
+   "scene": "ch1",
+   "text": "Perception. SigLIP sorts every photo, with no training. GLM-OCR reads the fields; LightOnOCR reads them again, and if they disagree, we ask. Grounding DINO boxes every panel; OWLv2 boxed whole arrays, so DINO ships alone.",
+   "tts_text": "Perception. Sig-Lip sorts every photo, with no training. G-L-M O-C-R reads the fields; Light-On O-C-R reads them again, and if they disagree, we ask. Grounding Dino boxes every panel; Owl v-two boxed whole arrays, so Dino ships alone.",
+   "callout": "PERCEPTION · 5 MODELS",
+   "visual": "Chapter 1 cards: SigLIP, GLM-OCR, LightOnOCR-2, Grounding DINO, OWLv2; ablation bars DINO 15/16 vs DINO+OWLv2 0/16 (asked 16).",
+   "telemetry": {
+    "mode": "rail",
+    "models": [
+     "google/siglip-so400m-patch14-384",
+     "zai-org/GLM-OCR",
+     "IDEA-Research/grounding-dino-base"
+    ]
+   },
+   "ui": null
+  },
+  {
+   "beat_id": "b09",
+   "act": 3,
+   "scene": "ch2",
+   "text": "Language. Whisper hears Hindi and Hinglish voice notes, MADLAD translates both ways, and PII-redact masks Aadhaar, phone and bank numbers first.",
+   "tts_text": "Language. Whisper hears Hindi and Hinglish voice notes, Mad-lad translates both ways, and P-I-I redact masks Aadhaar, phone and bank numbers first.",
+   "callout": "LANGUAGE & PRIVACY · 4",
+   "visual": "Chapter 2 cards: Whisper large-v3-turbo, MADLAD-400, Hy-MT2, superlinked/pii-redact; bars MADLAD 2/3 vs Hy-MT2 1/3 (EN→HI back-translation, T00).",
+   "telemetry": {
+    "mode": "rail",
+    "models": [
+     "google/madlad400-3b-mt",
+     "superlinked/pii-redact"
+    ]
+   },
+   "ui": null
+  },
+  {
+   "beat_id": "b10",
+   "act": 3,
+   "scene": "ch3",
+   "text": "Matching. GLiClass reads intent, GLiNER2 pulls exact spans, and BGE-M3 plus the Qwen3 reranker find the approved module: sixteen out of sixteen.",
+   "tts_text": "Matching. Glee-Class reads intent, Gliner two pulls exact spans, and BGE-M3 plus the Kwen three reranker find the approved module: sixteen out of sixteen.",
+   "callout": "MATCHING & EXTRACTION · 4",
+   "visual": "Chapter 3 cards: GLiClass, GLiNER2, BGE-M3, Qwen3-Reranker; bars rerank 16/16 vs embedding-only 15/16.",
+   "telemetry": {
+    "mode": "rail",
+    "models": [
+     "knowledgator/gliclass-instruct-large-v1.0",
+     "fastino/gliner2-large-v1",
+     "BAAI/bge-m3",
+     "Qwen/Qwen3-Reranker-0.6B"
+    ]
+   },
+   "ui": null
+  },
+  {
+   "beat_id": "b11",
+   "act": 3,
+   "scene": "ch4",
+   "text": "Only then, words. Qwen3.8 phrases facts the rules already verified, in English and Hindi, and a separate guard, Qwen3Guard, checks every message.",
+   "tts_text": "Only then, words. Kwen three point eight phrases facts the rules already verified, in English and Hindi, and a separate guard, Kwen three Guard, checks every message.",
+   "callout": "NO MODEL GRADES ITSELF",
+   "visual": "Chapter 4 cards: Qwen3.8-27B (thinking off), Qwen3Guard-Gen-4B; guard 2/2 bait blocked (T00), 30/30 clean replies passed.",
+   "telemetry": {
+    "mode": "rail",
+    "models": [
+     "Qwen/Qwen3.8-27B-FP8",
+     "Qwen/Qwen3Guard-Gen-4B"
+    ]
+   },
+   "ui": null
+  },
+  {
+   "beat_id": "b12",
+   "act": 4,
+   "scene": "privacy",
+   "text": "No model ever sees the whole customer file. SigLIP sees an image, PII-redact masks identity first, and the language model sees only verified facts.",
+   "tts_text": "No model ever sees the whole customer file. Sig-Lip sees an image, P-I-I redact masks identity first, and the language model sees only verified facts.",
+   "callout": "NO MODEL SEES THE FULL DOSSIER.",
+   "visual": "Document packets enter isolated chambers; pii-redact gate masks Aadhaar / phone / account tokens before downstream chambers.",
+   "telemetry": {
+    "mode": "rail",
+    "models": [
+     "superlinked/pii-redact"
+    ]
+   },
+   "ui": null
+  },
+  {
+   "beat_id": "b13",
+   "act": 4,
+   "scene": "privacy",
+   "text": "Calls are stateless, traffic leaves through one test-enforced module, nothing reaches a government portal, and open-source SIE can run in an Indian cloud.",
+   "tts_text": "Calls are stateless, traffic leaves through one test-enforced module, nothing reaches a government portal, and open-source S-I-E can run in an Indian cloud.",
+   "callout": "STATELESS · ONE EGRESS · NO PORTAL",
+   "visual": "Shield closes: stateless calls · one network module (sie_client.py, test-enforced) · no portal egress · Apache-2.0 SIE self-hostable in an Indian VPC.",
+   "telemetry": null,
+   "ui": null
+  },
+  {
+   "beat_id": "b14",
+   "act": 5,
+   "scene": "ui",
+   "text": "Now the product. The landing page leads with the return on investment, the scheme reference and a user guide. One click opens the workbench.",
+   "callout": "LIVE SITE · ONE CLICK",
+   "telemetry": {
+    "mode": "rail",
+    "models": []
+   },
+   "ui": [
+    {
+     "at": 0.0,
+     "do": "goto",
+     "url": "index.html"
+    },
+    {
+     "at": 0.06,
+     "do": "scroll",
+     "to": 0.35
+    },
+    {
+     "at": 0.34,
+     "do": "flash",
+     "url": "scheme.html",
+     "cue": "scheme"
+    },
+    {
+     "at": 0.52,
+     "do": "flash",
+     "url": "guide.html",
+     "cue": "guide"
+    },
+    {
+     "at": 0.7,
+     "do": "goto_back",
+     "url": "index.html"
+    },
+    {
+     "at": 0.8,
+     "do": "click",
+     "text": "Open interactive workbench",
+     "cue": "open_workbench"
+    }
+   ]
+  },
+  {
+   "beat_id": "b15",
+   "act": 5,
+   "scene": "ui",
+   "text": "The Design Studio. Pick a three or five kilowatt home, drag the roof and the monthly units, and the blueprint, subsidy and payback update live.",
+   "callout": "DESIGN STUDIO · LIVE",
+   "telemetry": {
+    "mode": "rail",
+    "models": [
+     "BAAI/bge-m3",
+     "Qwen/Qwen3-Reranker-0.6B"
+    ]
+   },
+   "ui": [
+    {
+     "at": 0.02,
+     "do": "preset",
+     "id": "p3",
+     "cue": "preset_3kw"
+    },
+    {
+     "at": 0.16,
+     "do": "preset",
+     "id": "p5",
+     "cue": "preset_5kw"
+    },
+    {
+     "at": 0.3,
+     "do": "drag",
+     "id": "roof",
+     "from": 620,
+     "to": 340,
+     "cue": "drag_roof"
+    },
+    {
+     "at": 0.54,
+     "do": "drag",
+     "id": "kwh",
+     "from": 650,
+     "to": 900,
+     "cue": "drag_units"
+    },
+    {
+     "at": 0.8,
+     "do": "scroll_to",
+     "sel": "#svgBox",
+     "cue": "blueprint"
+    }
+   ]
+  },
+  {
+   "beat_id": "b16",
+   "act": 5,
+   "scene": "ui",
+   "text": "Case four's module was rejected, so the Studio rescues the quote with an approved one, mock zero four one seven, and Qwen writes it in English and Hindi, guarded and ready to print.",
+   "callout": "C4 AUTO-RESCUE",
+   "telemetry": {
+    "mode": "rail",
+    "models": [
+     "BAAI/bge-m3",
+     "Qwen/Qwen3-Reranker-0.6B",
+     "Qwen/Qwen3.8-27B-FP8",
+     "Qwen/Qwen3Guard-Gen-4B"
+    ],
+    "cases": [
+     "C4"
+    ]
+   },
+   "ui": [
+    {
+     "at": 0.02,
+     "do": "select",
+     "id": "caseSel",
+     "value": "C4",
+     "cue": "case_c4"
+    },
+    {
+     "at": 0.1,
+     "do": "scroll_to",
+     "sel": "#rescue",
+     "cue": "rescue"
+    },
+    {
+     "at": 0.5,
+     "do": "scroll_to",
+     "sel": "#quote",
+     "cue": "quote"
+    },
+    {
+     "at": 0.84,
+     "do": "hover",
+     "sel": "#printBtn",
+     "cue": "print"
+    }
+   ],
+   "tts_text": "Case four's module was rejected, so the Studio rescues the quote with an approved one, mock zero four one seven, and Kwen writes it in English and Hindi, guarded and ready to print."
+  },
+  {
+   "beat_id": "b17",
+   "act": 6,
+   "scene": "ui",
+   "text": "The Verification Desk. Harpreet Kaur Sandhu's passbook says only H. K. Sandhu. Live, that scores point eight nine nine against a point nine bar, so Surya Desk asks instead of guessing.",
+   "callout": "0.899 < 0.90: ASK",
+   "telemetry": {
+    "mode": "rail",
+    "models": [
+     "BAAI/bge-m3",
+     "zai-org/GLM-OCR"
+    ]
+   },
+   "ui": [
+    {
+     "at": 0.02,
+     "do": "tab",
+     "id": "t2",
+     "cue": "tab_verify"
+    },
+    {
+     "at": 0.1,
+     "do": "scroll_to",
+     "sel": "#cards",
+     "cue": "cards"
+    },
+    {
+     "at": 0.3,
+     "do": "scroll_to",
+     "sel": "#c2box",
+     "cue": "c2"
+    }
+   ]
+  },
+  {
+   "beat_id": "b18",
+   "act": 6,
+   "scene": "ui",
+   "text": "Case five: the new account is held. The installer rejects it. The original account stays, the payout still waits for a person, and every form is stamped mock.",
+   "callout": "INSTALLER REJECTS · MONEY WAITS",
+   "telemetry": {
+    "mode": "rail",
+    "cases": [
+     "C5"
+    ],
+    "models": []
+   },
+   "ui": [
+    {
+     "at": 0.02,
+     "do": "scroll_to",
+     "sel": "#c5box",
+     "cue": "c5"
+    },
+    {
+     "at": 0.3,
+     "do": "click",
+     "sel": "#c5box .seg button[data-v=\"after\"]",
+     "cue": "c5_after"
+    },
+    {
+     "at": 0.66,
+     "do": "flash",
+     "url": "runs/report/C5.html",
+     "cue": "mock_forms"
+    }
+   ]
+  },
+  {
+   "beat_id": "b19",
+   "act": 6,
+   "scene": "ui",
+   "text": "Every reply goes out in the sender's language, redacted, behind four layers of guardrails.",
+   "callout": "4-LAYER GUARDRAILS",
+   "telemetry": {
+    "mode": "rail",
+    "models": [
+     "superlinked/pii-redact",
+     "Qwen/Qwen3Guard-Gen-4B",
+     "google/madlad400-3b-mt"
+    ]
+   },
+   "ui": [
+    {
+     "at": 0.02,
+     "do": "tab",
+     "id": "t3",
+     "cue": "tab_comms"
+    },
+    {
+     "at": 0.08,
+     "do": "scroll_to",
+     "sel": "#comms",
+     "cue": "comms"
+    },
+    {
+     "at": 0.55,
+     "do": "scroll_to",
+     "sel": "#stack",
+     "cue": "stack"
+    }
+   ]
+  },
+  {
+   "beat_id": "b20",
+   "act": 6,
+   "scene": "ui",
+   "text": "And every SIE call is traced, by stage, cost and latency. One installer: about seventeen rupees a month. A thousand installers: about seventeen thousand.",
+   "tts_text": "And every S-I-E call is traced, by stage, cost and latency. One installer: about seventeen rupees a month. A thousand installers: about seventeen thousand.",
+   "callout": "TRACE EVERY CALL",
+   "telemetry": {
+    "mode": "rail",
+    "models": []
+   },
+   "ui": [
+    {
+     "at": 0.02,
+     "do": "tab",
+     "id": "t4",
+     "cue": "tab_trace"
+    },
+    {
+     "at": 0.08,
+     "do": "scroll_to",
+     "sel": "#trace",
+     "cue": "trace"
+    },
+    {
+     "at": 0.18,
+     "do": "select",
+     "id": "traceSel",
+     "value": "C2",
+     "cue": "trace_c2"
+    },
+    {
+     "at": 0.32,
+     "do": "select",
+     "id": "traceSel",
+     "value": "C4",
+     "cue": "trace_c4"
+    },
+    {
+     "at": 0.48,
+     "do": "scroll_to",
+     "sel": "#abl",
+     "cue": "ablations"
+    },
+    {
+     "at": 0.7,
+     "do": "scroll_to",
+     "sel": "#econ",
+     "cue": "scale"
+    }
+   ]
+  },
+  {
+   "beat_id": "b21",
+   "act": 7,
+   "scene": "close",
+   "text": "Surya Desk: two hundred thirty-eight of two hundred thirty-eight fields read live, zero wrong matches, every hold caught, and every case replays offline. Built by Swarit Sharma, Team Bilota AI.",
+   "callout": "238/238 · 0/65 · 9/9",
+   "visual": "Closing card: links, offline replay command, 226 tests green, byline.",
+   "telemetry": null,
+   "ui": null
+  }
+ ],
+ "tempo": 1.1
+}

@@ -1,0 +1,175 @@
+<template>
+  <style>
+#root{position:absolute;inset:0;background:#07090C;overflow:hidden;font-family:Inter,sans-serif;color:#E9EEF2}
+#root .mono{font-family:'JetBrains Mono',monospace;font-variant-numeric:tabular-nums}
+#root .callout{position:absolute;left:72px;top:56px;font-weight:900;letter-spacing:.08em;font-size:30px;color:#E9EEF2;
+  padding:10px 22px 10px 18px;border-left:6px solid #F2B33D;background:rgba(7,9,12,.82);white-space:nowrap}
+#root .kicker{font-weight:700;letter-spacing:.22em;font-size:20px;color:#F2B33D;text-transform:uppercase}
+#root .rail{position:absolute;left:1306px;top:0;width:614px;height:1080px;background:#090C10;border-left:1px solid #1F2937}
+#root .rail .rh{position:absolute;left:28px;right:28px;top:30px;height:44px;display:flex;align-items:center;gap:14px;font-size:17px;color:#8B98A5}
+#root .rail .live{display:flex;align-items:center;gap:10px;color:#34D399;font-weight:700;letter-spacing:.12em;font-size:16px}
+#root .rail .dot{width:12px;height:12px;border-radius:50%;background:#34D399;box-shadow:0 0 12px #34D399}
+#root .rail .badge{margin-left:auto;border:1px solid #1F2937;border-radius:6px;padding:4px 10px;font-size:14px;color:#E9EEF2;letter-spacing:.06em}
+#root .rail .meta{position:absolute;left:28px;right:28px;top:84px;font-size:15px;color:#8B98A5}
+#root .rail .stage{position:absolute;left:28px;top:122px;display:flex;gap:8px;flex-wrap:wrap;width:560px}
+#root .rail .pill{font-size:14px;padding:5px 10px;border-radius:999px;border:1px solid #1F2937;color:#8B98A5;letter-spacing:.04em}
+#root .rail .win{position:absolute;left:20px;right:20px;top:208px;bottom:118px;overflow:hidden;border-top:1px solid #1F2937;border-bottom:1px solid #1F2937}
+#root .rail .list{position:absolute;left:0;right:0;top:0}
+#root .rail .row{position:absolute;left:0;right:0;height:56px;padding:6px 10px;font-size:15px;line-height:22px;color:#C9D3DC;border-left:3px solid transparent;opacity:0}
+#root .rail .row b{color:#2DD4BF;font-weight:400}
+#root .rail .row i{font-style:normal;color:#F2B33D}
+#root .rail .row .ok{color:#34D399}
+#root .rail .row .tg{color:#fff;background:#1A2430;border-radius:4px;padding:0 6px}
+#root .rail .ft{position:absolute;left:28px;right:28px;bottom:26px;height:72px;display:flex;align-items:center;justify-content:space-between}
+#root .rail .ft .lbl{font-size:15px;color:#8B98A5;letter-spacing:.08em}
+#root .rail .ft .big{font-size:34px;font-weight:700;color:#E9EEF2}
+#root .rail .note{position:absolute;left:28px;right:28px;top:230px;font-size:17px;line-height:26px;color:#8B98A5;opacity:0}
+
+#root .ch{position:absolute;left:72px;top:112px;display:flex;align-items:baseline;gap:18px}
+#root .ch .t{font-size:44px;font-weight:900} #root .ch .c{font-size:22px;color:#8B98A5}
+#root .card{position:absolute;left:72px;width:1170px;height:116px;border-radius:14px;background:#0F141A;border:1px solid #1F2937;overflow:hidden;opacity:0}
+#root .card .n{position:absolute;left:0;top:0;bottom:0;width:72px;background:#141B23;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:900;color:#F2B33D}
+#root .card .id{position:absolute;left:96px;top:16px;font-size:18px;color:#2DD4BF}
+#root .card .nm{position:absolute;left:96px;top:40px;font-size:30px;font-weight:900}
+#root .card .job{position:absolute;left:600px;top:14px;right:24px;font-size:22px;color:#E9EEF2}
+#root .card .why{position:absolute;left:600px;top:52px;right:24px;font-size:20px;line-height:28px;color:#AAB6C2}
+#root .card .job em, #root .card .why em{font-style:normal;color:#8B98A5;font-size:15px;letter-spacing:.14em;margin-right:10px}
+#root .bars{position:absolute;left:72px;right:678px;bottom:52px;height:150px}
+#root .bar{position:absolute;left:0;right:0;height:56px}
+#root .bar .l{position:absolute;left:0;top:0;width:430px;font-size:20px;color:#E9EEF2}
+#root .bar .tr{position:absolute;left:440px;right:180px;top:4px;height:26px;border-radius:6px;background:#17202A}
+#root .bar .f{position:absolute;left:0;top:0;bottom:0;border-radius:6px;transform-origin:0 50%}
+#root .bar .v{position:absolute;right:0;top:0;width:170px;text-align:right;font-size:22px;font-weight:700}
+#root .on{border-color:#2DD4BF !important;box-shadow:0 0 0 1px #2DD4BF,0 0 30px rgba(45,212,191,.18)}
+</style>
+  <div id="root" data-composition-id="ch1" data-width="1920" data-height="1080">
+    <div id="ch1-all" style="position:absolute;inset:0">
+    <div class="ch"><span class="kicker">Chapter 1 / 4</span><span class="t">Perception</span><span class="c">5 models</span></div>
+    <div id="ch1-k0" class="card" style="top:196px"><div class="n mono">1</div><div class="id mono">google/siglip-so400m-patch14-384</div><div class="nm">SigLIP</div><div class="job"><em>JOB</em>Zero-shot photo &amp; document typing</div><div class="why"><em>WHY</em>Plain-text labels, no fine-tuning · 103/104 types right, live</div></div>
+    <div id="ch1-k1" class="card" style="top:322px"><div class="n mono">2</div><div class="id mono">zai-org/GLM-OCR</div><div class="nm">GLM-OCR</div><div class="job"><em>JOB</em>Reads bill, Aadhaar, passbook, nameplate fields</div><div class="why"><em>WHY</em>Built for phone photos (Docling cut: not PDFs) · 238/238 fields, live</div></div>
+    <div id="ch1-k2" class="card" style="top:448px"><div class="n mono">3</div><div class="id mono">lightonai/LightOnOCR-2-1B</div><div class="nm">LightOnOCR-2</div><div class="job"><em>JOB</em>Independent second read of serials</div><div class="why"><em>WHY</em>Two OCRs disagree → ask, don&#x27;t guess (C3)</div></div>
+    <div id="ch1-k3" class="card" style="top:574px"><div class="n mono">4</div><div class="id mono">IDEA-Research/grounding-dino-base</div><div class="nm">Grounding DINO</div><div class="job"><em>JOB</em>Boxes every panel, counts modules</div><div class="why"><em>WHY</em>Boxes suffice, lighter than SAM 3 · 15/16 counts, live</div></div>
+    <div id="ch1-k4" class="card" style="top:700px"><div class="n mono">5</div><div class="id mono">google/owlv2-base-patch16-ensemble</div><div class="nm">OWLv2</div><div class="job"><em>JOB</em>Second-detector ablation</div><div class="why"><em>WHY</em>Boxed whole arrays: asked on 16/16 → DINO ships alone</div></div>
+    <div class="bars">
+      <div class="bar" style="top:0px"><div class="l">Module count · DINO only</div><div class="tr"><div id="ch1-f0" class="f" style="width:93.8%;background:#2DD4BF"></div></div><div class="v mono" style="color:#2DD4BF">15/16 <span style="font-size:15px;color:#8B98A5;font-weight:400">shipped</span></div></div>
+      <div class="bar" style="top:62px"><div class="l">DINO + OWLv2 agreement</div><div class="tr"><div id="ch1-f1" class="f" style="width:0.0%;background:#5B6B7A"></div></div><div class="v mono" style="color:#E9EEF2">0/16 <span style="font-size:15px;color:#8B98A5;font-weight:400">asked 16/16</span></div></div>
+    </div>
+    <div id="ch1-co0" class="callout" style="top:40px;font-size:24px">PERCEPTION · 5 MODELS</div>
+    <div id="ch1-rail" class="rail">
+      <div class="rh"><span class="live"><span id="ch1-dot" class="dot"></span>LIVE</span><span class="mono" style="color:#E9EEF2">SIE Serverless telemetry</span><span class="badge mono">LIVE SIE SERVERLESS</span></div>
+      <div class="meta mono">captured 2026-12-07 · 19:43:50–19:46:34 IST · C4 + C5</div>
+      <div class="stage"><span id="ch1-st-classify" class="pill mono">classify</span><span id="ch1-st-ocr" class="pill mono">ocr</span><span id="ch1-st-translate" class="pill mono">translate</span><span id="ch1-st-redact" class="pill mono">redact</span><span id="ch1-st-extract" class="pill mono">extract</span><span id="ch1-st-photo_check" class="pill mono">photo_check</span><span id="ch1-st-match" class="pill mono">match</span><span id="ch1-st-decide" class="pill mono">decide</span><span id="ch1-st-reply" class="pill mono">reply</span><span id="ch1-st-guard" class="pill mono">guard</span></div>
+      <div class="win" style="bottom:330px"><div id="ch1-list" class="list">
+        <div id="ch1-r0" class="row mono" style="top:0px">[19:43:50.274] POST /sie · <b>google/siglip-so400m-patch14-384</b><br>&nbsp;&nbsp;classify · <i>2509 ms</i> · <span class="ok">200 OK</span> · $0.00006 · <span class="tg">DOC_TYPED</span></div>
+        <div id="ch1-r1" class="row mono" style="top:60px">[19:43:52.301] POST /sie · <b>google/siglip-so400m-patch14-384</b><br>&nbsp;&nbsp;classify · <i>575 ms</i> · <span class="ok">200 OK</span> · $0.00003 · <span class="tg">DOC_TYPED</span></div>
+        <div id="ch1-r2" class="row mono" style="top:120px">[19:43:53.281] POST /sie · <b>google/siglip-so400m-patch14-384</b><br>&nbsp;&nbsp;classify · <i>458 ms</i> · <span class="ok">200 OK</span> · $0.00003 · <span class="tg">DOC_TYPED</span></div>
+        <div id="ch1-r3" class="row mono" style="top:180px">[19:43:56.566] POST /sie · <b>zai-org/GLM-OCR</b><br>&nbsp;&nbsp;ocr · <i>706 ms</i> · <span class="ok">200 OK</span> · $0.00025 · <span class="tg">TEXT_READ</span></div>
+        <div id="ch1-r4" class="row mono" style="top:240px">[19:44:55.084] POST /sie · <b>zai-org/GLM-OCR</b><br>&nbsp;&nbsp;photo_check · <i>507 ms</i> · <span class="ok">200 OK</span> · $0.00025 · <span class="tg">TEXT_READ</span></div>
+        <div id="ch1-r5" class="row mono" style="top:300px">[19:44:57.007] POST /sie · <b>zai-org/GLM-OCR</b><br>&nbsp;&nbsp;photo_check · <i>1015 ms</i> · <span class="ok">200 OK</span> · $0.00025 · <span class="tg">TEXT_READ</span></div>
+        <div id="ch1-r6" class="row mono" style="top:360px">[19:44:58.470] POST /sie · <b>zai-org/GLM-OCR</b><br>&nbsp;&nbsp;photo_check · <i>717 ms</i> · <span class="ok">200 OK</span> · $0.00025 · <span class="tg">TEXT_READ</span></div>
+        <div id="ch1-r7" class="row mono" style="top:420px">[19:46:05.248] POST /sie · <b>google/siglip-so400m-patch14-384</b><br>&nbsp;&nbsp;classify · <i>438 ms</i> · <span class="ok">200 OK</span> · $0.00003 · <span class="tg">DOC_TYPED</span></div>
+        <div id="ch1-r8" class="row mono" style="top:480px">[19:46:06.215] POST /sie · <b>google/siglip-so400m-patch14-384</b><br>&nbsp;&nbsp;classify · <i>458 ms</i> · <span class="ok">200 OK</span> · $0.00003 · <span class="tg">DOC_TYPED</span></div>
+        <div id="ch1-r9" class="row mono" style="top:540px">[19:46:07.199] POST /sie · <b>google/siglip-so400m-patch14-384</b><br>&nbsp;&nbsp;classify · <i>462 ms</i> · <span class="ok">200 OK</span> · $0.00003 · <span class="tg">DOC_TYPED</span></div>
+        <div id="ch1-r10" class="row mono" style="top:600px">[19:46:09.999] POST /sie · <b>zai-org/GLM-OCR</b><br>&nbsp;&nbsp;ocr · <i>1845 ms</i> · <span class="ok">200 OK</span> · $0.00025 · <span class="tg">TEXT_READ</span></div>
+        <div id="ch1-r11" class="row mono" style="top:660px">[19:46:11.907] POST /sie · <b>zai-org/GLM-OCR</b><br>&nbsp;&nbsp;ocr · <i>732 ms</i> · <span class="ok">200 OK</span> · $0.00025 · <span class="tg">TEXT_READ</span></div>
+        <div id="ch1-r12" class="row mono" style="top:720px">[19:46:21.005] POST /sie · <b>IDEA-Research/grounding-dino-base</b><br>&nbsp;&nbsp;photo_check · <i>1778 ms</i> · <span class="ok">200 OK</span> · $0.00031 · <span class="tg">BOXES</span></div>
+        <div id="ch1-r13" class="row mono" style="top:780px">[19:46:22.233] POST /sie · <b>IDEA-Research/grounding-dino-base</b><br>&nbsp;&nbsp;photo_check · <i>692 ms</i> · <span class="ok">200 OK</span> · $0.00031 · <span class="tg">BOXES</span></div>
+      </div></div>
+      <div id="ch1-note" class="note" style="top:auto;bottom:120px;height:196px;font-size:16px;line-height:23px"><span style='color:#E9EEF2'>Not called in the C4/C5 run:</span><br>· lightonai/LightOnOCR-2-1B<br>· google/owlv2-base-patch16-ensemble<br><br>Verified live on 7 Dec 2026 (D-015); numbers from the live eval and ablations.</div><div class="ft"><span class="lbl mono">THESE CALLS · COST</span><span id="ch1-cost" class="big mono">$0.00000</span></div>
+    </div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#ch1-k0",{opacity:0,x:-40},{opacity:1,x:0,duration:0.5,ease:"power3.out"},0.867);
+    tl.call(()=>{},[],0.867);
+    tl.fromTo("#ch1-k0",{borderColor:"#2DD4BF",boxShadow:"0 0 0 1px #2DD4BF, 0 0 30px rgba(45,212,191,.25)"},{borderColor:"#1F2937",boxShadow:"0 0 0 0px rgba(0,0,0,0), 0 0 0px rgba(0,0,0,0)",duration:1.6,ease:"power1.out"},1.367);
+    tl.fromTo("#ch1-k1",{opacity:0,x:-40},{opacity:1,x:0,duration:0.5,ease:"power3.out"},4.414);
+    tl.call(()=>{},[],4.414);
+    tl.fromTo("#ch1-k1",{borderColor:"#2DD4BF",boxShadow:"0 0 0 1px #2DD4BF, 0 0 30px rgba(45,212,191,.25)"},{borderColor:"#1F2937",boxShadow:"0 0 0 0px rgba(0,0,0,0), 0 0 0px rgba(0,0,0,0)",duration:1.6,ease:"power1.out"},4.914);
+    tl.fromTo("#ch1-k2",{opacity:0,x:-40},{opacity:1,x:0,duration:0.5,ease:"power3.out"},6.510);
+    tl.call(()=>{},[],6.510);
+    tl.fromTo("#ch1-k2",{borderColor:"#2DD4BF",boxShadow:"0 0 0 1px #2DD4BF, 0 0 30px rgba(45,212,191,.25)"},{borderColor:"#1F2937",boxShadow:"0 0 0 0px rgba(0,0,0,0), 0 0 0px rgba(0,0,0,0)",duration:1.6,ease:"power1.out"},7.010);
+    tl.fromTo("#ch1-k3",{opacity:0,x:-40},{opacity:1,x:0,duration:0.5,ease:"power3.out"},11.265);
+    tl.call(()=>{},[],11.265);
+    tl.fromTo("#ch1-k3",{borderColor:"#2DD4BF",boxShadow:"0 0 0 1px #2DD4BF, 0 0 30px rgba(45,212,191,.25)"},{borderColor:"#1F2937",boxShadow:"0 0 0 0px rgba(0,0,0,0), 0 0 0px rgba(0,0,0,0)",duration:1.6,ease:"power1.out"},11.765);
+    tl.fromTo("#ch1-k4",{opacity:0,x:-40},{opacity:1,x:0,duration:0.5,ease:"power3.out"},14.006);
+    tl.call(()=>{},[],14.006);
+    tl.fromTo("#ch1-k4",{borderColor:"#2DD4BF",boxShadow:"0 0 0 1px #2DD4BF, 0 0 30px rgba(45,212,191,.25)"},{borderColor:"#1F2937",boxShadow:"0 0 0 0px rgba(0,0,0,0), 0 0 0px rgba(0,0,0,0)",duration:1.6,ease:"power1.out"},14.506);
+    tl.fromTo("#ch1-f0",{scaleX:0},{scaleX:1,duration:1.0,ease:"power3.out"},10.045);
+    tl.fromTo("#ch1-f1",{scaleX:0},{scaleX:1,duration:1.0,ease:"power3.out"},10.395);
+    tl.fromTo("#ch1-co0",{opacity:0,x:-28},{opacity:1,x:0,duration:0.45,ease:"power3.out"},0.300);
+tl.to("#ch1-co0",{opacity:0,x:-12,duration:0.3,ease:"power2.in"},17.664);
+
+    tl.fromTo("#ch1-dot",{opacity:1},{opacity:0.25,duration:0.6,ease:"sine.inOut",yoyo:true,repeat:15},0);
+    tl.fromTo("#ch1-r0",{opacity:0,x:16,borderLeftColor:"#2DD4BF",backgroundColor:"rgba(45,212,191,.12)"},{opacity:1,x:0,duration:0.22,ease:"power2.out"},0.600);
+    tl.to("#ch1-r0",{borderLeftColor:"rgba(0,0,0,0)",backgroundColor:"rgba(0,0,0,0)",duration:0.5},0.900);
+    tl.set("#ch1-rail .stage .pill",{color:"#8B98A5",borderColor:"#1F2937",backgroundColor:"rgba(0,0,0,0)"},0.600);
+    tl.set("#ch1-st-classify",{color:"#06110F",borderColor:"#2DD4BF",backgroundColor:"#2DD4BF"},0.600);
+    tl.fromTo("#ch1-r1",{opacity:0,x:16,borderLeftColor:"#2DD4BF",backgroundColor:"rgba(45,212,191,.12)"},{opacity:1,x:0,duration:0.22,ease:"power2.out"},1.776);
+    tl.to("#ch1-r1",{borderLeftColor:"rgba(0,0,0,0)",backgroundColor:"rgba(0,0,0,0)",duration:0.5},2.076);
+    tl.set("#ch1-rail .stage .pill",{color:"#8B98A5",borderColor:"#1F2937",backgroundColor:"rgba(0,0,0,0)"},1.776);
+    tl.set("#ch1-st-classify",{color:"#06110F",borderColor:"#2DD4BF",backgroundColor:"#2DD4BF"},1.776);
+    tl.fromTo("#ch1-r2",{opacity:0,x:16,borderLeftColor:"#2DD4BF",backgroundColor:"rgba(45,212,191,.12)"},{opacity:1,x:0,duration:0.22,ease:"power2.out"},2.952);
+    tl.to("#ch1-r2",{borderLeftColor:"rgba(0,0,0,0)",backgroundColor:"rgba(0,0,0,0)",duration:0.5},3.252);
+    tl.set("#ch1-rail .stage .pill",{color:"#8B98A5",borderColor:"#1F2937",backgroundColor:"rgba(0,0,0,0)"},2.952);
+    tl.set("#ch1-st-classify",{color:"#06110F",borderColor:"#2DD4BF",backgroundColor:"#2DD4BF"},2.952);
+    tl.fromTo("#ch1-r3",{opacity:0,x:16,borderLeftColor:"#2DD4BF",backgroundColor:"rgba(45,212,191,.12)"},{opacity:1,x:0,duration:0.22,ease:"power2.out"},4.128);
+    tl.to("#ch1-r3",{borderLeftColor:"rgba(0,0,0,0)",backgroundColor:"rgba(0,0,0,0)",duration:0.5},4.428);
+    tl.set("#ch1-rail .stage .pill",{color:"#8B98A5",borderColor:"#1F2937",backgroundColor:"rgba(0,0,0,0)"},4.128);
+    tl.set("#ch1-st-ocr",{color:"#06110F",borderColor:"#2DD4BF",backgroundColor:"#2DD4BF"},4.128);
+    tl.fromTo("#ch1-r4",{opacity:0,x:16,borderLeftColor:"#2DD4BF",backgroundColor:"rgba(45,212,191,.12)"},{opacity:1,x:0,duration:0.22,ease:"power2.out"},5.304);
+    tl.to("#ch1-r4",{borderLeftColor:"rgba(0,0,0,0)",backgroundColor:"rgba(0,0,0,0)",duration:0.5},5.604);
+    tl.set("#ch1-rail .stage .pill",{color:"#8B98A5",borderColor:"#1F2937",backgroundColor:"rgba(0,0,0,0)"},5.304);
+    tl.set("#ch1-st-photo_check",{color:"#06110F",borderColor:"#2DD4BF",backgroundColor:"#2DD4BF"},5.304);
+    tl.fromTo("#ch1-r5",{opacity:0,x:16,borderLeftColor:"#2DD4BF",backgroundColor:"rgba(45,212,191,.12)"},{opacity:1,x:0,duration:0.22,ease:"power2.out"},6.480);
+    tl.to("#ch1-r5",{borderLeftColor:"rgba(0,0,0,0)",backgroundColor:"rgba(0,0,0,0)",duration:0.5},6.780);
+    tl.set("#ch1-rail .stage .pill",{color:"#8B98A5",borderColor:"#1F2937",backgroundColor:"rgba(0,0,0,0)"},6.480);
+    tl.set("#ch1-st-photo_check",{color:"#06110F",borderColor:"#2DD4BF",backgroundColor:"#2DD4BF"},6.480);
+    tl.fromTo("#ch1-r6",{opacity:0,x:16,borderLeftColor:"#2DD4BF",backgroundColor:"rgba(45,212,191,.12)"},{opacity:1,x:0,duration:0.22,ease:"power2.out"},7.656);
+    tl.to("#ch1-r6",{borderLeftColor:"rgba(0,0,0,0)",backgroundColor:"rgba(0,0,0,0)",duration:0.5},7.956);
+    tl.set("#ch1-rail .stage .pill",{color:"#8B98A5",borderColor:"#1F2937",backgroundColor:"rgba(0,0,0,0)"},7.656);
+    tl.set("#ch1-st-photo_check",{color:"#06110F",borderColor:"#2DD4BF",backgroundColor:"#2DD4BF"},7.656);
+    tl.fromTo("#ch1-r7",{opacity:0,x:16,borderLeftColor:"#2DD4BF",backgroundColor:"rgba(45,212,191,.12)"},{opacity:1,x:0,duration:0.22,ease:"power2.out"},8.832);
+    tl.to("#ch1-r7",{borderLeftColor:"rgba(0,0,0,0)",backgroundColor:"rgba(0,0,0,0)",duration:0.5},9.132);
+    tl.set("#ch1-rail .stage .pill",{color:"#8B98A5",borderColor:"#1F2937",backgroundColor:"rgba(0,0,0,0)"},8.832);
+    tl.set("#ch1-st-classify",{color:"#06110F",borderColor:"#2DD4BF",backgroundColor:"#2DD4BF"},8.832);
+    tl.fromTo("#ch1-r8",{opacity:0,x:16,borderLeftColor:"#2DD4BF",backgroundColor:"rgba(45,212,191,.12)"},{opacity:1,x:0,duration:0.22,ease:"power2.out"},10.008);
+    tl.to("#ch1-r8",{borderLeftColor:"rgba(0,0,0,0)",backgroundColor:"rgba(0,0,0,0)",duration:0.5},10.308);
+    tl.set("#ch1-rail .stage .pill",{color:"#8B98A5",borderColor:"#1F2937",backgroundColor:"rgba(0,0,0,0)"},10.008);
+    tl.set("#ch1-st-classify",{color:"#06110F",borderColor:"#2DD4BF",backgroundColor:"#2DD4BF"},10.008);
+    tl.fromTo("#ch1-r9",{opacity:0,x:16,borderLeftColor:"#2DD4BF",backgroundColor:"rgba(45,212,191,.12)"},{opacity:1,x:0,duration:0.22,ease:"power2.out"},11.184);
+    tl.to("#ch1-r9",{borderLeftColor:"rgba(0,0,0,0)",backgroundColor:"rgba(0,0,0,0)",duration:0.5},11.484);
+    tl.to("#ch1-list",{y:-60,duration:0.22,ease:"power2.out"},11.184);
+    tl.set("#ch1-rail .stage .pill",{color:"#8B98A5",borderColor:"#1F2937",backgroundColor:"rgba(0,0,0,0)"},11.184);
+    tl.set("#ch1-st-classify",{color:"#06110F",borderColor:"#2DD4BF",backgroundColor:"#2DD4BF"},11.184);
+    tl.fromTo("#ch1-r10",{opacity:0,x:16,borderLeftColor:"#2DD4BF",backgroundColor:"rgba(45,212,191,.12)"},{opacity:1,x:0,duration:0.22,ease:"power2.out"},12.360);
+    tl.to("#ch1-r10",{borderLeftColor:"rgba(0,0,0,0)",backgroundColor:"rgba(0,0,0,0)",duration:0.5},12.660);
+    tl.to("#ch1-list",{y:-120,duration:0.22,ease:"power2.out"},12.360);
+    tl.set("#ch1-rail .stage .pill",{color:"#8B98A5",borderColor:"#1F2937",backgroundColor:"rgba(0,0,0,0)"},12.360);
+    tl.set("#ch1-st-ocr",{color:"#06110F",borderColor:"#2DD4BF",backgroundColor:"#2DD4BF"},12.360);
+    tl.fromTo("#ch1-r11",{opacity:0,x:16,borderLeftColor:"#2DD4BF",backgroundColor:"rgba(45,212,191,.12)"},{opacity:1,x:0,duration:0.22,ease:"power2.out"},13.536);
+    tl.to("#ch1-r11",{borderLeftColor:"rgba(0,0,0,0)",backgroundColor:"rgba(0,0,0,0)",duration:0.5},13.836);
+    tl.to("#ch1-list",{y:-180,duration:0.22,ease:"power2.out"},13.536);
+    tl.set("#ch1-rail .stage .pill",{color:"#8B98A5",borderColor:"#1F2937",backgroundColor:"rgba(0,0,0,0)"},13.536);
+    tl.set("#ch1-st-ocr",{color:"#06110F",borderColor:"#2DD4BF",backgroundColor:"#2DD4BF"},13.536);
+    tl.fromTo("#ch1-r12",{opacity:0,x:16,borderLeftColor:"#2DD4BF",backgroundColor:"rgba(45,212,191,.12)"},{opacity:1,x:0,duration:0.22,ease:"power2.out"},14.712);
+    tl.to("#ch1-r12",{borderLeftColor:"rgba(0,0,0,0)",backgroundColor:"rgba(0,0,0,0)",duration:0.5},15.012);
+    tl.to("#ch1-list",{y:-240,duration:0.22,ease:"power2.out"},14.712);
+    tl.set("#ch1-rail .stage .pill",{color:"#8B98A5",borderColor:"#1F2937",backgroundColor:"rgba(0,0,0,0)"},14.712);
+    tl.set("#ch1-st-photo_check",{color:"#06110F",borderColor:"#2DD4BF",backgroundColor:"#2DD4BF"},14.712);
+    tl.fromTo("#ch1-r13",{opacity:0,x:16,borderLeftColor:"#2DD4BF",backgroundColor:"rgba(45,212,191,.12)"},{opacity:1,x:0,duration:0.22,ease:"power2.out"},15.888);
+    tl.to("#ch1-r13",{borderLeftColor:"rgba(0,0,0,0)",backgroundColor:"rgba(0,0,0,0)",duration:0.5},16.188);
+    tl.to("#ch1-list",{y:-300,duration:0.22,ease:"power2.out"},15.888);
+    tl.set("#ch1-rail .stage .pill",{color:"#8B98A5",borderColor:"#1F2937",backgroundColor:"rgba(0,0,0,0)"},15.888);
+    tl.set("#ch1-st-photo_check",{color:"#06110F",borderColor:"#2DD4BF",backgroundColor:"#2DD4BF"},15.888);
+    const ch1_c={v:0};
+    tl.to(ch1_c,{v:0.00233,duration:16.464,ease:"none",onUpdate:()=>{document.querySelector("#ch1-cost").textContent="$"+ch1_c.v.toFixed(5);}},0.600);
+    tl.fromTo("#ch1-note",{opacity:0},{opacity:1,duration:0.4},1.0);
+    tl.fromTo("#ch1-all",{opacity:0},{opacity:1,duration:0.4,ease:"power1.out"},0);
+tl.to("#ch1-all",{opacity:0,duration:0.35,ease:"power1.in"},17.894);
+
+    window.__timelines["ch1"] = tl;
+  </script>
+</template>
