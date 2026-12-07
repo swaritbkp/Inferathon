@@ -79,5 +79,5 @@ Invariants: sie_client.py only network module; no new live SIE calls (build from
 - [x] Temp publish dir (runs/report/* + deck.html only); gh-pages orphan branch / vercel; verify 200; URL into README, submission, slide 9, PDF; commit + push
 
 ## Phase 5 — Video v2 (hyperframes)
-- [ ] Re-capture polished tabs + slide 5; update narration (BilotaAI intro, ₹0.43 vs ₹78,000, C4 rescue, guardrails, 15 vs frontier, trace, scale, URL outro)
-- [ ] Kokoro per line → ffprobe → scene = voice + padding; check --json clean; render; ffprobe + 6 frames; commit video/ + push
+- [x] Re-capture polished tabs + slide 5; update narration (BilotaAI intro, ₹0.43 vs ₹78,000, C4 rescue, guardrails, 15 vs frontier, trace, scale, URL outro)
+- [x] Kokoro per line → ffprobe → scene = voice + padding; check --json clean; render; ffprobe + 6 frames; commit video/ + push

@@ -13,8 +13,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 COMP = ROOT / "compositions"
-LEAD = 0.5   # voice starts this long after its scene
-TAIL = 0.8   # air after each line
+LEAD = 0.2   # voice starts this long after its scene
+TAIL = 0.25  # air after each line (scene = voice + ~0.45 s)
 
 AMBER, INK, BG, TEAL = "#f2b33d", "#e9eef2", "#0d1117", "#0b2a2c"
 SHOT = {  # plate sizes (px)
@@ -111,12 +111,48 @@ def shot_scene(cid: str, dur: float, plate: str, chip: str, moves: list, boxes: 
     return scene_file(cid, "", "\n".join(body), "\n".join("    " + j for j in js))
 
 
+PLATE = {  # crop plates from capture/capture.mjs (px)
+    "crop-options": (1211, 535), "crop-blueprint": (661, 636), "crop-finance": (528, 636),
+    "crop-cases": (1685, 480), "crop-rescue": (397, 247), "crop-quote": (1211, 451),
+    "crop-c5-before": (832, 617), "crop-c5-after": (832, 617), "crop-stack": (1685, 753),
+    "deck-s5": (1280, 720), "crop-trace": (1685, 876), "crop-econ": (832, 769),
+}
+
+
+def plate_scene(cid: str, dur: float, chip: str, plates: list, caps: list) -> str:
+    """plates: [(name, [x,y,w,h] box to fit in, t_on, t_off)]; caps: [(t_on, t_off, text, small)]"""
+    body = [f'    <div id="{cid}-all" style="position:absolute;inset:0">']
+    js = []
+    for i, (name, (bx, by, bw, bh), on, off) in enumerate(plates):
+        iw, ih = PLATE[name]
+        sc = min(bw / iw, bh / ih)
+        w, h = round(iw * sc), round(ih * sc)
+        x, y = round(bx + (bw - w) / 2), round(by + (bh - h) / 2)
+        body.append(f'    <div id="{cid}-p{i}" style="position:absolute;left:{x}px;top:{y}px;width:{w}px;height:{h}px;opacity:0">'
+                    f'<img id="{cid}-i{i}" src="assets/shots/{name}.png" width="{w}" height="{h}" alt="" '
+                    f'style="display:block;border-radius:14px;box-shadow:0 24px 60px rgba(0,0,0,.55)"></div>')
+        js.append(f'tl.fromTo("#{cid}-p{i}",{{opacity:0,y:18}},{{opacity:1,y:0,duration:0.45,ease:"power3.out"}},{on});')
+        js.append(f'tl.fromTo("#{cid}-i{i}",{{scale:1}},{{scale:1.03,duration:{max(0.5, off - on):.2f},ease:"none"}},{on});')
+        if off < dur - 0.4:
+            js.append(f'tl.to("#{cid}-p{i}",{{opacity:0,duration:0.3}},{off});')
+    body.append(f'    <div id="{cid}-chip" class="chip">{chip}</div>')
+    for i, (_on, _off, text, small) in enumerate(caps):
+        sm = f"<small>{html.escape(small)}</small>" if small else ""
+        body.append(f'    <div id="{cid}-cap{i}" class="cap">{html.escape(text)}{sm}</div>')
+        js.append(f'tl.fromTo("#{cid}-cap{i}",{{opacity:0,x:-24}},{{opacity:1,x:0,duration:0.35,ease:"power3.out"}},{_on});')
+        if _off < dur - 0.4:
+            js.append(f'tl.to("#{cid}-cap{i}",{{opacity:0,duration:0.25}},{_off});')
+    body.append("    </div>")
+    js.append(fade_io(cid, dur))
+    return scene_file(cid, "", "\n".join(body), "\n".join("    " + j for j in js))
+
+
 def build() -> None:
     COMP.mkdir(exist_ok=True)
-    ids = [f"v{i:02d}" for i in range(1, 15)]
+    ids = ["v01", "n02", "v03", "n04", "n05", "n06", "v07", "n08", "n09", "n10", "n11", "v13", "n14"]
     d = {v: vdur(v) for v in ids}
     dur = {v: round(LEAD + d[v] + TAIL, 2) for v in ids}
-    dur["v14"] = round(dur["v14"] + 2.6, 2)
+    dur["n14"] = round(dur["n14"] + 2.6, 2)
 
     def at(v, frac):  # time in scene where the voice is `frac` through its line
         return round(LEAD + d[v] * frac, 2)
@@ -161,41 +197,47 @@ def build() -> None:
     js.append(fade_io("v01", dur["v01"]))
     scenes["v01"] = scene_file("v01", css, body, "\n".join("    " + j for j in js))
 
-    # s02 title
-    words = [("Design", 0.17), ("Quote", 0.3), ("Verify", 0.42), ("Protect", 0.68)]
+    # n02 title + attribution + ROI
+    words = [("Design", 0.24), ("Quote", 0.3), ("Verify", 0.35), ("Protect", 0.52)]
     css = f"""
-#root .t{{position:absolute;left:0;right:0;top:250px;text-align:center;font-size:150px;font-weight:900;letter-spacing:-.02em}}
+#root .t{{position:absolute;left:0;right:0;top:170px;text-align:center;font-size:150px;font-weight:900;letter-spacing:-.02em}}
 #root .t span{{color:{AMBER}}}
-#root .sub{{position:absolute;left:0;right:0;top:450px;text-align:center;font-size:38px;color:#aab4be}}
-#root .row{{position:absolute;left:0;right:0;top:560px;display:flex;justify-content:center;gap:26px}}
+#root .sub{{position:absolute;left:0;right:0;top:370px;text-align:center;font-size:40px;color:#c9d4de}}
+#root .sub b{{color:{INK}}}
+#root .row{{position:absolute;left:0;right:0;top:480px;display:flex;justify-content:center;gap:26px}}
 #root .w{{font-size:64px;font-weight:900;padding:14px 34px;border:3px solid #2a3b3d;border-radius:18px;background:#121b22;opacity:0}}
 #root .ar{{font-size:56px;color:{AMBER};align-self:center;opacity:0}}
-#root .foot{{position:absolute;left:0;right:0;top:760px;text-align:center;font-size:40px;font-weight:700;opacity:0}}
-#root .foot span{{color:{AMBER}}}
+#root .roi{{position:absolute;left:0;right:0;top:690px;display:flex;justify-content:center;align-items:baseline;gap:34px;opacity:0}}
+#root .roi .a{{font-size:110px;font-weight:900;color:{AMBER}}}
+#root .roi .m{{font-size:40px;color:#aab4be}}
+#root .roi .b{{font-size:110px;font-weight:900}}
+#root .roiL{{position:absolute;left:0;right:0;top:850px;text-align:center;font-size:30px;color:#aab4be;opacity:0}}
 """
     row = []
     for i, (w_, _f) in enumerate(words):
         if i:
             row.append(f'      <div id="s02-a{i}" class="ar">→</div>')
         row.append(f'      <div id="s02-w{i}" class="w">{w_}</div>')
-    body = f"""    <div id="v02-all" style="position:absolute;inset:0;background:radial-gradient(circle at 50% 35%,{TEAL},{BG} 70%)">
+    body = f"""    <div id="n02-all" style="position:absolute;inset:0;background:radial-gradient(circle at 50% 35%,{TEAL},{BG} 70%)">
     <div id="s02-t" class="t">Surya <span>Desk</span></div>
-    <div id="s02-sub" class="sub">A solar subsidy desk for small PM Surya Ghar installers</div>
+    <div id="s02-sub" class="sub">by <b>Swarit Sharma</b> · Team BilotaAI (Solo Developer)</div>
     <div class="row">
 {chr(10).join(row)}
     </div>
-    <div id="s02-foot" class="foot">on <span>15 Superlinked SIE</span> Serverless models</div>
+    <div id="s02-roi" class="roi"><span class="a">₹0.42</span><span class="m">of SIE per case, protecting</span><span class="b">₹78,000</span></div>
+    <div id="s02-roiL" class="roiL">$0.005 metered per case over ~175 calls on 15 Superlinked SIE models · ₹85/$</div>
     </div>"""
     js = ['tl.fromTo("#s02-t",{opacity:0,y:30},{opacity:1,y:0,duration:0.6,ease:"power3.out"},0.2);',
-          'tl.fromTo("#s02-sub",{opacity:0},{opacity:1,duration:0.5},0.6);']
+          'tl.fromTo("#s02-sub",{opacity:0},{opacity:1,duration:0.5},0.7);']
     for i, (_w, f) in enumerate(words):
-        t = at("v02", f)
+        t = at("n02", f)
         if i:
             js.append(f'tl.fromTo("#s02-a{i}",{{opacity:0}},{{opacity:1,duration:0.2}},{t - 0.1:.2f});')
         js.append(f'tl.fromTo("#s02-w{i}",{{opacity:0,y:24,borderColor:"{AMBER}"}},{{opacity:1,y:0,borderColor:"#2a3b3d",duration:0.5,ease:"back.out(1.8)"}},{t});')
-    js.append(f'tl.fromTo("#s02-foot",{{opacity:0,y:16}},{{opacity:1,y:0,duration:0.4}},{at("v02", 0.84)});')
-    js.append(fade_io("v02", dur["v02"]))
-    scenes["v02"] = scene_file("v02", css, body, "\n".join("    " + j for j in js))
+    js.append(f'tl.fromTo("#s02-roi",{{opacity:0,y:20}},{{opacity:1,y:0,duration:0.5,ease:"power3.out"}},{at("n02", 0.6)});')
+    js.append(f'tl.fromTo("#s02-roiL",{{opacity:0}},{{opacity:1,duration:0.4}},{at("n02", 0.7)});')
+    js.append(fade_io("n02", dur["n02"]))
+    scenes["n02"] = scene_file("n02", css, body, "\n".join("    " + j for j in js))
 
     # s03 CLI: real output of `surya demo --all` on the recorded live fixtures
     out = (ROOT / "capture" / "demo-live.txt").read_text(encoding="utf-8").splitlines()
@@ -230,28 +272,24 @@ def build() -> None:
     js.append(fade_io("v03", dur["v03"]))
     scenes["v03"] = scene_file("v03", css, body, "\n".join("    " + j for j in js))
 
-    FULL_TOP = [0, 150, 1920, 1080]
-    # s04 design overview → sanctioned load → three options
-    scenes["v04"] = shot_scene("v04", dur["v04"], "t1-c1", "DESIGN", [
-        (0, FULL_TOP, 0), (at("v04", 0.1), [130, 400, 1000, 680], 1.1), (at("v04", 0.5), [630, 395, 1170, 580], 1.2)],
-        [("b1", [150, 750, 460, 90], at("v04", 0.18), at("v04", 0.48), "read from the bill · GLM-OCR + GLiNER2"),
-         ("b2", [650, 465, 1130, 470], at("v04", 0.6), dur["v04"] - 0.4, "")],
-        [(at("v04", 0.58), dur["v04"] - 0.4, "Three options, every figure from cited rules", "subsidy sweet-spot · full bill offset · compact roof-safe")])
+    BAND = [80, 130, 1760, 700]
+    scenes["n04"] = plate_scene("n04", dur["n04"], "DESIGN", [
+        ("crop-options", BAND, 0.2, at("n04", 0.45)),
+        ("crop-blueprint", [80, 130, 900, 700], at("n04", 0.48), dur["n04"]),
+        ("crop-finance", [1010, 130, 830, 700], at("n04", 0.62), dur["n04"])],
+        [(at("n04", 0.1), at("n04", 0.45), "Three costed options from cited rules", "sweet-spot · full bill offset · compact roof-safe"),
+         (at("n04", 0.5), dur["n04"], "3-tier CFA, payback and a to-scale roof blueprint", "")])
 
-    # s05 what-if
-    scenes["v05"] = shot_scene("v05", dur["v05"], "t1-whatif", "DESIGN · WHAT-IF", [
-        (0, [130, 400, 1000, 680], 0), (at("v05", 0.3), [630, 395, 1170, 640], 1.1), (at("v05", 0.78), [630, 1040, 1180, 640], 1.0)],
-        [("b1", [140, 560, 470, 380], 0.6, at("v05", 0.3), "units 900 · roof 300 sq ft · load 3 kW"),
-         ("b2", [672, 815, 334, 90], at("v05", 0.45), at("v05", 0.75), "LOAD_UPGRADE"),
-         ("b3", [1044, 922, 330, 64], at("v05", 0.6), at("v05", 0.8), "ROOF_SHORT")],
-        [(at("v05", 0.35), dur["v05"] - 0.4, "Everything re-sizes live; JS and Python agree to the rupee", "")])
+    scenes["n05"] = plate_scene("n05", dur["n05"], "C4 · NON-ALMM AUTO-RESCUE", [
+        ("crop-cases", BAND, 0.2, at("n05", 0.42)),
+        ("crop-rescue", [360, 150, 1200, 660], at("n05", 0.45), dur["n05"])],
+        [(at("n05", 0.12), at("n05", 0.42), "Verify holds C4: SOLARX SX-M550-MONO is not on the ALMM list", "no_match, never a guess"),
+         (at("n05", 0.5), dur["n05"], "Design Studio rescues the quote with MOCK-0417", "BGE-M3 top-20 → Qwen3-Reranker")])
 
-    # s06 quote
-    scenes["v06"] = shot_scene("v06", dur["v06"], "t1-c5", "QUOTE", [
-        (0, [1210, 955, 580, 780], 0), (at("v06", 0.55), [1225, 1120, 560, 330], 1.0)],
-        [("b1", [1240, 1130, 420, 36], at("v06", 0.62), dur["v06"] - 0.4, "guard: safe · needs installer approval")],
-        [(at("v06", 0.12), at("v06", 0.55), "Qwen3.8 drafts EN + HI · numbers checked against the design", ""),
-         (at("v06", 0.62), dur["v06"] - 0.4, "Qwen3Guard rates it · a quote commits money, so it waits", "")])
+    scenes["n06"] = plate_scene("n06", dur["n06"], "BILINGUAL QUOTE", [
+        ("crop-quote", BAND, 0.2, dur["n06"])],
+        [(at("n06", 0.1), at("n06", 0.55), "Qwen3.8 drafts EN + HI · every number checked against the design", ""),
+         (at("n06", 0.58), dur["n06"], "Qwen3Guard rates it · a quote commits money, so it waits", "one click prints a one-page EN + HI quote, stamped MOCK")])
 
     # s07 verify: the inputs, then the live score
     css = f"""
@@ -295,41 +333,25 @@ def build() -> None:
           fade_io("v07", dur["v07"])]
     scenes["v07"] = scene_file("v07", css, body, "\n".join("    " + j for j in js))
 
-    # s08 module: the C2 callout's module line
-    scenes["v08"] = shot_scene("v08", dur["v08"], "t2", "VERIFY · MESSY MATCH", [
-        (0, [140, 1745, 1000, 170], 0), (at("v08", 0.45), [140, 1830, 900, 80], 1.0), (at("v08", 0.7), [820, 1830, 980, 80], 1.6)],
-        [("b1", [150, 1836, 1640, 68], at("v08", 0.45), dur["v08"] - 0.4, "")],
-        [(at("v08", 0.08), at("v08", 0.45), "Crew text: “pentaray 540 mono half cut”", "BGE-M3 top-20 → Qwen3-Reranker"),
-         (at("v08", 0.5), dur["v08"] - 0.4, "Two approved modules tie → the DCR undertaking settles it", "MOCK-0417 · never a guess")])
+    scenes["n08"] = plate_scene("n08", dur["n08"], "PROTECT · C5", [
+        ("crop-c5-before", [80, 140, 860, 680], 0.2, dur["n08"]),
+        ("crop-c5-after", [980, 140, 860, 680], at("n08", 0.5), dur["n08"])],
+        [(at("n08", 0.12), at("n08", 0.48), "A new bank account mid-claim: held, fraud flag", ""),
+         (at("n08", 0.52), dur["n08"], "After the installer rejects it, the first account stays", "uv run surya approve C5 C5-A-bank-change --reject")])
 
-    # s09 C3 + C4
-    scenes["v09"] = shot_scene("v09", dur["v09"], "t2", "VERIFY · ASK OR HOLD", [
-        (0, [960, 450, 420, 700], 0), (at("v09", 0.4), [1378, 450, 420, 700], 1.0)],
-        [("b1", [985, 590, 360, 70], 0.6, at("v09", 0.4), "PH-INVERTER-SERIAL · ask"),
-         ("b2", [1400, 575, 375, 125], at("v09", 0.55), at("v09", 0.75), "meter no. typed as consumer no."),
-         ("b3", [1400, 715, 375, 100], at("v09", 0.75), dur["v09"] - 0.4, "not on the ALMM list")],
-        [(0.6, at("v09", 0.4), "C3: no serial is invented", "the crew gets a Hindi request for a close-up"),
-         (at("v09", 0.45), dur["v09"] - 0.4, "C4: held, each with its cited rule", "")])
+    scenes["n09"] = plate_scene("n09", dur["n09"], "4-LAYER GUARDRAILS", [
+        ("crop-stack", BAND, 0.2, dur["n09"])],
+        [(at("n09", 0.35), dur["n09"], "Privacy first · cited rules · drafter + separate guard · human lock", "Qwen3Guard: 30/30 legitimate replies passed, 2/2 bait texts blocked (T00)")])
 
-    # s10 protect: C5
-    scenes["v10"] = shot_scene("v10", dur["v10"], "t2", "PROTECT", [
-        (0, [130, 1150, 420, 590], 0), (at("v10", 0.6), [130, 1940, 1670, 130], 1.0)],
-        [("b1", [150, 1380, 380, 110], at("v10", 0.25), at("v10", 0.6), "bank change · FRAUD FLAG")],
-        [(at("v10", 0.62), dur["v10"] - 0.4, "Money always waits for a person", "uv run surya approve C5 C5-A-bank-change --reject")])
+    scenes["n10"] = plate_scene("n10", dur["n10"], "15 SPECIALISTS VS ONE FRONTIER LLM", [
+        ("deck-s5", BAND, 0.2, dur["n10"])],
+        [(at("n10", 0.4), dur["n10"], "Auditable · cross-checked · private first · ablatable", "")])
 
-    # s11 comms
-    scenes["v11"] = shot_scene("v11", dur["v11"], "t3", "BILINGUAL · GUARDED", [
-        (0, [130, 395, 1660, 500], 0), (at("v11", 0.32), [1370, 395, 420, 500], 1.0), (at("v11", 0.7), [130, 1430, 830, 530], 1.0)],
-        [("b1", [1395, 625, 360, 120], at("v11", 0.42), at("v11", 0.68), "English back-translation · MADLAD-400")],
-        [(at("v11", 0.05), at("v11", 0.32), "Replies in the sender's language", "Hindi for Hinglish · Qwen3.8 drafts · Qwen3Guard rates"),
-         (at("v11", 0.72), dur["v11"] - 0.4, "superlinked/pii-redact runs first", "Aadhaar masked to the last 4 everywhere")])
-
-    # s12 models + ablations
-    scenes["v12"] = shot_scene("v12", dur["v12"], "t4", "15 SIE MODELS", [
-        (0, [130, 400, 1660, 310], 0), (at("v12", 0.5), [130, 720, 830, 720], 1.0)],
-        [("b1", [155, 1075, 745, 105], at("v12", 0.75), dur["v12"] - 0.4, "rerank 16/16 vs embeddings 15/16")],
-        [(at("v12", 0.08), at("v12", 0.48), "Each model has one job", "classify · read · translate · redact · extract · detect · match · reply · guard"),
-         (at("v12", 0.55), dur["v12"] - 0.4, "Ablations, live on SIE Serverless", "")])
+    scenes["n11"] = plate_scene("n11", dur["n11"], "TRACE & SCALE", [
+        ("crop-trace", BAND, 0.2, at("n11", 0.45)),
+        ("crop-econ", [360, 130, 1200, 700], at("n11", 0.48), dur["n11"])],
+        [(at("n11", 0.1), at("n11", 0.45), "Every SIE call traced by stage: cost, latency, cache", "runs/<case>/sie_calls.jsonl"),
+         (at("n11", 0.52), dur["n11"], "1,000 installers ≈ $198 of SIE a month", "projection from measured $0.00496 per case, not a load test")])
 
     # s13 numbers
     nums = [("238/238", "document fields read"), ("0 / 65", "wrong matches"), ("9/9", "holds caught"), ("$0.005", "SIE per case")]
@@ -358,26 +380,33 @@ def build() -> None:
     js.append(fade_io("v13", dur["v13"]))
     scenes["v13"] = scene_file("v13", css, body, "\n".join("    " + j for j in js))
 
-    # s14 close
+    # n14 close: attribution, live URL, repo, offline replay
     css = f"""
-#root .t{{position:absolute;left:0;right:0;top:300px;text-align:center;font-size:140px;font-weight:900}}
+#root .t{{position:absolute;left:0;right:0;top:170px;text-align:center;font-size:130px;font-weight:900}}
 #root .t span{{color:{AMBER}}}
-#root .s{{position:absolute;left:0;right:0;top:500px;text-align:center;font-size:44px;font-weight:700;opacity:0}}
-#root .u{{position:absolute;left:0;right:0;top:640px;text-align:center;font-family:'JetBrains Mono',monospace;font-size:36px;color:{AMBER};opacity:0}}
-#root .f{{position:absolute;left:0;right:0;top:900px;text-align:center;font-size:26px;color:#8a96a3;opacity:0}}
+#root .s{{position:absolute;left:0;right:0;top:350px;text-align:center;font-size:40px;font-weight:700;opacity:0}}
+#root .k{{position:absolute;left:120px;right:120px;display:flex;gap:30px;align-items:baseline;opacity:0}}
+#root .k .l{{width:300px;flex:none;text-align:right;font-size:30px;color:#aab4be}}
+#root .k .v{{font-family:'JetBrains Mono',monospace;font-size:31px;white-space:nowrap;color:{AMBER}}}
+#root .f{{position:absolute;left:0;right:0;top:930px;text-align:center;font-size:26px;color:#8a96a3;opacity:0}}
 """
-    body = f"""    <div id="v14-all" style="position:absolute;inset:0;background:radial-gradient(circle at 50% 40%,{TEAL},{BG} 70%)">
+    rows = [("live workbench", "swaritbkp.github.io/Inferathon"), ("repo", "github.com/swaritbkp/Inferathon"),
+            ("offline replay", "SIE_FIXTURES=live SIE_MODE=replay uv run surya demo --all")]
+    krows = "\n".join(f'    <div id="s14-k{i}" class="k" style="top:{500 + i * 100}px"><div class="l">{lab}</div><div class="v">{html.escape(v)}</div></div>'
+                      for i, (lab, v) in enumerate(rows))
+    body = f"""    <div id="n14-all" style="position:absolute;inset:0;background:radial-gradient(circle at 50% 40%,{TEAL},{BG} 70%)">
     <div id="s14-t" class="t">Surya <span>Desk</span></div>
-    <div id="s14-s" class="s">WhatsApp trail → commissioned plant → paid subsidy</div>
-    <div id="s14-u" class="u">github.com/swaritbkp/Inferathon</div>
+    <div id="s14-s" class="s">by Swarit Sharma · Team BilotaAI (Solo Developer)</div>
+{krows}
     <div id="s14-f" class="f">Synthetic data · MOCK forms, quotes and messages · nothing is submitted to any portal</div>
     </div>"""
     js = ['tl.fromTo("#s14-t",{opacity:0,scale:0.96},{opacity:1,scale:1,duration:0.6,ease:"power3.out"},0.2);',
-          f'tl.fromTo("#s14-s",{{opacity:0,y:14}},{{opacity:1,y:0,duration:0.4}},{at("v14", 0.3)});',
-          f'tl.fromTo("#s14-u",{{opacity:0}},{{opacity:1,duration:0.4}},{at("v14", 0.9)});',
-          f'tl.fromTo("#s14-f",{{opacity:0}},{{opacity:1,duration:0.4}},{at("v14", 0.95)});',
-          f'tl.to("#v14-all",{{opacity:0,duration:0.6}},{dur["v14"] - 0.62:.2f});']
-    scenes["v14"] = scene_file("v14", css, body, "\n".join("    " + j for j in js))
+          'tl.fromTo("#s14-s",{opacity:0,y:14},{opacity:1,y:0,duration:0.4},0.7);']
+    for i, f in enumerate([0.3, 0.55, 0.75]):
+        js.append(f'tl.fromTo("#s14-k{i}",{{opacity:0,x:-20}},{{opacity:1,x:0,duration:0.4,ease:"power3.out"}},{at("n14", f)});')
+    js.append(f'tl.fromTo("#s14-f",{{opacity:0}},{{opacity:1,duration:0.4}},{at("n14", 0.9)});')
+    js.append(f'tl.to("#n14-all",{{opacity:0,duration:0.6}},{dur["n14"] - 0.62:.2f});')
+    scenes["n14"] = scene_file("n14", css, body, "\n".join("    " + j for j in js))
 
     for cid, text in scenes.items():
         (COMP / f"{cid}.html").write_text(text, encoding="utf-8")

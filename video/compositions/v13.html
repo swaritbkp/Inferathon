@@ -37,13 +37,13 @@ const T=130,B=890; // frame band: below the chip, above the caption
 function cam(r){const h=B-T;const s=Math.min(W/r[2],h/r[3]);return {scale:s,x:-r[0]*s+(W-r[2]*s)/2,y:T-r[1]*s+(h-r[3]*s)/2};}
 
     tl.fromTo("#s13-h",{opacity:0,y:-12},{opacity:1,y:0,duration:0.4},0.2);
-    tl.fromTo("#s13-k0",{opacity:0,y:30},{opacity:1,y:0,duration:0.45,ease:"back.out(1.6)"},1.27);
-    tl.fromTo("#s13-k1",{opacity:0,y:30},{opacity:1,y:0,duration:0.45,ease:"back.out(1.6)"},4.86);
-    tl.fromTo("#s13-k2",{opacity:0,y:30},{opacity:1,y:0,duration:0.45,ease:"back.out(1.6)"},8.05);
-    tl.fromTo("#s13-k3",{opacity:0,y:30},{opacity:1,y:0,duration:0.45,ease:"back.out(1.6)"},9.22);
-    tl.fromTo("#s13-note",{opacity:0},{opacity:1,duration:0.5},9.7);
+    tl.fromTo("#s13-k0",{opacity:0,y:30},{opacity:1,y:0,duration:0.45,ease:"back.out(1.6)"},0.97);
+    tl.fromTo("#s13-k1",{opacity:0,y:30},{opacity:1,y:0,duration:0.45,ease:"back.out(1.6)"},4.56);
+    tl.fromTo("#s13-k2",{opacity:0,y:30},{opacity:1,y:0,duration:0.45,ease:"back.out(1.6)"},7.75);
+    tl.fromTo("#s13-k3",{opacity:0,y:30},{opacity:1,y:0,duration:0.45,ease:"back.out(1.6)"},8.92);
+    tl.fromTo("#s13-note",{opacity:0},{opacity:1,duration:0.5},9.4);
     tl.fromTo("#v13-all",{opacity:0},{opacity:1,duration:0.35,ease:"power1.out"},0);
-tl.to("#v13-all",{opacity:0,duration:0.3,ease:"power1.in"},10.67);
+tl.to("#v13-all",{opacity:0,duration:0.3,ease:"power1.in"},9.82);
 
     window.__timelines["v13"] = tl;
   </script>

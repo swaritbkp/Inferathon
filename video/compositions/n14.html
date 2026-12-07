@@ -1,0 +1,47 @@
+<template>
+  <style>
+#root{position:absolute;inset:0;background:#0d1117;overflow:hidden;font-family:Inter,sans-serif;color:#e9eef2}
+#root .cam{position:absolute;left:0;top:0;transform-origin:0 0}
+#root .cam img{position:absolute;left:0;top:0}
+#root .hl{position:absolute;border:6px solid #f2b33d;border-radius:16px;opacity:0}
+#root .tag{position:absolute;background:#f2b33d;color:#111;font-weight:700;font-size:26px;padding:6px 14px;border-radius:10px;opacity:0;white-space:nowrap}
+#root .chip{position:absolute;left:96px;top:44px;background:rgba(13,17,23,.88);border:2px solid #f2b33d;color:#f2b33d;font-weight:900;letter-spacing:.14em;font-size:26px;padding:10px 22px;border-radius:999px}
+#root .cap{position:absolute;left:96px;bottom:84px;max-width:1500px;background:rgba(13,17,23,.92);border-left:8px solid #f2b33d;padding:20px 30px;font-size:40px;font-weight:700;line-height:1.25;opacity:0}
+#root .cap small{display:block;font-size:26px;font-weight:400;color:#aab4be;margin-top:6px}
+
+#root .t{position:absolute;left:0;right:0;top:170px;text-align:center;font-size:130px;font-weight:900}
+#root .t span{color:#f2b33d}
+#root .s{position:absolute;left:0;right:0;top:350px;text-align:center;font-size:40px;font-weight:700;opacity:0}
+#root .k{position:absolute;left:120px;right:120px;display:flex;gap:30px;align-items:baseline;opacity:0}
+#root .k .l{width:300px;flex:none;text-align:right;font-size:30px;color:#aab4be}
+#root .k .v{font-family:'JetBrains Mono',monospace;font-size:31px;white-space:nowrap;color:#f2b33d}
+#root .f{position:absolute;left:0;right:0;top:930px;text-align:center;font-size:26px;color:#8a96a3;opacity:0}
+</style>
+  <div id="root" data-composition-id="n14" data-width="1920" data-height="1080">
+    <div id="n14-all" style="position:absolute;inset:0;background:radial-gradient(circle at 50% 40%,#0b2a2c,#0d1117 70%)">
+    <div id="s14-t" class="t">Surya <span>Desk</span></div>
+    <div id="s14-s" class="s">by Swarit Sharma · Team BilotaAI (Solo Developer)</div>
+    <div id="s14-k0" class="k" style="top:500px"><div class="l">live workbench</div><div class="v">swaritbkp.github.io/Inferathon</div></div>
+    <div id="s14-k1" class="k" style="top:600px"><div class="l">repo</div><div class="v">github.com/swaritbkp/Inferathon</div></div>
+    <div id="s14-k2" class="k" style="top:700px"><div class="l">offline replay</div><div class="v">SIE_FIXTURES=live SIE_MODE=replay uv run surya demo --all</div></div>
+    <div id="s14-f" class="f">Synthetic data · MOCK forms, quotes and messages · nothing is submitted to any portal</div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+
+const W=1920,H=1080;
+const T=130,B=890; // frame band: below the chip, above the caption
+function cam(r){const h=B-T;const s=Math.min(W/r[2],h/r[3]);return {scale:s,x:-r[0]*s+(W-r[2]*s)/2,y:T-r[1]*s+(h-r[3]*s)/2};}
+
+    tl.fromTo("#s14-t",{opacity:0,scale:0.96},{opacity:1,scale:1,duration:0.6,ease:"power3.out"},0.2);
+    tl.fromTo("#s14-s",{opacity:0,y:14},{opacity:1,y:0,duration:0.4},0.7);
+    tl.fromTo("#s14-k0",{opacity:0,x:-20},{opacity:1,x:0,duration:0.4,ease:"power3.out"},2.93);
+    tl.fromTo("#s14-k1",{opacity:0,x:-20},{opacity:1,x:0,duration:0.4,ease:"power3.out"},5.21);
+    tl.fromTo("#s14-k2",{opacity:0,x:-20},{opacity:1,x:0,duration:0.4,ease:"power3.out"},7.03);
+    tl.fromTo("#s14-f",{opacity:0},{opacity:1,duration:0.4},8.4);
+    tl.to("#n14-all",{opacity:0,duration:0.6},11.54);
+    window.__timelines["n14"] = tl;
+  </script>
+</template>

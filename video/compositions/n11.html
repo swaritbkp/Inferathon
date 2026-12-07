@@ -1,0 +1,42 @@
+<template>
+  <style>
+#root{position:absolute;inset:0;background:#0d1117;overflow:hidden;font-family:Inter,sans-serif;color:#e9eef2}
+#root .cam{position:absolute;left:0;top:0;transform-origin:0 0}
+#root .cam img{position:absolute;left:0;top:0}
+#root .hl{position:absolute;border:6px solid #f2b33d;border-radius:16px;opacity:0}
+#root .tag{position:absolute;background:#f2b33d;color:#111;font-weight:700;font-size:26px;padding:6px 14px;border-radius:10px;opacity:0;white-space:nowrap}
+#root .chip{position:absolute;left:96px;top:44px;background:rgba(13,17,23,.88);border:2px solid #f2b33d;color:#f2b33d;font-weight:900;letter-spacing:.14em;font-size:26px;padding:10px 22px;border-radius:999px}
+#root .cap{position:absolute;left:96px;bottom:84px;max-width:1500px;background:rgba(13,17,23,.92);border-left:8px solid #f2b33d;padding:20px 30px;font-size:40px;font-weight:700;line-height:1.25;opacity:0}
+#root .cap small{display:block;font-size:26px;font-weight:400;color:#aab4be;margin-top:6px}
+</style>
+  <div id="root" data-composition-id="n11" data-width="1920" data-height="1080">
+    <div id="n11-all" style="position:absolute;inset:0">
+    <div id="n11-p0" style="position:absolute;left:287px;top:130px;width:1346px;height:700px;opacity:0"><img id="n11-i0" src="assets/shots/crop-trace.png" width="1346" height="700" alt="" style="display:block;border-radius:14px;box-shadow:0 24px 60px rgba(0,0,0,.55)"></div>
+    <div id="n11-p1" style="position:absolute;left:582px;top:130px;width:757px;height:700px;opacity:0"><img id="n11-i1" src="assets/shots/crop-econ.png" width="757" height="700" alt="" style="display:block;border-radius:14px;box-shadow:0 24px 60px rgba(0,0,0,.55)"></div>
+    <div id="n11-chip" class="chip">TRACE & SCALE</div>
+    <div id="n11-cap0" class="cap">Every SIE call traced by stage: cost, latency, cache<small>runs/&lt;case&gt;/sie_calls.jsonl</small></div>
+    <div id="n11-cap1" class="cap">1,000 installers ≈ $198 of SIE a month<small>projection from measured $0.00496 per case, not a load test</small></div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+
+const W=1920,H=1080;
+const T=130,B=890; // frame band: below the chip, above the caption
+function cam(r){const h=B-T;const s=Math.min(W/r[2],h/r[3]);return {scale:s,x:-r[0]*s+(W-r[2]*s)/2,y:T-r[1]*s+(h-r[3]*s)/2};}
+
+    tl.fromTo("#n11-p0",{opacity:0,y:18},{opacity:1,y:0,duration:0.45,ease:"power3.out"},0.2);
+    tl.fromTo("#n11-i0",{scale:1},{scale:1.03,duration:5.07,ease:"none"},0.2);
+    tl.to("#n11-p0",{opacity:0,duration:0.3},5.27);
+    tl.fromTo("#n11-p1",{opacity:0,y:18},{opacity:1,y:0,duration:0.45,ease:"power3.out"},5.61);
+    tl.fromTo("#n11-i1",{scale:1},{scale:1.03,duration:6.10,ease:"none"},5.61);
+    tl.fromTo("#n11-cap0",{opacity:0,x:-24},{opacity:1,x:0,duration:0.35,ease:"power3.out"},1.33);
+    tl.to("#n11-cap0",{opacity:0,duration:0.25},5.27);
+    tl.fromTo("#n11-cap1",{opacity:0,x:-24},{opacity:1,x:0,duration:0.35,ease:"power3.out"},6.06);
+    tl.fromTo("#n11-all",{opacity:0},{opacity:1,duration:0.35,ease:"power1.out"},0);
+tl.to("#n11-all",{opacity:0,duration:0.3,ease:"power1.in"},11.39);
+
+    window.__timelines["n11"] = tl;
+  </script>
+</template>

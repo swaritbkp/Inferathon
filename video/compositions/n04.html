@@ -1,0 +1,45 @@
+<template>
+  <style>
+#root{position:absolute;inset:0;background:#0d1117;overflow:hidden;font-family:Inter,sans-serif;color:#e9eef2}
+#root .cam{position:absolute;left:0;top:0;transform-origin:0 0}
+#root .cam img{position:absolute;left:0;top:0}
+#root .hl{position:absolute;border:6px solid #f2b33d;border-radius:16px;opacity:0}
+#root .tag{position:absolute;background:#f2b33d;color:#111;font-weight:700;font-size:26px;padding:6px 14px;border-radius:10px;opacity:0;white-space:nowrap}
+#root .chip{position:absolute;left:96px;top:44px;background:rgba(13,17,23,.88);border:2px solid #f2b33d;color:#f2b33d;font-weight:900;letter-spacing:.14em;font-size:26px;padding:10px 22px;border-radius:999px}
+#root .cap{position:absolute;left:96px;bottom:84px;max-width:1500px;background:rgba(13,17,23,.92);border-left:8px solid #f2b33d;padding:20px 30px;font-size:40px;font-weight:700;line-height:1.25;opacity:0}
+#root .cap small{display:block;font-size:26px;font-weight:400;color:#aab4be;margin-top:6px}
+</style>
+  <div id="root" data-composition-id="n04" data-width="1920" data-height="1080">
+    <div id="n04-all" style="position:absolute;inset:0">
+    <div id="n04-p0" style="position:absolute;left:168px;top:130px;width:1584px;height:700px;opacity:0"><img id="n04-i0" src="assets/shots/crop-options.png" width="1584" height="700" alt="" style="display:block;border-radius:14px;box-shadow:0 24px 60px rgba(0,0,0,.55)"></div>
+    <div id="n04-p1" style="position:absolute;left:166px;top:130px;width:728px;height:700px;opacity:0"><img id="n04-i1" src="assets/shots/crop-blueprint.png" width="728" height="700" alt="" style="display:block;border-radius:14px;box-shadow:0 24px 60px rgba(0,0,0,.55)"></div>
+    <div id="n04-p2" style="position:absolute;left:1134px;top:130px;width:581px;height:700px;opacity:0"><img id="n04-i2" src="assets/shots/crop-finance.png" width="581" height="700" alt="" style="display:block;border-radius:14px;box-shadow:0 24px 60px rgba(0,0,0,.55)"></div>
+    <div id="n04-chip" class="chip">DESIGN</div>
+    <div id="n04-cap0" class="cap">Three costed options from cited rules<small>sweet-spot · full bill offset · compact roof-safe</small></div>
+    <div id="n04-cap1" class="cap">3-tier CFA, payback and a to-scale roof blueprint</div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+
+const W=1920,H=1080;
+const T=130,B=890; // frame band: below the chip, above the caption
+function cam(r){const h=B-T;const s=Math.min(W/r[2],h/r[3]);return {scale:s,x:-r[0]*s+(W-r[2]*s)/2,y:T-r[1]*s+(h-r[3]*s)/2};}
+
+    tl.fromTo("#n04-p0",{opacity:0,y:18},{opacity:1,y:0,duration:0.45,ease:"power3.out"},0.2);
+    tl.fromTo("#n04-i0",{scale:1},{scale:1.03,duration:4.57,ease:"none"},0.2);
+    tl.to("#n04-p0",{opacity:0,duration:0.3},4.77);
+    tl.fromTo("#n04-p1",{opacity:0,y:18},{opacity:1,y:0,duration:0.45,ease:"power3.out"},5.07);
+    tl.fromTo("#n04-i1",{scale:1},{scale:1.03,duration:5.53,ease:"none"},5.07);
+    tl.fromTo("#n04-p2",{opacity:0,y:18},{opacity:1,y:0,duration:0.45,ease:"power3.out"},6.5);
+    tl.fromTo("#n04-i2",{scale:1},{scale:1.03,duration:4.10,ease:"none"},6.5);
+    tl.fromTo("#n04-cap0",{opacity:0,x:-24},{opacity:1,x:0,duration:0.35,ease:"power3.out"},1.22);
+    tl.to("#n04-cap0",{opacity:0,duration:0.25},4.77);
+    tl.fromTo("#n04-cap1",{opacity:0,x:-24},{opacity:1,x:0,duration:0.35,ease:"power3.out"},5.28);
+    tl.fromTo("#n04-all",{opacity:0},{opacity:1,duration:0.35,ease:"power1.out"},0);
+tl.to("#n04-all",{opacity:0,duration:0.3,ease:"power1.in"},10.28);
+
+    window.__timelines["n04"] = tl;
+  </script>
+</template>
