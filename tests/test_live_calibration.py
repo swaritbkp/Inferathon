@@ -66,3 +66,14 @@ def test_almm_tie_asks_and_is_settled_only_by_another_item() -> None:
     assert settled["decision"] == "match" and settled["chosen"] == "MOCK-0417" and "C2-item-008" in settled["explanation"]
     alone = resolve_almm_ties([dict(tied)])[0]
     assert alone["decision"] == "ask" and alone["chosen"] is None and "tied_refs" not in alone
+
+
+def test_honorific_is_never_a_name() -> None:
+    """Live E8: GLiNER2 tagged 'bhaiya' (brother) in a Hinglish greeting as a name -> false name-mismatch hold (D-019)."""
+    from surya.extract import _normalize_field
+
+    assert _normalize_field("name", "bhaiya") == ("", None)
+    assert _normalize_field("name", "Bhaiya ji") == ("", None)
+    assert _normalize_field("holder_name", "भैया") == ("", None)
+    assert _normalize_field("name", "Vikram bhaiya") == ("Vikram bhaiya", "Vikram bhaiya")
+    assert _normalize_field("name", "Vikramjeet Singh") == ("Vikramjeet Singh", "Vikramjeet Singh")

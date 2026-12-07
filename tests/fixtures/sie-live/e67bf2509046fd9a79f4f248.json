@@ -1,0 +1,14 @@
+{
+ "method": "transcribe",
+ "model": "openai/whisper-large-v3-turbo",
+ "served_model": "openai/whisper-large-v3-turbo",
+ "response": {
+  "text": " शेय पैनल लग गए हैं, इन्वर्टर चालू है, नेट मीटर कल लगेगा.",
+  "language": "hi",
+  "segments": []
+ },
+ "replay_source": "live_sie_serverless_D015",
+ "latency_ms": 1765,
+ "credits": 28.0,
+ "cost_usd": 0.00028
+}

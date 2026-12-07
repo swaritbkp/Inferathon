@@ -1,0 +1,12 @@
+{
+ "method": "translate",
+ "model": "madlad400-3b-mt",
+ "served_model": "google/madlad400-3b-mt",
+ "response": {
+  "translation": "Hello, please send me the passport page where your name is correctly written according to the Aadhaar card. Thank you, Installer Office"
+ },
+ "replay_source": "live_sie_serverless_D015",
+ "latency_ms": 930,
+ "credits": 18.0,
+ "cost_usd": 0.00018
+}

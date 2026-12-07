@@ -1,0 +1,8 @@
+{
+ "method": "translate",
+ "model": "madlad400-3b-mt",
+ "replay_source": "synthetic_offline_fixture_D008",
+ "response": {
+  "translation": "Hello brother, I have sent the bill and passbook, 6 panels are installed. When will the net meter be installed?"
+ }
+}

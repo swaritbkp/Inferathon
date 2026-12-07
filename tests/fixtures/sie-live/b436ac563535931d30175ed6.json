@@ -1,0 +1,12 @@
+{
+ "method": "translate",
+ "model": "madlad400-3b-mt",
+ "served_model": "google/madlad400-3b-mt",
+ "response": {
+  "translation": "Namaste bhaiya, bill and passbook sent, 6 panels lagged. Net meter cable lagega?"
+ },
+ "replay_source": "live_sie_serverless_D015",
+ "latency_ms": 47411,
+ "credits": 15.0,
+ "cost_usd": 0.00015
+}

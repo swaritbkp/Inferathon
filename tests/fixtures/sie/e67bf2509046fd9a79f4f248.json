@@ -1,0 +1,19 @@
+{
+ "method": "transcribe",
+ "model": "openai/whisper-large-v3-turbo",
+ "replay_source": "synthetic_offline_fixture_D008",
+ "response": {
+  "text": "छह panel लग गए हैं, inverter चालू है, net meter कल लगेगा।",
+  "language": "hi",
+  "language_conf": 0.95,
+  "confidence": 0.9,
+  "segments": [
+   {
+    "start": 0.0,
+    "end": 4.0,
+    "text": "छह panel लग गए हैं, inverter चालू है, net meter कल लगेगा।",
+    "confidence": 0.9
+   }
+  ]
+ }
+}

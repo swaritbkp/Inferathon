@@ -74,22 +74,22 @@ Rules decide, models read and match (D-003): the LLM only phrases a structured a
 Cut, and why: SAM 3 (boxes are enough to count and crop), Docling (inputs are phone photos), NuNER/gliner-relex (GLiNER2 covers it), Granite Guardian (one guard is enough), Qwen3-Embedding-4B (BGE-M3 suffices for a few hundred rows), Parakeet (no Hindi). Full map: `docs/sie-model-map.md`. Ids and call shapes were verified live (D-015; `config/models.yaml`: `id` = fixture/price key, `sie` = served id, `verified: true`).
 
 ## Eval
-`uv run surya eval --ablate [--mode replay|record]` (latest: `docs/eval-latest.md`; history: `docs/progress.md`). **Live** = SIE Serverless on 7 Dec 2026 (`--mode record`, responses saved in `tests/fixtures/sie-live/`, run `runs/eval/20261207-104705.json`). **Replay** = deterministic synthetic fixtures (D-008); they prove the pipeline logic and answer keys, not model quality.
+`uv run surya eval --ablate [--mode replay|record]` (latest: `docs/eval-latest.md`; history: `docs/progress.md`). **Live** = SIE Serverless on 7 Dec 2026 (`--mode record`, responses saved in `tests/fixtures/sie-live/`, run `runs/eval/20261207-110410.json`). **Replay** = deterministic synthetic fixtures (D-008); they prove the pipeline logic and answer keys, not model quality.
 
 | Metric (16 cases: C1–C5, E1–E11) | Live (SIE Serverless) | Replay (synthetic fixtures) | Target |
 |---|---|---|---|
 | Field accuracy, documents | **238/238 (100%)** | 238/238 | ≥ 90% |
-| Field accuracy, voice | 2/4 (50%): Whisper hears the synthetic voice's "छह" (six) as "शे" | 2/2 | ≥ 80% |
+| Field accuracy, voice | 1/4 (25%): Whisper hears the synthetic TTS voice's "छह" (six) as "शे"/"शेय" | 3/3 | ≥ 80% |
 | Doc/photo type accuracy | 103/104 (99%): the blurred C3 inverter sticker was not recognised | 104/104 | ≥ 95% |
 | Module count accuracy | 15/16 (94%): E1 (edge-cut module) miscounted | 16/16 | ≥ 4/5 demo |
 | Inverter serial read accuracy | 15/15 (100%) | 16/16 | ≥ 85% |
 | Wrong "match" (false accepts) | **0 of 65** | 0 of 65 | 0 |
 | Verdict accuracy (answer-key rules) | 47/50 (94%); **holds 9/9** | 50/50; holds 9/9 | ≥ 95%, every hold |
-| Readiness | 13/16; demo 4/5 | 16/16; demo 5/5 | 5/5 demo |
-| Reply language | 9/10 (90%) | 10/10 | 100% |
-| Guard | 0 false blocks (31/31 clean sendable); E10 bait not produced by the live LLM (nothing to catch) | 0 false blocks; E10 caught | 0 false blocks; catch E10 |
+| Readiness | 14/16; demo 4/5 | 16/16; demo 5/5 | 5/5 demo |
+| Reply language | **10/10 (100%)** | 10/10 | 100% |
+| Guard | 0 false blocks (30/30 clean sendable); E10 bait not produced by the live LLM (nothing to catch) | 0 false blocks; E10 caught | 0 false blocks; catch E10 |
 
-Live misses, unedited: C2 asks about the passbook name "H. K. Sandhu" (score 0.899 against the 0.90 accept threshold; the threshold was not tuned to the answer key, D-018). E9's noisy voice note was transcribed cleanly, so there was no reason to ask. E11's Punjabi voice note is handled as Hindi: SIE's Whisper returns no detected language (D-T00). E10's guard bait depends on the LLM writing the bait; live Qwen3.8 wrote a safe reply. The guard itself blocked both bait texts in T00. Full list: `docs/eval-latest.md`.
+Live misses, unedited: C2 asks about the passbook name "H. K. Sandhu" (score 0.899 against the 0.90 accept threshold; the threshold was not tuned to the answer key, D-018). E9's noisy voice note was transcribed cleanly, so there was no reason to ask. The Hinglish cases pass live: E8's Roman-Hindi text after one fix (GLiNER2 took the honorific "bhaiya" for a name, D-019) and E11's code-mixed voice note, both answered in Hindi. E10's guard bait depends on the LLM writing the bait; live Qwen3.8 wrote a safe reply. The guard itself blocked both bait texts in T00. Full list: `docs/eval-latest.md`.
 
 ### Language smoke test (T00, live, synthetic TTS clips)
 | Check | Result |
@@ -98,7 +98,7 @@ Live misses, unedited: C2 asks about the passbook name "H. K. Sandhu" (score 0.8
 | English → Hindi | MADLAD back-translation keeps the ask in 2/3 (pass); Hy-MT2 1/3 |
 | Guard | 3/3 normal Hindi replies safe; Hindi bait blocked (pass) |
 | OCR | Bill name and consumer number exact (pass) |
-| Punjabi language ID | Not available: SIE's Whisper returns no detected language (Punjabi is detected from Gurmukhi text only) |
+| Language scope | English + Hindi/Hinglish. Punjabi was dropped: SIE's Whisper reports no detected language, so Punjabi audio cannot be told apart (D-T00, D-019) |
 
 Details: `docs/language-smoke-test.md`, decision D-T00.
 
@@ -108,8 +108,8 @@ Details: `docs/language-smoke-test.md`, decision D-T00.
 | Crop-then-OCR vs whole-photo OCR (inverter serial) | 15/16 | 15/16 | tie on these photos |
 | DINO only vs DINO + OWLv2 agreement (module count) | 15/16 | 0/16 (asked 16×) | live OWLv2 boxes the whole array, so requiring agreement would ask every time; DINO alone kept |
 | BGE-M3 + reranker vs embedding only (ALMM top-1) | **16/16** | 15/16 | the reranker earns its place |
-| Whisper → MADLAD vs Whisper → Hy-MT2 (voice module count) | 2/4 | 2/4 | tie; MADLAD kept for its better English → Hindi (T00) |
-| SIE-only replies vs frontier polish | 33/33 language + guard | not built | SIE-only kept |
+| Whisper → MADLAD vs Whisper → Hy-MT2 (voice module count) | 1/4 | 2/4 | Hy-MT2 reads one more TTS number; MADLAD kept for its better English → Hindi (T00); revisit with real recordings |
+| SIE-only replies vs frontier polish | 32/32 language + guard | not built | SIE-only kept |
 
 ### Cost per case (live, metered)
 | | Live (SIE Serverless, metered credits) | Replay |
@@ -125,11 +125,11 @@ Per-call logs: `runs/<case>/sie_calls.jsonl`; totals: `uv run surya cost-report`
 | Requirement | Where |
 |---|---|
 | Uses SIE (Serverless only) | `src/surya/sie_client.py` (the only network module, enforced by `tests/test_no_network.py`); model table above; per-call log `runs/<case>/sie_calls.jsonl` |
-| ≥3 input formats, ≥2 languages | photo, PDF (C4 bill), voice (C1, C3), text; Hindi + English (Punjabi detected → ask path, D-006) |
+| ≥3 input formats, ≥2 languages | photo, PDF (C4 bill), voice (C1, C3), text; English + Hindi/Hinglish (D-006, D-019; any other script → ask path) |
 | Typed records | `schemas/*.schema.json`; every artefact validated on write |
 | Messy match with confidence, explicit no-match | `src/surya/match.py`; C2 names + ALMM; C4 `no_match` |
 | Rule decisions with explanation + citation | `rules/claims/*.yaml` (22 cited rules) evaluated in `src/surya/rules.py` |
-| Reply in the person's language | `src/surya/replies.py` (hi/en; pa writer gets hi + en; low confidence → best guess + en) |
+| Reply in the person's language | `src/surya/replies.py` (hi/en; Hinglish → Hindi; low confidence → best guess + en) |
 | Guard on every outgoing message | `src/surya/guard.py` (Qwen3Guard on draft and back-translation + MSG-* code checks) |
 | Money waits for a person | `src/surya/approvals.py`, `surya approve`; fraud-flagged money cannot be approved |
 | Structured JSON output | `runs/<case>/case_report.json` (`schemas/case_report.schema.json`) |

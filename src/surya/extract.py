@@ -270,6 +270,19 @@ def _normalize_identifier(name: str, text_val: str) -> tuple[str, str | None]:
     return text_val, code if _IFSC_RE.fullmatch(code) else None
 
 
+# Forms of address in Hindi/Hinglish chats ("Namaste bhaiya", "haan ji"): never a person's name (D-019).
+_HONORIFICS = {
+    "bhaiya", "bhaiyya", "bhai", "bhaisahab", "bhaisaab", "ji", "jee", "sir", "madam", "mam", "maam", "didi",
+    "behenji", "bhabhi", "uncle", "aunty", "auntie", "beta", "sahab", "saab", "namaste", "namaskar",
+    "भैया", "भाई", "जी", "दीदी", "भाभी", "साहब", "बेटा", "नमस्ते",
+}
+
+
+def _is_honorific_only(text_val: str) -> bool:
+    toks = [t for t in re.split(r"[\s,.!?]+", text_val.lower()) if t]
+    return bool(toks) and all(t in _HONORIFICS for t in toks)
+
+
 def _normalize_field(name: str, raw_val: Any) -> tuple[Any, Any]:
     if name == "aadhaar_last4":
         return _normalize_last4(raw_val, aadhaar_style=True)
@@ -282,6 +295,8 @@ def _normalize_field(name: str, raw_val: Any) -> tuple[Any, Any]:
         return "", None
     if name in ("consumer_no", "meter_no", "inverter_serial", "ifsc"):
         return _normalize_identifier(name, text_val)
+    if name in ("name", "holder_name") and _is_honorific_only(text_val):
+        return "", None
     if name == "category":
         upper = text_val.upper()
         if upper in _DOMESTIC_LABELS or (("DOMESTIC" in upper or "RESIDENTIAL" in upper) and "NON" not in upper):

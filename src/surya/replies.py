@@ -182,7 +182,8 @@ def recipient_languages(
 ) -> dict[str, list[str]]:
     """Per role: reply languages from the person's last message (rules/safety.md #6, D-006).
 
-    hi/en -> that language; pa (detect-only) -> hi + en; low confidence -> last confident language + en.
+    hi/en -> that language; mixed (Hinglish: Devanagari + English words) -> hi, per rules/safety.md #6;
+    an unsupported script (detect-only tag) -> hi + en; low confidence -> last confident language + en.
     """
     tr = {t["item_id"]: t for t in translations}
     out: dict[str, list[str]] = {}
@@ -195,6 +196,8 @@ def recipient_languages(
             last = tr[msgs[-1]["item_id"]]
             lang = str(last.get("language") or "unknown")
             conf = float(last.get("language_conf") or 0.0)
+            if lang == "mixed":
+                lang = "hi"  # Hinglish maps to Hindi (rules/safety.md #6)
             if lang == "pa":
                 langs = ["hi", "en"]
             elif lang in ("hi", "en") and conf >= min_conf:

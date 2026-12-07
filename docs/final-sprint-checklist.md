@@ -18,8 +18,8 @@ Persistent across context compactions: update the boxes after every phase. Full 
 - [x] Commit `feat: live SIE verified baseline (15 models, real metered costs)` + push
 
 ## Phase 1 — drop Punjabi (English + Hindi/Hinglish)
-- [ ] Remove pa-1 clip, Punjabi paths in tools/docs/tests/README; config languages; E11 handled (decision entry citing the live Whisper probe)
-- [ ] Verify (pytest, ruff, scan_pii, both replays); commit `chore: drop unsupported Punjabi; standardize English + Hindi/Hinglish` + push
+- [x] Remove pa-1 clip, Punjabi paths in tools/docs/tests/README; config languages; E11 handled (decision entry citing the live Whisper probe)
+- [x] Verify (pytest, ruff, scan_pii, both replays); commit `chore: drop unsupported Punjabi; standardize English + Hindi/Hinglish` + push
 
 ## Phase 2 — Surya Design Studio + interactive workbench
 - [ ] `config/solar_sizing.yaml`, `schemas/solar_design.schema.json`, cited rules in `rules/claims/` (owner-requested)

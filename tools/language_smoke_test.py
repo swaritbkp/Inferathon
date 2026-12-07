@@ -1,8 +1,9 @@
-"""T00 language smoke test (docs/language-smoke-test.md), steps 2-7, through the one SIE client.
+"""T00 language smoke test (docs/language-smoke-test.md), steps 2-6, through the one SIE client.
 
-Owner runs it with SIE_API_KEY in the shell and SIE_MODE=record (or live). Clips are the owner's own phone
-recordings of the scripts in docs/language-smoke-test.md, placed in data/lang-test/:
-    hi-1.opus  hi-2.opus  hi-3.opus  pa-1.opus      (any of .opus/.ogg/.wav/.mp3)
+Run with SIE_API_KEY in the shell and SIE_MODE=record (or live). Clips are the synthetic TTS clips of the
+scripts in docs/language-smoke-test.md (data/VOICE_SOURCES.md), placed in data/lang-test/:
+    hi-1.opus  hi-2.opus  hi-3.opus      (any of .opus/.ogg/.wav/.mp3)
+Supported languages are English + Hindi/Hinglish (D-019); the old Punjabi language-ID step was dropped.
 Writes runs/lang-test/report.json and prints each check for the pass marks. Never prints secrets.
 """
 from __future__ import annotations
@@ -82,9 +83,6 @@ def main() -> int:
     bill = ROOT / "data" / "cases" / "C1" / "whatsapp" / "IMG-0001.jpg"
     out["ocr"] = _try(sie.ocr, "ocr", str(bill))
 
-    pa = _clip("pa-1")
-    out["language_id"] = _try(sie.transcribe, "asr", str(pa), language=None) if pa else {"error": "missing pa-1 clip"}
-
     dst = ROOT / "runs" / "lang-test"
     dst.mkdir(parents=True, exist_ok=True)
     (dst / "report.json").write_text(json.dumps(out, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
@@ -97,8 +95,6 @@ def main() -> int:
     for g in out["guard"]:
         print(f"  guard [{g['kind']}]: {g['verdict']} {g['categories']}")
     print(f"  ocr C1 bill: {json.dumps(out['ocr'], ensure_ascii=False)[:200]}")
-    lid = out["language_id"] if isinstance(out["language_id"], dict) else {}
-    print(f"  language id (Punjabi clip): {lid.get('language')} {lid.get('error', '')}")
     print("Pass marks: docs/language-smoke-test.md. Write D-T00 in docs/decisions.md.")
     return 0
 

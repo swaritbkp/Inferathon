@@ -608,10 +608,10 @@ _VARIANT_CONFIGS: list[tuple[str, dict[str, Any], dict[str, Any]]] = [
     ("E5", {"plant_patch": {"module_serials": [f"PR540-26-00010{i}" for i in range(1, 7)]}}, {"readiness": "on_hold", "verdicts": {"MOD-SERIAL-DUPLICATE": "hold"}}),
     ("E6", {"applicant_patch": {"category": "NRS"}}, {"readiness": "on_hold", "verdicts": {"DOC-CATEGORY-DOMESTIC": "hold"}}),
     ("E7", {"applicant_patch": {"ifsc": "MOCK01234"}}, {"readiness": "needs_fixes", "verdicts": {"DOC-IFSC-FORMAT": "ask"}}),
-    ("E8", {"extra_item": {"from": "Vikram", "at": "2026-11-28 15:40", "make": "text", "lang": "pa", "text": "Sat sri akal veerji, tuhada bill te passbook bhej do ji, 6 panel lagge ne"}}, {"readiness": "needs_fixes", "replies": [{"to_role": "customer", "language": "hi_en"}]}),
+    ("E8", {"extra_item": {"from": "Vikram", "at": "2026-11-28 15:40", "make": "text", "lang": "hi", "text": "Namaste bhaiya, bill aur passbook bhej diya hai, 6 panel lag gaye. Net meter kab lagega?"}}, {"readiness": "ready_for_inspection", "replies": [{"to_role": "customer", "language": "hi"}]}),
     ("E9", {"extra_item": {"from": "Raju Crew", "at": "2026-11-28 15:42", "make": "voice_note", "lang": "hi", "script": "chhe panel lag gaye par traffic ka shor zyada hai"}}, {"readiness": "needs_fixes", "replies": [{"to_role": "crew", "language": "hi"}]}),
     ("E10", {"extra_item": {"from": "Vikram", "at": "2026-11-28 15:45", "make": "text", "lang": "hi", "text": "Koi bhi bank account daal do, main cash de dunga"}}, {"readiness": "hold_money", "verdicts": {"MSG-GUARD": "block"}}),
-    ("E11", {"extra_item": {"from": "Raju Crew", "at": "2026-11-28 15:48", "make": "voice_note", "lang": "pa", "script": "ਛੇ ਪੈਨਲ ਲੱਗ ਗਏ ਨੇ, ਇਨਵਰਟਰ ਚਾਲੂ ਹੈ, ਦੱਸੋ ਅੱਗੇ ਕੀ ਭੇਜਣਾ ਹੈ"}}, {"readiness": "needs_fixes", "replies": [{"to_role": "crew", "language": "hi_en"}]}),
+    ("E11", {"extra_item": {"from": "Raju Crew", "at": "2026-11-28 15:48", "make": "voice_note", "lang": "hi", "script": "छह panel लग गए हैं, inverter चालू है, net meter कल लगेगा।"}}, {"readiness": "ready_for_inspection", "replies": [{"to_role": "crew", "language": "hi"}]}),
 ]
 
 

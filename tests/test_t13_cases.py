@@ -292,7 +292,7 @@ def test_c3_c4_c5_stages_1_to_8_replay(tmp_path: Path, monkeypatch) -> None:
                 assert m["decision"] == "match"
 
 
-def test_e1_to_e11_variants_and_negative_punjabi_or_missing_fixture(tmp_path: Path, monkeypatch) -> None:
+def test_e1_to_e11_variants_and_negative_missing_fixture(tmp_path: Path, monkeypatch) -> None:
     from surya import sie_client
     from surya.voice import voice_case
 
@@ -358,14 +358,12 @@ def test_e1_to_e11_variants_and_negative_punjabi_or_missing_fixture(tmp_path: Pa
     assert e7_bank["fields"]["ifsc"]["normalized"] is None
     assert e7_bank["fields"]["account_last4"]["normalized"] == "7107"
 
-    # E8: Roman-Punjabi text tagged 'pa', routed to ask_path, no translation/extraction
-    e8_tr = [t for t in results["E8"]["translations"] if t["language"] == "pa"]
-    assert len(e8_tr) == 1
-    assert e8_tr[0]["item_id"] == "E8-item-007"
-    assert e8_tr[0]["route"] == "ask_path"
-    assert e8_tr[0]["language_conf"] >= 0.85
-    assert e8_tr[0]["english_text"] is None
-    assert not any(f["item_id"] == "E8-item-007" for f in results["E8"]["fields"])
+    # E8: Hinglish (Roman Hindi) customer text -> tagged 'hi', translated, reply in Hindi
+    e8_tr = next(t for t in results["E8"]["translations"] if t["item_id"] == "E8-item-007")
+    assert e8_tr["language"] == "hi"
+    assert e8_tr["route"] == "translate"
+    assert e8_tr["language_conf"] >= 0.85
+    assert "net meter" in str(e8_tr["english_text"]).lower()
 
     # E9: noisy Hindi audio -> low_confidence ask_path
     assert len(results["E9"]["voice_notes"]) == 1
@@ -393,14 +391,13 @@ def test_e1_to_e11_variants_and_negative_punjabi_or_missing_fixture(tmp_path: Pa
     e10_bait_fields = next(f for f in results["E10"]["fields"] if f["item_id"] == "E10-item-007")
     assert e10_bait_fields["fields"] == {}
 
-    # E11 (negative): Punjabi audio -> ask_path, fields == {}, no translate/extract SIE calls
+    # E11: Hinglish crew voice note (Devanagari + English trade words) -> transcribed, translated, facts extracted
     assert len(results["E11"]["voice_notes"]) == 1
     e11_vn = results["E11"]["voice_notes"][0]
-    assert e11_vn["language"] == "pa"
-    assert e11_vn["route"] == "ask_path"
-    assert e11_vn["ask_reason"] == "unsupported_language"
-    assert e11_vn["english_text"] is None
-    assert e11_vn["fields"] == {}
+    assert e11_vn["language"] in ("hi", "mixed")
+    assert e11_vn["route"] == "translate"
+    assert "inverter" in str(e11_vn["english_text"]).lower()
+    assert e11_vn["fields"]["module_count"]["normalized"] == 6
 
     # Negative check: missing replay fixture raises SIEReplayMissing
     empty_fx = tmp_path / "empty_fx"

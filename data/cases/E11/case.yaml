@@ -61,10 +61,10 @@ items:
 - from: Raju Crew
   at: 2026-11-28 15:48
   make: voice_note
-  lang: pa
-  script: ਛੇ ਪੈਨਲ ਲੱਗ ਗਏ ਨੇ, ਇਨਵਰਟਰ ਚਾਲੂ ਹੈ, ਦੱਸੋ ਅੱਗੇ ਕੀ ਭੇਜਣਾ ਹੈ
+  lang: hi
+  script: छह panel लग गए हैं, inverter चालू है, net meter कल लगेगा।
 expected:
-  readiness: needs_fixes
+  readiness: ready_for_inspection
   replies:
   - to_role: crew
-    language: hi_en
+    language: hi

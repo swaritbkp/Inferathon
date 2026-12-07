@@ -1,0 +1,29 @@
+{
+ "method": "extract",
+ "model": "gliner2",
+ "served_model": "fastino/gliner2-large-v1",
+ "response": {
+  "entities": [
+   {
+    "text": "bhaiya",
+    "label": "name",
+    "score": 0.966796875,
+    "start": 8,
+    "end": 14,
+    "bbox": null
+   },
+   {
+    "text": "6 panels",
+    "label": "module_count",
+    "score": 0.9873046875,
+    "start": 40,
+    "end": 48,
+    "bbox": null
+   }
+  ]
+ },
+ "replay_source": "live_sie_serverless_D015",
+ "latency_ms": 940,
+ "credits": 1.0,
+ "cost_usd": 1e-05
+}

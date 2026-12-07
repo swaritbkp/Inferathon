@@ -58,16 +58,16 @@ def test_asks_follow_verdicts(case_root: Path) -> None:
 
 
 @pytest.mark.parametrize("cid,role", [("E8", "customer"), ("E11", "crew")])
-def test_punjabi_writer_gets_hindi_and_english_ask(case_root: Path, cid: str, role: str) -> None:
+def test_hinglish_writer_gets_hindi_reply(case_root: Path, cid: str, role: str) -> None:
+    """E8 writes Roman Hindi, E11 speaks Hindi with English trade words: both are answered in Hindi only."""
     from surya.pipeline import run_case
 
     run_case(cid, root=case_root)
     mine = [d for d in _drafts(case_root, cid) if d["to_role"] == role]
-    assert {d["language"] for d in mine} == {"hi", "en"}
-    assert all(d["language_pair"] == "hi_en" for d in mine)
-    assert all(any(a["rule_id"] == "ASK-PATH" for a in d["asks"]) for d in mine)
-    other = [d for d in _drafts(case_root, cid) if d["to_role"] != role]
-    assert all(a["rule_id"] != "STATUS-READY" for d in other for a in d["asks"])  # case is not ready
+    assert mine and {d["language"] for d in mine} == {"hi"}
+    assert all(DEVANAGARI.search(d["text"]) for d in mine)
+    assert all(not any(a["rule_id"] == "ASK-PATH" for a in d["asks"]) for d in mine)  # understood, nothing to re-ask
+    assert all(any(a["rule_id"] == "STATUS-READY" for a in d["asks"]) for d in mine)  # case is ready
 
 
 class _FakeSIE:
@@ -132,6 +132,11 @@ def test_recipient_language_rules() -> None:
     assert one == {"crew": ["hi", "en"]}
     eng = recipient_languages(items[2:], [{"item_id": "c", "language": "unknown", "language_conf": 0.2}], 0.7)
     assert eng == {"crew": ["en"]}
+    # Hinglish (Devanagari + English trade words, tagged 'mixed') gets Hindi, not English (rules/safety.md #6).
+    mix = recipient_languages(items[2:], [{"item_id": "c", "language": "mixed", "language_conf": 0.85}], 0.7)
+    assert mix == {"crew": ["hi"]}
+    low_mix = recipient_languages(items[2:], [{"item_id": "c", "language": "mixed", "language_conf": 0.5}], 0.7)
+    assert low_mix == {"crew": ["hi", "en"]}
 
 
 def test_drafts_carry_no_pii(case_root: Path) -> None:

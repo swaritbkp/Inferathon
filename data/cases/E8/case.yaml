@@ -61,10 +61,11 @@ items:
 - from: Vikram
   at: 2026-11-28 15:40
   make: text
-  lang: pa
-  text: Sat sri akal veerji, tuhada bill te passbook bhej do ji, 6 panel lagge ne
+  lang: hi
+  text: Namaste bhaiya, bill aur passbook bhej diya hai, 6 panel lag gaye. Net meter
+    kab lagega?
 expected:
-  readiness: needs_fixes
+  readiness: ready_for_inspection
   replies:
   - to_role: customer
-    language: hi_en
+    language: hi

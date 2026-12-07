@@ -1,0 +1,21 @@
+{
+ "method": "extract",
+ "model": "gliner2",
+ "served_model": "fastino/gliner2-large-v1",
+ "response": {
+  "entities": [
+   {
+    "text": "on",
+    "label": "status",
+    "score": 0.97998046875,
+    "start": 41,
+    "end": 43,
+    "bbox": null
+   }
+  ]
+ },
+ "replay_source": "live_sie_serverless_D015",
+ "latency_ms": 403,
+ "credits": 1.0,
+ "cost_usd": 1e-05
+}

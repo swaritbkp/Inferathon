@@ -14,14 +14,14 @@ The evidence already exists — in the installer's WhatsApp: customers send bill
 4. matches messy text to reference lists with a confidence score (module model → mock ALMM list; names across documents; consumer number vs meter number) and says **no match** rather than guess;
 5. applies cited rules (`rules/claims/`) to give a readiness verdict per check with reason codes;
 6. fills a **mock** subsidy application and net-metering form (pre-filled PDF + JSON, stamped "MOCK — not submitted");
-7. drafts replies in the sender's language (Hindi or English; a Punjabi writer gets Hindi plus English) — "resend a close-up of the inverter sticker", "please send the passbook page with your name" — each one checked by a guard model;
+7. drafts replies in the sender's language (English or Hindi; Hinglish gets Hindi) — "resend a close-up of the inverter sticker", "please send the passbook page with your name" — each one checked by a guard model;
 8. holds anything that commits money or looks like fraud (bank account change, advance payment) for the installer's approval;
 
 It never submits to a government portal, never messages anyone for real, never certifies electrical safety.
 
 ## Hackathon frame (Track 1 must-haves) — full text in `docs/hackathon-rules.md`
 - Uses SIE meaningfully, **Serverless only** (owner's decision). Each model earns its place (`docs/sie-model-map.md`).
-- ≥3 input formats (photo, PDF, voice, text) and ≥2 languages: **Hindi + English only, the languages SIE's models confirm** (`docs/language-smoke-test.md`, D-006). Punjabi is detected and gets the ask path.
+- ≥3 input formats (photo, PDF, voice, text) and ≥2 languages: **English + Hindi/Hinglish only, the languages SIE's models confirm live** (`docs/language-smoke-test.md`, D-006, D-019). Any other script is never translated; it gets the ask path.
 - Typed structured records; messy matching with confidence and explicit no-match; rule-based decisions with explanation; replies in the person's language; guard on every outgoing message; money waits for a person; structured JSON output.
 - Demo: 5 cases, 3 formats, 2 languages, one messy match, one ask-instead-of-guess, one rule hold, final output.
 - README opens with four lines: **Workflow, Input, Action, Proof** (template: `templates/readme-top.md`).

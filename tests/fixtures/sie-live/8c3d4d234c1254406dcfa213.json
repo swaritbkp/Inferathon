@@ -3,21 +3,21 @@
  "model": "superlinked/pii-redact",
  "served_model": "superlinked/pii-redact",
  "response": {
-  "masked_text": "[REDACTED], tuhada bill te passbook bhej do ji, 6 panel lagge ne",
+  "masked_text": "[REDACTED], bill and passbook sent, 6 panels lagged. Net meter cable lagega?",
   "entities": [
    {
-    "text": "Sat sri akal veerji",
+    "text": "Namaste bhaiya",
     "label": "person",
-    "score": 0.96630859375,
+    "score": 0.76025390625,
     "start": 0,
-    "end": 19,
+    "end": 14,
     "bbox": null,
     "masked": "[REDACTED]"
    }
   ]
  },
  "replay_source": "live_sie_serverless_D015",
- "latency_ms": 350,
+ "latency_ms": 31980,
  "credits": 1.0,
  "cost_usd": 1e-05
 }

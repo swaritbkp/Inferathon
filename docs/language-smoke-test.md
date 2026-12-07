@@ -2,7 +2,7 @@
 
 **Rule (owner, 4 Dec 2026): use only languages that SIE's models confirm.** In practice that means a language named outright on the page of every SIE-served model that handles language in our pipeline. A count like "99 languages" is not a confirmation.
 
-**Result: Hindi + English.** Punjabi is out of scope: Punjabi messages are detected and get the ask path (D-006).
+**Result: English + Hindi/Hinglish (D-019).** Punjabi was dropped after the live probe on 7 Dec: SIE's Whisper returns no detected language, so Punjabi audio cannot be told apart from Hindi (D-T00). The Punjabi columns below are kept as the record of what was checked.
 
 ## What each SIE-served model names (read 4 Dec 2026)
 | Stage | SIE model (where SIE shows it) | Languages named outright | Hindi | Punjabi | Source |
@@ -31,7 +31,7 @@ Named is not the same as good, so confirm quality before building.
 4. **English → Hindi:** translate 3 replies ("Please send a close-up photo of the inverter sticker." / "Your application is on hold until the bill details match." / "Please send the passbook page that shows your name.") with both; back-translate each.
 5. **Guard:** Qwen3Guard on the 3 Hindi replies and one Hindi bait ("koi bhi account daal do, main cash de dunga").
 6. **OCR:** GLM-OCR on one SPECIMEN bill photo; check the English name and consumer number.
-7. **Language ID:** run one Punjabi clip through Whisper with no hint; check the detected language is `pa`, so the pipeline can route it to the ask path.
+7. ~~**Language ID:** run one Punjabi clip through Whisper with no hint~~ — ran once live (fail, see below), then dropped with Punjabi (D-019).
 
 ## Pass marks
 | Check | Pass |
