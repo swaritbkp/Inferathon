@@ -1,0 +1,12 @@
+{
+ "method": "generate",
+ "model": "qwen3.8-27b",
+ "served_model": "Qwen/Qwen3.8-27B-FP8",
+ "response": {
+  "text": "नमस्ते जी, कृपया वो पासबुक पेज भेजें जिस पर आपका नाम आधार कार्ड के अनुसार सही-सही लिखा हो। धन्यवाद, इंस्टॉलर ऑफिस"
+ },
+ "replay_source": "live_sie_serverless_D015",
+ "latency_ms": 1614,
+ "credits": 17.0,
+ "cost_usd": 0.00017
+}

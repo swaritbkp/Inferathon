@@ -1,0 +1,12 @@
+{
+ "method": "translate",
+ "model": "madlad400-3b-mt",
+ "served_model": "google/madlad400-3b-mt",
+ "response": {
+  "translation": "The panels are on, the inverter is on, the meter is not yet on."
+ },
+ "replay_source": "live_sie_serverless_D015",
+ "latency_ms": 715,
+ "credits": 12.0,
+ "cost_usd": 0.00012
+}

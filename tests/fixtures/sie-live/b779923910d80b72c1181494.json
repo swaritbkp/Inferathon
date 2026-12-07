@@ -1,0 +1,12 @@
+{
+ "method": "translate",
+ "model": "tencent/Hy-MT2-1.8B",
+ "served_model": "tencent/Hy-MT2-1.8B",
+ "response": {
+  "translation": "The panels have been installed. The inverter is working, but the meter hasn’t been installed yet."
+ },
+ "replay_source": "live_sie_serverless_D015",
+ "latency_ms": 709,
+ "credits": 19.0,
+ "cost_usd": 0.00019
+}

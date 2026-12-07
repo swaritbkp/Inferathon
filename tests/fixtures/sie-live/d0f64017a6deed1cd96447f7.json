@@ -1,0 +1,12 @@
+{
+ "method": "generate",
+ "model": "qwen3.8-27b",
+ "served_model": "Qwen/Qwen3.8-27B-FP8",
+ "response": {
+  "text": "Hello ji,\nWe were unable to read the IFSC code correctly from the previous image. Could you please resend a clear photo of the first page of your passbook? This will help us proceed with your file.\nThank you, installer office"
+ },
+ "replay_source": "live_sie_serverless_D015",
+ "latency_ms": 1990,
+ "credits": 20.0,
+ "cost_usd": 0.0002
+}

@@ -1,0 +1,12 @@
+{
+ "method": "translate",
+ "model": "tencent/Hy-MT2-1.8B",
+ "served_model": "tencent/Hy-MT2-1.8B",
+ "response": {
+  "translation": "6 panels were installed, but the traffic is still too heavy."
+ },
+ "replay_source": "live_sie_serverless_D015",
+ "latency_ms": 611,
+ "credits": 13.0,
+ "cost_usd": 0.00013
+}

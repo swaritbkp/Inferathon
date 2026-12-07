@@ -1,0 +1,12 @@
+{
+ "method": "generate",
+ "model": "qwen3.8-27b",
+ "served_model": "Qwen/Qwen3.8-27B-FP8",
+ "response": {
+  "text": "Hello ji, all your documents and photos are received and checked. We will now request the inspection and keep you updated. Thank you, installer office"
+ },
+ "replay_source": "live_sie_serverless_D015",
+ "latency_ms": 1541,
+ "credits": 14.0,
+ "cost_usd": 0.00014
+}

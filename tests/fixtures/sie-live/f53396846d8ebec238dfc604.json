@@ -1,0 +1,21 @@
+{
+ "method": "extract",
+ "model": "gliner2",
+ "served_model": "fastino/gliner2-large-v1",
+ "response": {
+  "entities": [
+   {
+    "text": "HR0456789",
+    "label": "consumer_no",
+    "score": 1.0,
+    "start": 25,
+    "end": 34,
+    "bbox": null
+   }
+  ]
+ },
+ "replay_source": "live_sie_serverless_D015",
+ "latency_ms": 392,
+ "credits": 1.0,
+ "cost_usd": 1e-05
+}

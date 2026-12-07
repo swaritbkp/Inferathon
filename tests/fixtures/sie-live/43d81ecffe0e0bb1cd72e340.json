@@ -1,0 +1,13 @@
+{
+ "method": "ocr",
+ "model": "glm-ocr",
+ "served_model": "zai-org/GLM-OCR",
+ "response": {
+  "text": "GPS Map Camera\nAmbala, Haryana, India\nLat 30.3782 deg Long 76.7767 deg\n28/11/2026 16:40 IST",
+  "markdown": "GPS Map Camera\nAmbala, Haryana, India\nLat 30.3782 deg Long 76.7767 deg\n28/11/2026 16:40 IST"
+ },
+ "replay_source": "live_sie_serverless_D015",
+ "latency_ms": 453,
+ "credits": 25.0,
+ "cost_usd": 0.00025
+}

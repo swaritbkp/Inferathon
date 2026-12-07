@@ -160,8 +160,38 @@ def _scored_boxes(raw_dets: Any, min_score: float) -> list[tuple[float, list[flo
     return scored
 
 
+_BOX_FLOOR = 0.20  # absolute minimum detector score (D-017)
+_BOX_REL = 0.60    # a box counts if it scores >= 60% of the best single-panel box (D-017)
+
+
 def _filter_boxes(raw_dets: Any, min_score: float) -> list[list[float]]:
-    return [box for _, box in _scored_boxes(raw_dets, min_score)]
+    """Keep panel boxes scoring >= min(min_score, 0.6 x best non-group box), floor 0.2. Live Grounding DINO scores
+    single panels 0.28-0.38 on our photos while synthetic fixtures score ~0.9, so a fixed cut drops a whole row."""
+    scored = _scored_boxes(raw_dets, min(_BOX_FLOOR, min_score))
+    boxes = [b for _, b in scored]
+    singles = [(s, b) for s, b in scored if sum(_contains(b, o) for o in boxes) < 2]
+    if not singles:
+        return []
+    thr = min(min_score, _BOX_REL * max(s for s, _ in singles))
+    return _drop_group_and_odd_boxes([b for s, b in scored if s >= thr])
+
+
+def _contains(outer: list[float], inner: list[float], slack: float = 4.0) -> bool:
+    return (outer[0] - slack <= inner[0] and outer[1] - slack <= inner[1]
+            and outer[2] + slack >= inner[2] and outer[3] + slack >= inner[3] and outer != inner)
+
+
+def _drop_group_and_odd_boxes(boxes: list[list[float]]) -> list[list[float]]:
+    """Live Grounding DINO also returns one box around the whole array and stray strips (e.g. the geo overlay band).
+    Drop any box that encloses 2+ other boxes, then any box whose aspect ratio is > 2.5x off the median (D-017)."""
+    if len(boxes) < 3:
+        return boxes
+    kept = [b for b in boxes if sum(_contains(b, o) for o in boxes) < 2]
+    if len(kept) < 3:
+        return kept
+    aspects = sorted((b[2] - b[0]) / (b[3] - b[1]) for b in kept)
+    med = aspects[len(aspects) // 2]
+    return [b for b in kept if med / 2.5 <= (b[2] - b[0]) / (b[3] - b[1]) <= med * 2.5]
 
 
 def _has_edge_cut(boxes: list[list[float]], width: int, height: int, margin: float) -> bool:

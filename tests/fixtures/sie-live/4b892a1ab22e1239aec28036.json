@@ -1,0 +1,14 @@
+{
+ "method": "transcribe",
+ "model": "openai/whisper-large-v3-turbo",
+ "served_model": "openai/whisper-large-v3-turbo",
+ "response": {
+  "text": " छे पैनल लग गएने, इन्वर्टर चालू है, दस्सो अग्य की पेजना है।",
+  "language": "hi",
+  "segments": []
+ },
+ "replay_source": "live_sie_serverless_D015",
+ "latency_ms": 1785,
+ "credits": 30.0,
+ "cost_usd": 0.0003
+}

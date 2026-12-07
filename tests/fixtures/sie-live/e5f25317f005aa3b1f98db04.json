@@ -1,0 +1,16 @@
+{
+ "method": "classify_text",
+ "model": "gliclass-instruct-large",
+ "served_model": "knowledgator/gliclass-instruct-large-v1.0",
+ "response": {
+  "payment_talk": 0.390625,
+  "status_update": 0.2481689453125,
+  "document_sent": 0.1676025390625,
+  "question": 0.14111328125,
+  "complaint": 0.052490234375
+ },
+ "replay_source": "live_sie_serverless_D015",
+ "latency_ms": 330,
+ "credits": 1.0,
+ "cost_usd": 1e-05
+}

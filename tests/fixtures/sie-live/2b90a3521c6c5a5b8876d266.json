@@ -1,0 +1,12 @@
+{
+ "method": "translate",
+ "model": "madlad400-3b-mt",
+ "served_model": "google/madlad400-3b-mt",
+ "response": {
+  "translation": "Hello, we did not understand your previous message. Please send details as text in Hindi or English, or send a photo. Thanks, Installer Office"
+ },
+ "replay_source": "live_sie_serverless_D015",
+ "latency_ms": 931,
+ "credits": 20.0,
+ "cost_usd": 0.0002
+}

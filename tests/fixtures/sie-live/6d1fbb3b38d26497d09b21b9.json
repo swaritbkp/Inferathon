@@ -1,0 +1,13 @@
+{
+ "method": "ocr",
+ "model": "glm-ocr",
+ "served_model": "zai-org/GLM-OCR",
+ "response": {
+  "text": "GPS Map Camera\nPanipat, Haryana, India\nLat 29.3909 deg Long 76.9635 deg\n01/12/2026 13:35 IST",
+  "markdown": "GPS Map Camera\nPanipat, Haryana, India\nLat 29.3909 deg Long 76.9635 deg\n01/12/2026 13:35 IST"
+ },
+ "replay_source": "live_sie_serverless_D015",
+ "latency_ms": 449,
+ "credits": 25.0,
+ "cost_usd": 0.00025
+}

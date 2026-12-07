@@ -1,0 +1,37 @@
+{
+ "method": "extract",
+ "model": "gliner2",
+ "served_model": "fastino/gliner2-large-v1",
+ "response": {
+  "entities": [
+   {
+    "text": "installed",
+    "label": "status",
+    "score": 0.99267578125,
+    "start": 16,
+    "end": 25,
+    "bbox": null
+   },
+   {
+    "text": "serial number",
+    "label": "inverter_serial",
+    "score": 0.50830078125,
+    "start": 65,
+    "end": 78,
+    "bbox": null
+   },
+   {
+    "text": "serial number",
+    "label": "module_serials",
+    "score": 0.6611328125,
+    "start": 65,
+    "end": 78,
+    "bbox": null
+   }
+  ]
+ },
+ "replay_source": "live_sie_serverless_D015",
+ "latency_ms": 449,
+ "credits": 1.0,
+ "cost_usd": 1e-05
+}

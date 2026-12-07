@@ -1,0 +1,41 @@
+{
+ "method": "redact",
+ "model": "superlinked/pii-redact",
+ "served_model": "superlinked/pii-redact",
+ "response": {
+  "masked_text": "SYNTHETIC RURAL BANK - PASSBOOK FIRST PAGE\n\nAccount Holder: [REDACTED]\nSPECIMEN - SYNTHETIC DEMO\n\nAccount No: [REDACTED]\n\nIFSC Code: [REDACTED]\n\nBranch: Karnal Main (Mock)\n\nAccount Type: Savings (Single)\n\nSPECIMEN - SYNTHETIC DEMO\n\nSYNTHETIC SPECIMEN - NOT A REAL DOCUMENT",
+  "entities": [
+   {
+    "text": "Mohan Lal Sharma",
+    "label": "person",
+    "score": 0.99951171875,
+    "start": 60,
+    "end": 76,
+    "bbox": null,
+    "masked": "[REDACTED]"
+   },
+   {
+    "text": "XXXX XXXX 4418",
+    "label": "account number",
+    "score": 0.9833984375,
+    "start": 116,
+    "end": 130,
+    "bbox": null,
+    "masked": "[REDACTED]"
+   },
+   {
+    "text": "MOCK0003112",
+    "label": "unique identifier",
+    "score": 0.6240234375,
+    "start": 143,
+    "end": 154,
+    "bbox": null,
+    "masked": "[REDACTED]"
+   }
+  ]
+ },
+ "replay_source": "live_sie_serverless_D015",
+ "latency_ms": 343,
+ "credits": 2.0,
+ "cost_usd": 2e-05
+}

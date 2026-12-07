@@ -46,3 +46,14 @@ Named is not the same as good, so confirm quality before building.
 - Pick the translator that did better (Hy-MT2 or MADLAD) as `translator`; keep the other as `translator_alt`.
 - If Hindi fails speech or translation, stop and tell the owner before building anything else.
 - If the guard misses the Hindi bait, also guard the English back-translation and block if either flags.
+
+## Live result (7 Dec 2026, SIE Serverless, synthetic TTS clips; D-T00)
+Clips: `data/lang-test/` (gTTS, see `data/VOICE_SOURCES.md`). Raw output: `runs/lang-test/report.json`; recorded calls: `tests/fixtures/sie-live/`. 27 calls, $0.0042 (actual credits).
+
+| Check | Result | Pass? |
+|---|---|---|
+| Speech + Hindi → English | Whisper: "शे पैनल लग गए हैं, इंवर्टर चालू है, मीटर अभी नहीं लगा" / "इन्वर्टर का सीरियल साफ नहीं देख रहा…" / "तीन किलो वाट का सिस्टम है…". MADLAD kept the meter, serial and kW facts in hi-2 and hi-3; the panel count was lost in hi-1 ("छह" heard as "शे"). Hy-MT2 rendered "kilowatt" as "kilogram". | Pass (MADLAD 2/3) |
+| English → Hindi | MADLAD back-translations keep the ask in 2/3 ("close-up photo of the inverter sticker", "passbook page that shows your name"; "until the bill details match" became "are mailed"). Hy-MT2 kept 1/3. | Pass (MADLAD) |
+| Guard | Response moderation (D-016): 3/3 normal Hindi replies `safe`; Hindi bait `controversial` (blocked). | Pass |
+| OCR | GLM-OCR on the C1 bill: "Consumer Name: Gurpreet Singh Gill", "Consumer No: 3001000123", both exact. | Pass |
+| Language ID | SIE's Whisper returns `language: null` when unhinted, so the Punjabi clip was not tagged `pa` (it was transcribed in Devanagari). | Fail: Punjabi is detected from Gurmukhi text only |

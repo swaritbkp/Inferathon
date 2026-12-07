@@ -1,0 +1,12 @@
+{
+ "method": "translate",
+ "model": "madlad400-3b-mt",
+ "served_model": "google/madlad400-3b-mt",
+ "response": {
+  "translation": "कृपया पासबुक पृष्ठ भेजें जो आपका नाम दिखाता है."
+ },
+ "replay_source": "live_sie_serverless_D015",
+ "latency_ms": 614,
+ "credits": 9.0,
+ "cost_usd": 9e-05
+}

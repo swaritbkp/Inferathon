@@ -1,0 +1,23 @@
+{
+ "method": "redact",
+ "model": "superlinked/pii-redact",
+ "served_model": "superlinked/pii-redact",
+ "response": {
+  "masked_text": "[REDACTED], tuhada bill te passbook bhej do ji, 6 panel lagge ne",
+  "entities": [
+   {
+    "text": "Sat sri akal veerji",
+    "label": "person",
+    "score": 0.96630859375,
+    "start": 0,
+    "end": 19,
+    "bbox": null,
+    "masked": "[REDACTED]"
+   }
+  ]
+ },
+ "replay_source": "live_sie_serverless_D015",
+ "latency_ms": 350,
+ "credits": 1.0,
+ "cost_usd": 1e-05
+}

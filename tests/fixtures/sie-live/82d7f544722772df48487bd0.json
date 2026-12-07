@@ -1,0 +1,12 @@
+{
+ "method": "translate",
+ "model": "tencent/Hy-MT2-1.8B",
+ "served_model": "tencent/Hy-MT2-1.8B",
+ "response": {
+  "translation": "कृपया, उस पासबुक पृष्ठ को भेजें, जिसमें आपका नाम दर्ज है।"
+ },
+ "replay_source": "live_sie_serverless_D015",
+ "latency_ms": 1088,
+ "credits": 28.0,
+ "cost_usd": 0.00028
+}

@@ -1,0 +1,12 @@
+{
+ "method": "translate",
+ "model": "madlad400-3b-mt",
+ "served_model": "google/madlad400-3b-mt",
+ "response": {
+  "translation": "I'm not sure what the serial number is on the inverter. I'll take a picture tomorrow."
+ },
+ "replay_source": "live_sie_serverless_D015",
+ "latency_ms": 777,
+ "credits": 15.0,
+ "cost_usd": 0.00015
+}

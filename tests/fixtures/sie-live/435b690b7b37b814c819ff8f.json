@@ -1,0 +1,12 @@
+{
+ "method": "translate",
+ "model": "tencent/Hy-MT2-1.8B",
+ "served_model": "tencent/Hy-MT2-1.8B",
+ "response": {
+  "translation": "कृपया इनवर्टर स्टिकर का छोटा फोटो भेजें।"
+ },
+ "replay_source": "live_sie_serverless_D015",
+ "latency_ms": 873,
+ "credits": 22.0,
+ "cost_usd": 0.00022
+}

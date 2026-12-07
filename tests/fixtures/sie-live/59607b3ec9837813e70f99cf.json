@@ -1,0 +1,53 @@
+{
+ "method": "extract",
+ "model": "gliner2",
+ "served_model": "fastino/gliner2-large-v1",
+ "response": {
+  "entities": [
+   {
+    "text": "HARPRIT KAUR",
+    "label": "name",
+    "score": 1.0,
+    "start": 66,
+    "end": 78,
+    "bbox": null
+   },
+   {
+    "text": "3002000417",
+    "label": "consumer_no",
+    "score": 1.0,
+    "start": 92,
+    "end": 102,
+    "bbox": null
+   },
+   {
+    "text": "PB1234567",
+    "label": "meter_no",
+    "score": 1.0,
+    "start": 113,
+    "end": 122,
+    "bbox": null
+   },
+   {
+    "text": "DS",
+    "label": "category",
+    "score": 0.99169921875,
+    "start": 140,
+    "end": 142,
+    "bbox": null
+   },
+   {
+    "text": "5 kW",
+    "label": "sanctioned_load_kw",
+    "score": 1.0,
+    "start": 178,
+    "end": 182,
+    "bbox": null
+   }
+  ]
+ },
+ "replay_source": "live_sie_serverless_D015",
+ "latency_ms": 830,
+ "credits": 2.0,
+ "cost_usd": 2e-05
+}

@@ -1,0 +1,32 @@
+{
+ "method": "redact",
+ "model": "superlinked/pii-redact",
+ "served_model": "superlinked/pii-redact",
+ "response": {
+  "masked_text": "Consumer Name: [REDACTED]\nConsumer No: [REDACTED]\nMeter No: HR0456789\nTariff Category: DS (Domestic Supply)\nSanctioned Load: 4 kW\nSupply District: Panipat\nBill Status: Paid / Active Connection\n\nSPECIMEN - SYNTHETIC DEMO (NOT A REAL BILL)",
+  "entities": [
+   {
+    "text": "Sunita Devi Verma",
+    "label": "person",
+    "score": 0.99853515625,
+    "start": 15,
+    "end": 32,
+    "bbox": null,
+    "masked": "[REDACTED]"
+   },
+   {
+    "text": "3004000812",
+    "label": "customer id",
+    "score": 0.98583984375,
+    "start": 46,
+    "end": 56,
+    "bbox": null,
+    "masked": "[REDACTED]"
+   }
+  ]
+ },
+ "replay_source": "live_sie_serverless_D015",
+ "latency_ms": 930,
+ "credits": 2.0,
+ "cost_usd": 2e-05
+}

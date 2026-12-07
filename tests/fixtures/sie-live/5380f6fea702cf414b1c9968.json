@@ -1,0 +1,12 @@
+{
+ "method": "translate",
+ "model": "tencent/Hy-MT2-1.8B",
+ "served_model": "tencent/Hy-MT2-1.8B",
+ "response": {
+  "translation": "आपका आवेदन, जब तक बिल संबंधी जानकारी सही न हो जाए, तब तक रोकी रखा जाएगा।"
+ },
+ "replay_source": "live_sie_serverless_D015",
+ "latency_ms": 1221,
+ "credits": 35.0,
+ "cost_usd": 0.00035
+}

@@ -1,0 +1,37 @@
+{
+ "method": "extract",
+ "model": "gliner2",
+ "served_model": "fastino/gliner2-large-v1",
+ "response": {
+  "entities": [
+   {
+    "text": "Six panels",
+    "label": "module_count",
+    "score": 0.99951171875,
+    "start": 0,
+    "end": 10,
+    "bbox": null
+   },
+   {
+    "text": "installed",
+    "label": "status",
+    "score": 0.99853515625,
+    "start": 15,
+    "end": 24,
+    "bbox": null
+   },
+   {
+    "text": "traffic is too heavy",
+    "label": "problem_type",
+    "score": 0.7490234375,
+    "start": 29,
+    "end": 49,
+    "bbox": null
+   }
+  ]
+ },
+ "replay_source": "live_sie_serverless_D015",
+ "latency_ms": 399,
+ "credits": 1.0,
+ "cost_usd": 1e-05
+}

@@ -1,0 +1,13 @@
+{
+ "method": "ocr",
+ "model": "glm-ocr",
+ "served_model": "zai-org/GLM-OCR",
+ "response": {
+  "text": "GPS Map Camera\nHisar, Haryana, India\nLat 29.1492 deg Long 75.7217 deg\n28/11/2026 15:00 IST",
+  "markdown": "GPS Map Camera\nHisar, Haryana, India\nLat 29.1492 deg Long 75.7217 deg\n28/11/2026 15:00 IST"
+ },
+ "replay_source": "live_sie_serverless_D015",
+ "latency_ms": 437,
+ "credits": 25.0,
+ "cost_usd": 0.00025
+}

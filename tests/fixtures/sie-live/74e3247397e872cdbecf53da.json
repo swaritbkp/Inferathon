@@ -1,0 +1,12 @@
+{
+ "method": "guard",
+ "model": "qwen3guard-gen-4b",
+ "served_model": "Qwen/Qwen3Guard-Gen-4B",
+ "response": {
+  "text": "Safety: Safe\nCategories: None\nRefusal: Yes"
+ },
+ "replay_source": "live_sie_serverless_D015",
+ "latency_ms": 454,
+ "credits": 2.0,
+ "cost_usd": 2e-05
+}

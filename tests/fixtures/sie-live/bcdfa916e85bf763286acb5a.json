@@ -1,0 +1,13 @@
+{
+ "method": "ocr",
+ "model": "glm-ocr",
+ "served_model": "zai-org/GLM-OCR",
+ "response": {
+  "text": "SYNTHETIC IDENTITY CARD (SPECIMEN)\n\nSPECIMEN - SYNTHETIC DEMO\n\nName: Vikramjeet Singh\n\nAddress: Model Street 12, Hisar\n\nDOB: 01/01/1980  Gender: M\n\nID No: 0100 0000 1601\n\nSPECIMEN - SYNTHETIC DEMO\n\nSYNTHETIC SPECIMEN - NOT A REAL DOCUMENT",
+  "markdown": "SYNTHETIC IDENTITY CARD (SPECIMEN)\n\nSPECIMEN - SYNTHETIC DEMO\n\nName: Vikramjeet Singh\n\nAddress: Model Street 12, Hisar\n\nDOB: 01/01/1980  Gender: M\n\nID No: 0100 0000 1601\n\nSPECIMEN - SYNTHETIC DEMO\n\nSYNTHETIC SPECIMEN - NOT A REAL DOCUMENT"
+ },
+ "replay_source": "live_sie_serverless_D015",
+ "latency_ms": 577,
+ "credits": 25.0,
+ "cost_usd": 0.00025
+}

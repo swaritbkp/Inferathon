@@ -1,0 +1,12 @@
+{
+ "method": "translate",
+ "model": "madlad400-3b-mt",
+ "served_model": "google/madlad400-3b-mt",
+ "response": {
+  "translation": "बिल विवरण मेल तक आपका अनुप्रयोग ठहरा हुआ है."
+ },
+ "replay_source": "live_sie_serverless_D015",
+ "latency_ms": 563,
+ "credits": 8.0,
+ "cost_usd": 8e-05
+}

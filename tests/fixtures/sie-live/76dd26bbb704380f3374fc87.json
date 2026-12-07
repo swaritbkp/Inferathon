@@ -1,0 +1,21 @@
+{
+ "method": "detect",
+ "model": "owlv2",
+ "served_model": "google/owlv2-base-patch16-ensemble",
+ "response": [
+  {
+   "box": [
+    22.0,
+    298.0,
+    1265.0,
+    922.0
+   ],
+   "score": 0.103024423122406,
+   "label": "solar panel"
+  }
+ ],
+ "replay_source": "live_sie_serverless_D015",
+ "latency_ms": 675,
+ "credits": 24.0,
+ "cost_usd": 0.00024
+}

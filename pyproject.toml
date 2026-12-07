@@ -14,6 +14,7 @@ dependencies = [
   "rapidfuzz>=3.9",
   "reportlab>=4.2",
   "python-dotenv>=1.0",
+  "pypdfium2>=5.15.2",
 ]
 [project.optional-dependencies]
 ui = ["streamlit>=1.39"]   # stretch only (D-007); the HTML report needs nothing extra

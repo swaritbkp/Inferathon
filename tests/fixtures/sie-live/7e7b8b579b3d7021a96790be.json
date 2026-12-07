@@ -1,0 +1,53 @@
+{
+ "method": "extract",
+ "model": "gliner2",
+ "served_model": "fastino/gliner2-large-v1",
+ "response": {
+  "entities": [
+   {
+    "text": "Rajesh Kumar Mehta",
+    "label": "name",
+    "score": 1.0,
+    "start": 66,
+    "end": 84,
+    "bbox": null
+   },
+   {
+    "text": "3005000729",
+    "label": "consumer_no",
+    "score": 1.0,
+    "start": 124,
+    "end": 134,
+    "bbox": null
+   },
+   {
+    "text": "HR0588991",
+    "label": "meter_no",
+    "score": 1.0,
+    "start": 145,
+    "end": 154,
+    "bbox": null
+   },
+   {
+    "text": "DS",
+    "label": "category",
+    "score": 0.9990234375,
+    "start": 172,
+    "end": 174,
+    "bbox": null
+   },
+   {
+    "text": "5 kW",
+    "label": "sanctioned_load_kw",
+    "score": 1.0,
+    "start": 210,
+    "end": 214,
+    "bbox": null
+   }
+  ]
+ },
+ "replay_source": "live_sie_serverless_D015",
+ "latency_ms": 843,
+ "credits": 2.0,
+ "cost_usd": 2e-05
+}

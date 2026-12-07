@@ -1,0 +1,12 @@
+{
+ "method": "translate",
+ "model": "madlad400-3b-mt",
+ "served_model": "google/madlad400-3b-mt",
+ "response": {
+  "translation": "bill and passbook has been sent to you"
+ },
+ "replay_source": "live_sie_serverless_D015",
+ "latency_ms": 986,
+ "credits": 6.0,
+ "cost_usd": 6e-05
+}

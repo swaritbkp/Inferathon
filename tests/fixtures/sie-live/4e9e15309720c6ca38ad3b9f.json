@@ -1,0 +1,41 @@
+{
+ "method": "redact",
+ "model": "superlinked/pii-redact",
+ "served_model": "superlinked/pii-redact",
+ "response": {
+  "masked_text": "SYNTHETIC RURAL BANK - PASSBOOK FIRST PAGE\n\nAccount Holder: [REDACTED]\nSPECIMEN - SYNTHETIC DEMO\n\nAccount No: [REDACTED]\n\nIFSC Code: MOCK0002345\n\nBranch: [REDACTED] Main (Mock)\n\nAccount Type: Savings (Single)\n\nSPECIMEN - SYNTHETIC DEMO\n\nSYNTHETIC SPECIMEN - NOT A REAL DOCUMENT",
+  "entities": [
+   {
+    "text": "H. K. Sandhu",
+    "label": "person",
+    "score": 0.99951171875,
+    "start": 60,
+    "end": 72,
+    "bbox": null,
+    "masked": "[REDACTED]"
+   },
+   {
+    "text": "XXXX XXXX 7742",
+    "label": "account number",
+    "score": 0.9814453125,
+    "start": 112,
+    "end": 126,
+    "bbox": null,
+    "masked": "[REDACTED]"
+   },
+   {
+    "text": "Ludhiana",
+    "label": "city",
+    "score": 0.64697265625,
+    "start": 160,
+    "end": 168,
+    "bbox": null,
+    "masked": "[REDACTED]"
+   }
+  ]
+ },
+ "replay_source": "live_sie_serverless_D015",
+ "latency_ms": 329,
+ "credits": 2.0,
+ "cost_usd": 2e-05
+}

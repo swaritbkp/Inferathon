@@ -1,0 +1,12 @@
+{
+ "method": "generate",
+ "model": "qwen3.8-27b",
+ "served_model": "Qwen/Qwen3.8-27B-FP8",
+ "response": {
+  "text": "नमस्ते जी, आपकी सभी दस्तावेज और फोटो प्राप्त हो चुके हैं और जांच भी कर ली गई है। अब हम इंस्पेक्शन की रिक्वेस्ट करेंगे और आपको अपडेट करते रहेंगे। धन्यवाद, इंस्टॉलर ऑफिस"
+ },
+ "replay_source": "live_sie_serverless_D015",
+ "latency_ms": 1999,
+ "credits": 25.0,
+ "cost_usd": 0.00025
+}

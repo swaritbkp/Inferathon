@@ -1,0 +1,13 @@
+{
+ "method": "ocr",
+ "model": "glm-ocr",
+ "served_model": "zai-org/GLM-OCR",
+ "response": {
+  "text": "SOLAR GRID-TIE INVERTER\n\nMODEL: MOCK-3K-1PH\n\nRATING: 3.24 kW AC\n\nS/N: INV3K-24-0092",
+  "markdown": "SOLAR GRID-TIE INVERTER\n\nMODEL: MOCK-3K-1PH\n\nRATING: 3.24 kW AC\n\nS/N: INV3K-24-0092"
+ },
+ "replay_source": "live_sie_serverless_D015",
+ "latency_ms": 1612,
+ "credits": 25.0,
+ "cost_usd": 0.00025
+}

@@ -1,0 +1,41 @@
+{
+ "method": "redact",
+ "model": "superlinked/pii-redact",
+ "served_model": "superlinked/pii-redact",
+ "response": {
+  "masked_text": "SYNTHETIC RURAL BANK - PASSBOOK FIRST PAGE\n\nAccount Holder: [REDACTED]\nSPECIMEN - SYNTHETIC DEMO\n\nAccount No: [REDACTED]\n\nIFSC Code: [REDACTED]\n\nBranch: Hisar Main (Mock)\n\nAccount Type: Savings (Single)\n\nSPECIMEN - SYNTHETIC DEMO\n\nSYNTHETIC SPECIMEN - NOT A REAL DOCUMENT",
+  "entities": [
+   {
+    "text": "Vikramjeet Singh",
+    "label": "person",
+    "score": 0.99951171875,
+    "start": 60,
+    "end": 76,
+    "bbox": null,
+    "masked": "[REDACTED]"
+   },
+   {
+    "text": "XXXX XXXX 7108",
+    "label": "account number",
+    "score": 0.984375,
+    "start": 116,
+    "end": 130,
+    "bbox": null,
+    "masked": "[REDACTED]"
+   },
+   {
+    "text": "MOCK0006100",
+    "label": "postal code",
+    "score": 0.6103515625,
+    "start": 143,
+    "end": 154,
+    "bbox": null,
+    "masked": "[REDACTED]"
+   }
+  ]
+ },
+ "replay_source": "live_sie_serverless_D015",
+ "latency_ms": 354,
+ "credits": 2.0,
+ "cost_usd": 2e-05
+}

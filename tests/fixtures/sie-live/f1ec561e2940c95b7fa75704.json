@@ -1,0 +1,13 @@
+{
+ "method": "ocr",
+ "model": "glm-ocr",
+ "served_model": "zai-org/GLM-OCR",
+ "response": {
+  "text": "Consumer Name: Sunita Devi Verma\nConsumer No: 3004000812\nMeter No: HR0456789\nTariff Category: DS (Domestic Supply)\nSanctioned Load: 4 kW\nSupply District: Panipat\nBill Status: Paid / Active Connection\n\nSPECIMEN - SYNTHETIC DEMO (NOT A REAL BILL)",
+  "markdown": "Consumer Name: Sunita Devi Verma\nConsumer No: 3004000812\nMeter No: HR0456789\nTariff Category: DS (Domestic Supply)\nSanctioned Load: 4 kW\nSupply District: Panipat\nBill Status: Paid / Active Connection\n\nSPECIMEN - SYNTHETIC DEMO (NOT A REAL BILL)"
+ },
+ "replay_source": "live_sie_serverless_D015",
+ "latency_ms": 2031,
+ "credits": 25.0,
+ "cost_usd": 0.00025
+}

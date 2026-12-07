@@ -1,0 +1,12 @@
+{
+ "method": "translate",
+ "model": "madlad400-3b-mt",
+ "served_model": "google/madlad400-3b-mt",
+ "response": {
+  "translation": "Hello, please send a close-up photo of the inverter sticker so that the serial number can be clearly seen. Thanks, installer office"
+ },
+ "replay_source": "live_sie_serverless_D015",
+ "latency_ms": 832,
+ "credits": 20.0,
+ "cost_usd": 0.0002
+}

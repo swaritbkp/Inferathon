@@ -1,0 +1,13 @@
+{
+ "method": "ocr",
+ "model": "glm-ocr",
+ "served_model": "zai-org/GLM-OCR",
+ "response": {
+  "text": "BI-DIRECTIONAL NET METER\nEXPORT: 0012.4 kWh\n\nMTR NO: HR0456789\n\nera\nna, India",
+  "markdown": "BI-DIRECTIONAL NET METER\nEXPORT: 0012.4 kWh\n\nMTR NO: HR0456789\n\nera\nna, India"
+ },
+ "replay_source": "live_sie_serverless_D015",
+ "latency_ms": 640,
+ "credits": 25.0,
+ "cost_usd": 0.00025
+}

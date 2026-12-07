@@ -1,0 +1,12 @@
+{
+ "method": "translate",
+ "model": "madlad400-3b-mt",
+ "served_model": "google/madlad400-3b-mt",
+ "response": {
+  "translation": "Shei's got the panels on the roof, the inverters on, the serial number sticker."
+ },
+ "replay_source": "live_sie_serverless_D015",
+ "latency_ms": 744,
+ "credits": 16.0,
+ "cost_usd": 0.00016
+}

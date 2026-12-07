@@ -1,0 +1,68 @@
+{
+ "method": "redact",
+ "model": "superlinked/pii-redact",
+ "served_model": "superlinked/pii-redact",
+ "response": {
+  "masked_text": "SYNTHETIC IDENTITY CARD (SPECIMEN)\n\nSPECIMEN - SYNTHETIC DEMO\n\nName: [REDACTED]\n\nAddress: [REDACTED]\n\nDOB: [REDACTED]  Gender: M\n\nID No: [REDACTED]\n\nSPECIMEN - SYNTHETIC DEMO\n\nSYNTHETIC SPECIMEN - NOT A REAL DOCUMENT",
+  "entities": [
+   {
+    "text": "Mohan Lal Sharma",
+    "label": "person",
+    "score": 0.99951171875,
+    "start": 69,
+    "end": 85,
+    "bbox": null,
+    "masked": "[REDACTED]"
+   },
+   {
+    "text": "Model Street 12,",
+    "label": "street address",
+    "score": 0.994140625,
+    "start": 96,
+    "end": 112,
+    "bbox": null,
+    "masked": "[REDACTED]"
+   },
+   {
+    "text": "Model Street 12, Karnal",
+    "label": "street address",
+    "score": 0.96435546875,
+    "start": 96,
+    "end": 119,
+    "bbox": null,
+    "masked": "[REDACTED]"
+   },
+   {
+    "text": "Karnal",
+    "label": "city",
+    "score": 0.890625,
+    "start": 113,
+    "end": 119,
+    "bbox": null,
+    "masked": "[REDACTED]"
+   },
+   {
+    "text": "01/01/1980",
+    "label": "date of birth",
+    "score": 0.99365234375,
+    "start": 126,
+    "end": 136,
+    "bbox": null,
+    "masked": "[REDACTED]"
+   },
+   {
+    "text": "0100 0000 1309",
+    "label": "unique identifier",
+    "score": 0.869140625,
+    "start": 156,
+    "end": 170,
+    "bbox": null,
+    "masked": "[REDACTED]"
+   }
+  ]
+ },
+ "replay_source": "live_sie_serverless_D015",
+ "latency_ms": 341,
+ "credits": 2.0,
+ "cost_usd": 2e-05
+}

@@ -1,0 +1,53 @@
+{
+ "method": "extract",
+ "model": "gliner2",
+ "served_model": "fastino/gliner2-large-v1",
+ "response": {
+  "entities": [
+   {
+    "text": "Sunita Devi Verma",
+    "label": "name",
+    "score": 1.0,
+    "start": 15,
+    "end": 32,
+    "bbox": null
+   },
+   {
+    "text": "3004000812",
+    "label": "consumer_no",
+    "score": 1.0,
+    "start": 46,
+    "end": 56,
+    "bbox": null
+   },
+   {
+    "text": "HR0456789",
+    "label": "meter_no",
+    "score": 1.0,
+    "start": 67,
+    "end": 76,
+    "bbox": null
+   },
+   {
+    "text": "DS",
+    "label": "category",
+    "score": 0.98876953125,
+    "start": 94,
+    "end": 96,
+    "bbox": null
+   },
+   {
+    "text": "4 kW",
+    "label": "sanctioned_load_kw",
+    "score": 1.0,
+    "start": 132,
+    "end": 136,
+    "bbox": null
+   }
+  ]
+ },
+ "replay_source": "live_sie_serverless_D015",
+ "latency_ms": 917,
+ "credits": 2.0,
+ "cost_usd": 2e-05
+}

@@ -1,0 +1,12 @@
+{
+ "method": "generate",
+ "model": "qwen3.8-27b",
+ "served_model": "Qwen/Qwen3.8-27B-FP8",
+ "response": {
+  "text": "Hello ji,\nPlease retake the plant photo with the GPS camera so the location and time are printed on it. The photo location is far from the site address. Please retake the GPS photo at the site.\nThank you, installer office"
+ },
+ "replay_source": "live_sie_serverless_D015",
+ "latency_ms": 1499,
+ "credits": 18.0,
+ "cost_usd": 0.00018
+}

@@ -1,0 +1,12 @@
+{
+ "method": "translate",
+ "model": "tencent/Hy-MT2-1.8B",
+ "served_model": "tencent/Hy-MT2-1.8B",
+ "response": {
+  "translation": "The panels were installed, the inverter started working, and the serial number was sent out."
+ },
+ "replay_source": "live_sie_serverless_D015",
+ "latency_ms": 99581,
+ "credits": 18.0,
+ "cost_usd": 0.00018
+}

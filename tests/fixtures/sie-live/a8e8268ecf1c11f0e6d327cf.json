@@ -1,0 +1,14 @@
+{
+ "method": "transcribe",
+ "model": "openai/whisper-large-v3-turbo",
+ "served_model": "openai/whisper-large-v3-turbo",
+ "response": {
+  "text": " तीन किलो वाट का सिस्टम है, दो दिन में कमीशनिंग हो जाएगी।",
+  "language": "hi",
+  "segments": []
+ },
+ "replay_source": "live_sie_serverless_D015",
+ "latency_ms": 1013,
+ "credits": 25.0,
+ "cost_usd": 0.00025
+}

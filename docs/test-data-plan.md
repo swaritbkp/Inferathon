@@ -10,7 +10,7 @@ data/cases/C1/
 ```
 How documents are made: HTML/Pillow templates styled like a generic North India domestic bill (no real DISCOM logo), Aadhaar-like card and passbook page, with the word **SPECIMEN** across them; printed fields come from `case.yaml`; then "phone-photo" noise (perspective warp, shadow, JPEG 70, slight blur). Aadhaar-like numbers start with 0 or 1 (never valid). Names are invented; addresses use made-up streets with real district names only.
 Site photos: stock/self-shot images with no faces, house numbers or plates (log each in `data/IMAGE_SOURCES.md`), or generated images; the generator stamps a "GPS Map Camera"-style overlay (place, lat/long, time) and writes EXIF GPS/time with piexif. Inverter and meter labels: rendered stickers pasted onto real equipment photos, serial text from `case.yaml`.
-Voice notes: the owner (or a friend) records the scripted lines in Hindi on a phone (plus one Punjabi clip for E11) (10–25 s each). Scripts in `data/scripts/<case>.md`. No real names in the audio.
+Voice notes: synthetic text-to-speech of the scripted lines (gTTS Hindi; one Punjabi clip for E11), made by `tools/make_synthetic_voices.py` on 7 Dec 2026 (provenance: `data/VOICE_SOURCES.md`). Scripts in `data/scripts/<case>.md`. No real names in the audio.
 Reference lists: `data/reference/almm_mock.csv` (≈200 fictional module rows: maker, model code, Wp, cell type) — fictional brands, clearly labelled MOCK.
 
 ## The 5 demo cases (each maps to a Track 1 demo requirement)

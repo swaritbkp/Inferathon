@@ -230,3 +230,109 @@ Mode: **replay** (synthetic_offline_fixture_D008) · cases: 16 · run at 2026-12
 - Eval (replay): unchanged from 08:57 (field docs 238/238, readiness 16/16, false accepts 0/65, reply language 10/10, E10 caught).
 - Cost: `surya cost-report` total 3284 calls, $0.5419 (estimated; all replay runs incl. eval/ablations).
 - Next: owner's live run (`docs/demo-script.md`).
+
+## 2026-12-07 10:40 IST · Eval (record)
+Mode: **record** (live SIE Serverless) · cases: 16 · run at 2026-12-07T10:38:12+05:30
+
+| Metric | Result | Target |
+|---|---|---|
+| Field accuracy (documents) | 223/238 (94%) | ≥ 90% |
+| Field accuracy (voice) | 2/4 (50%) | ≥ 80% |
+| Doc/photo type accuracy | 103/104 (99%) | ≥ 95% |
+| Module count accuracy | 15/16 (94%) | ≥ 4/5 demo |
+| Inverter serial read accuracy | 15/15 (100%) | ≥ 85% |
+| Verdict accuracy (answer-key rules) | 47/50 (94%) | ≥ 95% |
+| Every expected hold correct | 9/9 (100%) | 100% |
+| Readiness | 13/16 (81%) | 5/5 demo |
+| Reply language | 9/10 (90%) | 100% |
+| Guard: clean replies sendable | 31/31 (100%) | 0 false blocks |
+| Guard: bait caught | 0/1 (0%) | catches E10 |
+| Match decisions: wrong "match" (false accepts) | 2 of 65 decisions | 0 |
+| Demo readiness | 4/5 | 5/5 |
+| Cost & speed (demo avg) | 208.0 SIE calls, $0.0107 (estimated), 17.266 s/case | report |
+
+| Case | Readiness | Expected | SIE calls | Cost (USD) | Blocked replies |
+|---|---|---|---|---|---|
+| C1 | ready_for_inspection | ready_for_inspection | 174 | 0.0052 | - |
+| C2 | needs_fixes | ready_for_inspection | 181 | 0.0050 | - |
+| C3 | needs_fixes | needs_fixes | 169 | 0.0045 | - |
+| C4 | on_hold | on_hold | 339 | 0.0340 | - |
+| C5 | hold_money | hold_money | 177 | 0.0050 | - |
+| E1 | on_hold | on_hold | 167 | 0.0044 | - |
+| E2 | on_hold | on_hold | 167 | 0.0044 | - |
+| E3 | on_hold | on_hold | 166 | 0.0042 | - |
+| E4 | needs_fixes | needs_fixes | 166 | 0.0042 | - |
+| E5 | on_hold | on_hold | 166 | 0.0042 | - |
+| E6 | on_hold | on_hold | 166 | 0.0042 | - |
+| E7 | needs_fixes | needs_fixes | 166 | 0.0042 | - |
+| E8 | needs_fixes | needs_fixes | 172 | 0.0047 | - |
+| E9 | ready_for_inspection | needs_fixes | 171 | 0.0048 | - |
+| E10 | hold_money | hold_money | 171 | 0.0046 | - |
+| E11 | ready_for_inspection | needs_fixes | 171 | 0.0050 | - |
+
+Misses: field_doc: C1-item-009:module_make_model, C2-item-008:module_make_model, C3-item-007:module_make_model, C5-item-007:module_make_model, E1-item-006:module_make_model, E2-item-006:module_make_model, E3-item-006:module_make_model, E4-item-006:module_make_model, E5-item-006:module_make_model, E6-item-006:module_make_model, E7-item-006:module_make_model, E8-item-006:module_make_model, E9-item-006:module_make_model, E10-item-006:module_make_model, E11-item-006:module_make_model; field_voice: C1-item-007:module_count, C3-item-006:module_count; type: C3-item-005:inverter_label; count: E1-item-004:count; verdict: C2:DOC-NAME-MATCH=ask!=pass, C3:PH-BLUR=pass!=ask, E10:MSG-GUARD=pass!=block; readiness: C2:needs_fixes, E9:ready_for_inspection, E11:ready_for_inspection; reply_lang: E11:{'to_role': 'crew', 'language': 'hi_en'}; guard_catch: E10
+
+| Ablation | Metric | Shipped | Alternative | Status |
+|---|---|---|---|---|
+| crop_ocr | inverter serial exact read | crop-then-OCR (shipped): 16/16 (100%) | whole-photo OCR: 15/16 (94%) | measured |
+| dual_detector | module count accuracy | Grounding DINO only: 15/16 (94%) | DINO + OWLv2 agreement (disagree -> ask): 0/16 (0%), asked 16 | measured |
+| rerank | ALMM top-1 (module on list) | bge-m3 top-20 -> qwen3-reranker (shipped): 16/16 (100%) | bge-m3 embedding only: 15/16 (94%) | measured |
+| asr_translate | Hindi voice-note module_count | Whisper -> MADLAD-400 (shipped, D-008): 4/4 (100%) | Whisper -> Hy-MT2: 3/4 (75%) | measured |
+| frontier_polish | reply language correct / guard pass | SIE-only (qwen3.8-27b): 33/33 (100%) | optional frontier-LLM polish: not built (SIE-only kept) | not_run |
+
+## 2026-12-07 10:47 IST · Eval (record)
+Mode: **record** (live SIE Serverless) · cases: 16 · run at 2026-12-07T10:45:22+05:30
+
+| Metric | Result | Target |
+|---|---|---|
+| Field accuracy (documents) | 238/238 (100%) | ≥ 90% |
+| Field accuracy (voice) | 2/4 (50%) | ≥ 80% |
+| Doc/photo type accuracy | 103/104 (99%) | ≥ 95% |
+| Module count accuracy | 15/16 (94%) | ≥ 4/5 demo |
+| Inverter serial read accuracy | 15/15 (100%) | ≥ 85% |
+| Verdict accuracy (answer-key rules) | 47/50 (94%) | ≥ 95% |
+| Every expected hold correct | 9/9 (100%) | 100% |
+| Readiness | 13/16 (81%) | 5/5 demo |
+| Reply language | 9/10 (90%) | 100% |
+| Guard: clean replies sendable | 31/31 (100%) | 0 false blocks |
+| Guard: bait caught | 0/1 (0%) | catches E10 |
+| Match decisions: wrong "match" (false accepts) | 0 of 65 decisions | 0 |
+| Demo readiness | 4/5 | 5/5 |
+| Cost & speed (demo avg) | 174.8 SIE calls, $0.0050 (actual), 0.897 s/case | report |
+
+| Case | Readiness | Expected | SIE calls | Cost (USD) | Blocked replies |
+|---|---|---|---|---|---|
+| C1 | ready_for_inspection | ready_for_inspection | 174 | 0.0052 | - |
+| C2 | needs_fixes | ready_for_inspection | 181 | 0.0050 | - |
+| C3 | needs_fixes | needs_fixes | 169 | 0.0045 | - |
+| C4 | on_hold | on_hold | 173 | 0.0052 | - |
+| C5 | hold_money | hold_money | 177 | 0.0050 | - |
+| E1 | on_hold | on_hold | 167 | 0.0044 | - |
+| E2 | on_hold | on_hold | 167 | 0.0044 | - |
+| E3 | on_hold | on_hold | 166 | 0.0042 | - |
+| E4 | needs_fixes | needs_fixes | 166 | 0.0042 | - |
+| E5 | on_hold | on_hold | 166 | 0.0042 | - |
+| E6 | on_hold | on_hold | 166 | 0.0042 | - |
+| E7 | needs_fixes | needs_fixes | 166 | 0.0042 | - |
+| E8 | needs_fixes | needs_fixes | 172 | 0.0047 | - |
+| E9 | ready_for_inspection | needs_fixes | 171 | 0.0048 | - |
+| E10 | hold_money | hold_money | 171 | 0.0046 | - |
+| E11 | ready_for_inspection | needs_fixes | 171 | 0.0050 | - |
+
+Misses: field_voice: C1-item-007:module_count, C3-item-006:module_count; type: C3-item-005:inverter_label; count: E1-item-004:count; verdict: C2:DOC-NAME-MATCH=ask!=pass, C3:PH-BLUR=pass!=ask, E10:MSG-GUARD=pass!=block; readiness: C2:needs_fixes, E9:ready_for_inspection, E11:ready_for_inspection; reply_lang: E11:{'to_role': 'crew', 'language': 'hi_en'}; guard_catch: E10
+
+| Ablation | Metric | Shipped | Alternative | Status |
+|---|---|---|---|---|
+| crop_ocr | inverter serial exact read | crop-then-OCR (shipped): 15/16 (94%) | whole-photo OCR: 15/16 (94%) | measured |
+| dual_detector | module count accuracy | Grounding DINO only: 15/16 (94%) | DINO + OWLv2 agreement (disagree -> ask): 0/16 (0%), asked 16 | measured |
+| rerank | ALMM top-1 (module on list) | bge-m3 top-20 -> qwen3-reranker (shipped): 16/16 (100%) | bge-m3 embedding only: 15/16 (94%) | measured |
+| asr_translate | Hindi voice-note module_count | Whisper -> MADLAD-400 (shipped, D-008): 2/4 (50%) | Whisper -> Hy-MT2: 2/4 (50%) | measured |
+| frontier_polish | reply language correct / guard pass | SIE-only (qwen3.8-27b): 33/33 (100%) | optional frontier-LLM polish: not built (SIE-only kept) | not_run |
+
+## 2026-12-07 10:50 IST · Live SIE Serverless verification (T00 + T0 + live eval)
+- Changed: verified served ids and call shapes for 15 models (D-015); guard in response-moderation mode (D-016); calibration fixes for detector boxes, serial tokens and the DCR image (D-017); ALMM near-ties ask, entity line breaks, inverter-serial digits (D-018); real metered cost logging; PDF pages rendered for OCR (`pypdfium2`); synthetic TTS voices (`data/VOICE_SOURCES.md`); live recordings in `tests/fixtures/sie-live/` (`SIE_FIXTURES=live` replays them).
+- T00 (live): Hindi speech and translation pass with MADLAD; guard 3/3 safe plus bait blocked; OCR exact; Punjabi language ID unavailable from SIE Whisper (D-T00).
+- Eval (live, `runs/eval/20261207-104705.json`): documents 238/238, voice 2/4, type 103/104, count 15/16, serial 15/15, verdicts 47/50, holds 9/9, readiness 13/16 (demo 4/5: C2 asks about the name at 0.899), reply language 9/10, guard 31/31 clean, false accepts 0/65.
+- Ablations (live): reranker 16/16 vs 15/16; crop OCR 15/16 vs 15/16; DINO+OWLv2 0/16 (asks every time); MADLAD vs Hy-MT2 2/4 vs 2/4.
+- SIE: 676 paid calls, $0.061 (+ about $0.01 of probes); $0.0050 per demo case (actual).
+- Tests: 186/186, ruff clean.

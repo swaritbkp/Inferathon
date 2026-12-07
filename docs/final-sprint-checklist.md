@@ -1,0 +1,50 @@
+# Final sprint checklist (7 Dec 2026, cutoff 10:00 PM IST)
+Persistent across context compactions: update the boxes after every phase. Full brief: the owner's message of 7 Dec ~10:50 IST (Phases 0–5).
+
+## Global invariants (check every phase)
+- [x] `.env` never printed or staged (`git check-ignore -q .env`); load with `set -a; source <(tr -d '\r' < .env); set +a`
+- [x] Network calls only in `src/surya/sie_client.py` (`tests/test_no_network.py`)
+- [x] No portal URLs in code; `tools/scan_pii.py` = 0
+- [x] Rules cited (`tests/test_rules_cited.py`); schemas valid (`tests/test_schemas.py`)
+- [x] `SIE_MODE=replay` (synthetic) AND `SIE_FIXTURES=live SIE_MODE=replay` (live recordings) both pass `surya demo --all` (live replay: 4/5, C2 asks; that is the honest live result)
+- [x] Live retries capped at 3; spend well inside the $20 credit (≈ $0.07 used by Phase 0)
+- Honesty: C2 live = name `ask` at 0.899 (not a forged doc). E10 live = no bait produced by the LLM; the guard blocked bait in T00 and in replay. Never claim otherwise.
+
+## Phase 0 — live-verified baseline
+- [x] Live sweep done (`runs/eval/20261207-104705.json`): docs 238/238, false accepts 0/65, holds 9/9, readiness 13/16 (demo 4/5), $0.0050/case actual
+- [x] Live demo + C5 reject (C5 → ready_for_inspection, report updated)
+- [x] README live numbers, zero `PENDING`
+- [x] demo-script, progress entry; ruff / pytest / scan_pii green; both replays
+- [x] Commit `feat: live SIE verified baseline (15 models, real metered costs)` + push
+
+## Phase 1 — drop Punjabi (English + Hindi/Hinglish)
+- [ ] Remove pa-1 clip, Punjabi paths in tools/docs/tests/README; config languages; E11 handled (decision entry citing the live Whisper probe)
+- [ ] Verify (pytest, ruff, scan_pii, both replays); commit `chore: drop unsupported Punjabi; standardize English + Hindi/Hinglish` + push
+
+## Phase 2 — Surya Design Studio + interactive workbench
+- [ ] `config/solar_sizing.yaml`, `schemas/solar_design.schema.json`, cited rules in `rules/claims/` (owner-requested)
+- [ ] `src/surya/designer.py` + `surya design <case>` / `--bill-kwh --roof-sqft --load-kw --tariff --city`
+- [ ] SIE reuse: bill fields, BGE-M3 + reranker ALMM pick, Qwen3.8 + Qwen3Guard EN + HI quote
+- [ ] 3 options (Subsidy Sweet-Spot / Full Bill Offset / Compact Roof-Safe) with kW, panels, cost, CFA, net, savings, payback, 25-yr, CO2
+- [ ] SVG roof schematic; wired into `demo --all`; fixtures in `sie/` (synthetic) and `sie-live/` (recorded)
+- [ ] Workbench `runs/report/index.html`: KPI strip + 4 tabs, offline, interactive sliders redraw SVG
+- [ ] `tests/test_solar_design.py`; verify; commit `feat: add Surya Design Studio and interactive executive workbench` + push
+
+## Phase 3 — audit + clean clone
+- [ ] Browser check of the workbench (console errors, sliders, SVG, overflow); numbers trace to real outputs
+- [ ] Clean clone: uv sync, ruff, pytest, scan_pii, demo (synthetic), demo (`SIE_FIXTURES=live`), no secrets
+- [ ] Commit `chore: FAANG polish and clean-clone dual-replay verification` + push
+
+## Phase 4 — submission pack
+- [ ] README: Design → Quote → Verify → Protect, 60-second quickstart
+- [ ] `docs/submission/GEEK_SPACE_SUBMISSION.md`, `PITCH_DECK.html` (8 slides), `DEMO_WALKTHROUGH.md`
+- [ ] Commit `docs: final README and Geek Space submission pack` + push
+
+## Phase 5 — HyperFrames demo video
+- [ ] Inspect hyperframes skill; tools (ffmpeg, Chromium, gtts)
+- [ ] Real captures of the workbench tabs + CLI
+- [ ] `video/` project → `artifacts/surya-desk-demo.mp4` (1920x1080, H.264 + AAC, 150–175 s); `artifacts/*.mp4` gitignored
+- [ ] ffprobe + frame check; commit `video/`, `.gitignore`, checklist + push
+
+## Handoff
+- [ ] Final hash, test count, ruff, scan_pii, dual replay; live numbers + spend; paths; one remaining manual step

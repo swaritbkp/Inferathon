@@ -1,0 +1,13 @@
+{
+ "method": "redact",
+ "model": "superlinked/pii-redact",
+ "served_model": "superlinked/pii-redact",
+ "response": {
+  "masked_text": "bill and passbook has been sent to you",
+  "entities": []
+ },
+ "replay_source": "live_sie_serverless_D015",
+ "latency_ms": 344,
+ "credits": 1.0,
+ "cost_usd": 1e-05
+}

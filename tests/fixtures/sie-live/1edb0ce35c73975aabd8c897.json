@@ -1,0 +1,29 @@
+{
+ "method": "extract",
+ "model": "gliner2",
+ "served_model": "fastino/gliner2-large-v1",
+ "response": {
+  "entities": [
+   {
+    "text": "Harpreet Kaur Sandhu",
+    "label": "name",
+    "score": 1.0,
+    "start": 69,
+    "end": 89,
+    "bbox": null
+   },
+   {
+    "text": "0100 0000 0819",
+    "label": "aadhaar_last4",
+    "score": 0.9501953125,
+    "start": 162,
+    "end": 176,
+    "bbox": null
+   }
+  ]
+ },
+ "replay_source": "live_sie_serverless_D015",
+ "latency_ms": 363,
+ "credits": 2.0,
+ "cost_usd": 2e-05
+}

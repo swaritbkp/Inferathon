@@ -1,0 +1,14 @@
+{
+ "method": "transcribe",
+ "model": "openai/whisper-large-v3-turbo",
+ "served_model": "openai/whisper-large-v3-turbo",
+ "response": {
+  "text": " शेय पैनल लग गये, इन्वर्टर चालू हो गया, सीरियल की फोटो भेज दी।",
+  "language": "hi",
+  "segments": []
+ },
+ "replay_source": "live_sie_serverless_D015",
+ "latency_ms": 1754,
+ "credits": 29.0,
+ "cost_usd": 0.00029
+}

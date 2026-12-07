@@ -227,7 +227,8 @@ def _normalize_serials(raw_val: Any) -> tuple[list[str], list[str]]:
     cleaned: list[str] = []
     for item in items:
         parts = re.split(r"[,\s;]+", str(item or "").strip())
-        cleaned.extend(p.upper() for p in parts if p)
+        # A serial always carries digits: live GLiNER2 tagged the words "serial number" themselves (D-017).
+        cleaned.extend(p.upper() for p in parts if p and any(ch.isdigit() for ch in p))
     return cleaned, cleaned
 
 
@@ -262,6 +263,8 @@ def _normalize_identifier(name: str, text_val: str) -> tuple[str, str | None]:
         return text_val, norm or None
     if name in ("meter_no", "inverter_serial"):
         norm = re.sub(r"[^A-Z0-9-]", "", text_val.upper())
+        if name == "inverter_serial" and not any(ch.isdigit() for ch in norm):
+            return "", None  # a serial carries digits: live GLiNER2 tagged the word "sticker" (D-017)
         return text_val, norm or None
     code = re.sub(r"\s+", "", text_val.upper())
     return text_val, code if _IFSC_RE.fullmatch(code) else None
@@ -302,6 +305,8 @@ def _parse_entities_list(entities: list[Any]) -> dict[str, dict[str, Any]]:
         val = ent.get("value", ent.get("text"))
         if not label or val is None:
             continue
+        if isinstance(val, str) and "\n" in val.strip():  # live GLiNER2 spans can run onto the next line (D-017)
+            val = val.strip().split("\n", 1)[0].strip()
         conf = _clamp_conf(ent.get("confidence", ent.get("score")))
         span = _coerce_span([ent.get("start"), ent.get("end")])
         if label == "module_serials":

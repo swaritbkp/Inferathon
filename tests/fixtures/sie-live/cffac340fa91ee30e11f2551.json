@@ -1,0 +1,12 @@
+{
+ "method": "translate",
+ "model": "madlad400-3b-mt",
+ "served_model": "google/madlad400-3b-mt",
+ "response": {
+  "translation": "Hello, we have received a different bank account information. Nothing will be changed until confirmed on the phone. Please do not share any OTP. Thanks, Installer Office"
+ },
+ "replay_source": "live_sie_serverless_D015",
+ "latency_ms": 927,
+ "credits": 23.0,
+ "cost_usd": 0.00023
+}

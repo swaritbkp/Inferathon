@@ -1,0 +1,12 @@
+{
+ "method": "translate",
+ "model": "tencent/Hy-MT2-1.8B",
+ "served_model": "tencent/Hy-MT2-1.8B",
+ "response": {
+  "translation": "Your application will be held in abeyance, until the information related to the bill is correct."
+ },
+ "replay_source": "live_sie_serverless_D015",
+ "latency_ms": 680,
+ "credits": 20.0,
+ "cost_usd": 0.0002
+}

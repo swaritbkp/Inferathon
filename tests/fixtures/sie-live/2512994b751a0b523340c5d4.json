@@ -1,0 +1,12 @@
+{
+ "method": "generate",
+ "model": "qwen3.8-27b",
+ "served_model": "Qwen/Qwen3.8-27B-FP8",
+ "response": {
+  "text": "Hello ji,\nPlease retake the array photo so that all modules are fully visible.\nThank you, installer office"
+ },
+ "replay_source": "live_sie_serverless_D015",
+ "latency_ms": 939,
+ "credits": 10.0,
+ "cost_usd": 0.0001
+}

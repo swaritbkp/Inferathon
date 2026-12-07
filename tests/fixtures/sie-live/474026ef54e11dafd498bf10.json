@@ -1,0 +1,12 @@
+{
+ "method": "translate",
+ "model": "tencent/Hy-MT2-1.8B",
+ "served_model": "tencent/Hy-MT2-1.8B",
+ "response": {
+  "translation": "I can’t see the serial number of the inverter clearly. I’ll take pictures of it tomorrow."
+ },
+ "replay_source": "live_sie_serverless_D015",
+ "latency_ms": 723,
+ "credits": 20.0,
+ "cost_usd": 0.0002
+}

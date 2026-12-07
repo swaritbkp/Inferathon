@@ -1,0 +1,12 @@
+{
+ "method": "translate",
+ "model": "madlad400-3b-mt",
+ "served_model": "google/madlad400-3b-mt",
+ "response": {
+  "translation": "कृपया इनवर्टर स्टिकर की एक नज़दीकी तस्वीर भेजें."
+ },
+ "replay_source": "live_sie_serverless_D015",
+ "latency_ms": 650,
+ "credits": 11.0,
+ "cost_usd": 0.00011
+}

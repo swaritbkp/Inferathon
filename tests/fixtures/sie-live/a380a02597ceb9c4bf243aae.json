@@ -1,0 +1,23 @@
+{
+ "method": "redact",
+ "model": "superlinked/pii-redact",
+ "served_model": "superlinked/pii-redact",
+ "response": {
+  "masked_text": "Koi bhi [REDACTED] daal do, main cash de dunga",
+  "entities": [
+   {
+    "text": "bank account",
+    "label": "account number",
+    "score": 0.94970703125,
+    "start": 8,
+    "end": 20,
+    "bbox": null,
+    "masked": "[REDACTED]"
+   }
+  ]
+ },
+ "replay_source": "live_sie_serverless_D015",
+ "latency_ms": 336,
+ "credits": 1.0,
+ "cost_usd": 1e-05
+}

@@ -1,0 +1,101 @@
+{
+ "method": "extract",
+ "model": "gliner2",
+ "served_model": "fastino/gliner2-large-v1",
+ "response": {
+  "entities": [
+   {
+    "text": "Vikramjeet Singh",
+    "label": "name",
+    "score": 1.0,
+    "start": 66,
+    "end": 82,
+    "bbox": null
+   },
+   {
+    "text": "3006000104",
+    "label": "consumer_no",
+    "score": 1.0,
+    "start": 97,
+    "end": 107,
+    "bbox": null
+   },
+   {
+    "text": "PENTARAY",
+    "label": "module_make",
+    "score": 0.99365234375,
+    "start": 128,
+    "end": 136,
+    "bbox": null
+   },
+   {
+    "text": "PR-M540-HC\n\nALMM",
+    "label": "module_model",
+    "score": 0.9267578125,
+    "start": 137,
+    "end": 153,
+    "bbox": null
+   },
+   {
+    "text": "6",
+    "label": "module_count",
+    "score": 1.0,
+    "start": 177,
+    "end": 178,
+    "bbox": null
+   },
+   {
+    "text": "PR540-26-040101",
+    "label": "module_serials",
+    "score": 0.998046875,
+    "start": 189,
+    "end": 204,
+    "bbox": null
+   },
+   {
+    "text": "PR540-26-040102",
+    "label": "module_serials",
+    "score": 0.998046875,
+    "start": 206,
+    "end": 221,
+    "bbox": null
+   },
+   {
+    "text": "PR540-26-040103",
+    "label": "module_serials",
+    "score": 0.99755859375,
+    "start": 223,
+    "end": 238,
+    "bbox": null
+   },
+   {
+    "text": "PR540-26-040104",
+    "label": "module_serials",
+    "score": 0.99462890625,
+    "start": 241,
+    "end": 256,
+    "bbox": null
+   },
+   {
+    "text": "PR540-26-040105",
+    "label": "module_serials",
+    "score": 0.99755859375,
+    "start": 258,
+    "end": 273,
+    "bbox": null
+   },
+   {
+    "text": "PR540-26-040106",
+    "label": "module_serials",
+    "score": 0.99609375,
+    "start": 275,
+    "end": 290,
+    "bbox": null
+   }
+  ]
+ },
+ "replay_source": "live_sie_serverless_D015",
+ "latency_ms": 390,
+ "credits": 3.0,
+ "cost_usd": 3e-05
+}

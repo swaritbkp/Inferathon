@@ -1,0 +1,45 @@
+{
+ "method": "extract",
+ "model": "gliner2",
+ "served_model": "fastino/gliner2-large-v1",
+ "response": {
+  "entities": [
+   {
+    "text": "installed",
+    "label": "status",
+    "score": 0.9970703125,
+    "start": 26,
+    "end": 35,
+    "bbox": null
+   },
+   {
+    "text": "six pieces",
+    "label": "module_count",
+    "score": 0.98486328125,
+    "start": 39,
+    "end": 49,
+    "bbox": null
+   },
+   {
+    "text": "serial numbers",
+    "label": "module_serials",
+    "score": 0.7802734375,
+    "start": 107,
+    "end": 121,
+    "bbox": null
+   },
+   {
+    "text": "stickers",
+    "label": "module_serials",
+    "score": 0.82373046875,
+    "start": 132,
+    "end": 140,
+    "bbox": null
+   }
+  ]
+ },
+ "replay_source": "live_sie_serverless_D015",
+ "latency_ms": 450,
+ "credits": 1.0,
+ "cost_usd": 1e-05
+}

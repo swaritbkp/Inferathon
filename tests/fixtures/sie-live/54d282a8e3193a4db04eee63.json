@@ -1,0 +1,12 @@
+{
+ "method": "generate",
+ "model": "qwen3.8-27b",
+ "served_model": "Qwen/Qwen3.8-27B-FP8",
+ "response": {
+  "text": "Hello ji,\nThe module model does not match the approved (ALMM) list. Please send a clear photo of the module nameplate.\nPlease send the DCR undertaking for the installed modules.\nPlease send clear photos of the serial number sticker on each module.\nThank you, installer office"
+ },
+ "replay_source": "live_sie_serverless_D015",
+ "latency_ms": 1691,
+ "credits": 23.0,
+ "cost_usd": 0.00023
+}

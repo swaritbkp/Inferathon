@@ -1,0 +1,14 @@
+{
+ "method": "classify_image",
+ "model": "siglip",
+ "served_model": "google/siglip-so400m-patch14-384",
+ "response": {
+  "person standing next to solar panels": 0.9993,
+  "person alone": 0.0001,
+  "empty roof": 0.0005
+ },
+ "replay_source": "live_sie_serverless_D015",
+ "latency_ms": 993,
+ "credits": 4.0,
+ "cost_usd": 4e-05
+}

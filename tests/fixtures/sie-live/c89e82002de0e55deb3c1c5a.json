@@ -1,0 +1,41 @@
+{
+ "method": "redact",
+ "model": "superlinked/pii-redact",
+ "served_model": "superlinked/pii-redact",
+ "response": {
+  "masked_text": "NORTH ZONE MOCK ELECTRICITY BOARD - DOMESTIC BILL\n\nConsumer Name: [REDACTED]\nConsumer No: [REDACTED]\nMeter No: HR0311224\nTariff Category: DS (Domestic Supply)\nSanctioned Load: 3 kW\nSupply District: [REDACTED]\nBill Status: Paid / Active Connection\n\nMOCK BILL FOR SOLAR SUBSIDY DEMO - NO REAL DISCOM\n\nSYNTHETIC SPECIMEN - NOT A REAL DOCUMENT",
+  "entities": [
+   {
+    "text": "Mohan Lal Sharma",
+    "label": "person",
+    "score": 0.998046875,
+    "start": 66,
+    "end": 82,
+    "bbox": null,
+    "masked": "[REDACTED]"
+   },
+   {
+    "text": "3003000511",
+    "label": "customer id",
+    "score": 0.974609375,
+    "start": 96,
+    "end": 106,
+    "bbox": null,
+    "masked": "[REDACTED]"
+   },
+   {
+    "text": "Karnal",
+    "label": "county",
+    "score": 0.60009765625,
+    "start": 204,
+    "end": 210,
+    "bbox": null,
+    "masked": "[REDACTED]"
+   }
+  ]
+ },
+ "replay_source": "live_sie_serverless_D015",
+ "latency_ms": 847,
+ "credits": 2.0,
+ "cost_usd": 2e-05
+}

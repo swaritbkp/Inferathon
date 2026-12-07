@@ -1,0 +1,13 @@
+{
+ "method": "ocr",
+ "model": "glm-ocr",
+ "served_model": "zai-org/GLM-OCR",
+ "response": {
+  "text": "SYNTHETIC RURAL BANK - PASSBOOK FIRST PAGE\n\nAccount Holder: Gurpreet Singh Gill\nSPECIMEN - SYNTHETIC DEMO\n\nAccount No: XXXX XXXX 5521\n\nIFSC Code: MOCK0001234\n\nBranch: Ambala Main (Mock)\n\nAccount Type: Savings (Single)\n\nSPECIMEN - SYNTHETIC DEMO\n\nSYNTHETIC SPECIMEN - NOT A REAL DOCUMENT",
+  "markdown": "SYNTHETIC RURAL BANK - PASSBOOK FIRST PAGE\n\nAccount Holder: Gurpreet Singh Gill\nSPECIMEN - SYNTHETIC DEMO\n\nAccount No: XXXX XXXX 5521\n\nIFSC Code: MOCK0001234\n\nBranch: Ambala Main (Mock)\n\nAccount Type: Savings (Single)\n\nSPECIMEN - SYNTHETIC DEMO\n\nSYNTHETIC SPECIMEN - NOT A REAL DOCUMENT"
+ },
+ "replay_source": "live_sie_serverless_D015",
+ "latency_ms": 573,
+ "credits": 25.0,
+ "cost_usd": 0.00025
+}

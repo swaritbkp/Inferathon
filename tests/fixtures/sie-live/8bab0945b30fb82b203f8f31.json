@@ -1,0 +1,22 @@
+{
+ "method": "classify_image",
+ "model": "siglip",
+ "served_model": "google/siglip-so400m-patch14-384",
+ "response": {
+  "electricity bill": 0.9575,
+  "aadhaar card": 0.0002,
+  "bank passbook": 0.0001,
+  "cancelled cheque": 0.0001,
+  "dcr undertaking": 0.002,
+  "roof photo": 0.0,
+  "solar array photo": 0.0,
+  "inverter nameplate": 0.0004,
+  "net meter": 0.0395,
+  "selfie with solar plant": 0.0,
+  "photo of a screen": 0.0001
+ },
+ "replay_source": "live_sie_serverless_D015",
+ "latency_ms": 1674,
+ "credits": 3.0,
+ "cost_usd": 3e-05
+}

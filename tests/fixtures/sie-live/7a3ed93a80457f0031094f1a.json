@@ -1,0 +1,14 @@
+{
+ "method": "transcribe",
+ "model": "openai/whisper-large-v3-turbo",
+ "served_model": "openai/whisper-large-v3-turbo",
+ "response": {
+  "text": " शेई पैनल छट पे लग गए हैं, इन्वर्टर भी लगा दिया है, सीरियल नंबर स्टिकर से देख लेना.",
+  "language": "hi",
+  "segments": []
+ },
+ "replay_source": "live_sie_serverless_D015",
+ "latency_ms": 2257,
+ "credits": 36.0,
+ "cost_usd": 0.00036
+}

@@ -1,0 +1,31 @@
+{
+ "method": "detect",
+ "model": "grounding-dino",
+ "served_model": "IDEA-Research/grounding-dino-base",
+ "response": [
+  {
+   "box": [
+    181.0,
+    91.0,
+    1019.0,
+    806.0
+   ],
+   "score": 0.533822774887085,
+   "label": "inverter label"
+  },
+  {
+   "box": [
+    278.0,
+    247.0,
+    922.0,
+    620.0
+   ],
+   "score": 0.47145137190818787,
+   "label": "inverter label"
+  }
+ ],
+ "replay_source": "live_sie_serverless_D015",
+ "latency_ms": 1602,
+ "credits": 31.0,
+ "cost_usd": 0.00031
+}

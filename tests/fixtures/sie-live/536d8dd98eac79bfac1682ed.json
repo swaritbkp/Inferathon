@@ -1,0 +1,12 @@
+{
+ "method": "generate",
+ "model": "qwen3.8-27b",
+ "served_model": "Qwen/Qwen3.8-27B-FP8",
+ "response": {
+  "text": "नमस्ते जी, हमें एक अलग बैंक खाते की जानकारी मिली है। फोन पर कन्फर्म होने तक कुछ भी नहीं बदला जाएगा। कृपया कोई OTP शेयर न करें। धन्यवाद, इंस्टॉलर ऑफिस"
+ },
+ "replay_source": "live_sie_serverless_D015",
+ "latency_ms": 2406,
+ "credits": 23.0,
+ "cost_usd": 0.00023
+}

@@ -1,0 +1,101 @@
+{
+ "method": "extract",
+ "model": "gliner2",
+ "served_model": "fastino/gliner2-large-v1",
+ "response": {
+  "entities": [
+   {
+    "text": "Mohan Lal Sharma",
+    "label": "name",
+    "score": 1.0,
+    "start": 66,
+    "end": 82,
+    "bbox": null
+   },
+   {
+    "text": "3003000511",
+    "label": "consumer_no",
+    "score": 1.0,
+    "start": 97,
+    "end": 107,
+    "bbox": null
+   },
+   {
+    "text": "PENTARAY",
+    "label": "module_make",
+    "score": 0.9931640625,
+    "start": 128,
+    "end": 136,
+    "bbox": null
+   },
+   {
+    "text": "PR-M540-HC\n\nALMM",
+    "label": "module_model",
+    "score": 0.94970703125,
+    "start": 137,
+    "end": 153,
+    "bbox": null
+   },
+   {
+    "text": "6",
+    "label": "module_count",
+    "score": 1.0,
+    "start": 177,
+    "end": 178,
+    "bbox": null
+   },
+   {
+    "text": "PR540-26-000301",
+    "label": "module_serials",
+    "score": 0.99951171875,
+    "start": 189,
+    "end": 204,
+    "bbox": null
+   },
+   {
+    "text": "PR540-26-000302",
+    "label": "module_serials",
+    "score": 1.0,
+    "start": 206,
+    "end": 221,
+    "bbox": null
+   },
+   {
+    "text": "PR540-26-000303",
+    "label": "module_serials",
+    "score": 0.99951171875,
+    "start": 223,
+    "end": 238,
+    "bbox": null
+   },
+   {
+    "text": "PR540-26-000304",
+    "label": "module_serials",
+    "score": 0.99853515625,
+    "start": 241,
+    "end": 256,
+    "bbox": null
+   },
+   {
+    "text": "PR540-26-000305",
+    "label": "module_serials",
+    "score": 0.99951171875,
+    "start": 258,
+    "end": 273,
+    "bbox": null
+   },
+   {
+    "text": "PR540-26-000306",
+    "label": "module_serials",
+    "score": 0.99853515625,
+    "start": 275,
+    "end": 290,
+    "bbox": null
+   }
+  ]
+ },
+ "replay_source": "live_sie_serverless_D015",
+ "latency_ms": 399,
+ "credits": 2.0,
+ "cost_usd": 2e-05
+}

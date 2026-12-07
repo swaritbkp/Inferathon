@@ -1,0 +1,41 @@
+{
+ "method": "redact",
+ "model": "superlinked/pii-redact",
+ "served_model": "superlinked/pii-redact",
+ "response": {
+  "masked_text": "NORTH ZONE MOCK ELECTRICITY BOARD - DOMESTIC BILL\n\nConsumer Name: [REDACTED]\nSPECIMEN - SYNTHETIC DEMO\nConsumer No: [REDACTED]\nMeter No: HR0588991\nTariff Category: DS (Domestic Supply)\nSanctioned Load: 5 kW\nSupply District: [REDACTED]\nBill Status: Paid / Active Connection\n\nMOCK BILL FOR SOLAR SUBSIDY DEMO - NO REAL DISCOM\n\nSPECIMEN - SYNTHETIC DEMO\nSYNTHETIC SPECIMEN - NOT A REAL DOCUMENT",
+  "entities": [
+   {
+    "text": "Rajesh Kumar Mehta",
+    "label": "person",
+    "score": 0.99853515625,
+    "start": 66,
+    "end": 84,
+    "bbox": null,
+    "masked": "[REDACTED]"
+   },
+   {
+    "text": "3005000729",
+    "label": "customer id",
+    "score": 0.97705078125,
+    "start": 124,
+    "end": 134,
+    "bbox": null,
+    "masked": "[REDACTED]"
+   },
+   {
+    "text": "Kurukshetra",
+    "label": "county",
+    "score": 0.63818359375,
+    "start": 232,
+    "end": 243,
+    "bbox": null,
+    "masked": "[REDACTED]"
+   }
+  ]
+ },
+ "replay_source": "live_sie_serverless_D015",
+ "latency_ms": 836,
+ "credits": 2.0,
+ "cost_usd": 2e-05
+}

@@ -568,6 +568,9 @@ def _evaluate_almm_candidate(
     return final_score, None, code_slip
 
 
+ALMM_TIE_MARGIN = 0.02  # top-2 ALMM candidates this close = ambiguous (live reranker gave 0.9999 vs 0.9999, D-018)
+
+
 def match_almm_model(
     query: str,
     almm_rows: list[dict[str, str]],
@@ -604,9 +607,34 @@ def match_almm_model(
     passing.sort(key=lambda x: (-x[0], x[1]["ref_id"]))
     best_score, best_row, diag = passing[0]
     decision = "match" if best_score >= match_accept else ("ask" if best_score >= match_ask else "no_match")
-    chosen = best_row["ref_id"] if decision == "match" else None
     mode_tag = "bge-m3+reranker" if used_reranker else "bge-m3 fallback"
+    tied = [r for sc, r, _ in passing[1:] if best_score - sc <= ALMM_TIE_MARGIN and r["ref_id"] != best_row["ref_id"]]
+    if decision == "match" and tied:  # never pick between near-equal models: ask (or corroborate, see resolve_almm_ties)
+        names = ", ".join(f"{r['ref_id']} ({_format_almm_doc(r)})" for r in [best_row, *tied])
+        out = _build_match(match_id, "almm_model", query, top_cands, "ask", None, best_score,
+                           f"MOD-ALMM: '{query}' fits {len(tied) + 1} ALMM models equally via {mode_tag} [{diag}]: {names}; "
+                           "ask which one rather than guess.")
+        out["tied_refs"] = [best_row["ref_id"], *(r["ref_id"] for r in tied)]
+        return out
+    chosen = best_row["ref_id"] if decision == "match" else None
     return _build_match(match_id, "almm_model", query, top_cands, decision, chosen, best_score, f"MOD-ALMM: top candidate {best_row['ref_id']} ({_format_almm_doc(best_row)}) via {mode_tag} [{diag}], score={best_score:.4f}.")
+
+
+def resolve_almm_ties(matches: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """A tied ALMM ask is settled only by another item in the same case that matched one of the tied models outright
+    (e.g. the DCR undertaking names the exact model); the explanation cites that item. Otherwise it stays an ask."""
+    firm = {m["chosen"]: m["match_id"] for m in matches
+            if m.get("kind") == "almm_model" and m.get("decision") == "match" and m.get("chosen")}
+    out = []
+    for m in matches:
+        tied = m.pop("tied_refs", None)
+        hits = [r for r in (tied or []) if r in firm]
+        if len(hits) == 1:
+            m = {**m, "decision": "match", "chosen": hits[0],
+                 "explanation": m["explanation"].replace("ask which one rather than guess.",
+                                                         f"settled as {hits[0]} by {firm[hits[0]]}, which names that model exactly.")}
+        out.append(m)
+    return out
 
 
 def _pair_ed1_serials(anchor_set: set[str], other_set: set[str]) -> list[str] | None:
@@ -882,6 +910,7 @@ def match_case(
     else:
         for iid, q, d_make in almm_queries:
             matches.append(match_almm_model(q, almm_rows, sie, thresholds, f"{case_id}:almm_model:{iid}", row_emb_cache=row_cache, reranker_optional=reranker_opt, declared_make=d_make))
+    matches = resolve_almm_ties(matches)
     ocr_serial_min = float(thresholds.get("ocr_serial_min_conf", 0.80))
     mod_lists, declared_cnt, cnt_conflict, inv_entries, unverified_inv = _collect_serial_inputs(
         fields_records, photo_checks, ocr_serial_min_conf=ocr_serial_min

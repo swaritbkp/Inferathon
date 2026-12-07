@@ -1,0 +1,14 @@
+{
+ "method": "transcribe",
+ "model": "openai/whisper-large-v3-turbo",
+ "served_model": "openai/whisper-large-v3-turbo",
+ "response": {
+  "text": " शे पैनल लग गए हैं, इंवर्टर चालू है, मीटर अभी नहीं लगा.",
+  "language": "hi",
+  "segments": []
+ },
+ "replay_source": "live_sie_serverless_D015",
+ "latency_ms": 1572,
+ "credits": 27.0,
+ "cost_usd": 0.00027
+}

@@ -1,0 +1,12 @@
+{
+ "method": "translate",
+ "model": "tencent/Hy-MT2-1.8B",
+ "served_model": "tencent/Hy-MT2-1.8B",
+ "response": {
+  "translation": "Please send me the page of the notebook where your name is recorded."
+ },
+ "replay_source": "live_sie_serverless_D015",
+ "latency_ms": 595,
+ "credits": 15.0,
+ "cost_usd": 0.00015
+}

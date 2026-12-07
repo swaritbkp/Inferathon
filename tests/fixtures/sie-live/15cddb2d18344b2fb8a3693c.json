@@ -1,0 +1,41 @@
+{
+ "method": "redact",
+ "model": "superlinked/pii-redact",
+ "served_model": "superlinked/pii-redact",
+ "response": {
+  "masked_text": "SYNTHETIC RURAL BANK - PASSBOOK FIRST PAGE\n\nAccount Holder: [REDACTED]\nSPECIMEN - SYNTHETIC DEMO\n\nAccount No: [REDACTED]\n\nIFSC Code: [REDACTED]\n\nBranch: Panipat Main (Mock)\n\nAccount Type: Savings (Single)\n\nSPECIMEN - SYNTHETIC DEMO\n\nSYNTHETIC SPECIMEN - NOT A REAL DOCUMENT",
+  "entities": [
+   {
+    "text": "Sunita Devi Verma",
+    "label": "person",
+    "score": 0.99951171875,
+    "start": 60,
+    "end": 77,
+    "bbox": null,
+    "masked": "[REDACTED]"
+   },
+   {
+    "text": "XXXX XXXX 6630",
+    "label": "account number",
+    "score": 0.9853515625,
+    "start": 117,
+    "end": 131,
+    "bbox": null,
+    "masked": "[REDACTED]"
+   },
+   {
+    "text": "MOCK0004221",
+    "label": "unique identifier",
+    "score": 0.6416015625,
+    "start": 144,
+    "end": 155,
+    "bbox": null,
+    "masked": "[REDACTED]"
+   }
+  ]
+ },
+ "replay_source": "live_sie_serverless_D015",
+ "latency_ms": 358,
+ "credits": 2.0,
+ "cost_usd": 2e-05
+}

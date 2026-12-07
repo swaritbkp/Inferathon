@@ -1,0 +1,68 @@
+{
+ "method": "redact",
+ "model": "superlinked/pii-redact",
+ "served_model": "superlinked/pii-redact",
+ "response": {
+  "masked_text": "SYNTHETIC IDENTITY CARD (SPECIMEN)\n\nSPECIMEN - SYNTHETIC DEMO\n\nName: [REDACTED]\n\nAddress: [REDACTED]\n\nDOB: [REDACTED]  Gender: F\n\nID No: [REDACTED]\n\nSPECIMEN - SYNTHETIC DEMO\n\nSYNTHETIC SPECIMEN - NOT A REAL DOCUMENT",
+  "entities": [
+   {
+    "text": "Sunita Devi Verma",
+    "label": "person",
+    "score": 0.99951171875,
+    "start": 69,
+    "end": 86,
+    "bbox": null,
+    "masked": "[REDACTED]"
+   },
+   {
+    "text": "Model Street 12,",
+    "label": "street address",
+    "score": 0.99365234375,
+    "start": 97,
+    "end": 113,
+    "bbox": null,
+    "masked": "[REDACTED]"
+   },
+   {
+    "text": "Model Street 12, Panipat",
+    "label": "street address",
+    "score": 0.96630859375,
+    "start": 97,
+    "end": 121,
+    "bbox": null,
+    "masked": "[REDACTED]"
+   },
+   {
+    "text": "Panipat",
+    "label": "city",
+    "score": 0.87548828125,
+    "start": 114,
+    "end": 121,
+    "bbox": null,
+    "masked": "[REDACTED]"
+   },
+   {
+    "text": "01/01/1980",
+    "label": "date of birth",
+    "score": 0.99365234375,
+    "start": 128,
+    "end": 138,
+    "bbox": null,
+    "masked": "[REDACTED]"
+   },
+   {
+    "text": "0100 0000 1422",
+    "label": "unique identifier",
+    "score": 0.87451171875,
+    "start": 158,
+    "end": 172,
+    "bbox": null,
+    "masked": "[REDACTED]"
+   }
+  ]
+ },
+ "replay_source": "live_sie_serverless_D015",
+ "latency_ms": 341,
+ "credits": 2.0,
+ "cost_usd": 2e-05
+}

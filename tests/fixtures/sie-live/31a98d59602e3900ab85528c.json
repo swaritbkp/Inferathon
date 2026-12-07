@@ -1,0 +1,12 @@
+{
+ "method": "translate",
+ "model": "madlad400-3b-mt",
+ "served_model": "google/madlad400-3b-mt",
+ "response": {
+  "translation": "Hello, all your documents and photos have been received and checked. We will now request an inspection and keep you updated. Thanks, Installer Office"
+ },
+ "replay_source": "live_sie_serverless_D015",
+ "latency_ms": 917,
+ "credits": 21.0,
+ "cost_usd": 0.00021
+}

@@ -1,0 +1,91 @@
+{
+ "method": "detect",
+ "model": "grounding-dino",
+ "served_model": "IDEA-Research/grounding-dino-base",
+ "response": [
+  {
+   "box": [
+    31.0,
+    262.0,
+    1250.0,
+    919.0
+   ],
+   "score": 0.5545005798339844,
+   "label": "solar panel"
+  },
+  {
+   "box": [
+    184.0,
+    259.0,
+    465.0,
+    427.0
+   ],
+   "score": 0.41081535816192627,
+   "label": "solar panel"
+  },
+  {
+   "box": [
+    492.0,
+    260.0,
+    771.0,
+    428.0
+   ],
+   "score": 0.41187945008277893,
+   "label": "solar panel"
+  },
+  {
+   "box": [
+    802.0,
+    260.0,
+    1081.0,
+    428.0
+   ],
+   "score": 0.39828944206237793,
+   "label": "solar panel"
+  },
+  {
+   "box": [
+    493.0,
+    457.0,
+    772.0,
+    625.0
+   ],
+   "score": 0.31552502512931824,
+   "label": "solar panel"
+  },
+  {
+   "box": [
+    179.0,
+    256.0,
+    1087.0,
+    629.0
+   ],
+   "score": 0.28308719396591187,
+   "label": "solar panel"
+  },
+  {
+   "box": [
+    803.0,
+    456.0,
+    1080.0,
+    624.0
+   ],
+   "score": 0.29512834548950195,
+   "label": "solar panel"
+  },
+  {
+   "box": [
+    186.0,
+    456.0,
+    464.0,
+    624.0
+   ],
+   "score": 0.3090237081050873,
+   "label": "solar panel"
+  }
+ ],
+ "replay_source": "live_sie_serverless_D015",
+ "latency_ms": 1655,
+ "credits": 31.0,
+ "cost_usd": 0.00031
+}

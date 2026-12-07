@@ -1,0 +1,21 @@
+{
+ "method": "extract",
+ "model": "gliner2",
+ "served_model": "fastino/gliner2-large-v1",
+ "response": {
+  "entities": [
+   {
+    "text": "sticker",
+    "label": "inverter_serial",
+    "score": 0.8388671875,
+    "start": 71,
+    "end": 78,
+    "bbox": null
+   }
+  ]
+ },
+ "replay_source": "live_sie_serverless_D015",
+ "latency_ms": 385,
+ "credits": 1.0,
+ "cost_usd": 1e-05
+}

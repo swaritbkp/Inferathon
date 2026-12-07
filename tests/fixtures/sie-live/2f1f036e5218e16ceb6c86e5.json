@@ -1,0 +1,12 @@
+{
+ "method": "generate",
+ "model": "qwen3.8-27b",
+ "served_model": "Qwen/Qwen3.8-27B-FP8",
+ "response": {
+  "text": "नमस्ते जी, कृपया इनवर्टर के स्टिकर की एक क्लोज-अप फोटो भेजें ताकि सीरियल नंबर साफ़ दिख सके। धन्यवाद, इंस्टॉलर ऑफिस"
+ },
+ "replay_source": "live_sie_serverless_D015",
+ "latency_ms": 1790,
+ "credits": 23.0,
+ "cost_usd": 0.00023
+}

@@ -1,0 +1,12 @@
+{
+ "method": "translate",
+ "model": "tencent/Hy-MT2-1.8B",
+ "served_model": "tencent/Hy-MT2-1.8B",
+ "response": {
+  "translation": "Please send a small photo of the inverter sticker."
+ },
+ "replay_source": "live_sie_serverless_D015",
+ "latency_ms": 545,
+ "credits": 12.0,
+ "cost_usd": 0.00012
+}

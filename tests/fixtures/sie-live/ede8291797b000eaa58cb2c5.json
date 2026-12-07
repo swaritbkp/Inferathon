@@ -1,0 +1,10 @@
+{
+ "method": "detect",
+ "model": "owlv2",
+ "served_model": "google/owlv2-base-patch16-ensemble",
+ "response": [],
+ "replay_source": "live_sie_serverless_D015",
+ "latency_ms": 629,
+ "credits": 24.0,
+ "cost_usd": 0.00024
+}

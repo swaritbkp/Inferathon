@@ -1,0 +1,12 @@
+{
+ "method": "translate",
+ "model": "tencent/Hy-MT2-1.8B",
+ "served_model": "tencent/Hy-MT2-1.8B",
+ "response": {
+  "translation": "It’s a three-kilogram per unit system. The commissioning will be completed within two days."
+ },
+ "replay_source": "live_sie_serverless_D015",
+ "latency_ms": 730,
+ "credits": 19.0,
+ "cost_usd": 0.00019
+}

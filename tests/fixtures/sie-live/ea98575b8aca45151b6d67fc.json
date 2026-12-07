@@ -1,0 +1,45 @@
+{
+ "method": "extract",
+ "model": "gliner2",
+ "served_model": "fastino/gliner2-large-v1",
+ "response": {
+  "entities": [
+   {
+    "text": "6",
+    "label": "module_count",
+    "score": 0.8310546875,
+    "start": 10,
+    "end": 11,
+    "bbox": null
+   },
+   {
+    "text": "pentaray",
+    "label": "module_make",
+    "score": 0.9677734375,
+    "start": 20,
+    "end": 28,
+    "bbox": null
+   },
+   {
+    "text": "540 mono half cut",
+    "label": "module_model",
+    "score": 0.7919921875,
+    "start": 29,
+    "end": 46,
+    "bbox": null
+   },
+   {
+    "text": "INV3K-24-0092",
+    "label": "inverter_serial",
+    "score": 0.9970703125,
+    "start": 57,
+    "end": 70,
+    "bbox": null
+   }
+  ]
+ },
+ "replay_source": "live_sie_serverless_D015",
+ "latency_ms": 377,
+ "credits": 1.0,
+ "cost_usd": 1e-05
+}

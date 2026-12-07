@@ -1,0 +1,13 @@
+{
+ "method": "redact",
+ "model": "superlinked/pii-redact",
+ "served_model": "superlinked/pii-redact",
+ "response": {
+  "masked_text": "Installed 6 modules pentaray 540 mono half cut, inverter INV3K-24-0092",
+  "entities": []
+ },
+ "replay_source": "live_sie_serverless_D015",
+ "latency_ms": 324,
+ "credits": 1.0,
+ "cost_usd": 1e-05
+}

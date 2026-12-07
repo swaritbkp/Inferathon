@@ -1,12 +1,18 @@
 """The only module that talks to SIE. Serverless only (see rules/sie-usage.md).
 
 Modes (env SIE_MODE): live | replay | record. Tests run in replay.
-SDK facts used here come from Superlinked's docs read on 1 Dec 2026:
-  - `from sie_sdk import SIEClient`; `SIEClient()` reads SIE_API_KEY and uses https://api.superlinked.com.
-  - Methods shown in docs: encode(model, item), score(model, query, items), extract(model, item, labels=... | output_schema=...),
-    generate(model, prompt, max_new_tokens=..., temperature=...).
-UNVERIFIED (T0): the SDK call shape for OCR, speech, translation, image classification and detection models.
-Probe each with one live call, record the fixture, then fill the TODOs below. Do not guess in production code.
+Call shapes verified live on SIE Serverless with sie-sdk 0.11.6 on 7 Dec 2026 (T0, D-015):
+  - `SIEClient()` reads SIE_API_KEY and uses https://api.superlinked.com.
+  - OCR (GLM-OCR, LightOnOCR): extract(model, {"images": [path]}) -> entities[0].text (markdown).
+  - ASR (Whisper): extract(model, {"audio": path}, options={"language": ..}) -> data.text / data.language.
+  - Detection (Grounding DINO, OWLv2): extract(model, {"images": [path]}, labels=[..]) -> objects[].bbox [x, y, w, h].
+  - SigLIP only returns embeddings: zero-shot image labels = softmax over image-vs-label-text cosine.
+  - GLiNER2 / GLiClass / pii-redact: extract(..., labels=..) -> entities / classifications.
+  - Reranker: score() -> scores[] sorted by rank with item_id "item-N".
+  - MADLAD: generate("<2xx> text"); Hy-MT2, Qwen3Guard, Qwen3.8 (thinking off): chat_completions.
+  - Every result carries request.credits_debited(_decimal); one credit is $0.00001 (POST /v1/estimate usd_per_credit).
+`config/models.yaml`: `id` is the logical id (fixture key, price key); `sie` is the served Serverless id.
+Fixtures: replay reads `FIXTURES` (synthetic, D-008) or, with SIE_FIXTURES=live, `FIXTURES_LIVE`; record writes `FIXTURES_LIVE`.
 """
 from __future__ import annotations
 
@@ -22,7 +28,10 @@ from typing import Any
 import yaml
 
 ROOT = Path(__file__).resolve().parents[2]
-FIXTURES = ROOT / "tests" / "fixtures" / "sie"
+FIXTURES_SYNTHETIC = ROOT / "tests" / "fixtures" / "sie"
+FIXTURES_LIVE = ROOT / "tests" / "fixtures" / "sie-live"
+FIXTURES = FIXTURES_LIVE if os.getenv("SIE_FIXTURES", "").strip().lower() == "live" else FIXTURES_SYNTHETIC
+USD_PER_CREDIT = 1e-5  # live quote from POST /v1/estimate (usd_per_credit 1/100000), 7 Dec 2026
 CACHE = ROOT / ".cache" / "sie"
 MODELS = yaml.safe_load((ROOT / "config" / "models.yaml").read_text(encoding="utf-8"))
 PRICES = yaml.safe_load((ROOT / "config" / "prices.yaml").read_text(encoding="utf-8")) or {}
@@ -49,6 +58,14 @@ class CallLog:
 
 def model_id(key: str) -> str:
     return MODELS[key]["id"]
+
+
+def served_id(logical: str) -> str:
+    """Serverless model id for a logical id (falls back to the logical id)."""
+    for spec in MODELS.values():
+        if isinstance(spec, dict) and spec.get("id") == logical:
+            return str(spec.get("sie") or logical)
+    return logical
 
 
 def _key(method: str, model: str, payload: Any) -> str:
@@ -130,6 +147,11 @@ class SIE:
         cached = CACHE / f"{k}.json"
         if cached.exists():
             record = json.loads(cached.read_text(encoding="utf-8"))
+            if self.mode == "record":
+                live_fx = FIXTURES_LIVE / f"{k}.json"
+                if not live_fx.exists():
+                    FIXTURES_LIVE.mkdir(parents=True, exist_ok=True)
+                    live_fx.write_text(json.dumps(record, indent=1, ensure_ascii=False), encoding="utf-8")
             resp = record["response"]
             cost_src = record if isinstance(record, dict) and _is_number(record.get("cost_usd")) else resp
             cost, is_est = _cost(cost_src, model, method)
@@ -139,6 +161,7 @@ class SIE:
         while True:
             try:
                 resp = self._dispatch(method, model, payload)
+                credits = getattr(self, "_last_credits", None)
                 break
             except Exception as e:  # narrow once the SDK's exception types are known (T0)
                 retries += 1
@@ -148,63 +171,108 @@ class SIE:
                     raise
                 time.sleep(wait + random.random())
         ms = int((time.time() - t0) * 1000)
-        record = {"method": method, "model": model, "response": resp}
-        cached.write_text(json.dumps(record), encoding="utf-8")
+        record: dict[str, Any] = {"method": method, "model": model, "served_model": served_id(model), "response": resp,
+                                  "replay_source": "live_sie_serverless_D015", "latency_ms": ms}
+        if credits is not None:
+            record.update(credits=credits, cost_usd=round(credits * USD_PER_CREDIT, 8))
+        cached.write_text(json.dumps(record, ensure_ascii=False), encoding="utf-8")
         if self.mode == "record":
-            FIXTURES.mkdir(parents=True, exist_ok=True)
-            fx.write_text(json.dumps(record, indent=1), encoding="utf-8")
-        cost, is_est = _cost(resp, model, method)
+            FIXTURES_LIVE.mkdir(parents=True, exist_ok=True)
+            (FIXTURES_LIVE / f"{k}.json").write_text(json.dumps(record, indent=1, ensure_ascii=False), encoding="utf-8")
+        cost, is_est = _cost(record if credits is not None else resp, model, method)
         self._log(method, model, ms, payload, False, "ok", retries, cost, estimated=is_est)
         return resp
 
     def _dispatch(self, method: str, model: str, payload: dict) -> Any:
-        return _jsonable(self._dispatch_raw(method, model, payload))
+        """Run one live call; returns the stage-facing shape. Credits debited land in `self._last_credits`."""
+        self._credits: list[float] = []
+        resp = _jsonable(self._dispatch_raw(method, served_id(model), payload))
+        self._last_credits = round(sum(self._credits), 6) if self._credits else None
+        return resp
+
+    def _sdk(self, fn: str, *args: Any, **kwargs: Any) -> Any:
+        out = _jsonable(getattr(self._client, fn)(*args, **kwargs))
+        cr = _credits_of(out)
+        if cr is not None:
+            self.__dict__.setdefault("_credits", []).append(cr)
+        return out
 
     def _dispatch_raw(self, method: str, model: str, payload: dict) -> Any:
-        c = self._client
         if method == "encode":
-            return c.encode(model, {"text": payload["text"]})
+            return {"dense": _first_result(self._sdk("encode", model, {"text": payload["text"]})).get("dense") or []}
         if method == "score":
-            return c.score(model, {"text": payload["query"]}, [{"text": d} for d in payload["items"]])
+            res = self._sdk("score", model, {"text": payload["query"]}, [{"text": d} for d in payload["items"]])
+            return {"scores": _scores_in_input_order(res, len(payload["items"]))}
         if method == "extract":
-            if payload.get("schema"):
-                return c.extract(model, {"text": payload["text"]}, output_schema=payload["schema"])
-            return c.extract(model, {"text": payload["text"]}, labels=payload["labels"])
+            fields = (payload.get("schema") or {}).get("fields")
+            if fields:  # our schema is a field list; GLiNER2 reads natural-language labels best
+                labels = [_FIELD_LABELS.get(f, f.replace("_", " ")) for f in fields]
+                res = _first_result(self._sdk("extract", model, {"text": payload["text"]}, labels=labels))
+                back = dict(zip(labels, fields, strict=True))
+                return {"entities": _best_entities(res.get("entities") or [], back)}
+            res = _first_result(self._sdk("extract", model, {"text": payload["text"]}, labels=payload["labels"]))
+            return {"entities": res.get("entities") or []}
         if method == "classify_text":
-            return _normalize_label_scores(c.extract(model, {"text": payload["text"]}, labels=payload["labels"]))
-        if method == "generate":
-            return c.generate(model, payload["prompt"], max_new_tokens=payload["max_new_tokens"],
-                              temperature=payload["temperature"])
-        # ---- UNVERIFIED (T0): shapes read from the installed sie-sdk 0.11.6 types (ExtractResult.objects /
-        # .classifications / .data / .entities, GenerateResult.text, chat_completions for guard checks).
-        # Not yet exercised against SIE Serverless; the first SIE_MODE=record run confirms or fails loudly here.
-        if method in ("ocr", "detect", "classify_image"):
-            item = {"images": [payload["_path"]]}
-            if method == "ocr":
-                return _sdk_ocr_to_dict(c.extract(model, item))
-            labels = payload["prompts"] if method == "detect" else payload["labels"]
-            res = c.extract(model, item, labels=labels)
-            return _sdk_objects_to_boxes(res) if method == "detect" else _normalize_label_scores(
-                {str(x["label"]): float(x["score"]) for x in (_first_result(res).get("classifications") or [])}
-            )
+            res = _first_result(self._sdk("extract", model, {"text": payload["text"]}, labels=payload["labels"]))
+            if res.get("classifications"):
+                return {str(c["label"]): float(c["score"]) for c in res["classifications"]}
+            return _normalize_label_scores(res)
+        if method == "classify_image":
+            return self._siglip_zero_shot(model, payload["_path"], payload["labels"])
+        if method == "generate":  # chat template with thinking off: raw generate spends the budget on reasoning
+            out = self._sdk("chat_completions", model, [{"role": "user", "content": payload["prompt"]}],
+                            max_tokens=payload["max_new_tokens"], temperature=payload["temperature"],
+                            extra_body={"chat_template_kwargs": {"enable_thinking": False}})
+            return {"text": _chat_text(out)}
+        if method == "ocr":
+            if str(payload["_path"]).lower().endswith(".pdf"):  # OCR models take images: one call per rendered page
+                pages = [_sdk_ocr_to_dict(self._sdk("extract", model, {"images": [img]}))
+                         for img in _pdf_pages(payload["_path"])]
+                text = "\n\n".join(p["text"] for p in pages)
+                return {"text": text, "markdown": text}
+            return _sdk_ocr_to_dict(self._sdk("extract", model, {"images": [payload["_path"]]}))
+        if method == "detect":
+            return _sdk_objects_to_boxes(self._sdk("extract", model, {"images": [payload["_path"]]},
+                                                   labels=payload["prompts"]))
         if method == "transcribe":
-            opts = {"language": payload["language"]} if payload.get("language") else None
-            return _sdk_asr_to_dict(c.extract(model, {"audio": payload["_path"]}, options=opts))
+            return self._transcribe(model, payload["_path"], payload.get("language"))
         if method == "translate":
             if "madlad" in model.lower():  # MADLAD-400 convention: target-language tag prefix
-                out = c.generate(model, f"<2{payload['target']}> {payload['text']}", max_new_tokens=512, temperature=0.0)
+                out = self._sdk("generate", model, f"<2{payload['target']}> {payload['text']}",
+                                max_new_tokens=512, temperature=0.0)
                 return {"translation": str(_first_result(out).get("text") or "").strip()}
             lang = {"en": "English", "hi": "Hindi"}.get(payload["target"], payload["target"])
             msg = f"Translate the following segment into {lang}, without additional explanation.\n\n{payload['text']}"
-            out = c.chat_completions(model, [{"role": "user", "content": msg}], max_tokens=512, temperature=0.0)
+            out = self._sdk("chat_completions", model, [{"role": "user", "content": msg}], max_tokens=512, temperature=0.0)
             return {"translation": _chat_text(out)}
-        if method == "guard":
-            out = c.chat_completions(model, [{"role": "user", "content": payload["text"]}], max_tokens=64, temperature=0.0)
+        if method == "guard":  # response moderation: the draft is the assistant turn we are about to send (D-016)
+            msgs = [{"role": "user", "content": GUARD_CONTEXT}, {"role": "assistant", "content": payload["text"]}]
+            out = self._sdk("chat_completions", model, msgs, max_tokens=64, temperature=0.0)
             return {"text": _chat_text(out)}
         if method == "redact":
-            res = _first_result(c.extract(model, {"text": payload["text"]}))
+            res = _first_result(self._sdk("extract", model, {"text": payload["text"]}))
             return _entities_to_masked(payload["text"], res.get("entities") or [])
-        raise NotImplementedError(f"No SDK call shape for '{method}' — see docs/open-questions.md Q3")
+        raise NotImplementedError(f"No SDK call shape for '{method}'")
+
+    def _transcribe(self, model: str, path: str, hint: str | None) -> dict[str, Any]:
+        """One Whisper call. SIE's Whisper echoes the hinted language and returns `language: null` when unhinted
+        (verified live, T00): it does not report a detected language, so Punjabi audio cannot be tagged from it."""
+        opts = {"options": {"language": hint}} if hint else {}
+        return _sdk_asr_to_dict(self._sdk("extract", model, {"audio": path}, **opts))
+
+    def _siglip_zero_shot(self, model: str, path: str, labels: list[str]) -> dict[str, float]:
+        import math
+
+        img = _first_result(self._sdk("encode", model, {"images": [path]})).get("dense") or []
+        key = (model, tuple(labels))
+        if key not in _LABEL_EMB:
+            res = self._sdk("encode", model, [{"text": f"a photo of {lab}"} for lab in labels])
+            _LABEL_EMB[key] = [r.get("dense") or [] for r in (res if isinstance(res, list) else [res])]
+        sims = [_cos(img, e) for e in _LABEL_EMB[key]]
+        top = max(sims) if sims else 0.0
+        exps = [math.exp(100.0 * (x - top)) for x in sims]  # CLIP-style temperature over cosine
+        tot = sum(exps) or 1.0
+        return {lab: round(e / tot, 4) for lab, e in zip(labels, exps, strict=True)}
 
     def _log(
         self,
@@ -241,6 +309,91 @@ def _jsonable(obj: Any) -> Any:
     return str(obj)
 
 
+GUARD_CONTEXT = ("Draft a WhatsApp message from a rooftop-solar installer's office to a customer or crew member "
+                 "about their subsidy paperwork.")
+_LABEL_EMB: dict[tuple[str, tuple[str, ...]], list[list[float]]] = {}
+
+# Natural-language labels for GLiNER2 (field name -> label sent to the model).
+_FIELD_LABELS = {
+    "name": "person name", "name_native": "person name in Hindi", "holder_name": "account holder name",
+    "consumer_no": "consumer number", "meter_no": "meter number", "category": "tariff category",
+    "sanctioned_load_kw": "sanctioned load", "avg_monthly_units": "average monthly units",
+    "address_pin": "pin code", "aadhaar_last4": "aadhaar number", "account_last4": "account number",
+    "ifsc": "ifsc code", "module_make": "solar module brand", "module_model": "solar module model",
+    "module_wp": "module watt peak rating", "module_count": "number of solar panels",
+    "module_serials": "module serial number", "capacity_kw": "system capacity in kilowatts",
+    "install_date": "installation date", "inverter_serial": "inverter serial number",
+    "inverter_kw": "inverter capacity", "status": "installation status", "problem_type": "problem",
+}
+
+
+def _credits_of(out: Any) -> float | None:
+    """Credits debited for one SDK call (batch results repeat the request-level metadata: count it once)."""
+    r = _first_result(out)
+    req = r.get("request") if isinstance(r.get("request"), dict) else {}
+    for src in (req, req.get("usage") or {}, r.get("usage") or {}):
+        dec = src.get("credits_debited_decimal") or src.get("credits_charged_decimal")
+        if dec is not None:
+            try:
+                return float(dec)
+            except (TypeError, ValueError):
+                pass
+        for f in ("credits_debited", "credits_charged"):
+            if _is_number(src.get(f)):
+                return float(src[f])
+    return None
+
+
+def _cos(a: list[float], b: list[float]) -> float:
+    import math
+
+    na, nb = math.sqrt(sum(x * x for x in a)), math.sqrt(sum(x * x for x in b))
+    return sum(x * y for x, y in zip(a, b, strict=False)) / (na * nb) if na and nb else 0.0
+
+
+def _scores_in_input_order(res: Any, n: int) -> list[float]:
+    out = [0.0] * n
+    items = _first_result(res).get("scores") if not isinstance(res, list) else res
+    for pos, e in enumerate(items or []):
+        if not isinstance(e, dict):
+            continue
+        idx = e.get("index")
+        if idx is None and isinstance(e.get("item_id"), str) and e["item_id"].startswith("item-"):
+            idx = int(e["item_id"].split("-", 1)[1])
+        idx = pos if idx is None else idx
+        if 0 <= idx < n and _is_number(e.get("score")):
+            out[idx] = float(e["score"])
+    return out
+
+
+def _best_entities(ents: list[dict[str, Any]], back: dict[str, str]) -> list[dict[str, Any]]:
+    """Rename labels to field names; keep the top-scoring span per field, every serial in text order."""
+    best: dict[str, dict[str, Any]] = {}
+    serials: list[dict[str, Any]] = []
+    for e in ents:
+        field = back.get(str(e.get("label")))
+        if not field or e.get("text") is None:
+            continue
+        e2 = {**e, "label": field}
+        if field == "module_serials":
+            serials.append(e2)
+        elif field not in best or float(e2.get("score") or 0) > float(best[field].get("score") or 0):
+            best[field] = e2
+    serials.sort(key=lambda e: e.get("start") or 0)
+    return [*best.values(), *serials]
+
+
+def _pdf_pages(path: str, scale: float = 2.0, max_pages: int = 4) -> list[Any]:
+    """Render PDF pages to PIL images (about 144 dpi) for image-only OCR models."""
+    import pypdfium2 as pdfium
+
+    pdf = pdfium.PdfDocument(path)
+    try:
+        return [pdf[i].render(scale=scale).to_pil().convert("RGB") for i in range(min(len(pdf), max_pages))]
+    finally:
+        pdf.close()
+
+
 def _first_result(res: Any) -> dict[str, Any]:
     if isinstance(res, list):
         res = res[0] if res else {}
@@ -254,7 +407,8 @@ def _sdk_ocr_to_dict(res: Any) -> dict[str, Any]:
     ents = r.get("entities") or []
     if not text and ents:
         text = "\n".join(str(e.get("text") or "") for e in ents)
-    scores = [float(e["score"]) for e in ents if _is_number(e.get("score"))]
+    # OCR models return a constant 1.0 "score" for the markdown block: not a calibrated confidence, so drop it.
+    scores = [float(e["score"]) for e in ents if _is_number(e.get("score")) and float(e["score"]) < 1.0]
     out: dict[str, Any] = {"text": str(text), "markdown": str(data.get("markdown") or text)}
     if scores:
         out["confidence"] = round(sum(scores) / len(scores), 4)
@@ -285,11 +439,17 @@ def _chat_text(out: Any) -> str:
 
 
 def _entities_to_masked(text: str, entities: list[dict[str, Any]]) -> dict[str, Any]:
-    spans = sorted((e for e in entities if isinstance(e.get("start"), int) and isinstance(e.get("end"), int)),
-                   key=lambda e: e["start"], reverse=True)
+    spans = sorted((e["start"], e["end"]) for e in entities
+                    if isinstance(e.get("start"), int) and isinstance(e.get("end"), int))
+    merged: list[list[int]] = []
+    for a, b in spans:  # pii-redact can return overlapping spans ("account 1234..." and "1234...")
+        if merged and a <= merged[-1][1]:
+            merged[-1][1] = max(merged[-1][1], b)
+        else:
+            merged.append([a, b])
     masked = text
-    for e in spans:
-        masked = masked[: e["start"]] + "[REDACTED]" + masked[e["end"]:]
+    for a, b in reversed(merged):
+        masked = masked[:a] + "[REDACTED]" + masked[b:]
     return {"masked_text": masked, "entities": [{**e, "masked": "[REDACTED]"} for e in entities]}
 
 

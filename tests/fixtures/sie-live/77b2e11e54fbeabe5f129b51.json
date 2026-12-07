@@ -1,0 +1,37 @@
+{
+ "method": "extract",
+ "model": "gliner2",
+ "served_model": "fastino/gliner2-large-v1",
+ "response": {
+  "entities": [
+   {
+    "text": "H. K. Sandhu",
+    "label": "holder_name",
+    "score": 1.0,
+    "start": 60,
+    "end": 72,
+    "bbox": null
+   },
+   {
+    "text": "XXXX XXXX 7742",
+    "label": "account_last4",
+    "score": 1.0,
+    "start": 112,
+    "end": 126,
+    "bbox": null
+   },
+   {
+    "text": "MOCK0002345",
+    "label": "ifsc",
+    "score": 1.0,
+    "start": 139,
+    "end": 150,
+    "bbox": null
+   }
+  ]
+ },
+ "replay_source": "live_sie_serverless_D015",
+ "latency_ms": 385,
+ "credits": 2.0,
+ "cost_usd": 2e-05
+}

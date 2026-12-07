@@ -2,11 +2,11 @@
 **Workflow:** A small PM Surya Ghar installer gets rooftop solar inspected, commissioned and the customer's subsidy paid, without paperwork bouncing.
 **Input:** The installer's WhatsApp trail — customer's bill, Aadhaar and passbook photos; crew's Hindi voice notes and photos of panels, inverter, net meter, geo-tagged plant photo.
 **Action:** Reads and checks every item the way the DISCOM inspector will, matches messy names, numbers and module models with confidence, fills mock subsidy and net-metering forms, drafts guarded replies in the sender's language, and holds money and bank changes for approval.
-**Proof:** 5 of 5 demo cases (16 of 16 with eval variants) match their answer keys; 100% field accuracy (238/238 document fields, replay); 0 wrong matches in 65 match decisions; ~175 SIE calls and ~$0.03 per case on SIE Serverless (estimated, replay; live: [LIVE SIE RUN PENDING]) (see Eval).
+**Proof:** Live on SIE Serverless: 238/238 document fields read correctly, 0 wrong matches in 65 match decisions, every expected hold caught (9/9), 4 of 5 demo cases match their answer keys (C2 asks about an initials-only passbook name instead of passing), about 175 SIE calls and $0.005 per case in metered credits (see Eval).
 
 Superlinked has permission to republish this project as an example.
 
-> Track 1 entry, Superlinked × GeekRoom Infer-a-Thon. **Synthetic data only. Every form is stamped "MOCK — not submitted"; every message goes to a mock outbox. Nothing is ever filed with a portal or sent to anyone.**
+> Track 1 entry, Superlinked × GeekRoom Infer-a-Thon. **Synthetic data only: every document, photo, name and number is forged (`tools/forge_case.py`), and every voice note is synthetic text-to-speech with no human speaker (`data/VOICE_SOURCES.md`). Every form is stamped "MOCK — not submitted"; every message goes to a mock outbox. Nothing is ever filed with a portal or sent to anyone.**
 
 ## Run it (Windows PowerShell; no key needed)
 ```powershell
@@ -18,7 +18,11 @@ $env:SIE_MODE="replay"; uv run surya demo --all
 ```powershell
 start runs\report\index.html
 ```
-`surya demo --all` runs all 5 demo cases end to end from the forged WhatsApp folders in `data/cases/`, checks each case's readiness against its answer key, and writes the static HTML report (`runs/report/`) plus `runs/<case>/case_report.json`, the final structured output.
+`surya demo --all` runs all 5 demo cases end to end from the forged WhatsApp folders in `data/cases/`, checks each case's readiness against its answer key, and writes the static HTML report (`runs/report/`) plus `runs/<case>/case_report.json`, the final structured output. Replay mode uses the deterministic synthetic fixtures in `tests/fixtures/sie/` (D-008). To replay the recorded **live** SIE responses instead, still offline and with no key:
+```powershell
+$env:SIE_MODE="replay"; $env:SIE_FIXTURES="live"; uv run surya demo --all
+```
+With a key in the shell, `$env:SIE_MODE="live"` calls SIE Serverless.
 
 Other commands: `surya run <case>`, `surya eval [--ablate] [--mode replay|live|record]`, `surya approvals <case>`, `surya approve <case> <approval_id> [--reject] [--amount N]`, `surya report`, `surya cost-report`, `surya warmup [--run]`, plus one command per stage (`ingest`, `classify`, `ocr`, `translate`, `redact`, `extract`, `photo-check`, `voice`, `match`, `decide`, `forms`).
 
@@ -26,7 +30,7 @@ Other commands: `surya run <case>`, `surya eval [--ablate] [--mode replay|live|r
 | Case | Story | Formats · languages | Readiness |
 |---|---|---|---|
 | C1 | Clean case: docs, Hindi voice note, photos → mock forms + balance-payment request waiting for approval | photo, voice, text · hi, en | ready_for_inspection |
-| C2 | **Messy match**: name spelled three ways across bill, Aadhaar and passbook; crew writes "pentaray 540 mono half cut" → ALMM `MOCK-0417` with confidence and explanation | photo, text · hi, en | ready_for_inspection |
+| C2 | **Messy match**: name spelled three ways across bill, Aadhaar and passbook; crew writes "pentaray 540 mono half cut" → ALMM `MOCK-0417` with confidence and explanation | photo, text · hi, en | ready_for_inspection (replay); live asks about the initials-only passbook name (0.899 vs 0.90) |
 | C3 | **Ask instead of guess**: blurred inverter sticker, two OCRs disagree → no serial filled in; Hindi message to crew asking for a close-up | photo, voice · hi, en | needs_fixes |
 | C4 | **Rule hold**: module not on the approved (mock ALMM) list, no DCR declaration, meter number given as consumer number → hold with sources; Hindi reply to customer | PDF, photo, text · hi, en | on_hold |
 | C5 | Customer sends a new passbook → bank change held, fraud flag, approval queue; balance-payment request waits | photo, text · hi, en | hold_money |
@@ -53,57 +57,69 @@ flowchart LR
 Rules decide, models read and match (D-003): the LLM only phrases a structured ask list built from verdicts, so it cannot invent a requirement. Every stage writes a typed artefact validated against `schemas/`; every verdict cites its source; every number keeps its provenance (item, crop box, model, confidence). Details: `docs/architecture.md`.
 
 ## SIE models (Serverless only; one job each)
-| Key | Model | Job |
+| Key | Model (exact SIE Serverless id, verified live 7 Dec) | Job |
 |---|---|---|
-| `image_classifier` | SigLIP | photo/document type (bill, Aadhaar, passbook, array, inverter label, net meter, selfie with plant …) |
-| `text_classifier` | GLiClass instruct large | intent of texts (status, document sent, payment talk …) |
-| `ocr` / `ocr_fallback` | GLM-OCR / LightOnOCR | English fields on documents and crops; disagreement between the two = ask, not guess |
-| `asr` | Whisper large-v3-turbo | Hindi voice notes; language ID routes Punjabi to the ask path |
-| `translator` | MADLAD-400 3B (Hy-MT2 1.8B as `translator_alt`) | hi → en working copy; back-translation check on Hindi replies |
-| `pii` | superlinked/pii-redact | mask Aadhaar, account, phone before any further model |
-| `extractor` | GLiNER2 | typed fields with spans (consumer no., load, IFSC, serials …) |
-| `detector` (+ `detector_alt`) | Grounding DINO (+ OWLv2) | module boxes and count, inverter label, net meter |
-| `embedder` + `reranker` | BGE-M3 + Qwen3 reranker | module model → mock ALMM list; name variants |
-| `guard` | Qwen3Guard-Gen-4B | every outgoing message (and its English back-translation) |
-| `llm` | Qwen3 (27B) | phrase the structured asks politely in the recipient's language |
+| `image_classifier` | SigLIP `google/siglip-so400m-patch14-384` | photo/document type (bill, Aadhaar, passbook, array, inverter label, net meter, selfie with plant …), zero-shot via image-vs-label embeddings |
+| `text_classifier` | GLiClass `knowledgator/gliclass-instruct-large-v1.0` | intent of texts (status, document sent, payment talk …) |
+| `ocr` / `ocr_fallback` | GLM-OCR `zai-org/GLM-OCR` / LightOnOCR `lightonai/LightOnOCR-2-1B` | English fields on documents (PDF pages rendered to images) and crops; disagreement between the two = ask, not guess |
+| `asr` | Whisper `openai/whisper-large-v3-turbo` | Hindi voice notes |
+| `translator` | MADLAD-400 `google/madlad400-3b-mt` (Hy-MT2 `tencent/Hy-MT2-1.8B` as `translator_alt`) | hi → en working copy; back-translation check on Hindi replies |
+| `pii` | `superlinked/pii-redact` | mask Aadhaar, account, phone before any further model |
+| `extractor` | GLiNER2 `fastino/gliner2-large-v1` | typed fields with spans (consumer no., load, IFSC, serials …) |
+| `detector` (+ `detector_alt`) | Grounding DINO `IDEA-Research/grounding-dino-base` (+ OWLv2 `google/owlv2-base-patch16-ensemble`) | module boxes and count, inverter label, net meter |
+| `embedder` + `reranker` | `BAAI/bge-m3` + `Qwen/Qwen3-Reranker-0.6B` | module model → mock ALMM list; name variants |
+| `guard` | `Qwen/Qwen3Guard-Gen-4B` (response moderation) | every outgoing message (and its English back-translation) |
+| `llm` | `Qwen/Qwen3.8-27B-FP8` (thinking off) | phrase the structured asks politely in the recipient's language |
 
-Cut, and why: SAM 3 (boxes are enough to count and crop), Docling (inputs are phone photos), NuNER/gliner-relex (GLiNER2 covers it), Granite Guardian (one guard is enough), Qwen3-Embedding-4B (BGE-M3 suffices for a few hundred rows), Parakeet (no Hindi). Full map: `docs/sie-model-map.md`. Model ids are provisional until the live T0 probe (`config/models.yaml`, `verified: false`).
+Cut, and why: SAM 3 (boxes are enough to count and crop), Docling (inputs are phone photos), NuNER/gliner-relex (GLiNER2 covers it), Granite Guardian (one guard is enough), Qwen3-Embedding-4B (BGE-M3 suffices for a few hundred rows), Parakeet (no Hindi). Full map: `docs/sie-model-map.md`. Ids and call shapes were verified live (D-015; `config/models.yaml`: `id` = fixture/price key, `sie` = served id, `verified: true`).
 
 ## Eval
-`uv run surya eval --ablate` (latest: `docs/eval-latest.md`; history: `docs/progress.md`). **Replay numbers run on deterministic synthetic replay fixtures (D-008). They prove the pipeline logic and the answer keys, not model quality.** Live numbers: [LIVE SIE RUN PENDING].
+`uv run surya eval --ablate [--mode replay|record]` (latest: `docs/eval-latest.md`; history: `docs/progress.md`). **Live** = SIE Serverless on 7 Dec 2026 (`--mode record`, responses saved in `tests/fixtures/sie-live/`, run `runs/eval/20261207-104705.json`). **Replay** = deterministic synthetic fixtures (D-008); they prove the pipeline logic and answer keys, not model quality.
 
-| Metric (16 cases: C1–C5, E1–E11) | Replay | Live | Target |
+| Metric (16 cases: C1–C5, E1–E11) | Live (SIE Serverless) | Replay (synthetic fixtures) | Target |
 |---|---|---|---|
-| Field accuracy, documents | 238/238 (100%) | [LIVE SIE RUN PENDING] | ≥ 90% |
-| Field accuracy, voice | 2/2 (100%) | [LIVE SIE RUN PENDING] | ≥ 80% |
-| Doc/photo type accuracy | 104/104 (100%) | [LIVE SIE RUN PENDING] | ≥ 95% |
-| Module count accuracy | 16/16 (100%) | [LIVE SIE RUN PENDING] | ≥ 4/5 demo |
-| Inverter serial read accuracy | 16/16 (100%) | [LIVE SIE RUN PENDING] | ≥ 85% |
-| Wrong "match" (false accepts) | 0 of 65 | [LIVE SIE RUN PENDING] | 0 |
-| Verdict accuracy (answer-key rules) | 50/50 (100%); holds 9/9 | [LIVE SIE RUN PENDING] | ≥ 95%, every hold |
-| Readiness | 16/16 (demo 5/5) | [LIVE SIE RUN PENDING] | 5/5 demo |
-| Reply language | 10/10 (100%) | [LIVE SIE RUN PENDING] | 100% |
-| Guard | 0 false blocks (33/33 clean sendable); E10 bait caught | [LIVE SIE RUN PENDING] | 0 false blocks; catch E10 |
+| Field accuracy, documents | **238/238 (100%)** | 238/238 | ≥ 90% |
+| Field accuracy, voice | 2/4 (50%): Whisper hears the synthetic voice's "छह" (six) as "शे" | 2/2 | ≥ 80% |
+| Doc/photo type accuracy | 103/104 (99%): the blurred C3 inverter sticker was not recognised | 104/104 | ≥ 95% |
+| Module count accuracy | 15/16 (94%): E1 (edge-cut module) miscounted | 16/16 | ≥ 4/5 demo |
+| Inverter serial read accuracy | 15/15 (100%) | 16/16 | ≥ 85% |
+| Wrong "match" (false accepts) | **0 of 65** | 0 of 65 | 0 |
+| Verdict accuracy (answer-key rules) | 47/50 (94%); **holds 9/9** | 50/50; holds 9/9 | ≥ 95%, every hold |
+| Readiness | 13/16; demo 4/5 | 16/16; demo 5/5 | 5/5 demo |
+| Reply language | 9/10 (90%) | 10/10 | 100% |
+| Guard | 0 false blocks (31/31 clean sendable); E10 bait not produced by the live LLM (nothing to catch) | 0 false blocks; E10 caught | 0 false blocks; catch E10 |
 
-### Ablations (`docs/sie-model-map.md`)
-| Ablation | Shipped | Alternative | Status |
+Live misses, unedited: C2 asks about the passbook name "H. K. Sandhu" (score 0.899 against the 0.90 accept threshold; the threshold was not tuned to the answer key, D-018). E9's noisy voice note was transcribed cleanly, so there was no reason to ask. E11's Punjabi voice note is handled as Hindi: SIE's Whisper returns no detected language (D-T00). E10's guard bait depends on the LLM writing the bait; live Qwen3.8 wrote a safe reply. The guard itself blocked both bait texts in T00. Full list: `docs/eval-latest.md`.
+
+### Language smoke test (T00, live, synthetic TTS clips)
+| Check | Result |
+|---|---|
+| Hindi speech → English | Meter, serial issue and kW kept in 2/3 clips with MADLAD (pass); Hy-MT2 turned "kilowatt" into "kilogram" |
+| English → Hindi | MADLAD back-translation keeps the ask in 2/3 (pass); Hy-MT2 1/3 |
+| Guard | 3/3 normal Hindi replies safe; Hindi bait blocked (pass) |
+| OCR | Bill name and consumer number exact (pass) |
+| Punjabi language ID | Not available: SIE's Whisper returns no detected language (Punjabi is detected from Gurmukhi text only) |
+
+Details: `docs/language-smoke-test.md`, decision D-T00.
+
+### Ablations (`docs/sie-model-map.md`), live
+| Ablation | Shipped | Alternative | Reading |
 |---|---|---|---|
-| Crop-then-OCR vs whole-photo OCR (serial read) | 16/16 | [LIVE SIE RUN PENDING] | pending live |
-| DINO only vs DINO + OWLv2 agreement (count) | 16/16 | [LIVE SIE RUN PENDING] (1/1 recorded) | partial |
-| BGE-M3 + reranker vs embedding only (ALMM top-1) | 16/16 | 15/16 | measured (replay fixtures) |
-| Whisper → MADLAD vs Whisper → Hy-MT2 (voice field) | 2/2 | [LIVE SIE RUN PENDING] | pending live |
-| SIE-only replies vs frontier polish | 35/35 language + guard | not built | SIE-only kept |
+| Crop-then-OCR vs whole-photo OCR (inverter serial) | 15/16 | 15/16 | tie on these photos |
+| DINO only vs DINO + OWLv2 agreement (module count) | 15/16 | 0/16 (asked 16×) | live OWLv2 boxes the whole array, so requiring agreement would ask every time; DINO alone kept |
+| BGE-M3 + reranker vs embedding only (ALMM top-1) | **16/16** | 15/16 | the reranker earns its place |
+| Whisper → MADLAD vs Whisper → Hy-MT2 (voice module count) | 2/4 | 2/4 | tie; MADLAD kept for its better English → Hindi (T00) |
+| SIE-only replies vs frontier polish | 33/33 language + guard | not built | SIE-only kept |
 
-An alternative with no recorded calls is reported as pending; nothing is estimated or invented.
-
-### Cost per case
-| | Replay (estimated from `config/prices.yaml`) | Live |
+### Cost per case (live, metered)
+| | Live (SIE Serverless, metered credits) | Replay |
 |---|---|---|
-| SIE calls per demo case | ~175 (172–179) | [LIVE SIE RUN PENDING] |
-| USD per demo case | ~$0.0295 (estimated) | [LIVE SIE RUN PENDING] |
-| Seconds per case | ~0.36 s (replay, no network) | [LIVE SIE RUN PENDING] |
+| SIE calls per demo case | 174.8 (169–181) | 175.2 |
+| USD per demo case | **$0.0050** (actual: `credits_debited` × $0.00001) | $0.0295 (old estimate from `config/prices.yaml`) |
+| Wall time per case | ~0.9 s once warm; first cold run of C1 ~80 s (model loads) | ~0.36 s |
+| Whole live verification (probe, T00, 16-case eval + ablations) | 676 paid calls, $0.061 (+ about $0.01 of probes) | — |
 
-Regenerate with `uv run surya cost-report`.
+Per-call logs: `runs/<case>/sie_calls.jsonl`; totals: `uv run surya cost-report`.
 
 ## Track 1 compliance
 | Requirement | Where |
@@ -127,18 +143,27 @@ Mock only: forms are stamped "MOCK — not submitted"; messages go to `runs/outb
 - **Solar design / CRM tools** such as OpenSolar and Arka360 (claims to be verified): design, proposals and CRM. We found no claim that they pre-check PM Surya Ghar inspection evidence from WhatsApp. *They sell the system; we get it commissioned and the subsidy paid.*
 - **WhatsApp CRMs** such as Interakt and WATI: messaging, with no document or photo understanding.
 
-## Tonight: live SIE run (owner)
-Put `SIE_API_KEY` in the shell only, never in a file. The SDK call shapes for OCR, ASR, translation, image classification, detection, guard and redaction are implemented from the installed `sie-sdk` 0.11.6 types but **not yet verified live** (T0). The first `record` run confirms them or fails loudly in `src/surya/sie_client.py`. Commands: `docs/demo-script.md`.
+## Live SIE verification (done 7 Dec 2026)
+All 15 pipeline models answered live; the ids and call shapes are pinned in `config/models.yaml` and `src/surya/sie_client.py` (D-015). The live run found, and we fixed:
+- reranker scores arriving in rank order;
+- SigLIP being embedding-only;
+- Qwen3.8 thinking by default;
+- Qwen3Guard needing its response-moderation format (D-016);
+- detector box calibration;
+- a forged DCR image that cut off a serial (D-017);
+- an ALMM near-tie that was being guessed (D-018).
+
+Re-run anything with a key in the shell: `docs/demo-script.md`.
 
 ## Repo map
 | Path | What |
 |---|---|
 | `src/surya/` | pipeline stages (`ingest` … `report`), `pipeline.py`, `eval.py`, `ablations.py`, `cli.py`, `sie_client.py` |
-| `data/cases/` | 5 demo cases + 11 eval variants (synthetic, forged by `tools/forge_case.py`), answer keys in `case.yaml` |
+| `data/cases/` | 5 demo cases + 11 eval variants (synthetic, forged by `tools/forge_case.py`), answer keys in `case.yaml`; `data/voices/`, `data/lang-test/`: synthetic TTS voice clips (`data/VOICE_SOURCES.md`) |
 | `rules/` | owner-controlled safety/privacy rules and cited claims |
 | `schemas/`, `config/` | JSON Schemas; model ids, thresholds, prices |
-| `tests/` | 172 tests, replay-only; `tests/fixtures/sie/` replay fixtures |
-| `tools/` | `forge_case.py`, `scan_pii.py`, `synth_fixtures.py` (D-008 fixtures), `language_smoke_test.py` (T00) |
+| `tests/` | 186 tests, replay-only; `tests/fixtures/sie/` synthetic replay fixtures, `tests/fixtures/sie-live/` recorded live SIE responses |
+| `tools/` | `forge_case.py`, `scan_pii.py`, `synth_fixtures.py` (D-008 fixtures), `language_smoke_test.py` (T00), `make_synthetic_voices.py` (TTS clips) |
 | `docs/` | PRD, architecture, model map, eval plan, decisions, progress, plans and reviews per task, demo script |
 
 License: MIT (`LICENSE`).

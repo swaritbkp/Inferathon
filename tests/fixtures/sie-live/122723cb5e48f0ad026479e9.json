@@ -1,0 +1,12 @@
+{
+ "method": "translate",
+ "model": "madlad400-3b-mt",
+ "served_model": "google/madlad400-3b-mt",
+ "response": {
+  "translation": "It's a three kilowatt system, commissioning will be in two days."
+ },
+ "replay_source": "live_sie_serverless_D015",
+ "latency_ms": 628,
+ "credits": 11.0,
+ "cost_usd": 0.00011
+}

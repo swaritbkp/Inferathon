@@ -1,0 +1,32 @@
+{
+ "method": "redact",
+ "model": "superlinked/pii-redact",
+ "served_model": "superlinked/pii-redact",
+ "response": {
+  "masked_text": "[REDACTED] have a consumer number [REDACTED], I sent the bill as a PDF",
+  "entities": [
+   {
+    "text": "I",
+    "label": "person",
+    "score": 0.62890625,
+    "start": 0,
+    "end": 1,
+    "bbox": null,
+    "masked": "[REDACTED]"
+   },
+   {
+    "text": "HR0456789",
+    "label": "customer id",
+    "score": 0.708984375,
+    "start": 25,
+    "end": 34,
+    "bbox": null,
+    "masked": "[REDACTED]"
+   }
+  ]
+ },
+ "replay_source": "live_sie_serverless_D015",
+ "latency_ms": 360,
+ "credits": 1.0,
+ "cost_usd": 1e-05
+}

@@ -262,13 +262,16 @@ def _render_dcr(truth: dict[str, Any], rng: random.Random) -> Image.Image:
     img = Image.new("RGB", (1100, 820), (252, 252, 250))
     d = ImageDraw.Draw(img)
     d.text((60, 50), "DCR UNDERTAKING - DOMESTIC CONTENT REQUIREMENT (MOCK)", fill=(20, 40, 80), font=_font(24))
-    serials = ", ".join(plant.get("module_serials", []))
+    sers = list(plant.get("module_serials", []))
+    # Three serials per line so every serial stays on the page (a single line ran off the edge; found live, D-017).
+    rows = [", ".join(sers[i:i + 3]) for i in range(0, len(sers), 3)] or [""]
     lines = [
         f"Applicant: {app['name']}",
         f"Consumer No: {app['consumer_no']}",
         f"Module Make/Model: {plant['module_make_model']}",
         f"ALMM Ref: {plant['almm_ref']}   Count: {plant['module_count']}",
-        f"Serials: {serials}",
+        f"Serials: {rows[0]}" + ("," if len(rows) > 1 else ""),
+        *[f"         {r}" + ("," if i < len(rows) - 2 else "") for i, r in enumerate(rows[1:])],
     ]
     y = 135
     for line in lines:
@@ -401,8 +404,16 @@ def _render_selfie_with_plant(truth: dict[str, Any], dt: datetime, item_spec: di
     return img
 
 
+VOICES_DIR = Path(__file__).resolve().parents[1] / "data" / "voices"
+
+
 def _write_dummy_opus(path: Path, case_id: str, script: str) -> None:
-    """Write a deterministic minimal Ogg/Opus container stub for replay/ingest testing."""
+    """Copy the rendered SYNTHETIC TTS voice (data/voices/<case>-<file>, made by tools/make_synthetic_voices.py)
+    when there is one; otherwise write a deterministic minimal Ogg/Opus container stub for replay/ingest testing."""
+    voice = VOICES_DIR / f"{case_id}-{path.name}"
+    if voice.is_file():
+        path.write_bytes(voice.read_bytes())
+        return
     digest = hashlib.sha256(f"{case_id}:{script}".encode()).digest()
     opus_head = b"OpusHead\x01\x01\x38\x01\x80\xbb\x00\x00\x00\x00\x00"
     # Minimal OggS page header + OpusHead payload + deterministic pseudo-audio tail

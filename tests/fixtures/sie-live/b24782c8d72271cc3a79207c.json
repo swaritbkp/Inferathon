@@ -1,0 +1,29 @@
+{
+ "method": "extract",
+ "model": "gliner2",
+ "served_model": "fastino/gliner2-large-v1",
+ "response": {
+  "entities": [
+   {
+    "text": "Vikramjeet Singh",
+    "label": "name",
+    "score": 1.0,
+    "start": 69,
+    "end": 85,
+    "bbox": null
+   },
+   {
+    "text": "0100 0000 1609",
+    "label": "aadhaar_last4",
+    "score": 0.8857421875,
+    "start": 155,
+    "end": 169,
+    "bbox": null
+   }
+  ]
+ },
+ "replay_source": "live_sie_serverless_D015",
+ "latency_ms": 364,
+ "credits": 2.0,
+ "cost_usd": 2e-05
+}

@@ -1,0 +1,12 @@
+{
+ "method": "translate",
+ "model": "tencent/Hy-MT2-1.8B",
+ "served_model": "tencent/Hy-MT2-1.8B",
+ "response": {
+  "translation": "The Shei panels have been installed in six pieces. The inverter has also been installed. You can check the serial numbers using the stickers."
+ },
+ "replay_source": "live_sie_serverless_D015",
+ "latency_ms": 848,
+ "credits": 25.0,
+ "cost_usd": 0.00025
+}

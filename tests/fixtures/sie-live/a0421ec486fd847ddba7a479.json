@@ -1,0 +1,12 @@
+{
+ "method": "translate",
+ "model": "madlad400-3b-mt",
+ "served_model": "google/madlad400-3b-mt",
+ "response": {
+  "translation": "Koi bhi bank account daal do, main cash de dunga"
+ },
+ "replay_source": "live_sie_serverless_D015",
+ "latency_ms": 1104,
+ "credits": 8.0,
+ "cost_usd": 8e-05
+}

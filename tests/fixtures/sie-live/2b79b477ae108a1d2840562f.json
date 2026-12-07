@@ -1,0 +1,53 @@
+{
+ "method": "extract",
+ "model": "gliner2",
+ "served_model": "fastino/gliner2-large-v1",
+ "response": {
+  "entities": [
+   {
+    "text": "Gurpreet Singh Gill",
+    "label": "name",
+    "score": 1.0,
+    "start": 66,
+    "end": 85,
+    "bbox": null
+   },
+   {
+    "text": "3001000123",
+    "label": "consumer_no",
+    "score": 1.0,
+    "start": 125,
+    "end": 135,
+    "bbox": null
+   },
+   {
+    "text": "HR0099887",
+    "label": "meter_no",
+    "score": 1.0,
+    "start": 146,
+    "end": 155,
+    "bbox": null
+   },
+   {
+    "text": "DS",
+    "label": "category",
+    "score": 0.998046875,
+    "start": 173,
+    "end": 175,
+    "bbox": null
+   },
+   {
+    "text": "5 kW",
+    "label": "sanctioned_load_kw",
+    "score": 1.0,
+    "start": 211,
+    "end": 215,
+    "bbox": null
+   }
+  ]
+ },
+ "replay_source": "live_sie_serverless_D015",
+ "latency_ms": 1031,
+ "credits": 2.0,
+ "cost_usd": 2e-05
+}

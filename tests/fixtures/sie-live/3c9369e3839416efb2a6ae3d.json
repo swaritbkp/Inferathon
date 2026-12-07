@@ -1,0 +1,53 @@
+{
+ "method": "extract",
+ "model": "gliner2",
+ "served_model": "fastino/gliner2-large-v1",
+ "response": {
+  "entities": [
+   {
+    "text": "Vikramjeet Singh",
+    "label": "name",
+    "score": 1.0,
+    "start": 66,
+    "end": 82,
+    "bbox": null
+   },
+   {
+    "text": "3006000101",
+    "label": "consumer_no",
+    "score": 1.0,
+    "start": 122,
+    "end": 132,
+    "bbox": null
+   },
+   {
+    "text": "HR0600101",
+    "label": "meter_no",
+    "score": 1.0,
+    "start": 143,
+    "end": 152,
+    "bbox": null
+   },
+   {
+    "text": "DS",
+    "label": "category",
+    "score": 0.998046875,
+    "start": 170,
+    "end": 172,
+    "bbox": null
+   },
+   {
+    "text": "5 kW",
+    "label": "sanctioned_load_kw",
+    "score": 1.0,
+    "start": 208,
+    "end": 212,
+    "bbox": null
+   }
+  ]
+ },
+ "replay_source": "live_sie_serverless_D015",
+ "latency_ms": 882,
+ "credits": 2.0,
+ "cost_usd": 2e-05
+}

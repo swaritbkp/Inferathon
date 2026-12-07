@@ -1,0 +1,13 @@
+{
+ "method": "ocr",
+ "model": "glm-ocr",
+ "served_model": "zai-org/GLM-OCR",
+ "response": {
+  "text": "NORTH ZONE MOCK ELECTRICITY BOARD - DOMESTIC BILL\n\nConsumer Name: Vikramjeet Singh\nSPECIMEN - SYNTHETIC DEMO\nConsumer No: 3006000106\nMeter No: HR0600106\nTariff Category: NRS (Non-Domestic Supply)\nSanctioned Load: 5 kW\nSupply District: Hisar\nBill Status: Paid / Active Connection\n\nMOCK BILL FOR SOLAR SUBSIDY DEMO - NO REAL DISCOM\n\nSPECIMEN - SYNTHETIC DEMO\nSYNTHETIC SPECIMEN - NOT A REAL DOCUMENT",
+  "markdown": "NORTH ZONE MOCK ELECTRICITY BOARD - DOMESTIC BILL\n\nConsumer Name: Vikramjeet Singh\nSPECIMEN - SYNTHETIC DEMO\nConsumer No: 3006000106\nMeter No: HR0600106\nTariff Category: NRS (Non-Domestic Supply)\nSanctioned Load: 5 kW\nSupply District: Hisar\nBill Status: Paid / Active Connection\n\nMOCK BILL FOR SOLAR SUBSIDY DEMO - NO REAL DISCOM\n\nSPECIMEN - SYNTHETIC DEMO\nSYNTHETIC SPECIMEN - NOT A REAL DOCUMENT"
+ },
+ "replay_source": "live_sie_serverless_D015",
+ "latency_ms": 1848,
+ "credits": 25.0,
+ "cost_usd": 0.00025
+}

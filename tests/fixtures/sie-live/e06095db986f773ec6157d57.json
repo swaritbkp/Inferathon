@@ -1,0 +1,41 @@
+{
+ "method": "redact",
+ "model": "superlinked/pii-redact",
+ "served_model": "superlinked/pii-redact",
+ "response": {
+  "masked_text": "DCR UNDERTAKING - DOMESTIC CONTENT REQUIREMENT (MOCK)\n\nApplicant: [REDACTED]\n\nConsumer No: [REDACTED]\n\nModule Make/Model: [REDACTED] Ref: MOCK-0417 Count: 6\n\nSerials: PR540-26-100101, PR540-26-100102, PR540-26-100103,\n\nPR540-26-100104, PR540-26-100105, PR540-26-100106\n\nSYNTHETIC SPECIMEN - NOT A REAL DOCUMENT",
+  "entities": [
+   {
+    "text": "Vikramjeet Singh",
+    "label": "person",
+    "score": 0.998046875,
+    "start": 66,
+    "end": 82,
+    "bbox": null,
+    "masked": "[REDACTED]"
+   },
+   {
+    "text": "3006000110",
+    "label": "customer id",
+    "score": 0.95556640625,
+    "start": 97,
+    "end": 107,
+    "bbox": null,
+    "masked": "[REDACTED]"
+   },
+   {
+    "text": "PENTARAY PR-M540-HC\n\nALMM",
+    "label": "license plate",
+    "score": 0.70654296875,
+    "start": 128,
+    "end": 153,
+    "bbox": null,
+    "masked": "[REDACTED]"
+   }
+  ]
+ },
+ "replay_source": "live_sie_serverless_D015",
+ "latency_ms": 357,
+ "credits": 2.0,
+ "cost_usd": 2e-05
+}

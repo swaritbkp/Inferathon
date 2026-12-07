@@ -1,0 +1,21 @@
+{
+ "method": "detect",
+ "model": "grounding-dino",
+ "served_model": "IDEA-Research/grounding-dino-base",
+ "response": [
+  {
+   "box": [
+    259.0,
+    107.0,
+    943.0,
+    767.0
+   ],
+   "score": 0.6803479194641113,
+   "label": "electricity meter"
+  }
+ ],
+ "replay_source": "live_sie_serverless_D015",
+ "latency_ms": 629,
+ "credits": 31.0,
+ "cost_usd": 0.00031
+}

@@ -1,0 +1,29 @@
+{
+ "method": "extract",
+ "model": "gliner2",
+ "served_model": "fastino/gliner2-large-v1",
+ "response": {
+  "entities": [
+   {
+    "text": "installed",
+    "label": "status",
+    "score": 0.99169921875,
+    "start": 22,
+    "end": 31,
+    "bbox": null
+   },
+   {
+    "text": "serial number",
+    "label": "module_serials",
+    "score": 0.787109375,
+    "start": 63,
+    "end": 76,
+    "bbox": null
+   }
+  ]
+ },
+ "replay_source": "live_sie_serverless_D015",
+ "latency_ms": 363,
+ "credits": 1.0,
+ "cost_usd": 1e-05
+}

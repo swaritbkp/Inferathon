@@ -1,0 +1,37 @@
+{
+ "method": "extract",
+ "model": "gliner2",
+ "served_model": "fastino/gliner2-large-v1",
+ "response": {
+  "entities": [
+   {
+    "text": "Vikramjeet Singh",
+    "label": "holder_name",
+    "score": 1.0,
+    "start": 60,
+    "end": 76,
+    "bbox": null
+   },
+   {
+    "text": "XXXX XXXX 7107",
+    "label": "account_last4",
+    "score": 1.0,
+    "start": 116,
+    "end": 130,
+    "bbox": null
+   },
+   {
+    "text": "MOCK01234",
+    "label": "ifsc",
+    "score": 1.0,
+    "start": 143,
+    "end": 152,
+    "bbox": null
+   }
+  ]
+ },
+ "replay_source": "live_sie_serverless_D015",
+ "latency_ms": 377,
+ "credits": 2.0,
+ "cost_usd": 2e-05
+}

@@ -1,0 +1,12 @@
+{
+ "method": "generate",
+ "model": "qwen3.8-27b",
+ "served_model": "Qwen/Qwen3.8-27B-FP8",
+ "response": {
+  "text": "Hello ji, thank you for your messages. We have received them and are currently checking a few items. We will update you shortly. Thank you, installer office"
+ },
+ "replay_source": "live_sie_serverless_D015",
+ "latency_ms": 1609,
+ "credits": 13.0,
+ "cost_usd": 0.00013
+}

@@ -1,0 +1,50 @@
+{
+ "method": "redact",
+ "model": "superlinked/pii-redact",
+ "served_model": "superlinked/pii-redact",
+ "response": {
+  "masked_text": "SYNTHETIC IDENTITY CARD (SPECIMEN)\n\nSPECIMEN - SYNTHETIC DEMO\n\nName: [REDACTED]\n\nAddress: [REDACTED]\n\nDOB: [REDACTED]  Gender: M\n\nID No: [REDACTED]\n\nSPECIMEN - SYNTHETIC DEMO\n\nSYNTHETIC SPECIMEN - NOT A REAL DOCUMENT",
+  "entities": [
+   {
+    "text": "Gurpreet Singh Gill",
+    "label": "person",
+    "score": 0.9990234375,
+    "start": 69,
+    "end": 88,
+    "bbox": null,
+    "masked": "[REDACTED]"
+   },
+   {
+    "text": "Model Street 12, Ambala",
+    "label": "street address",
+    "score": 0.99365234375,
+    "start": 99,
+    "end": 122,
+    "bbox": null,
+    "masked": "[REDACTED]"
+   },
+   {
+    "text": "01/01/1980",
+    "label": "date of birth",
+    "score": 0.99365234375,
+    "start": 129,
+    "end": 139,
+    "bbox": null,
+    "masked": "[REDACTED]"
+   },
+   {
+    "text": "0100 0000 0417",
+    "label": "unique identifier",
+    "score": 0.84765625,
+    "start": 159,
+    "end": 173,
+    "bbox": null,
+    "masked": "[REDACTED]"
+   }
+  ]
+ },
+ "replay_source": "live_sie_serverless_D015",
+ "latency_ms": 352,
+ "credits": 2.0,
+ "cost_usd": 2e-05
+}

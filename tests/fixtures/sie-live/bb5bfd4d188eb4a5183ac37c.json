@@ -1,0 +1,68 @@
+{
+ "method": "redact",
+ "model": "superlinked/pii-redact",
+ "served_model": "superlinked/pii-redact",
+ "response": {
+  "masked_text": "SYNTHETIC IDENTITY CARD (SPECIMEN)\n\nSPECIMEN - SYNTHETIC DEMO\n\nName: [REDACTED]\n\nAddress: [REDACTED]\n\nDOB: [REDACTED]  Gender: F\n\nID No: [REDACTED]\n\nSPECIMEN - SYNTHETIC SPECIMEN - NOT A REAL DOCUMENT",
+  "entities": [
+   {
+    "text": "Harpreet Kaur Sandhu",
+    "label": "person",
+    "score": 0.99951171875,
+    "start": 69,
+    "end": 89,
+    "bbox": null,
+    "masked": "[REDACTED]"
+   },
+   {
+    "text": "Model Street 12,",
+    "label": "street address",
+    "score": 0.99365234375,
+    "start": 100,
+    "end": 116,
+    "bbox": null,
+    "masked": "[REDACTED]"
+   },
+   {
+    "text": "Model Street 12, Ludhiana",
+    "label": "street address",
+    "score": 0.9677734375,
+    "start": 100,
+    "end": 125,
+    "bbox": null,
+    "masked": "[REDACTED]"
+   },
+   {
+    "text": "Ludhiana",
+    "label": "city",
+    "score": 0.92822265625,
+    "start": 117,
+    "end": 125,
+    "bbox": null,
+    "masked": "[REDACTED]"
+   },
+   {
+    "text": "01/01/1980",
+    "label": "date of birth",
+    "score": 0.99462890625,
+    "start": 132,
+    "end": 142,
+    "bbox": null,
+    "masked": "[REDACTED]"
+   },
+   {
+    "text": "0100 0000 0819",
+    "label": "unique identifier",
+    "score": 0.8681640625,
+    "start": 162,
+    "end": 176,
+    "bbox": null,
+    "masked": "[REDACTED]"
+   }
+  ]
+ },
+ "replay_source": "live_sie_serverless_D015",
+ "latency_ms": 327,
+ "credits": 2.0,
+ "cost_usd": 2e-05
+}

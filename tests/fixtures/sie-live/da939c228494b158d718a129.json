@@ -1,0 +1,12 @@
+{
+ "method": "translate",
+ "model": "madlad400-3b-mt",
+ "served_model": "google/madlad400-3b-mt",
+ "response": {
+  "translation": "Six panels are installed but traffic is too heavy"
+ },
+ "replay_source": "live_sie_serverless_D015",
+ "latency_ms": 528,
+ "credits": 8.0,
+ "cost_usd": 8e-05
+}
