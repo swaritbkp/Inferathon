@@ -18,8 +18,8 @@ decider:          {id: "gliner2.5-multi-decide", sie: "fastino/GLiNER2.5-Decide"
 guard:            {id: "qwen3guard-gen-4b", sie: "Qwen/Qwen3Guard-Gen-4B", verified: true}
 llm:              {id: "qwen3.8-27b", sie: "Qwen/Qwen3.8-27B-FP8", verified: true}
 
-# Languages (D-006): only languages named outright by every SIE-served model that handles language here.
+# Languages (D-006, D-019): English + Hindi/Hinglish only (Hinglish = Roman-script or code-mixed Hindi, answered in Hindi).
 languages:
   supported: [hi, en]             # Hindi named by Whisper, Hy-MT2, MADLAD, Qwen3Guard
-  detect_only: [pa]               # recognised, never translated; triggers the ask path
+  detect_only: [pa]               # safety net, not a supported language: other-script text is never translated; ask path
   ocr_language: en                # GLM-OCR names no Indian script; read the English fields only

@@ -1,0 +1,12 @@
+{
+ "method": "generate",
+ "model": "qwen3.8-27b",
+ "served_model": "Qwen/Qwen3.8-27B-FP8",
+ "response": {
+  "text": "Hi! Here’s your rooftop solar estimate. We propose a 6.48 kW system (12 PENTARAY PR-M540-HC panels) with a GRIDLINK GL-6K-T inverter. The estimated cost is Rs 3,56,400. With the central subsidy of Rs 78,000, your cost drops to Rs 2,78,400. You can save about Rs 6,013 monthly, leading to a payback period of roughly 3.9 years. Please note this is an estimate; the final quote follows a site survey. Let us know if you have questions!"
+ },
+ "replay_source": "live_sie_serverless_D015",
+ "latency_ms": 3463,
+ "credits": 45.0,
+ "cost_usd": 0.00045
+}

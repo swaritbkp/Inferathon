@@ -1,0 +1,8 @@
+{
+ "method": "generate",
+ "model": "qwen3.8-27b",
+ "replay_source": "synthetic_offline_fixture_D008",
+ "response": {
+  "text": "Hello ji, here is your rooftop solar estimate: System size: 3.24 kW (6 panels of 540 Wp, PENTARAY PR-M540-HC, ALMM-listed with DCR); Inverter: GRIDLINK GL-3.3K-S (3.3 kW); Estimated cost: Rs 1,78,200; Central subsidy (CFA): Rs 78,000; Your cost after subsidy: Rs 1,00,200; Monthly saving: about Rs 2,957; Payback: about 2.8 years. This is an estimate; the final quote follows a site survey. Thank you"
+ }
+}

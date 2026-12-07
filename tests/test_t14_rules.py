@@ -106,7 +106,8 @@ def _load_claims_by_id() -> dict[str, dict[str, Any]]:
     claims: dict[str, dict[str, Any]] = {}
     for p in sorted((ROOT / "rules" / "claims").glob("*.yaml")):
         for entry in yaml.safe_load(p.read_text(encoding="utf-8")) or []:
-            claims[str(entry["id"])] = entry
+            if entry.get("applies_to", "case") == "case":  # design-only sizing rules are not case verdicts (D-020)
+                claims[str(entry["id"])] = entry
     return claims
 
 

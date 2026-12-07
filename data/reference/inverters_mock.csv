@@ -1,0 +1,11 @@
+ref_id,maker,model_code,ac_kw,phase,note
+MOCK-INV-01,SURYAVOLT,SV-2K-1PH,2.0,single,MOCK — fictional row for demo
+MOCK-INV-02,SURYAVOLT,SV-3K-1PH,3.0,single,MOCK — fictional row for demo
+MOCK-INV-03,SURYAVOLT,SV-4K-1PH,4.0,single,MOCK — fictional row for demo
+MOCK-INV-04,SURYAVOLT,SV-5K-1PH,5.0,single,MOCK — fictional row for demo
+MOCK-INV-05,GRIDLINK,GL-3.3K-S,3.3,single,MOCK — fictional row for demo
+MOCK-INV-06,GRIDLINK,GL-5K-S,5.0,single,MOCK — fictional row for demo
+MOCK-INV-07,GRIDLINK,GL-6K-T,6.0,three,MOCK — fictional row for demo
+MOCK-INV-08,GRIDLINK,GL-8K-T,8.0,three,MOCK — fictional row for demo
+MOCK-INV-09,SURYAVOLT,SV-10K-3PH,10.0,three,MOCK — fictional row for demo
+MOCK-INV-10,GRIDLINK,GL-1.5K-S,1.5,single,MOCK — fictional row for demo

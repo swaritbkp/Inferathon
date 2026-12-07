@@ -385,3 +385,8 @@ Misses: field_voice: C1-item-007:module_count, C3-item-006:module_count, E11-ite
 | rerank | ALMM top-1 (module on list) | bge-m3 top-20 -> qwen3-reranker (shipped): 16/16 (100%) | bge-m3 embedding only: 15/16 (94%) | measured |
 | asr_translate | Hindi voice-note module_count | Whisper -> MADLAD-400 (shipped, D-008): 1/4 (25%) | Whisper -> Hy-MT2: 2/4 (50%) | measured |
 | frontier_polish | reply language correct / guard pass | SIE-only (qwen3.8-27b): 32/32 (100%) | optional frontier-LLM polish: not built (SIE-only kept) | not_run |
+
+## 2026-12-07 11:25 IST · Phase 2: Surya Design Studio + executive workbench (D-020)
+- Changed: `src/surya/designer.py`, `surya design`, `config/solar_sizing.yaml`, `schemas/solar_design.schema.json`, `rules/claims/design.yaml` (owner-requested, cited), `data/design/briefs.yaml`, `data/reference/inverters_mock.csv`, workbench `runs/report/index.html` (`src/surya/workbench.py`/`.html`), `docs/eval-live.json`; `demo --all` designs C1–C5 and runs E10.
+- Live (record): 5 designs; all 10 quotes written by Qwen3.8 with every number verified, Qwen3Guard safe, held for installer approval. Fixtures in `tests/fixtures/sie/` and `tests/fixtures/sie-live/`.
+- Tests: `tests/test_solar_design.py` (19).

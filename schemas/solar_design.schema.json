@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Surya Design Studio: rooftop design, options and guarded quote (D-020)",
+  "type": "object",
+  "required": ["design_id", "mock", "estimate_only", "inputs", "module", "options", "recommended", "quote", "assumptions", "rules"],
+  "properties": {
+    "design_id": {"type": "string"},
+    "case_id": {"type": ["string", "null"]},
+    "mock": {"const": true},
+    "estimate_only": {"const": true},
+    "inputs": {
+      "type": "object",
+      "required": ["monthly_kwh", "roof_sqft", "tariff_inr_per_kwh"],
+      "properties": {
+        "monthly_kwh": {"type": "number", "exclusiveMinimum": 0},
+        "roof_sqft": {"type": "number", "exclusiveMinimum": 0},
+        "sanctioned_load_kw": {"type": "number", "exclusiveMinimum": 0},
+        "tariff_inr_per_kwh": {"type": "number", "exclusiveMinimum": 0},
+        "city": {"type": ["string", "null"]},
+        "source": {"type": "object"}
+      }
+    },
+    "bill_fields": {"type": "object"},
+    "module": {
+      "type": "object",
+      "required": ["query", "decision", "rule_id"],
+      "properties": {
+        "query": {"type": "string"},
+        "decision": {"enum": ["match", "ask", "no_match", null]},
+        "ref_id": {"type": "string"},
+        "maker": {"type": "string"},
+        "model_code": {"type": "string"},
+        "wp": {"type": "integer", "minimum": 100},
+        "source": {"enum": ["almm_match", "fallback"]},
+        "rule_id": {"const": "DES-ALMM"}
+      }
+    },
+    "options": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "required": ["option_id", "name", "kw", "panels", "module_wp", "gross_cost_inr", "cfa_inr", "net_cost_inr",
+                     "monthly_savings_inr", "payback_years", "savings_25y_inr", "co2_tonnes_per_year", "flags",
+                     "rule_ids", "inverter", "svg"],
+        "properties": {
+          "option_id": {"enum": ["sweet_spot", "full_offset", "compact"]},
+          "name": {"type": "string"},
+          "kw": {"type": "number", "exclusiveMinimum": 0},
+          "panels": {"type": "integer", "minimum": 1},
+          "module_wp": {"type": "integer"},
+          "monthly_generation_kwh": {"type": "number"},
+          "bill_offset_pct": {"type": "number", "minimum": 0, "maximum": 100},
+          "gross_cost_inr": {"type": "integer", "minimum": 0},
+          "gross_cost_range_inr": {"type": "array", "items": {"type": "integer"}, "minItems": 2, "maxItems": 2},
+          "cfa_inr": {"type": "integer", "minimum": 0, "maximum": 78000},
+          "net_cost_inr": {"type": "integer", "minimum": 0},
+          "monthly_savings_inr": {"type": "integer", "minimum": 0},
+          "payback_years": {"type": ["number", "null"]},
+          "savings_25y_inr": {"type": "integer"},
+          "co2_tonnes_per_year": {"type": "number", "minimum": 0},
+          "co2_tonnes_lifetime": {"type": "number", "minimum": 0},
+          "roof_used_sqft": {"type": "number"},
+          "flags": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["code", "rule_id", "blocking", "text"],
+              "properties": {
+                "code": {"enum": ["LOAD_UPGRADE", "ROOF_SHORT", "LAYOUT_TIGHT", "EXPORT_HEAVY"]},
+                "rule_id": {"type": "string", "pattern": "^DES-"},
+                "blocking": {"type": "boolean"},
+                "text": {"type": "string"}
+              }
+            }
+          },
+          "rule_ids": {"type": "array", "items": {"type": "string", "pattern": "^DES-"}},
+          "inverter": {"type": "object", "required": ["decision"]},
+          "svg": {"type": "string", "pattern": "^<svg "}
+        }
+      }
+    },
+    "recommended": {"enum": ["sweet_spot", "full_offset", "compact"]},
+    "quote": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["language", "text", "source", "guard", "status", "sendable"],
+        "properties": {
+          "language": {"enum": ["en", "hi"]},
+          "text": {"type": "string", "minLength": 1},
+          "source": {"enum": ["llm", "template"]},
+          "note": {"type": "string"},
+          "guard": {"type": "object", "required": ["verdict"]},
+          "status": {"enum": ["needs_installer_approval", "blocked"]},
+          "sendable": {"const": false}
+        }
+      }
+    },
+    "assumptions": {"type": "object"},
+    "rules": {
+      "type": "array",
+      "items": {"type": "object", "required": ["rule_id", "source_url", "official", "confidence"]}
+    }
+  }
+}

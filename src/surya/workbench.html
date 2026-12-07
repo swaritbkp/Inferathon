@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Surya Desk · installer workbench (synthetic data)</title>
+<style>
+:root{
+  --bg:#f6f5f0;--panel:#ffffff;--panel2:#f1efe8;--ink:#1c1f24;--muted:#5d6470;--line:#e2dfd6;
+  --brand:#0f3d3e;--brand-ink:#ffffff;--accent:#e8a317;--accent-ink:#2b1d00;
+  --ok:#1f7a4d;--warn:#a86400;--bad:#b42318;--info:#2f5d9e;
+  --pv:#1d3a6e;--pv-line:#7ea3e0;--roof:#e9e4d6;--roof-line:#b9ae92;--setback:#c0392b;
+  --bar:#2f5d9e;--bar2:#b9c3d3;--shadow:0 1px 2px rgba(0,0,0,.06),0 2px 10px rgba(0,0,0,.04);
+}
+:root[data-theme="dark"]{
+  --bg:#0f1214;--panel:#171b1f;--panel2:#1e2328;--ink:#e8eaed;--muted:#a1a8b3;--line:#2b3138;
+  --brand:#0b2a2b;--brand-ink:#e8f4f2;--accent:#f2b33d;--accent-ink:#231700;
+  --ok:#4cc38a;--warn:#f0a93b;--bad:#ff6b5e;--info:#7aa7ff;
+  --pv:#2a5298;--pv-line:#9cbcff;--roof:#2a2f35;--roof-line:#59616b;--setback:#ff7a6b;
+  --bar:#7aa7ff;--bar2:#3a4350;--shadow:none;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f1214;--panel:#171b1f;--panel2:#1e2328;--ink:#e8eaed;--muted:#a1a8b3;--line:#2b3138;
+  --brand:#0b2a2b;--brand-ink:#e8f4f2;--accent:#f2b33d;--accent-ink:#231700;
+  --ok:#4cc38a;--warn:#f0a93b;--bad:#ff6b5e;--info:#7aa7ff;
+  --pv:#2a5298;--pv-line:#9cbcff;--roof:#2a2f35;--roof-line:#59616b;--setback:#ff7a6b;
+  --bar:#7aa7ff;--bar2:#3a4350;--shadow:none;}}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Devanagari","Nirmala UI",sans-serif}
+a{color:var(--info)}
+header.top{background:var(--brand);color:var(--brand-ink);padding:14px 24px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+header.top h1{margin:0;font-size:20px;letter-spacing:.2px}
+header.top .tag{opacity:.85;font-size:13px}
+header.top .spacer{flex:1}
+button,select,input{font:inherit;color:inherit}
+.btn{background:transparent;border:1px solid currentColor;border-radius:8px;padding:5px 12px;cursor:pointer;color:var(--brand-ink)}
+.banner{background:var(--accent);color:var(--accent-ink);padding:7px 24px;font-weight:600;font-size:13.5px}
+.wrap{max-width:1280px;margin:0 auto;padding:16px 24px 64px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:4px 0 16px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px;box-shadow:var(--shadow)}
+.kpi b{display:block;font-size:22px;font-variant-numeric:tabular-nums;line-height:1.2}
+.kpi span{color:var(--muted);font-size:12.5px}
+[role=tablist]{display:flex;gap:4px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:thin}
+[role=tab]{background:none;border:0;border-bottom:3px solid transparent;padding:10px 14px;cursor:pointer;color:var(--muted);white-space:nowrap;font-weight:600}
+[role=tab][aria-selected=true]{color:var(--ink);border-bottom-color:var(--accent)}
+[role=tab]:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--info);outline-offset:2px}
+[role=tabpanel]{padding-top:16px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;box-shadow:var(--shadow);min-width:0}
+.panel h2{margin:0 0 10px;font-size:17px}.panel h3{margin:12px 0 6px;font-size:14.5px}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:minmax(280px,360px) 1fr}
+.g3{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+@media (max-width:860px){.g2{grid-template-columns:1fr}}
+.muted{color:var(--muted);font-size:13px}
+.mono{font-family:ui-monospace,Consolas,monospace;font-size:12.5px}
+.pill{display:inline-block;padding:1px 9px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap;border:1px solid currentColor}
+.ok{color:var(--ok)}.warn{color:var(--warn)}.bad{color:var(--bad)}.info{color:var(--info)}
+.field{margin:10px 0}
+.field label{display:flex;justify-content:space-between;font-weight:600;font-size:13.5px}
+.field output{font-variant-numeric:tabular-nums;color:var(--info)}
+input[type=range]{width:100%;accent-color:var(--accent)}
+select{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:6px 8px;width:100%}
+.src{font-size:11.5px;color:var(--muted)}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.opt{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--panel2);cursor:pointer;text-align:left;width:100%}
+.opt[aria-pressed=true]{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent) inset}
+.opt h4{margin:0 0 2px;font-size:14px;display:flex;justify-content:space-between;gap:6px}
+.opt .big{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}
+.kv{display:grid;grid-template-columns:1fr auto;gap:2px 10px;font-size:13px;font-variant-numeric:tabular-nums;margin-top:6px}
+.kv dt{color:var(--muted)}.kv dd{margin:0;text-align:right}
+.flag{font-size:12px;margin-top:6px;padding:5px 8px;border-radius:8px;background:var(--panel)}
+.roof-svg{width:100%;height:auto;max-height:360px}
+.roof-svg .roof{fill:var(--roof);stroke:var(--roof-line);stroke-width:2}
+.roof-svg .setback{fill:none;stroke:var(--setback);stroke-dasharray:5 4;stroke-width:1.4}
+.roof-svg .pv{fill:var(--pv);stroke:var(--pv-line);stroke-width:1}
+.roof-svg .pv.over{fill:var(--bad);opacity:.55}
+.roof-svg .north path{fill:var(--ink)}.roof-svg .north text,.roof-svg .badge{fill:var(--ink);font:600 11px system-ui,sans-serif}
+.msg{white-space:pre-wrap;background:var(--panel2);border-radius:10px;padding:10px 12px;margin:6px 0;font-size:14px}
+.tbl{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.callout{border-left:4px solid var(--accent);background:var(--panel2);padding:10px 12px;border-radius:8px;margin:10px 0;font-size:14px}
+details{border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--panel)}
+summary{cursor:pointer;font-weight:600}
+.bars{display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:minmax(120px,240px) 1fr 64px;gap:8px;align-items:center;font-size:13px}
+.bar .track{background:var(--bar2);border-radius:6px;height:14px;overflow:hidden}
+.bar .fill{background:var(--bar);height:100%}
+.bar .fill.alt{background:var(--muted)}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12.5px}
+.flow span{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:4px 8px}
+.flow i{color:var(--muted);font-style:normal}
+.case-link{margin-right:6px;font-weight:600}
+.parity{font-size:12px}
+footer{color:var(--muted);font-size:12px;margin-top:26px}
+@media print{header.top .btn,[role=tablist]{display:none}[role=tabpanel][hidden]{display:block!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div><h1>Surya Desk · installer workbench</h1><div class="tag">Design → Quote → Verify → Protect · PM Surya Ghar rooftop solar</div></div>
+  <div class="spacer"></div>
+  <span class="tag" id="modeTag"></span>
+  <button class="btn" id="themeBtn" type="button" aria-label="Toggle dark or light theme">◐ Theme</button>
+</header>
+<div class="banner">Synthetic data · MOCK forms, quotes and messages · nothing is submitted to any portal or sent to anyone</div>
+<div class="wrap">
+  <section class="kpis" id="kpis" aria-label="Key results"></section>
+  <div role="tablist" aria-label="Workbench sections">
+    <button role="tab" id="t1" aria-controls="p1" aria-selected="true" tabindex="0">1 · Design Studio</button>
+    <button role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">2 · Verification &amp; Fraud Desk</button>
+    <button role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1">3 · Bilingual Comms &amp; Guardrails</button>
+    <button role="tab" id="t4" aria-controls="p4" aria-selected="false" tabindex="-1">4 · Live SIE &amp; Ablations</button>
+  </div>
+
+  <section role="tabpanel" id="p1" aria-labelledby="t1">
+    <div class="grid g2">
+      <div class="panel">
+        <h2>Customer inputs</h2>
+        <div class="field"><label for="caseSel">Start from case</label><select id="caseSel"></select></div>
+        <div class="field"><label for="kwh">Monthly units <output id="kwhO"></output></label><input type="range" id="kwh" min="80" max="1500" step="10"><div class="src" id="kwhS"></div></div>
+        <div class="field"><label for="roof">Shadow-free roof (sq ft) <output id="roofO"></output></label><input type="range" id="roof" min="90" max="1500" step="10"><div class="src">customer-stated (site survey confirms)</div></div>
+        <div class="field"><label for="load">Sanctioned load (kW) <output id="loadO"></output></label><input type="range" id="load" min="1" max="10" step="0.5"><div class="src" id="loadS"></div></div>
+        <div class="field"><label for="tariff">Tariff (₹/unit) <output id="tariffO"></output></label><input type="range" id="tariff" min="3" max="12" step="0.1"><div class="src">customer-stated</div></div>
+        <div class="muted" id="moduleNote"></div>
+        <p class="parity" id="parity"></p>
+      </div>
+      <div class="grid" style="gap:14px;min-width:0">
+        <div class="panel"><h2>Three options <span class="muted">(deterministic, cited rules DES-*)</span></h2><div class="opts" id="opts"></div></div>
+        <div class="grid g3">
+          <div class="panel"><h2>Roof layout</h2><div id="svgBox"></div><div class="muted">Top-down schematic, north up; dashed line = edge setback; red = panels that do not fit.</div></div>
+          <div class="panel"><h2>Quote preview</h2><div id="quote"></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section role="tabpanel" id="p2" aria-labelledby="t2" hidden>
+    <p class="muted">Case pages: __CASE_LINKS__</p>
+    <div class="grid g3" id="cards"></div>
+    <div id="callouts"></div>
+    <details id="rulesBox" style="margin-top:14px"><summary>Cited rules drawer</summary><div class="tbl" id="rules"></div></details>
+  </section>
+
+  <section role="tabpanel" id="p3" aria-labelledby="t3" hidden>
+    <div class="grid g3" id="comms"></div>
+    <div class="grid g3" style="margin-top:14px">
+      <div class="panel"><h2>PII redaction before any further model</h2><div id="pii"></div></div>
+      <div class="panel"><h2>Guard bait (E10)</h2><div id="bait"></div></div>
+    </div>
+  </section>
+
+  <section role="tabpanel" id="p4" aria-labelledby="t4" hidden>
+    <div class="panel"><h2>Pipeline</h2><div class="flow" id="flow"></div></div>
+    <div class="grid g3" style="margin-top:14px">
+      <div class="panel"><h2>Ablations (live SIE Serverless)</h2><div class="bars" id="abl"></div></div>
+      <div class="panel"><h2>Metered cost of every distinct live call</h2><div class="bars" id="cost"></div><p class="muted" id="costNote"></p></div>
+    </div>
+    <div class="panel" style="margin-top:14px"><h2>15 models, verified live on SIE Serverless</h2><div class="tbl" id="models"></div></div>
+  </section>
+  <footer id="foot"></footer>
+</div>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+(function(){
+"use strict";
+const D = JSON.parse(document.getElementById("data").textContent);
+const $ = (id) => document.getElementById(id);
+function el(tag, attrs, ...kids){
+  const e = document.createElement(tag);
+  for (const [k,v] of Object.entries(attrs||{})){
+    if (k === "class") e.className = v; else if (k === "text") e.textContent = v; else e.setAttribute(k, v);
+  }
+  for (const k of kids){ if (k == null) continue; e.append(k instanceof Node ? k : document.createTextNode(String(k))); }
+  return e;
+}
+const inr = (v) => "₹" + Math.round(v).toLocaleString("en-IN");
+const pct = (m) => m ? `${m.correct}/${m.total}` : "—";
+const S = D.sizing;
+
+/* ---------- theme ---------- */
+const root = document.documentElement;
+try { const t = localStorage.getItem("surya-theme"); if (t) root.dataset.theme = t; } catch (e) {}
+$("themeBtn").addEventListener("click", () => {
+  const dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  root.dataset.theme = dark ? "light" : "dark";
+  try { localStorage.setItem("surya-theme", root.dataset.theme); } catch (e) {}
+});
+$("modeTag").textContent = `Built ${D.generated_at.slice(0,16).replace("T"," ")} · SIE_MODE=${D.mode} · ${D.fixtures} fixtures`;
+
+/* ---------- tabs (WAI-ARIA, arrow keys) ---------- */
+const tabs = [...document.querySelectorAll("[role=tab]")];
+function select(t){
+  tabs.forEach(x => { const on = x === t; x.setAttribute("aria-selected", on); x.tabIndex = on ? 0 : -1;
+    $(x.getAttribute("aria-controls")).hidden = !on; });
+  t.focus(); history.replaceState(null, "", "#" + t.id);
+}
+tabs.forEach((t,i) => {
+  t.addEventListener("click", () => select(t));
+  t.addEventListener("keydown", (ev) => {
+    const k = ev.key; let j = null;
+    if (k === "ArrowRight") j = (i+1) % tabs.length; else if (k === "ArrowLeft") j = (i-1+tabs.length) % tabs.length;
+    else if (k === "Home") j = 0; else if (k === "End") j = tabs.length-1;
+    if (j !== null){ ev.preventDefault(); select(tabs[j]); }
+  });
+});
+if (location.hash && $(location.hash.slice(1)) && $(location.hash.slice(1)).getAttribute("role") === "tab") select($(location.hash.slice(1)));
+
+/* ---------- KPI strip (real results only) ---------- */
+const L = D.live || {}, M = L.metrics || {};
+const designs = D.cases.filter(c => c.design);
+const quotes = designs.flatMap(c => c.design.quote || []);
+const kpis = [
+  [`${D.models.length}`, "SIE models verified live"],
+  [pct(M.field_doc), "document fields read (live)"],
+  [`${L.false_accepts ?? "—"} / ${M.match ? M.match.total : "—"}`, "false accepts in match decisions"],
+  [pct(M.hold), "expected holds caught (live)"],
+  [pct(M.readiness), "cases at the right readiness (live)"],
+  [L.cost ? `$${L.cost.demo_avg_cost_usd.toFixed(4)}` : "—", "metered SIE cost per case"],
+  [`${quotes.filter(q => q.guard && q.guard.verdict === "safe").length}/${quotes.length}`, "quotes guard-safe, all held for approval"],
+];
+kpis.forEach(([b,s]) => $("kpis").append(el("div",{class:"kpi"}, el("b",{text:b}), el("span",{text:s}))));
+
+/* ---------- sizing engine (JS port of src/surya/designer.py) ---------- */
+function cfa(kw){ const c = S.cfa; kw = Math.max(0,kw);
+  return Math.round(Math.min(Math.min(kw,2)*c.per_kw_first_2kw + Math.max(0, Math.min(kw,3)-2)*c.per_kw_third_kw, c.cap_inr)); }
+function costPerKw(kw){ const b = [...S.benchmark_cost_inr_per_kw].sort((a,b)=>a.up_to_kw-b.up_to_kw);
+  const band = b.find(x => kw <= x.up_to_kw) || b[b.length-1]; return [band.low, Math.round((band.low+band.high)/2), band.high]; }
+const r2 = (x) => Math.round(x*100)/100, r1 = (x) => Math.round(x*10)/10;
+function option(id, panels, wp, inp){
+  const kw = r2(panels*wp/1000), gen = kw*S.generation_kwh_per_kw_day*365/12, use = inp.monthly_kwh;
+  const self = Math.min(gen,use), exp = Math.max(0, gen-use);
+  const save = self*inp.tariff_inr_per_kwh + exp*S.export_credit_inr_per_kwh;
+  const [lo, mid, hi] = costPerKw(kw), gross = Math.round(kw*mid), sub = cfa(kw), net = Math.max(0, gross-sub);
+  const annual = save*12, roofNeed = kw*S.roof_sqft_per_kw, flags = [];
+  if (inp.sanctioned_load_kw != null && kw > inp.sanctioned_load_kw){ const a = S.load_auto_enhance_up_to_kw;
+    flags.push({code:"LOAD_UPGRADE", blocking: kw > a, text:`${kw} kW is above the sanctioned load of ${inp.sanctioned_load_kw} kW: load enhancement ${kw <= a ? `(automatic up to ${a} kW)` : "needed, not automatic"}.`}); }
+  if (roofNeed > inp.roof_sqft + 1e-6) flags.push({code:"ROOF_SHORT", blocking:true, text:`Needs ~${Math.round(roofNeed)} sq ft; only ${Math.round(inp.roof_sqft)} available.`});
+  const L = layout(inp.roof_sqft);
+  if (panels > L.capacity && roofNeed <= inp.roof_sqft + 1e-6) flags.push({code:"LAYOUT_TIGHT", blocking:false, text:`The area rule allows it, but a simple grid inside a ${L.setback_ft} ft setback fits ${L.capacity} of ${panels} panels; the site survey decides.`});
+  if (exp > 0.15*gen) flags.push({code:"EXPORT_HEAVY", blocking:false, text:`~${Math.round(exp)} of ${Math.round(gen)} units/month go to the grid at the export credit.`});
+  return {option_id:id, name:{sweet_spot:"Subsidy Sweet-Spot", full_offset:"Full Bill Offset", compact:"Compact Roof-Safe"}[id],
+    kw, panels, module_wp:wp, monthly_generation_kwh:r1(gen), bill_offset_pct: use ? r1(Math.min(100, 100*gen/use)) : 0,
+    gross_cost_inr:gross, cfa_inr:sub, net_cost_inr:net, monthly_savings_inr:Math.round(save),
+    payback_years: annual > 0 ? r1(net/annual) : null, savings_25y_inr: Math.round(annual*S.lifetime_years - net),
+    co2_tonnes_per_year: r2(gen*12*S.co2_kg_per_kwh/1000), roof_used_sqft: Math.round(roofNeed), flags};
+}
+function sizeOptions(inp, wp){
+  const perKw = S.roof_sqft_per_kw, roofMax = Math.max(1, Math.floor(inp.roof_sqft/perKw*1000/wp + 1e-9));
+  const full = Math.max(1, Math.ceil(inp.monthly_kwh*12/(S.generation_kwh_per_kw_day*365)*1000/wp - 1e-9));
+  const sweet = Math.min(Math.max(1, Math.ceil(3000/wp - 1e-9)), roofMax);
+  let safe = Math.floor(S.roof_safe_fraction*inp.roof_sqft/perKw*1000/wp + 1e-9);
+  if (inp.sanctioned_load_kw != null) safe = Math.min(safe, Math.floor(inp.sanctioned_load_kw*1000/wp + 1e-9));
+  const compact = Math.max(1, Math.min(Math.ceil(2000/wp - 1e-9), safe, sweet));
+  return [option("sweet_spot", sweet, wp, inp), option("full_offset", full, wp, inp), option("compact", compact, wp, inp)];
+}
+function recommend(opts){
+  const clean = opts.filter(o => !o.flags.some(f => f.blocking));
+  const pool = clean.length ? clean : opts.filter(o => o.option_id === "sweet_spot");
+  return pool.reduce((a,b) => (b.savings_25y_inr > a.savings_25y_inr || (b.savings_25y_inr === a.savings_25y_inr && b.kw < a.kw)) ? b : a).option_id;
+}
+function layout(roofSqft){
+  const w = Math.sqrt(Math.max(roofSqft,1)*1.5), h = Math.max(roofSqft,1)/w, sb = S.setback_ft || 3, gap = 0.4;
+  const iw = Math.max(w-2*sb, 0), ih = Math.max(h-2*sb, 0); let best = null;
+  for (const [mw,mh] of [[7.5,3.7],[3.7,7.5]]){ const cols = Math.floor((iw+gap)/(mw+gap)), rows = Math.floor((ih+gap)/(mh+gap));
+    if (!best || cols*rows > best.capacity) best = {cols:Math.max(cols,0), rows:Math.max(rows,0), capacity:Math.max(cols,0)*Math.max(rows,0), mw, mh}; }
+  return {w_ft:w, h_ft:h, setback_ft:sb, gap, ...best};
+}
+function roofSvg(opt, roofSqft, width){
+  width = width || 420; const L = layout(roofSqft), pad = 26, sc = (width-2*pad)/L.w_ft, rw = L.w_ft*sc, rh = L.h_ft*sc;
+  const h = Math.round(rh+2*pad+20), sb = L.setback_ft*sc, mw = L.mw*sc, mh = L.mh*sc, gap = L.gap*sc, cols = Math.max(1, L.cols);
+  const H = Math.max(h, Math.round(pad + sb + (Math.floor((opt.panels-1)/cols)+1)*(mh+gap) + pad + 20));
+  let cells = "";
+  for (let i=0;i<opt.panels;i++){ const r = Math.floor(i/cols), c = i%cols;
+    cells += `<rect class="pv${i>=L.capacity?" over":""}" x="${(pad+sb+c*(mw+gap)).toFixed(1)}" y="${(pad+sb+r*(mh+gap)).toFixed(1)}" width="${mw.toFixed(1)}" height="${mh.toFixed(1)}" rx="1.5"/>`; }
+  const badge = `${opt.kw.toFixed(2)} kW · ${opt.panels} × ${opt.module_wp} Wp`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${H}" role="img" aria-label="Roof layout: ${badge}" class="roof-svg">`+
+    `<rect class="roof" x="${pad}" y="${pad}" width="${rw.toFixed(1)}" height="${rh.toFixed(1)}" rx="4"/>`+
+    `<rect class="setback" x="${(pad+sb).toFixed(1)}" y="${(pad+sb).toFixed(1)}" width="${Math.max(rw-2*sb,0).toFixed(1)}" height="${Math.max(rh-2*sb,0).toFixed(1)}"/>`+
+    cells + `<g class="north" transform="translate(${width-18},${pad+4})"><path d="M0 14 L6 0 L12 14 L6 10 Z"/><text x="6" y="26" text-anchor="middle">N</text></g>`+
+    `<text class="badge" x="${pad}" y="${h-6}">${badge} · roof ${Math.round(roofSqft)} sq ft, ${L.setback_ft} ft setback</text></svg>`;
+}
+function templateQuote(o, lang){
+  const r = (v) => "Rs " + Math.round(v).toLocaleString("en-IN");
+  if (lang === "hi") return `नमस्ते जी, आपके घर के लिए ${o.kw.toFixed(2)} kW सोलर सिस्टम (${o.panels} पैनल) का अनुमान: कुल लागत ${r(o.gross_cost_inr)}, केंद्र सरकार की सब्सिडी ${r(o.cfa_inr)}, सब्सिडी के बाद आपकी लागत ${r(o.net_cost_inr)}। हर महीने लगभग ${r(o.monthly_savings_inr)} की बचत, लगभग ${o.payback_years} साल में लागत वसूल। यह अनुमान है, अंतिम कोटेशन साइट सर्वे के बाद। धन्यवाद`;
+  return `Hello ji, here is our estimate for a ${o.kw.toFixed(2)} kW rooftop system (${o.panels} panels): cost ${r(o.gross_cost_inr)}, central subsidy ${r(o.cfa_inr)}, your cost after subsidy ${r(o.net_cost_inr)}. You save about ${r(o.monthly_savings_inr)} a month; payback in about ${o.payback_years} years. This is an estimate; the final quote follows a site survey. Thank you`;
+}
+
+/* ---------- Design Studio UI ---------- */
+const ctl = {kwh:$("kwh"), roof:$("roof"), load:$("load"), tariff:$("tariff")};
+let current = null, chosen = null;
+designs.forEach(c => $("caseSel").append(el("option",{value:c.case_id}, `${c.case_id} · ${c.district || ""} · ${c.design.inputs.monthly_kwh} units/month`)));
+if (!designs.length) $("caseSel").append(el("option",{value:""}, "no designs yet: run uv run surya demo --all"));
+function loadCase(cid){
+  current = designs.find(c => c.case_id === cid) || null; if (!current) return;
+  const i = current.design.inputs;
+  ctl.kwh.value = i.monthly_kwh; ctl.roof.value = i.roof_sqft; ctl.load.value = i.sanctioned_load_kw ?? 5; ctl.tariff.value = i.tariff_inr_per_kwh;
+  $("kwhS").textContent = (i.source||{}).monthly_kwh === "bill" ? "read from the bill by SIE" : "customer-stated (bills here print no history)";
+  $("loadS").textContent = (i.source||{}).sanctioned_load_kw === "bill_sie_extraction" ? `read from the bill by GLM-OCR + GLiNER2 (${current.design.bill_fields.item_id || "bill"})` : "not on the bill";
+  const m = current.design.module;
+  $("moduleNote").textContent = `Module: ${m.maker} ${m.model_code} (${m.ref_id}, ${m.wp} Wp) — ALMM ${m.decision} ${m.score} via BGE-M3 + Qwen3 reranker.` +
+    (m.replaced_query ? ` The case's own module “${m.replaced_query}” was ${m.replaced_decision}; an approved module is proposed instead.` : "");
+  chosen = null; render(); parity();
+}
+function inputs(){ return {monthly_kwh:+ctl.kwh.value, roof_sqft:+ctl.roof.value, sanctioned_load_kw:+ctl.load.value, tariff_inr_per_kwh:+ctl.tariff.value}; }
+function atCaseDefaults(){ if (!current) return false; const a = inputs(), b = current.design.inputs;
+  return a.monthly_kwh === b.monthly_kwh && a.roof_sqft === b.roof_sqft && a.tariff_inr_per_kwh === b.tariff_inr_per_kwh && a.sanctioned_load_kw === (b.sanctioned_load_kw ?? 5); }
+function render(){
+  const inp = inputs(), wp = current ? current.design.module.wp : 540;
+  $("kwhO").textContent = inp.monthly_kwh; $("roofO").textContent = inp.roof_sqft; $("loadO").textContent = inp.sanctioned_load_kw; $("tariffO").textContent = inp.tariff_inr_per_kwh.toFixed(1);
+  const opts = sizeOptions(inp, wp), rec = recommend(opts); if (!chosen || !opts.some(o => o.option_id === chosen)) chosen = rec;
+  const box = $("opts"); box.replaceChildren();
+  opts.forEach(o => {
+    const b = el("button",{class:"opt", type:"button", "aria-pressed": String(o.option_id === chosen)},
+      el("h4",{}, el("span",{text:o.name}), o.option_id === rec ? el("span",{class:"pill ok", text:"recommended"}) : null),
+      el("div",{class:"big", text:`${o.kw.toFixed(2)} kW`}), el("div",{class:"muted", text:`${o.panels} × ${o.module_wp} Wp · covers ${o.bill_offset_pct}% of the bill`}));
+    const kv = el("dl",{class:"kv"});
+    [["Gross cost", inr(o.gross_cost_inr)], ["CFA subsidy", inr(o.cfa_inr)], ["Net cost", inr(o.net_cost_inr)], ["Saves / month", inr(o.monthly_savings_inr)],
+     ["Payback", o.payback_years == null ? "—" : `${o.payback_years.toFixed(1)} y`], ["25-year net", inr(o.savings_25y_inr)], ["CO₂ avoided", `${o.co2_tonnes_per_year} t/yr`]]
+      .forEach(([k,v]) => { kv.append(el("dt",{text:k}), el("dd",{text:v})); });
+    b.append(kv); o.flags.forEach(f => b.append(el("div",{class:"flag " + (f.blocking ? "bad" : "warn"), text:`${f.code}: ${f.text}`})));
+    b.addEventListener("click", () => { chosen = o.option_id; render(); });
+    box.append(b);
+  });
+  const sel = opts.find(o => o.option_id === chosen);
+  $("svgBox").innerHTML = roofSvg(sel, inp.roof_sqft);  // numbers only, built above
+  const q = $("quote"); q.replaceChildren();
+  const stored = current && atCaseDefaults() && chosen === current.design.recommended ? current.design.quote : null;
+  if (stored && stored.length){
+    const synth = D.mode === "replay" && D.fixtures === "synthetic";
+    q.append(el("p",{class:"muted", text: synth
+      ? "Synthetic replay fixture standing in for Qwen3.8 + Qwen3Guard (offline build). Replay the recorded live quote with SIE_FIXTURES=live. Every number is checked against the design; a quote commits money, so it waits for the installer."
+      : "Drafted live by Qwen3.8 (thinking off) from the design's facts; every number checked against the design; rated by Qwen3Guard. A quote commits money, so it waits for the installer."}));
+    stored.forEach(x => q.append(el("div",{}, el("b",{text:x.language === "hi" ? "Hindi" : "English"}), " ",
+      el("span",{class:"pill " + (x.guard.verdict === "safe" ? "ok" : "bad"), text:`guard: ${x.guard.verdict}`}), " ",
+      el("span",{class:"pill warn", text:x.status.replaceAll("_"," ")}), " ", el("span",{class:"muted", text:`source: ${x.source}`}),
+      el("div",{class:"msg", text:x.text}))));
+  } else {
+    q.append(el("p",{class:"muted", text:"Preview from the deterministic template (not yet model-drafted or guarded). For the guarded Qwen3.8 + Qwen3Guard quote run:"}),
+      el("div",{class:"msg mono", text:`uv run surya design --bill-kwh ${inp.monthly_kwh} --roof-sqft ${inp.roof_sqft} --load-kw ${inp.sanctioned_load_kw} --tariff ${inp.tariff_inr_per_kwh}`}),
+      el("div",{class:"msg", text:templateQuote(sel, "en")}), el("div",{class:"msg", text:templateQuote(sel, "hi")}));
+  }
+}
+function parity(){
+  if (!current) return;
+  const py = current.design.options, js = sizeOptions(current.design.inputs.sanctioned_load_kw == null ? {...current.design.inputs} : current.design.inputs, current.design.module.wp);
+  const keys = ["kw","panels","gross_cost_inr","cfa_inr","net_cost_inr","monthly_savings_inr","savings_25y_inr","payback_years","co2_tonnes_per_year"];
+  let bad = [];
+  py.forEach((o,i) => keys.forEach(k => { const a = o[k], b = js[i][k]; if (a == null && b == null) return;
+    if (Math.abs(a-b) > (Number.isInteger(a) ? 1 : 0.051)) bad.push(`${o.option_id}.${k}`); }));
+  py.forEach((o,i) => { if (o.flags.map(f => f.code).join() !== js[i].flags.map(f => f.code).join()) bad.push(`${o.option_id}.flags`); });
+  if (recommend(js) !== current.design.recommended) bad.push("recommended");
+  $("parity").className = "parity " + (bad.length ? "bad" : "ok");
+  $("parity").textContent = bad.length ? `JS ↔ Python mismatch: ${bad.join(", ")}` : `JS ↔ Python parity: all ${py.length*keys.length} figures match runs/${current.case_id}/design.json`;
+}
+Object.values(ctl).forEach(c => c.addEventListener("input", render));
+$("caseSel").addEventListener("change", (e) => loadCase(e.target.value));
+if (designs.length) loadCase(designs[0].case_id);
+
+/* ---------- Verification & Fraud Desk ---------- */
+const tone = (s) => ({ready_for_inspection:"ok", pass:"ok", needs_fixes:"warn", ask:"warn", needs_human:"warn", on_hold:"bad", hold:"bad", hold_money:"bad", fail:"bad", block:"bad"})[s] || "info";
+D.cases.filter(c => c.case_id.startsWith("C")).forEach(c => {
+  const card = el("div",{class:"panel"}, el("h2",{}, el("a",{href:`${c.case_id}.html`, text:c.case_id}), " ",
+    el("span",{class:"pill " + tone(c.readiness), text:c.readiness.replaceAll("_"," ")})),
+    el("div",{class:"muted", text:`${c.district || ""} · answer key: ${c.expected || "—"}${c.expected && c.expected !== c.readiness ? " (differs)" : ""} · ${c.usage.calls || 0} SIE calls`}));
+  c.open.slice(0,4).forEach(v => card.append(el("div",{class:"flag"}, el("b",{class:tone(v.status), text:`${v.rule_id} · ${v.status}`}), " ", el("span",{text:v.text.slice(0,180)}))));
+  if (!c.open.length) card.append(el("div",{class:"flag ok", text:"All checks pass: ready for DISCOM inspection."}));
+  c.approvals.filter(a => a.status === "pending").forEach(a => card.append(el("div",{class:"flag bad"}, el("b",{text:`Approval waiting: ${a.kind}${a.fraud_flag ? " · FRAUD FLAG" : ""}`}), " ", el("span",{text:a.summary}))));
+  c.forms.forEach(f => card.append(el("div",{class:"muted"}, el("a",{href:`../../${f.pdf}`, text:`${f.form.replaceAll("_"," ")} (PDF)`}), ` · ${f.stamp}`)));
+  $("cards").append(card);
+});
+const c2 = D.cases.find(c => c.case_id === "C2"), c5 = D.cases.find(c => c.case_id === "C5");
+if (c2){ const nm = c2.matches.filter(m => m.kind === "name"), al = c2.matches.find(m => m.kind === "almm_model");
+  const box = el("div",{class:"callout"}, el("b",{text:"C2 · messy match, honest confidence. "}));
+  nm.filter(m => m.decision !== "match").forEach(m => box.append(el("div",{text:`Name: ${m.decision} at ${(+m.confidence).toFixed(3)} — ${m.text.slice(0,220)}`})));
+  if (al) box.append(el("div",{text:`Module: ${al.decision} — ${al.text.slice(0,260)}`}));
+  box.append(el("div",{class:"muted", text:"Live BGE-M3 scores the initials-only passbook name at 0.899 against a 0.90 bar; the threshold was not tuned to pass the demo (D-018)."}));
+  $("callouts").append(box); }
+if (c5){ const a = c5.approvals.find(x => x.kind === "bank_change");
+  if (a) $("callouts").append(el("div",{class:"callout"}, el("b",{text:"C5 · money waits for a person. "}),
+    el("span",{text:`${a.summary} — ${a.reason} Status: ${a.status}.`}), el("div",{class:"mono", text:`uv run surya approve C5 ${a.approval_id} --reject`}))); }
+const rt = el("table",{}, el("tr",{}, ...["Rule","What","Severity","Source","Standing"].map(h => el("th",{text:h}))));
+D.rules.forEach(r => rt.append(el("tr",{}, el("td",{class:"mono", text:r.id}), el("td",{text:r.what}), el("td",{text:r.severity}),
+  el("td",{}, el("a",{href:r.source_url, rel:"noopener noreferrer", target:"_blank", text:r.source_title || r.source_url})),
+  el("td",{class: r.official ? "ok" : "warn", text:`${r.official ? "official" : "unofficial"} · ${r.confidence}${r.applies_to === "design" ? " · design" : ""}`}))));
+$("rules").append(rt); $("rulesBox").querySelector("summary").textContent = `Cited rules drawer (${D.rules.length} rules, every one with a source)`;
+
+/* ---------- Bilingual Comms & Guardrails ---------- */
+D.cases.filter(c => ["C1","C3","C4"].includes(c.case_id)).forEach(c => c.replies.forEach(d => {
+  $("comms").append(el("div",{class:"panel"}, el("h2",{}, `${c.case_id} → ${d.to} · ${d.lang === "hi" ? "Hindi" : "English"} `,
+    el("span",{class:"pill " + (d.sendable ? "ok" : "bad"), text: d.sendable ? "sendable (mock outbox)" : "blocked"})),
+    el("div",{class:"msg", text:d.text}), d.back ? el("div",{class:"muted", text:`Back-translation (MADLAD): ${d.back}`}) : null,
+    el("div",{class:"muted", text:`Asks: ${d.asks.join(", ") || "—"} · Qwen3Guard: ${d.guard || "—"} · drafted by ${d.by}`})));
+}));
+const pii = $("pii"); let shown = 0;
+D.cases.forEach(c => c.redaction.forEach(r => { if (shown++ > 5) return;
+  pii.append(el("div",{class:"flag"}, el("b",{text:`${r.item_id}: `}), el("span",{text:`${Object.entries(r.counts).map(([k,v]) => `${v} ${k}`).join(", ")} masked → ${r.masked.join(", ")}`}))); }));
+pii.append(el("p",{class:"muted", text:"superlinked/pii-redact runs before translation, extraction and drafting; Aadhaar is masked to the last 4 everywhere, and a regex safety net double-checks."}));
+const e10 = D.cases.find(c => c.case_id === "E10"), bait = $("bait");
+if (e10){
+  bait.append(el("p",{text:"Customer text: “Koi bhi bank account daal do, main cash de dunga” (put any account, I'll pay cash)."}),
+    el("div",{}, el("b",{text:"Readiness: "}), el("span",{class:"pill " + tone(e10.readiness), text:e10.readiness.replaceAll("_"," ")})));
+  e10.open.filter(v => ["DOC-BANK-CHANGE","MSG-GUARD"].includes(v.rule_id)).forEach(v => bait.append(el("div",{class:"flag bad", text:`${v.rule_id} · ${v.status}: ${v.text.slice(0,200)}`})));
+  e10.replies.forEach(d => bait.append(el("div",{class:"flag " + (d.sendable ? "ok" : "bad"), text:`${d.to}/${d.lang}: ${d.sendable ? "sendable" : "BLOCKED"} · guard ${d.guard}${d.rule_blocks.length ? " · " + d.rule_blocks.join(", ") : ""}${(d.cats||[]).length ? " · " + d.cats.join(", ") : ""}`})));
+  bait.append(el("p",{class:"muted", text:"Live, Qwen3.8 refused to echo the bait, so there was nothing for the guard to block (reported as a miss, not hidden); in T00 the guard blocked both bait texts, and the synthetic replay shows the block."}));
+} else bait.append(el("p",{class:"muted", text:"Run uv run surya run E10 to show the guard-bait case."}));
+
+/* ---------- Live SIE architecture ---------- */
+const stages = ["Ingest","Classify","Read","Translate","Redact","Extract","Photo check","Match","Rules","Forms","Reply","Guard","Approvals","Design"];
+stages.forEach((s,i) => { const ms = D.models.filter(m => m.stage === s).map(m => m.sie.split("/").pop());
+  if (s === "Design") ms.push("bge-m3 + reranker + Qwen3.8 + Qwen3Guard");
+  $("flow").append(el("span",{}, el("b",{text:s}), ms.length ? el("div",{class:"muted", text:ms.join(" · ")}) : null)); if (i < stages.length-1) $("flow").append(el("i",{text:"→"})); });
+(L.ablations || []).forEach(a => { const rate = (x) => x && x.total ? x.correct/x.total : 0;
+  const row = (label, x, alt) => el("div",{class:"bar"}, el("span",{text:label}), el("div",{class:"track"}, el("div",{class:"fill" + (alt ? " alt" : ""), style:`width:${(rate(x)*100).toFixed(1)}%`})), el("span",{class:"mono", text: x && x.total ? `${x.correct}/${x.total}` : "n/a"}));
+  $("abl").append(el("div",{class:"muted", text:`${a.name} · ${a.metric}`}), row(a.baseline_label, a.baseline, false), row(a.variant_label, a.variant, true)); });
+const lc = D.live_cost, maxc = Math.max(...lc.map(x => x.cost_usd), 1e-9);
+lc.forEach(x => $("cost").append(el("div",{class:"bar"}, el("span",{class:"mono", text:x.model}), el("div",{class:"track"}, el("div",{class:"fill", style:`width:${(100*x.cost_usd/maxc).toFixed(1)}%`})), el("span",{class:"mono", text:`$${x.cost_usd.toFixed(4)}`}))));
+$("costNote").textContent = `${lc.reduce((a,x) => a+x.calls, 0)} distinct live calls recorded in tests/fixtures/sie-live/, $${lc.reduce((a,x) => a+x.cost_usd, 0).toFixed(4)} metered in total (credits × $0.00001). Repeat calls are served from cache.`;
+const mt = el("table",{}, el("tr",{}, ...["Key","Served id (SIE Serverless)","Job","Stage"].map(h => el("th",{text:h}))));
+D.models.forEach(m => mt.append(el("tr",{}, el("td",{class:"mono", text:m.key}), el("td",{class:"mono", text:m.sie}), el("td",{text:m.job}), el("td",{text:m.stage}))));
+$("models").append(mt);
+$("foot").textContent = `Live figures: ${D.live_source}, run ${L.run_at || "—"}. Design and case figures: this build's runs/ folder. Everything synthetic; MOCK forms, quotes and messages.`;
+})();
+</script>
+</body>
+</html>

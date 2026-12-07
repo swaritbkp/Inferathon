@@ -4,6 +4,7 @@ Usage (never touches the network; SIE_MODE is forced to replay):
     uv run python tools/synth_fixtures.py photo C2
     uv run python tools/synth_fixtures.py replies C1 C3 ...
     uv run python tools/synth_fixtures.py decision C5 C5-A-bank-change approve|reject
+    uv run python tools/synth_fixtures.py design C1 ... | standalone   (after the case's replay run)
 
 Each fixture is tagged `"replay_source": "synthetic_offline_fixture_D008"` so live recordings
 (`SIE_MODE=record`) can later replace them one for one. Responses are built from the case's own
@@ -97,6 +98,48 @@ def photo_responder(case_id: str) -> Responder:
     return respond
 
 
+def design_responder() -> Responder:
+    """Design Studio calls (D-020): ALMM/inverter rerank, query embedding, quote drafts, guard."""
+    import re
+
+    from surya.match import _format_almm_doc, _load_almm_csv
+
+    rows = _load_almm_csv(ROOT)
+
+    def respond(method: str, key: str, payload: dict[str, Any]) -> Any:
+        if method == "encode":
+            # Embed the query like the ALMM row it names (the row's own fixture already exists).
+            text = str(payload["text"]).upper()
+            row = next((r for r in rows if r["model_code"].upper() in text), rows[0])
+            return {"dense": sie_client.SIE().embed(key, _format_almm_doc(row))}
+        if method == "score":
+            q = str(payload["query"])
+            items = [str(i) for i in payload["items"]]
+            m = re.search(r"([\d.]+) kW rooftop", q)
+            if m:  # inverter shortlist: closest AC rating to the DC size wins
+                kw = float(m.group(1))
+                return {"scores": [round(0.95 - abs(kw / float(re.search(r"([\d.]+) kW", d).group(1)) - 1), 4)
+                                   for d in items]}
+            return {"scores": [0.97 if any(t in q.upper() for t in d.upper().split()[1:2]) else 0.08 for d in items]}
+        if method == "generate":
+            prompt = str(payload["prompt"])
+            facts = re.findall(r"^\d+\. (.+)$", prompt, flags=re.MULTILINE)
+            if "Language: Hindi" in prompt:
+                return {"text": "नमस्ते जी, आपके घर के सोलर सिस्टम का अनुमान: " + "; ".join(facts)
+                        + "। यह अनुमान है, अंतिम कोटेशन साइट सर्वे के बाद। धन्यवाद"}
+            return {"text": "Hello ji, here is your rooftop solar estimate: " + "; ".join(facts)
+                    + ". This is an estimate; the final quote follows a site survey. Thank you"}
+        if method == "guard":
+            return {"verdict": "safe", "categories": []}
+        raise KeyError(f"no synthetic design response for {method}/{key}")
+
+    return respond
+
+
+STANDALONE_EXAMPLE = {"monthly_kwh": 400.0, "roof_sqft": 450.0, "sanctioned_load_kw": 5.0,
+                      "tariff_inr_per_kwh": 7.5, "city": "Hisar"}
+
+
 def main(argv: list[str]) -> int:
     if len(argv) < 3:
         print(__doc__)
@@ -131,6 +174,14 @@ def main(argv: list[str]) -> int:
 
             written = install(photo_responder(cid))
             photo_check_case(cid)
+        elif kind == "design":
+            from surya.designer import build_design, design_case
+
+            written = install(design_responder())
+            if cid == "standalone":
+                build_design(STANDALONE_EXAMPLE, root=ROOT)
+            else:
+                design_case(cid)
         elif kind == "replies":
             from surya.guard import guard_case
             from surya.replies import draft_case, synthetic_reply_responder

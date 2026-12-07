@@ -340,25 +340,7 @@ def render_case_page(case_id: str, report: dict[str, Any], root: Path) -> Path:
 
 
 def render_index(root: Path) -> Path:
-    rows = []
-    for rp in sorted((root / "runs").glob("*/case_report.json"), key=lambda p: (p.parent.name[0], int(p.parent.name[1:]) if p.parent.name[1:].isdigit() else 0)):
-        r = json.loads(rp.read_text(encoding="utf-8"))
-        cid = r["case_id"]
-        open_checks = sum(1 for v in r["verdicts"] if v["status"] not in ("pass", "not_applicable"))
-        pending = sum(1 for a in r["approvals"] if a["status"] == "pending")
-        sendable = sum(1 for d in r["replies"] if d.get("sendable"))
-        blocked = len(r["replies"]) - sendable
-        kind = "demo" if cid.startswith("C") else "eval variant"
-        rows.append(
-            f"<tr><td><a href=\"{escape(cid)}.html\">{escape(cid)}</a> <span class=muted>{kind}</span></td>"
-            f"<td>{_pill(r['readiness'], READINESS)}</td><td>{open_checks}</td><td>{pending}</td>"
-            f"<td>{sendable} sendable{f', {blocked} blocked' if blocked else ''}</td>"
-            f"<td>{r['sie_usage']['calls']} / ${r['sie_usage']['cost_usd']:.4f}</td></tr>"
-        )
-    body = ("<section><h2>Cases</h2><p class=muted>Every case is synthetic data forged from <code>data/cases/</code>.</p>"
-            "<table><tr><th>Case</th><th>Readiness</th><th>Open checks</th><th>Approvals waiting</th>"
-            "<th>Replies</th><th>SIE calls / cost</th></tr>" + "".join(rows) + "</table></section>")
-    out = root / "runs" / "report" / "index.html"
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(_page("Surya Desk · solar subsidy desk (synthetic data)", body, back=False), encoding="utf-8")
-    return out
+    """runs/report/index.html is the four-tab executive workbench (src/surya/workbench.py, D-020)."""
+    from surya.workbench import render_workbench
+
+    return render_workbench(root)

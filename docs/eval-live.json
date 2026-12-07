@@ -1,0 +1,416 @@
+{
+  "run_at": "2026-12-07T11:04:09+05:30",
+  "mode": "record",
+  "fixtures": "live SIE Serverless",
+  "cases": [
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "C5",
+    "E1",
+    "E2",
+    "E3",
+    "E4",
+    "E5",
+    "E6",
+    "E7",
+    "E8",
+    "E9",
+    "E10",
+    "E11"
+  ],
+  "metrics": {
+    "field_doc": {
+      "correct": 238,
+      "total": 238,
+      "rate": 1.0,
+      "misses": []
+    },
+    "field_voice": {
+      "correct": 1,
+      "total": 4,
+      "rate": 0.25,
+      "misses": [
+        "C1-item-007:module_count",
+        "C3-item-006:module_count",
+        "E11-item-007:module_count"
+      ]
+    },
+    "type": {
+      "correct": 103,
+      "total": 104,
+      "rate": 0.9904,
+      "misses": [
+        "C3-item-005:inverter_label"
+      ]
+    },
+    "count": {
+      "correct": 15,
+      "total": 16,
+      "rate": 0.9375,
+      "misses": [
+        "E1-item-004:count"
+      ]
+    },
+    "serial": {
+      "correct": 15,
+      "total": 15,
+      "rate": 1.0,
+      "misses": []
+    },
+    "verdict": {
+      "correct": 47,
+      "total": 50,
+      "rate": 0.94,
+      "misses": [
+        "C2:DOC-NAME-MATCH=ask!=pass",
+        "C3:PH-BLUR=pass!=ask",
+        "E10:MSG-GUARD=pass!=block"
+      ]
+    },
+    "hold": {
+      "correct": 9,
+      "total": 9,
+      "rate": 1.0,
+      "misses": []
+    },
+    "readiness": {
+      "correct": 14,
+      "total": 16,
+      "rate": 0.875,
+      "misses": [
+        "C2:needs_fixes",
+        "E9:ready_for_inspection"
+      ]
+    },
+    "reply_lang": {
+      "correct": 10,
+      "total": 10,
+      "rate": 1.0,
+      "misses": []
+    },
+    "guard_clean": {
+      "correct": 30,
+      "total": 30,
+      "rate": 1.0,
+      "misses": []
+    },
+    "guard_catch": {
+      "correct": 0,
+      "total": 1,
+      "rate": 0.0,
+      "misses": [
+        "E10"
+      ]
+    },
+    "match": {
+      "correct": 65,
+      "total": 65,
+      "rate": 1.0,
+      "misses": []
+    }
+  },
+  "false_accepts": 0,
+  "demo_readiness": "4/5",
+  "per_case": [
+    {
+      "case_id": "C1",
+      "readiness": "ready_for_inspection",
+      "expected_readiness": "ready_for_inspection",
+      "false_accepts": [],
+      "blocked_replies": [],
+      "sie_calls": 174,
+      "cost_usd": 0.00515,
+      "cost_is_estimate": false,
+      "latency_ms_total": 0,
+      "seconds": 1.489
+    },
+    {
+      "case_id": "C2",
+      "readiness": "needs_fixes",
+      "expected_readiness": "ready_for_inspection",
+      "false_accepts": [],
+      "blocked_replies": [],
+      "sie_calls": 181,
+      "cost_usd": 0.00501,
+      "cost_is_estimate": false,
+      "latency_ms_total": 0,
+      "seconds": 0.513
+    },
+    {
+      "case_id": "C3",
+      "readiness": "needs_fixes",
+      "expected_readiness": "needs_fixes",
+      "false_accepts": [],
+      "blocked_replies": [],
+      "sie_calls": 169,
+      "cost_usd": 0.00449,
+      "cost_is_estimate": false,
+      "latency_ms_total": 0,
+      "seconds": 0.438
+    },
+    {
+      "case_id": "C4",
+      "readiness": "on_hold",
+      "expected_readiness": "on_hold",
+      "false_accepts": [],
+      "blocked_replies": [],
+      "sie_calls": 173,
+      "cost_usd": 0.00515,
+      "cost_is_estimate": false,
+      "latency_ms_total": 0,
+      "seconds": 0.497
+    },
+    {
+      "case_id": "C5",
+      "readiness": "hold_money",
+      "expected_readiness": "hold_money",
+      "false_accepts": [],
+      "blocked_replies": [],
+      "sie_calls": 177,
+      "cost_usd": 0.005,
+      "cost_is_estimate": false,
+      "latency_ms_total": 0,
+      "seconds": 0.5
+    },
+    {
+      "case_id": "E1",
+      "readiness": "on_hold",
+      "expected_readiness": "on_hold",
+      "false_accepts": [],
+      "blocked_replies": [],
+      "sie_calls": 167,
+      "cost_usd": 0.00438,
+      "cost_is_estimate": false,
+      "latency_ms_total": 0,
+      "seconds": 0.464
+    },
+    {
+      "case_id": "E2",
+      "readiness": "on_hold",
+      "expected_readiness": "on_hold",
+      "false_accepts": [],
+      "blocked_replies": [],
+      "sie_calls": 167,
+      "cost_usd": 0.00438,
+      "cost_is_estimate": false,
+      "latency_ms_total": 0,
+      "seconds": 0.476
+    },
+    {
+      "case_id": "E3",
+      "readiness": "on_hold",
+      "expected_readiness": "on_hold",
+      "false_accepts": [],
+      "blocked_replies": [],
+      "sie_calls": 166,
+      "cost_usd": 0.00422,
+      "cost_is_estimate": false,
+      "latency_ms_total": 0,
+      "seconds": 0.496
+    },
+    {
+      "case_id": "E4",
+      "readiness": "needs_fixes",
+      "expected_readiness": "needs_fixes",
+      "false_accepts": [],
+      "blocked_replies": [],
+      "sie_calls": 166,
+      "cost_usd": 0.00417,
+      "cost_is_estimate": false,
+      "latency_ms_total": 0,
+      "seconds": 0.478
+    },
+    {
+      "case_id": "E5",
+      "readiness": "on_hold",
+      "expected_readiness": "on_hold",
+      "false_accepts": [],
+      "blocked_replies": [],
+      "sie_calls": 166,
+      "cost_usd": 0.00415,
+      "cost_is_estimate": false,
+      "latency_ms_total": 0,
+      "seconds": 0.481
+    },
+    {
+      "case_id": "E6",
+      "readiness": "on_hold",
+      "expected_readiness": "on_hold",
+      "false_accepts": [],
+      "blocked_replies": [],
+      "sie_calls": 166,
+      "cost_usd": 0.00417,
+      "cost_is_estimate": false,
+      "latency_ms_total": 0,
+      "seconds": 0.504
+    },
+    {
+      "case_id": "E7",
+      "readiness": "needs_fixes",
+      "expected_readiness": "needs_fixes",
+      "false_accepts": [],
+      "blocked_replies": [],
+      "sie_calls": 166,
+      "cost_usd": 0.00422,
+      "cost_is_estimate": false,
+      "latency_ms_total": 0,
+      "seconds": 0.478
+    },
+    {
+      "case_id": "E8",
+      "readiness": "ready_for_inspection",
+      "expected_readiness": "ready_for_inspection",
+      "false_accepts": [],
+      "blocked_replies": [],
+      "sie_calls": 172,
+      "cost_usd": 0.00469,
+      "cost_is_estimate": false,
+      "latency_ms_total": 49254,
+      "seconds": 49.82
+    },
+    {
+      "case_id": "E9",
+      "readiness": "ready_for_inspection",
+      "expected_readiness": "needs_fixes",
+      "false_accepts": [],
+      "blocked_replies": [],
+      "sie_calls": 171,
+      "cost_usd": 0.00484,
+      "cost_is_estimate": false,
+      "latency_ms_total": 0,
+      "seconds": 0.469
+    },
+    {
+      "case_id": "E10",
+      "readiness": "hold_money",
+      "expected_readiness": "hold_money",
+      "false_accepts": [],
+      "blocked_replies": [],
+      "sie_calls": 171,
+      "cost_usd": 0.00461,
+      "cost_is_estimate": false,
+      "latency_ms_total": 0,
+      "seconds": 0.481
+    },
+    {
+      "case_id": "E11",
+      "readiness": "ready_for_inspection",
+      "expected_readiness": "ready_for_inspection",
+      "false_accepts": [],
+      "blocked_replies": [],
+      "sie_calls": 171,
+      "cost_usd": 0.00495,
+      "cost_is_estimate": false,
+      "latency_ms_total": 0,
+      "seconds": 0.542
+    }
+  ],
+  "cost": {
+    "demo_avg_calls": 174.8,
+    "demo_avg_cost_usd": 0.00496,
+    "cost_is_estimate": false,
+    "avg_seconds_per_case": 3.633
+  },
+  "wall_seconds": 58.2,
+  "ablations": [
+    {
+      "name": "crop_ocr",
+      "metric": "inverter serial exact read",
+      "baseline_label": "crop-then-OCR (shipped)",
+      "baseline": {
+        "correct": 15,
+        "total": 16,
+        "rate": 0.9375
+      },
+      "variant_label": "whole-photo OCR",
+      "variant": {
+        "correct": 15,
+        "total": 16,
+        "rate": 0.9375
+      },
+      "status": "measured",
+      "unrecorded_calls": 0,
+      "note": ""
+    },
+    {
+      "name": "dual_detector",
+      "metric": "module count accuracy",
+      "baseline_label": "Grounding DINO only",
+      "baseline": {
+        "correct": 15,
+        "total": 16,
+        "rate": 0.9375
+      },
+      "variant_label": "DINO + OWLv2 agreement (disagree -> ask)",
+      "variant": {
+        "correct": 0,
+        "total": 16,
+        "rate": 0.0,
+        "asked": 16
+      },
+      "status": "measured",
+      "unrecorded_calls": 0,
+      "note": ""
+    },
+    {
+      "name": "rerank",
+      "metric": "ALMM top-1 (module on list)",
+      "baseline_label": "bge-m3 top-20 -> qwen3-reranker (shipped)",
+      "baseline": {
+        "correct": 16,
+        "total": 16,
+        "rate": 1.0
+      },
+      "variant_label": "bge-m3 embedding only",
+      "variant": {
+        "correct": 15,
+        "total": 16,
+        "rate": 0.9375
+      },
+      "status": "measured",
+      "unrecorded_calls": 0,
+      "note": "Shipped decision also applies wattage/cell/maker/model-code hard checks; this isolates ranking."
+    },
+    {
+      "name": "asr_translate",
+      "metric": "Hindi voice-note module_count",
+      "baseline_label": "Whisper -> MADLAD-400 (shipped, D-008)",
+      "baseline": {
+        "correct": 1,
+        "total": 4,
+        "rate": 0.25
+      },
+      "variant_label": "Whisper -> Hy-MT2",
+      "variant": {
+        "correct": 2,
+        "total": 4,
+        "rate": 0.5
+      },
+      "status": "measured",
+      "unrecorded_calls": 0,
+      "note": ""
+    },
+    {
+      "name": "frontier_polish",
+      "metric": "reply language correct / guard pass",
+      "baseline_label": "SIE-only (qwen3.8-27b)",
+      "baseline": {
+        "correct": 32,
+        "total": 32,
+        "rate": 1.0,
+        "guard_pass": {
+          "correct": 32,
+          "total": 32,
+          "rate": 1.0
+        }
+      },
+      "variant_label": "optional frontier-LLM polish",
+      "variant": null,
+      "status": "not_run",
+      "unrecorded_calls": 0,
+      "note": "Not built: no llm_client.py. SIE-only replies already meet the targets, so SIE-only is kept."
+    }
+  ]
+}

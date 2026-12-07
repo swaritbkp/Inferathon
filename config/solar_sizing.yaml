@@ -1,0 +1,21 @@
+# Surya Design Studio sizing assumptions (D-020). Planning estimates for a first quote, NOT a binding offer.
+# Each number is cited in rules/claims/design.yaml (applies_to: design). Owner-editable.
+generation_kwh_per_kw_day: 4.0      # DES-GENERATION: north-India rooftop yield, annual average
+roof_sqft_per_kw: 90                # DES-ROOF-AREA: shadow-free roof per kW (owner figure; MNRE FAQ says ~10 m2 = 108 sq ft)
+roof_safe_fraction: 0.75            # Compact option uses at most this share of the shadow-free roof (walkways, edge setbacks)
+setback_ft: 2                       # Edge walkway kept clear in the roof schematic (assumption; LAYOUT_TIGHT if the grid does not fit)
+lifetime_years: 25                  # Savings horizon (module performance warranty period)
+export_credit_inr_per_kwh: 3.0      # Net-metering credit for surplus units (assumption; DISCOM-specific)
+default_tariff_inr_per_kwh: 7.0     # Used only when no tariff is given
+co2_kg_per_kwh: 0.82                # DES-CO2: grid emission factor (owner planning figure)
+cfa:                                # DES-CFA: PM Surya Ghar central financial assistance
+  per_kw_first_2kw: 30000
+  per_kw_third_kw: 18000
+  cap_inr: 78000
+benchmark_cost_inr_per_kw:          # DES-BENCHMARK-COST: illustrative turnkey (EPC) ranges, Rs per kW
+  - {up_to_kw: 2, low: 60000, high: 70000}
+  - {up_to_kw: 3, low: 55000, high: 65000}
+  - {up_to_kw: 10, low: 50000, high: 60000}
+load_auto_enhance_up_to_kw: 10      # DES-LOAD-ENHANCE: sanctioned load is enhanced automatically up to 10 kW
+inverter_dc_ac_ratio: [0.85, 1.25]  # Accept inverters whose AC kW is within DC kW / ratio band
+default_module_query: "PENTARAY PR-M540-HC 540 Wp mono half cut"   # installer's stock module, matched to ALMM

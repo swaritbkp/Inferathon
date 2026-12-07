@@ -1,0 +1,8 @@
+{
+ "method": "generate",
+ "model": "qwen3.8-27b",
+ "replay_source": "synthetic_offline_fixture_D008",
+ "response": {
+  "text": "नमस्ते जी, आपके घर के सोलर सिस्टम का अनुमान: System size: 6.48 kW (12 panels of 540 Wp, PENTARAY PR-M540-HC, ALMM-listed with DCR); Inverter: GRIDLINK GL-6K-T (6.0 kW); Estimated cost: Rs 3,56,400; Central subsidy (CFA): Rs 78,000; Your cost after subsidy: Rs 2,78,400; Monthly saving: about Rs 6,013; Payback: about 3.9 years। यह अनुमान है, अंतिम कोटेशन साइट सर्वे के बाद। धन्यवाद"
+ }
+}

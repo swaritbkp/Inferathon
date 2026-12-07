@@ -1,0 +1,12 @@
+{
+ "method": "generate",
+ "model": "qwen3.8-27b",
+ "served_model": "Qwen/Qwen3.8-27B-FP8",
+ "response": {
+  "text": "नमस्ते! आपके लिए सौर ऊर्जा का अनुमानित आकलन है। 6.48 kW सिस्टम (12 x 540 Wp PENTARAY PR-M540-HC, ALMM-listed with DCR) और GRIDLINK GL-6K-T (6.0 kW) इनवर्टर के साथ कुल लागत ₹3,56,400 है। केंद्रीय सब्सिडी (CFA) ₹78,000 मिलने पर आपकी लागत ₹2,78,400 होगी। इससे मासिक बचत लगभग ₹6,013 होगी और रिटर्न अवधि लगभग 3.9 वर्ष रहेगी। यह एक अनुमान है; अंतिम कोटेशन साइट सर्वे के बाद दिया जाएगा।"
+ },
+ "replay_source": "live_sie_serverless_D015",
+ "latency_ms": 4569,
+ "credits": 60.0,
+ "cost_usd": 0.0006
+}

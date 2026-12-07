@@ -1,0 +1,16 @@
+{
+ "method": "score",
+ "model": "qwen3-reranker",
+ "served_model": "Qwen/Qwen3-Reranker-0.6B",
+ "response": {
+  "scores": [
+   0.9998971819877625,
+   0.9997961521148682,
+   0.999815046787262
+  ]
+ },
+ "replay_source": "live_sie_serverless_D015",
+ "latency_ms": 377,
+ "credits": 1.0,
+ "cost_usd": 1e-05
+}

@@ -1,0 +1,29 @@
+{
+ "method": "score",
+ "model": "qwen3-reranker",
+ "replay_source": "synthetic_offline_fixture_D008",
+ "response": {
+  "scores": [
+   0.97,
+   0.08,
+   0.08,
+   0.08,
+   0.08,
+   0.08,
+   0.08,
+   0.08,
+   0.08,
+   0.08,
+   0.08,
+   0.08,
+   0.08,
+   0.08,
+   0.08,
+   0.08,
+   0.08,
+   0.08,
+   0.08,
+   0.08
+  ]
+ }
+}

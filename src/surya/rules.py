@@ -103,6 +103,8 @@ def load_rules(root: Path | None = None) -> list[dict[str, Any]]:
             source_url = entry.get("source_url")
             if not isinstance(source_url, str) or not source_url.strip():
                 raise ValueError(f"Missing or blank source_url for rule {entry['id']!r} in {path}")
+            if entry.get("applies_to", "case") != "case":
+                continue  # e.g. design-only sizing rules (rules/claims/design.yaml, D-020)
             rules.append(entry)
     return rules
 

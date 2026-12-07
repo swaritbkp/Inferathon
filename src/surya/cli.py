@@ -444,7 +444,7 @@ def eval_cmd(
 
 @app.command()
 def demo(
-    all_cases: bool = typer.Option(False, "--all", help="Run all 5 demo cases C1–C5."),
+    all_cases: bool = typer.Option(False, "--all", help="Run the 5 demo cases C1–C5 (+ E10 guard bait) and their Design Studio quotes."),
 ) -> None:
     """Run the end-to-end demo on C1 (or C1–C5 with --all) and check readiness against the answer keys."""
     from surya.pipeline import DEMO_CASES
@@ -457,10 +457,72 @@ def demo(
         typer.echo(f"Error: {exc}", err=True)
         raise typer.Exit(code=1) from exc
     ok = _print_rows(rows)
+    if all_cases:
+        from surya.designer import design_case
+        from surya.report import render_index
+
+        try:
+            bait = _run_cases(["E10"])[0]  # guard-bait eval case, shown in the workbench's guardrails tab
+            typer.echo(f"   guard bait E10: readiness={bait['readiness']} (answer key {bait['expected']}), "
+                       f"replies sendable {bait['replies']}, approvals waiting {bait['approvals']}")
+            for r in rows:
+                d = design_case(r["case_id"], root=ROOT)
+                rec = next(o for o in d["options"] if o["option_id"] == d["recommended"])
+                q = d["quote"]
+                typer.echo(f"   design {r['case_id']}: {rec['name']} {rec['kw']:.2f} kW, net Rs {rec['net_cost_inr']:,} after "
+                           f"Rs {rec['cfa_inr']:,} CFA, payback {rec['payback_years']} y; quote EN+HI guard "
+                           f"{'/'.join(x['guard']['verdict'] for x in q)}, held for approval")
+            render_index(ROOT)
+        except (FileNotFoundError, OSError, TypeError, ValueError, KeyError, ValidationError, SIEReplayMissing, RuntimeError, yaml.YAMLError) as exc:
+            typer.echo(f"Error (design studio): {exc}", err=True)
+            raise typer.Exit(code=1) from exc
     typer.echo(f"HTML report: {ROOT / 'runs' / 'report' / 'index.html'}")
     if not ok:
         typer.echo("Readiness differs from the answer key for at least one case.", err=True)
         raise typer.Exit(code=1)
+
+
+@app.command()
+def design(
+    case_id: str | None = typer.Argument(None, help="Case ID (bill fields from SIE extraction + data/design/briefs.yaml)."),
+    bill_kwh: float | None = typer.Option(None, "--bill-kwh", help="Standalone: average monthly units (kWh)."),
+    roof_sqft: float | None = typer.Option(None, "--roof-sqft", help="Standalone: shadow-free roof area (sq ft)."),
+    load_kw: float | None = typer.Option(None, "--load-kw", help="Standalone: sanctioned load (kW)."),
+    tariff: float | None = typer.Option(None, "--tariff", help="Standalone: tariff (Rs/kWh)."),
+    city: str | None = typer.Option(None, "--city", help="Standalone: city or district (shown on the quote)."),
+) -> None:
+    """Surya Design Studio: three sized options, costs, subsidy, payback, roof schematic and a guarded EN + HI quote."""
+    from surya.designer import build_design, design_case
+
+    try:
+        if case_id:
+            d = design_case(case_id, root=ROOT)
+        else:
+            if bill_kwh is None or roof_sqft is None:
+                raise typer.BadParameter("Give a case ID, or --bill-kwh and --roof-sqft for a standalone design.")
+            inputs: dict[str, Any] = {"monthly_kwh": bill_kwh, "roof_sqft": roof_sqft, "city": city}
+            if load_kw:
+                inputs["sanctioned_load_kw"] = load_kw
+            if tariff:
+                inputs["tariff_inr_per_kwh"] = tariff
+            d = build_design(inputs, root=ROOT)
+            out = ROOT / "runs" / "design" / "standalone.json"
+            out.parent.mkdir(parents=True, exist_ok=True)
+            out.write_text(json.dumps(d, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    except (FileNotFoundError, OSError, TypeError, ValueError, KeyError, ValidationError, SIEReplayMissing, RuntimeError, yaml.YAMLError) as exc:
+        typer.echo(f"Error: {exc}", err=True)
+        raise typer.Exit(code=1) from exc
+    m = d["module"]
+    typer.echo(f"Design {d['design_id']} (estimate, MOCK): module {m.get('maker')} {m.get('model_code')} "
+               f"[{m.get('ref_id')}, ALMM {m.get('decision')} {m.get('score')}]")
+    for o in d["options"]:
+        star = "*" if o["option_id"] == d["recommended"] else " "
+        flags = "; ".join(f["code"] for f in o["flags"]) or "-"
+        typer.echo(f" {star} {o['name']:<19} {o['kw']:>5.2f} kW {o['panels']:>2} panels  gross Rs {o['gross_cost_inr']:,}  "
+                   f"CFA Rs {o['cfa_inr']:,}  net Rs {o['net_cost_inr']:,}  saves Rs {o['monthly_savings_inr']:,}/mo  "
+                   f"payback {o['payback_years']} y  25y Rs {o['savings_25y_inr']:,}  CO2 {o['co2_tonnes_per_year']} t/y  flags {flags}")
+    for q in d["quote"]:
+        typer.echo(f"  quote [{q['language']}] {q['source']} guard={q['guard']['verdict']} -> {q['status']}")
 
 
 @app.command()

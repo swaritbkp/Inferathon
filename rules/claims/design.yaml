@@ -1,0 +1,78 @@
+# Surya Design Studio sizing rules (owner-requested, D-020). applies_to: design -> used by src/surya/designer.py,
+# never evaluated as a case verdict. Numbers live in config/solar_sizing.yaml.
+- id: DES-CFA
+  applies_to: design
+  what: Central financial assistance is Rs 30,000 per kW for the first 2 kW, Rs 18,000 for the 3rd kW, capped at Rs 78,000
+  severity: info
+  depends_on: [design.kw]
+  source_url: https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/mar/doc2025313520001.pdf
+  source_title: MNRE via PIB, PM Surya Ghar progress release (CFA bands), March 2025
+  read_on: 2026-12-04
+  official: true
+  confidence: confirmed
+  note: PIB bands are 1-2 kW Rs 30,000-60,000; 2-3 kW Rs 60,000-78,000; above 3 kW Rs 78,000. Verify current figures before quoting.
+- id: DES-LOAD-ENHANCE
+  applies_to: design
+  what: A plant larger than the sanctioned load needs a load enhancement, which is automatic up to 10 kW for homes
+  severity: info
+  depends_on: [bill.sanctioned_load_kw, design.kw]
+  source_url: https://www.pib.gov.in/PressReleasePage.aspx?PRID=2244670&reg=48&lang=2
+  source_title: PIB release, 24 Mar 2026 (automatic load enhancement up to 10 kW)
+  read_on: 2026-12-04
+  official: true
+  confidence: confirmed
+- id: DES-ALMM
+  applies_to: design
+  what: The recommended module must be on the (mock) ALMM list with a DCR declaration
+  severity: hold
+  depends_on: [design.module]
+  source_url: https://ekiran.kseb.in/documents/Documents_required_for_inspection_approval.pdf
+  source_title: DISCOM documents required for inspection approval (ALMM declaration, BOM)
+  read_on: 2026-12-01
+  official: true
+  confidence: confirmed
+  note: Demo uses data/reference/almm_mock.csv (synthetic).
+- id: DES-ROOF-AREA
+  applies_to: design
+  what: About 90 sq ft of shadow-free roof per kW (owner planning figure)
+  severity: info
+  depends_on: [design.roof_sqft]
+  source_url: https://jbvnl.co.in/SOLAR/MNRE%20FAQ%20for%20consumer.pdf
+  source_title: MNRE FAQ for consumers (DISCOM copy)
+  read_on: 2026-12-07
+  official: true
+  confidence: assumption
+  note: The MNRE FAQ says about 10 sq m (108 sq ft) per kW and that it varies with module efficiency; 90 sq ft is the owner's figure for 540 Wp modules. Planning estimate only; a site survey decides.
+- id: DES-GENERATION
+  applies_to: design
+  what: A rooftop plant yields about 4.0 kWh per kW per day, averaged over the year (north India)
+  severity: info
+  depends_on: [design.kw]
+  source_url: https://jbvnl.co.in/SOLAR/MNRE%20FAQ%20for%20consumer.pdf
+  source_title: MNRE FAQ for consumers (DISCOM copy)
+  read_on: 2026-12-07
+  official: false
+  confidence: assumption
+  note: Owner planning figure. PIB's consumption-to-capacity bands (S2) imply a similar 100-120 units per kW per month. Not re-read in the FAQ; treat as an estimate.
+- id: DES-CO2
+  applies_to: design
+  what: Each solar kWh avoids about 0.82 kg of CO2 from the grid
+  severity: info
+  depends_on: [design.kw]
+  source_url: https://cea.nic.in/cdm-co2-baseline-database/?lang=en
+  source_title: CEA CO2 baseline database for the Indian power sector
+  read_on: 2026-12-07
+  official: true
+  confidence: assumption
+  note: Owner planning figure. CEA publishes the official grid factor each year; recent versions are lower (about 0.7), so 0.82 may overstate savings.
+- id: DES-BENCHMARK-COST
+  applies_to: design
+  what: Turnkey cost per kW falls with size (illustrative ranges, Rs 50,000-70,000 per kW)
+  severity: info
+  depends_on: [design.kw]
+  source_url: https://jbvnl.co.in/SOLAR/Operational%20Guidelines%20to%20PM%20Suryaghar%207%20June%2024.pdf
+  source_title: PM Surya Ghar operational guidelines (vendor selection, pricing is market-led)
+  read_on: 2026-12-07
+  official: false
+  confidence: assumption
+  note: Illustrative market ranges set by the owner, not an MNRE benchmark. Every quote says "estimate, not a binding offer".

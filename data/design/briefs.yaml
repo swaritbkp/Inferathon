@@ -1,0 +1,8 @@
+# SYNTHETIC design briefs: what each demo customer told the installer before the sale (D-020).
+# Bills in this repo print no consumption history, so monthly units, roof area and tariff are
+# customer-stated here; sanctioned load, category and district are read from the bill by SIE (OCR + GLiNER2).
+C1: {monthly_kwh: 380, roof_sqft: 420, tariff_inr_per_kwh: 7.2, note: "Two-storey house, clear south roof"}
+C2: {monthly_kwh: 520, roof_sqft: 330, tariff_inr_per_kwh: 7.5, note: "Water tank shades the north-east corner"}
+C3: {monthly_kwh: 260, roof_sqft: 600, tariff_inr_per_kwh: 6.8, note: "Single-storey, large open roof"}
+C4: {monthly_kwh: 300, roof_sqft: 480, tariff_inr_per_kwh: 7.0, note: "Wants an approved module instead of the one first offered"}
+C5: {monthly_kwh: 760, roof_sqft: 900, tariff_inr_per_kwh: 7.8, note: "Two ACs; large bill in summer"}

@@ -1,0 +1,12 @@
+{
+ "method": "generate",
+ "model": "qwen3.8-27b",
+ "served_model": "Qwen/Qwen3.8-27B-FP8",
+ "response": {
+  "text": "नमस्ते! आपके लिए सौर पैनल का अनुमानित आकलन है। 3.24 kW सिस्टम (6 x 540 Wp PENTARAY PR-M540-HC, ALMM-listed with DCR) और SURYAVOLT SV-3K-1PH इन्वर्टर के साथ कुल लागत रु. 1,78,200 है। CFA सब्सिडी रु. 78,000 मिलने पर आपकी लागत रु. 1,00,200 होगी। मासिक बचत लगभग रु. 2,779 और रिटर्न अवधि लगभग 3.0 वर्ष है। यह केवल अनुमान है; अंतिम कोटेशन साइट सर्वे के बाद दिया जाएगा।"
+ },
+ "replay_source": "live_sie_serverless_D015",
+ "latency_ms": 4510,
+ "credits": 59.0,
+ "cost_usd": 0.00059
+}

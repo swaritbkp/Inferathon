@@ -22,13 +22,13 @@ Persistent across context compactions: update the boxes after every phase. Full 
 - [x] Verify (pytest, ruff, scan_pii, both replays); commit `chore: drop unsupported Punjabi; standardize English + Hindi/Hinglish` + push
 
 ## Phase 2 — Surya Design Studio + interactive workbench
-- [ ] `config/solar_sizing.yaml`, `schemas/solar_design.schema.json`, cited rules in `rules/claims/` (owner-requested)
-- [ ] `src/surya/designer.py` + `surya design <case>` / `--bill-kwh --roof-sqft --load-kw --tariff --city`
-- [ ] SIE reuse: bill fields, BGE-M3 + reranker ALMM pick, Qwen3.8 + Qwen3Guard EN + HI quote
-- [ ] 3 options (Subsidy Sweet-Spot / Full Bill Offset / Compact Roof-Safe) with kW, panels, cost, CFA, net, savings, payback, 25-yr, CO2
-- [ ] SVG roof schematic; wired into `demo --all`; fixtures in `sie/` (synthetic) and `sie-live/` (recorded)
-- [ ] Workbench `runs/report/index.html`: KPI strip + 4 tabs, offline, interactive sliders redraw SVG
-- [ ] `tests/test_solar_design.py`; verify; commit `feat: add Surya Design Studio and interactive executive workbench` + push
+- [x] `config/solar_sizing.yaml`, `schemas/solar_design.schema.json`, cited rules in `rules/claims/` (owner-requested)
+- [x] `src/surya/designer.py` + `surya design <case>` / `--bill-kwh --roof-sqft --load-kw --tariff --city`
+- [x] SIE reuse: bill fields, BGE-M3 + reranker ALMM pick, Qwen3.8 + Qwen3Guard EN + HI quote
+- [x] 3 options (Subsidy Sweet-Spot / Full Bill Offset / Compact Roof-Safe) with kW, panels, cost, CFA, net, savings, payback, 25-yr, CO2
+- [x] SVG roof schematic; wired into `demo --all`; fixtures in `sie/` (synthetic) and `sie-live/` (recorded)
+- [x] Workbench `runs/report/index.html`: KPI strip + 4 tabs, offline, interactive sliders redraw SVG
+- [x] `tests/test_solar_design.py`; verify; commit `feat: add Surya Design Studio and interactive executive workbench` + push
 
 ## Phase 3 — audit + clean clone
 - [ ] Browser check of the workbench (console errors, sliders, SVG, overflow); numbers trace to real outputs
