@@ -14,6 +14,7 @@ EVAL_VARIANTS = tuple(f"E{i}" for i in range(1, 12))
 
 def _stages() -> list[tuple[str, Callable[..., Any]]]:
     # Imported lazily so `surya --help` stays fast and import cycles stay impossible.
+    from surya.approvals import approvals_case
     from surya.classify import classify_case
     from surya.extract import extract_case
     from surya.forms import generate_forms
@@ -42,6 +43,7 @@ def _stages() -> list[tuple[str, Callable[..., Any]]]:
         ("forms", generate_forms),
         ("replies", draft_case),
         ("guard", guard_case),
+        ("approvals", approvals_case),
         ("decide_final", decide_case),
     ]
 
@@ -69,3 +71,19 @@ def run_case(case_id: str, *, root: Path | None = None, fresh_log: bool = True) 
         if name == "report":
             report = result
     return {"case_id": case_id, "timings_s": timings, "report": report}
+
+
+RECHECK_STAGES = ("decide", "forms", "replies", "guard", "approvals", "decide_final")
+
+
+def recheck_after_decision(case_id: str, *, root: Path | None = None) -> dict[str, float]:
+    """Re-run only the stages downstream of an installer decision (approve/reject)."""
+    base = root or DEFAULT_ROOT
+    stages = dict(_stages())
+    timings: dict[str, float] = {}
+    for name in RECHECK_STAGES:
+        if name in stages:
+            t0 = time.perf_counter()
+            stages[name](case_id, root=base)
+            timings[name] = round(time.perf_counter() - t0, 3)
+    return timings

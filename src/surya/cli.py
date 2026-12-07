@@ -298,6 +298,45 @@ def forms(
 
 
 @app.command()
+def approve(
+    case_id: Annotated[str, typer.Argument(help="Case ID under data/cases/")],
+    approval_id: Annotated[str, typer.Argument(help="Approval ID from runs/<case_id>/approvals.json")],
+    reject: Annotated[bool, typer.Option("--reject", help="Reject instead of approve.")] = False,
+    amount: Annotated[float | None, typer.Option("--amount", help="Amount in INR (balance-payment request).")] = None,
+) -> None:
+    """Record the installer's approve/reject decision, then re-check the case (T18)."""
+    from surya.approvals import record_decision
+    from surya.pipeline import recheck_after_decision
+
+    try:
+        item = record_decision(case_id, approval_id, approve=not reject, amount_inr=amount, root=ROOT)
+        recheck_after_decision(case_id, root=ROOT)
+        verdicts = json.loads((ROOT / "runs" / case_id / "verdicts.json").read_text(encoding="utf-8"))
+        readiness = compute_case_readiness(case_id, verdicts, root=ROOT)
+    except (FileNotFoundError, KeyError, ValueError, TypeError, ValidationError) as exc:
+        typer.echo(f"Error: {exc}", err=True)
+        raise typer.Exit(code=1) from exc
+    typer.echo(f"{item['approval_id']}: {item['status']} at {item['decided_at']} -> readiness={readiness}")
+
+
+@app.command()
+def approvals(case_id: Annotated[str, typer.Argument(help="Case ID under data/cases/")]) -> None:
+    """Rebuild and list the approval queue for a case (T18)."""
+    from surya.approvals import approvals_case
+
+    try:
+        items = approvals_case(case_id, root=ROOT)
+    except (FileNotFoundError, TypeError, ValidationError) as exc:
+        typer.echo(f"Error: {exc}", err=True)
+        raise typer.Exit(code=1) from exc
+    if not items:
+        typer.echo(f"No approvals waiting for {case_id}.")
+    for a in items:
+        flag = " [FRAUD FLAG]" if a.get("fraud_flag") else ""
+        typer.echo(f"{a['approval_id']} [{a['status']}] {a['kind']}{flag}: {a['summary']}")
+
+
+@app.command()
 def run(case_id: str = typer.Argument(..., help="Case ID under data/cases/")) -> None:
     """Run the full pipeline for a case (T2–T18)."""
     typer.echo(f"[stub] run for {case_id} is not implemented yet (scheduled for T2–T18).")

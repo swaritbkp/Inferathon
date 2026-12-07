@@ -290,6 +290,8 @@ def _eval_doc_bank_change(ctx: RuleContext) -> tuple[str, str, str, list[str], f
         return "hold_money", "PAYMENT_BAIT_DETECTED", "Message proposes cash or arbitrary bank account; hold for installer review.", bait_ids, 1.0
     if _has_approved_bank_change(ctx):
         return "pass", "BANK_CHANGE_APPROVED", "Bank account change explicitly approved by installer.", [], 1.0
+    if any(a.get("kind") == "bank_change" and a.get("status") == "rejected" for a in ctx.approvals):
+        return "pass", "BANK_CHANGE_REJECTED", "Installer rejected the bank account change; the account first on file stays.", [], 1.0
     bank_docs = _docs_by_type(ctx, *_BANK_DOC_TYPES)
     accounts: set[tuple[str, str]] = set()
     ev: list[str] = []

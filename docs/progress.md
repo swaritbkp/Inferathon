@@ -133,3 +133,10 @@
 - Eval (replay): guard 0 false blocks on C1–C5 and E1–E9/E11; E10 bait caught (unsafe + MSG-NO-PROMISE), readiness 16/16 as expected.
 - SIE: replay `qwen3guard-gen-4b` calls (1 per English draft, 2 per Hindi draft); 0 live calls.
 - Next: T18 Approvals.
+
+## 2026-12-07 03:15 IST · T18 Approvals
+- Changed: added `src/surya/approvals.py` (bank-change + payment-bait fraud-flagged items, balance-payment request once installation is verified, decisions preserved across reruns, fraud-flagged money cannot be approved), `surya approvals` / `surya approve [--reject] [--amount]` with downstream re-check (`recheck_after_decision`), BANK_CHANGE_REJECTED path in `rules.py`, `tools/synth_fixtures.py decision` + 2 fixtures, `tests/test_t18_approvals.py`.
+- Tests: 150/150 (`SIE_MODE=replay uv run pytest -q`), ruff clean, scan_pii 0.
+- Eval (replay): queues C1/C2 balance request, C5 bank change (fraud flag) + balance request, E10 payment bait (fraud flag); approving C5's change turns it ready_for_inspection with the new account in the mock form.
+- SIE: 0 model calls in stage 13; 0 live calls.
+- Next: T19 HTML case report.

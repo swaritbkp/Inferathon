@@ -3,6 +3,7 @@
 Usage (never touches the network; SIE_MODE is forced to replay):
     uv run python tools/synth_fixtures.py photo C2
     uv run python tools/synth_fixtures.py replies C1 C3 ...
+    uv run python tools/synth_fixtures.py decision C5 C5-A-bank-change approve|reject
 
 Each fixture is tagged `"replay_source": "synthetic_offline_fixture_D008"` so live recordings
 (`SIE_MODE=record`) can later replace them one for one. Responses are built from the case's own
@@ -102,6 +103,28 @@ def main(argv: list[str]) -> int:
         return 2
     kind, cases = argv[1], argv[2:]
     total = 0
+    if kind == "decision":
+        # decision <case> <approval_id> approve|reject : replay the post-decision re-check in a temp copy.
+        import shutil
+        import tempfile
+
+        from surya.approvals import record_decision
+        from surya.pipeline import recheck_after_decision
+        from surya.replies import synthetic_reply_responder
+
+        cid, approval_id, choice = cases[0], cases[1], cases[2]
+        with tempfile.TemporaryDirectory() as tmp:
+            troot = Path(tmp)
+            for rel in ("config", "rules", "schemas", "data"):
+                shutil.copytree(ROOT / rel, troot / rel)
+            shutil.copytree(ROOT / "runs" / cid, troot / "runs" / cid)
+            sie_client.ROOT = troot
+            written = install(synthetic_reply_responder(cid))
+            record_decision(cid, approval_id, approve=choice == "approve", root=troot)
+            recheck_after_decision(cid, root=troot)
+            sie_client.ROOT = ROOT
+        print(f"{cid} {approval_id} {choice}: wrote {len(written)} fixture(s)")
+        return 0
     for cid in cases:
         if kind == "photo":
             from surya.photo_check import photo_check_case
@@ -109,10 +132,12 @@ def main(argv: list[str]) -> int:
             written = install(photo_responder(cid))
             photo_check_case(cid)
         elif kind == "replies":
+            from surya.guard import guard_case
             from surya.replies import draft_case, synthetic_reply_responder
 
             written = install(synthetic_reply_responder(cid))
             draft_case(cid)
+            guard_case(cid)
         else:
             print(f"unknown kind {kind!r}")
             return 2
