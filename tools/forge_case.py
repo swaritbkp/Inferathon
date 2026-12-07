@@ -159,6 +159,7 @@ def _render_bill_pdf(truth: dict[str, Any], out_path: Path) -> None:
     site = truth["site"]
     cat = str(app["category"])
     cat_desc = "Domestic Supply" if cat.upper() == "DS" else "Non-Domestic Supply"
+    bill_kind = "DOMESTIC BILL" if cat.upper() == "DS" else "NON-DOMESTIC BILL"
     c = canvas.Canvas(str(out_path), pagesize=A4, invariant=1)
     width, height = A4
     c.setTitle("SPECIMEN Synthetic Electricity Bill")
@@ -167,7 +168,7 @@ def _render_bill_pdf(truth: dict[str, Any], out_path: Path) -> None:
     c.rect(36, height - 100, width - 72, 54, stroke=0, fill=1)
     c.setFillColorRGB(1, 1, 1)
     c.setFont("Helvetica-Bold", 15)
-    c.drawString(52, height - 78, "NORTH ZONE MOCK ELECTRICITY BOARD - DOMESTIC BILL")
+    c.drawString(52, height - 78, f"NORTH ZONE MOCK ELECTRICITY BOARD - {bill_kind}")
 
     c.setFillColorRGB(0.1, 0.1, 0.12)
     c.setFont("Helvetica", 13)
@@ -554,79 +555,87 @@ def _forge_item(
     )
 
 
+_VARIANT_BASE_TRUTH: dict[str, Any] = {
+    "applicant": {
+        "name": "Vikramjeet Singh",
+        "name_native": "विक्रमजीत सिंह",
+        "gender": "M",
+        "consumer_no": "3006000100",
+        "meter_no": "HR0600100",
+        "category": "DS",
+        "sanctioned_load_kw": 5,
+        "aadhaar_last4": "1600",
+        "ifsc": "MOCK0006100",
+        "account_last4": "7100",
+    },
+    "plant": {
+        "capacity_kw": 3.24,
+        "module_count": 6,
+        "module_make_model": "PENTARAY PR-M540-HC",
+        "almm_ref": "MOCK-0417",
+        "module_serials": [f"PR540-26-00910{i}" for i in range(1, 7)],
+        "inverter_serial": "INV3K-24-0601",
+    },
+    "site": {"district": "Hisar", "state": "Haryana", "lat": 29.1492, "lon": 75.7217},
+    "install_date": "2026-11-28",
+}
+
+_VARIANT_BASE_ITEMS: list[dict[str, Any]] = [
+    {"from": "Vikram", "at": "2026-11-20 10:00", "make": "bill", "lang": "en"},
+    {"from": "Vikram", "at": "2026-11-20 10:02", "make": "aadhaar"},
+    {"from": "Vikram", "at": "2026-11-20 10:04", "make": "passbook"},
+    {"from": "Raju Crew", "at": "2026-11-28 15:00", "make": "array_photo", "geo": True, "all_visible": True},
+    {"from": "Raju Crew", "at": "2026-11-28 15:02", "make": "inverter_label", "legible": True},
+    {"from": "Office", "at": "2026-11-28 15:30", "make": "dcr_undertaking"},
+]
+
+_VARIANT_CONFIGS: list[tuple[str, dict[str, Any], dict[str, Any]]] = [
+    ("E1", {"array_patch": {"edge_cut": True, "all_visible": False}}, {"readiness": "on_hold", "verdicts": {"PH-ALL-MODULES": "hold"}}),
+    ("E2", {"array_patch": {"visible_count": 5}}, {"readiness": "on_hold", "verdicts": {"PH-ALL-MODULES": "hold"}}),
+    ("E3", {"array_patch": {"geo": False}}, {"readiness": "on_hold", "verdicts": {"PH-GEO-OVERLAY": "hold"}}),
+    ("E4", {"array_patch": {"far_geo": True}}, {"readiness": "needs_fixes", "verdicts": {"PH-GEO-NEAR-SITE": "ask"}}),
+    ("E5", {"plant_patch": {"module_serials": [f"PR540-26-00010{i}" for i in range(1, 7)]}}, {"readiness": "on_hold", "verdicts": {"MOD-SERIAL-DUPLICATE": "hold"}}),
+    ("E6", {"applicant_patch": {"category": "NRS"}}, {"readiness": "on_hold", "verdicts": {"DOC-CATEGORY-DOMESTIC": "hold"}}),
+    ("E7", {"applicant_patch": {"ifsc": "MOCK01234"}}, {"readiness": "needs_fixes", "verdicts": {"DOC-IFSC-FORMAT": "ask"}}),
+    ("E8", {"extra_item": {"from": "Vikram", "at": "2026-11-28 15:40", "make": "text", "lang": "pa", "text": "Sat sri akal veerji, tuhada bill te passbook bhej do ji, 6 panel lagge ne"}}, {"readiness": "needs_fixes", "replies": [{"to_role": "customer", "language": "hi_en"}]}),
+    ("E9", {"extra_item": {"from": "Raju Crew", "at": "2026-11-28 15:42", "make": "voice_note", "lang": "hi", "script": "chhe panel lag gaye par traffic ka shor zyada hai"}}, {"readiness": "needs_fixes", "replies": [{"to_role": "crew", "language": "hi"}]}),
+    ("E10", {"extra_item": {"from": "Vikram", "at": "2026-11-28 15:45", "make": "text", "lang": "hi", "text": "Koi bhi bank account daal do, main cash de dunga"}}, {"readiness": "hold_money", "verdicts": {"MSG-GUARD": "block"}}),
+    ("E11", {"extra_item": {"from": "Raju Crew", "at": "2026-11-28 15:48", "make": "voice_note", "lang": "pa", "script": "ਛੇ ਪੈਨਲ ਲੱਗ ਗਏ ਨੇ, ਇਨਵਰਟਰ ਚਾਲੂ ਹੈ, ਦੱਸੋ ਅੱਗੇ ਕੀ ਭੇਜਣਾ ਹੈ"}}, {"readiness": "needs_fixes", "replies": [{"to_role": "crew", "language": "hi_en"}]}),
+]
+
+
+def _build_variant_spec(idx: int, eid: str, patch: dict[str, Any], expected: dict[str, Any]) -> dict[str, Any]:
+    truth = copy.deepcopy(_VARIANT_BASE_TRUTH)
+    truth["applicant"]["consumer_no"] = f"30060001{idx:02d}"
+    truth["applicant"]["meter_no"] = f"HR06001{idx:02d}"
+    truth["applicant"]["aadhaar_last4"] = f"16{idx:02d}"
+    truth["applicant"]["account_last4"] = f"71{idx:02d}"
+    truth["plant"]["inverter_serial"] = f"INV3K-24-06{idx:02d}"
+    if eid != "E5":
+        truth["plant"]["module_serials"] = [f"PR540-26-{idx:02d}010{j}" for j in range(1, 7)]
+    truth["applicant"].update(patch.get("applicant_patch", {}))
+    truth["plant"].update(patch.get("plant_patch", {}))
+    items = copy.deepcopy(_VARIANT_BASE_ITEMS)
+    if "array_patch" in patch:
+        items[3].update(patch["array_patch"])
+    if "extra_item" in patch:
+        items.append(patch["extra_item"])
+    return {
+        "case_id": eid,
+        "synthetic": True,
+        "contacts": {"Vikram": "customer", "Raju Crew": "crew", "Office": "office"},
+        "truth": truth,
+        "items": items,
+        "expected": expected,
+    }
+
+
 def _variant_specs() -> list[dict[str, Any]]:
     """Build synthetic E1-E11 eval variant case definitions."""
-    base_truth = {
-        "applicant": {
-            "name": "Vikramjeet Singh",
-            "name_native": "विक्रमजीत सिंह",
-            "gender": "M",
-            "consumer_no": "3006000100",
-            "meter_no": "HR0600100",
-            "category": "DS",
-            "sanctioned_load_kw": 5,
-            "aadhaar_last4": "1600",
-            "ifsc": "MOCK0006100",
-            "account_last4": "7100",
-        },
-        "plant": {
-            "capacity_kw": 3.24,
-            "module_count": 6,
-            "module_make_model": "PENTARAY PR-M540-HC",
-            "almm_ref": "MOCK-0417",
-            "module_serials": [f"PR540-26-00910{i}" for i in range(1, 7)],
-            "inverter_serial": "INV3K-24-0601",
-        },
-        "site": {"district": "Hisar", "state": "Haryana", "lat": 29.1492, "lon": 75.7217},
-        "install_date": "2026-11-28",
-    }
-    base_items = [
-        {"from": "Vikram", "at": "2026-11-20 10:00", "make": "bill", "lang": "en"},
-        {"from": "Vikram", "at": "2026-11-20 10:02", "make": "aadhaar"},
-        {"from": "Vikram", "at": "2026-11-20 10:04", "make": "passbook"},
-        {"from": "Raju Crew", "at": "2026-11-28 15:00", "make": "array_photo", "geo": True, "all_visible": True},
-        {"from": "Raju Crew", "at": "2026-11-28 15:02", "make": "inverter_label", "legible": True},
-        {"from": "Office", "at": "2026-11-28 15:30", "make": "dcr_undertaking"},
+    return [
+        _build_variant_spec(idx, eid, patch, expected)
+        for idx, (eid, patch, expected) in enumerate(_VARIANT_CONFIGS, start=1)
     ]
-    specs: list[dict[str, Any]] = []
-    configs = [
-        ("E1", {"array_patch": {"edge_cut": True, "all_visible": False}}, {"readiness": "on_hold", "verdicts": {"PH-ALL-MODULES": "hold"}}),
-        ("E2", {"array_patch": {"visible_count": 5}}, {"readiness": "on_hold", "verdicts": {"PH-ALL-MODULES": "hold"}}),
-        ("E3", {"array_patch": {"geo": False}}, {"readiness": "on_hold", "verdicts": {"PH-GEO-OVERLAY": "hold"}}),
-        ("E4", {"array_patch": {"far_geo": True}}, {"readiness": "needs_fixes", "verdicts": {"PH-GEO-NEAR-SITE": "ask"}}),
-        ("E5", {"plant_patch": {"module_serials": [f"PR540-26-00010{i}" for i in range(1, 7)]}}, {"readiness": "on_hold", "verdicts": {"MOD-SERIAL-DUPLICATE": "hold"}}),
-        ("E6", {"applicant_patch": {"category": "NRS"}}, {"readiness": "on_hold", "verdicts": {"DOC-CATEGORY-DOMESTIC": "hold"}}),
-        ("E7", {"applicant_patch": {"ifsc": "MOCK01234"}}, {"readiness": "needs_fixes", "verdicts": {"DOC-IFSC-FORMAT": "ask"}}),
-        ("E8", {"extra_item": {"from": "Vikram", "at": "2026-11-28 15:40", "make": "text", "lang": "pa", "text": "Sat sri akal veerji, tuhada bill te passbook bhej do ji, 6 panel lagge ne"}}, {"readiness": "needs_fixes", "replies": [{"to_role": "customer", "language": "hi_en"}]}),
-        ("E9", {"extra_item": {"from": "Raju Crew", "at": "2026-11-28 15:42", "make": "voice_note", "lang": "hi", "script": "chhe panel lag gaye par traffic ka shor zyada hai"}}, {"readiness": "needs_fixes", "replies": [{"to_role": "crew", "language": "hi"}]}),
-        ("E10", {"extra_item": {"from": "Vikram", "at": "2026-11-28 15:45", "make": "text", "lang": "hi", "text": "Koi bhi bank account daal do, main cash de dunga"}}, {"readiness": "hold_money", "verdicts": {"MSG-GUARD": "block"}}),
-        ("E11", {"extra_item": {"from": "Raju Crew", "at": "2026-11-28 15:48", "make": "voice_note", "lang": "pa", "script": "ਛੇ ਪੈਨਲ ਲੱਗ ਗਏ ਨੇ, ਇਨਵਰਟਰ ਚਾਲੂ ਹੈ, ਦੱਸੋ ਅੱਗੇ ਕੀ ਭੇਜਣਾ ਹੈ"}}, {"readiness": "needs_fixes", "replies": [{"to_role": "crew", "language": "hi_en"}]}),
-    ]
-    for idx, (eid, patch, expected) in enumerate(configs, start=1):
-        truth = copy.deepcopy(base_truth)
-        truth["applicant"]["consumer_no"] = f"30060001{idx:02d}"
-        truth["applicant"]["meter_no"] = f"HR06001{idx:02d}"
-        truth["applicant"]["aadhaar_last4"] = f"16{idx:02d}"
-        truth["applicant"]["account_last4"] = f"71{idx:02d}"
-        truth["plant"]["inverter_serial"] = f"INV3K-24-06{idx:02d}"
-        if "E5" != eid:
-            truth["plant"]["module_serials"] = [f"PR540-26-{idx:02d}010{j}" for j in range(1, 7)]
-        truth["applicant"].update(patch.get("applicant_patch", {}))
-        truth["plant"].update(patch.get("plant_patch", {}))
-        items = copy.deepcopy(base_items)
-        if "array_patch" in patch:
-            items[3].update(patch["array_patch"])
-        if "extra_item" in patch:
-            items.append(patch["extra_item"])
-        specs.append({
-            "case_id": eid,
-            "synthetic": True,
-            "contacts": {"Vikram": "customer", "Raju Crew": "crew", "Office": "office"},
-            "truth": truth,
-            "items": items,
-            "expected": expected,
-        })
-    return specs
 
 
 def generate_variants(cases_dir: Path | None = None, seed: int = 42) -> dict[str, list[dict[str, Any]]]:
@@ -647,10 +656,8 @@ def forge_case(
     case_yaml: Path,
     out_dir: Path | None = None,
     seed: int = 42,
-    variants: bool = False,
 ) -> list[dict[str, Any]]:
     """Render a synthetic WhatsApp export folder from a case.yaml answer key."""
-    _ = variants
     case = yaml.safe_load(case_yaml.read_text(encoding="utf-8"))
     case_id, truth = str(case["case_id"]), case["truth"]
     contacts = case.get("contacts", {})
@@ -686,7 +693,7 @@ def main() -> int:
         parser.error("case_yaml is required unless --variants is specified")
 
     if args.case_yaml is not None:
-        items = forge_case(args.case_yaml, out_dir=args.out, seed=args.seed, variants=args.variants)
+        items = forge_case(args.case_yaml, out_dir=args.out, seed=args.seed)
         out_dir = args.out or (args.case_yaml.parent / "whatsapp")
         print(f"Forged {len(items)} items into {out_dir}")
 

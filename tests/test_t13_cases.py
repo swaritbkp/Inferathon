@@ -165,7 +165,8 @@ def test_forge_c3_c4_c5_and_e1_to_e11_valid_and_pii_clean(tmp_path: Path) -> Non
     for script_name in ("C3.md", "E9.md", "E11.md"):
         assert (ROOT / "data" / "scripts" / script_name).is_file()
     img_sources = (ROOT / "data" / "IMAGE_SOURCES.md").read_text(encoding="utf-8")
-    for cid in ("C3", "C4", "C5", "E1", "E11"):
+    assert "E1–E11" in img_sources or "E1-E11" in img_sources
+    for cid in ("C3", "C4", "C5", *(f"E{i}" for i in range(1, 12))):
         assert cid in img_sources
 
     # Zero PII violations across repo and forged temp outputs
