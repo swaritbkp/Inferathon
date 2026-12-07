@@ -3,7 +3,7 @@
 ## Before recording
 - [ ] `uv run surya warmup` (no cold starts on video; serverless cold loads can take a minute)
 - [ ] `uv run surya demo --all` green in live mode; replay mode green from a clean clone with no key
-- [ ] Eval table + cost per case in README, from the latest run
+- [x] Eval table + cost per case in README, from the latest run (replay; live cells marked [LIVE SIE RUN PENDING])
 - [ ] Every screen shows "MOCK" on forms and "synthetic data" on the case list
 
 ## Video (≈3 min; owner records; OpenCode + Nemotron narration per owner's workflow)
@@ -20,17 +20,17 @@
 - **Workflow:** …  **Input:** …  **Action:** …  **Proof:** …  (template in `templates/readme-top.md`)
 
 ## Track 1 compliance (tick with evidence link)
-- [ ] Uses SIE (Serverless) — model table + call log
-- [ ] ≥3 input formats, ≥2 languages
-- [ ] Typed records (schemas/)
-- [ ] Messy match with confidence; explicit no-match
-- [ ] Rule decisions with explanation + citation
-- [ ] Reply in person's language
-- [ ] Guard checks every outgoing message
-- [ ] Money waits for approval
-- [ ] JSON output
-- [ ] 5 demo cases incl. messy match, ask-instead-of-guess, rule hold, final output
-- [ ] Closest existing product named
+- [x] Uses SIE (Serverless) — model table + call log — README → SIE models; `runs/<case>/sie_calls.jsonl`
+- [x] ≥3 input formats, ≥2 languages — photo, PDF (C4), voice (C1, C3), text; hi + en
+- [x] Typed records (schemas/) — `schemas/`, validated on write
+- [x] Messy match with confidence; explicit no-match — C2, C4; `src/surya/match.py`
+- [x] Rule decisions with explanation + citation — `rules/claims/`, `src/surya/rules.py`
+- [x] Reply in person's language — `src/surya/replies.py`; eval reply language 10/10
+- [x] Guard checks every outgoing message — `src/surya/guard.py`; E10 caught
+- [x] Money waits for approval — `src/surya/approvals.py`; C5
+- [x] JSON output — `runs/<case>/case_report.json`
+- [x] 5 demo cases incl. messy match, ask-instead-of-guess, rule hold, final output — `surya demo --all` 5/5 (replay)
+- [x] Closest existing product named — README → Closest existing products
 
 ## Submission (owner does every step; we only prepare)
 - [ ] Platform/form and required fields confirmed from the event WhatsApp group or Luma (open question Q1)
