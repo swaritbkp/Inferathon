@@ -1,0 +1,8 @@
+{
+ "method": "translate",
+ "model": "madlad400-3b-mt",
+ "replay_source": "synthetic_offline_fixture_D008",
+ "response": {
+  "translation": "Hello ji, All your documents and photos are received and checked. We will now request the inspection and keep you updated. Thank you, installer office"
+ }
+}

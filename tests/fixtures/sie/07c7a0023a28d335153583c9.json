@@ -1,0 +1,8 @@
+{
+ "method": "translate",
+ "model": "madlad400-3b-mt",
+ "replay_source": "synthetic_offline_fixture_D008",
+ "response": {
+  "translation": "Hello ji, We received details of a different bank account. Nothing will be changed until the installer confirms with you by phone. Please do not share any OTP. Thank you, installer office"
+ }
+}

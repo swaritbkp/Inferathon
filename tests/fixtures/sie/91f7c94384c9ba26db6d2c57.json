@@ -1,0 +1,8 @@
+{
+ "method": "generate",
+ "model": "qwen3.8-27b",
+ "replay_source": "synthetic_offline_fixture_D008",
+ "response": {
+  "text": "Hello ji, The IFSC code could not be read correctly. Please resend a clear photo of the passbook first page. Thank you, installer office"
+ }
+}

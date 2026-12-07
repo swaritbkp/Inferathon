@@ -22,8 +22,9 @@ def _copy_case_runs(case_id: str, dst_root: Path) -> None:
     src_runs = ROOT / "runs" / case_id
     dst_runs = dst_root / "runs" / case_id
     dst_runs.mkdir(parents=True, exist_ok=True)
+    later_stage = {"drafts.json", "approvals.json"}  # T16+ artefacts; T14 tests pin the stage-9 inputs
     for f in src_runs.iterdir():
-        if f.is_file():
+        if f.is_file() and f.name not in later_stage:
             (dst_runs / f.name).write_bytes(f.read_bytes())
 
     src_case = ROOT / "data" / "cases" / case_id

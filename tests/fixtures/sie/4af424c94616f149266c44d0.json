@@ -1,0 +1,8 @@
+{
+ "method": "translate",
+ "model": "madlad400-3b-mt",
+ "replay_source": "synthetic_offline_fixture_D008",
+ "response": {
+  "translation": "Hello ji, Please resend a close-up of the inverter sticker so the serial number is readable. Some photos are blurry. Please retake them in good light, holding the phone steady. Thank you, installer office"
+ }
+}

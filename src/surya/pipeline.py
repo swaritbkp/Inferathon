@@ -22,6 +22,7 @@ def _stages() -> list[tuple[str, Callable[..., Any]]]:
     from surya.ocr import ocr_case
     from surya.photo_check import photo_check_case
     from surya.redact import redact_case
+    from surya.replies import draft_case
     from surya.rules import decide_case
     from surya.translate import translate_case
     from surya.voice import voice_case
@@ -38,6 +39,7 @@ def _stages() -> list[tuple[str, Callable[..., Any]]]:
         ("match", match_case),
         ("decide", decide_case),
         ("forms", generate_forms),
+        ("replies", draft_case),
     ]
 
 

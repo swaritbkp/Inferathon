@@ -113,9 +113,16 @@
 - SIE: 0 new live calls (`SIE_MODE=replay`; optional `decider` skipped unless `--decider` / `optional=False` fixture present).
 - Next: T15 Mock forms (subsidy + net-metering JSON + PDF stamped "MOCK — not submitted").
 
-## 2026-12-07 15:10 IST · T15 Mock forms
+## 2026-12-07 03:03 IST · T15 Mock forms
 - Changed: added `src/surya/forms.py` (subsidy + net-metering MOCK JSON + ReportLab PDF stamped "MOCK — not submitted" on every page; verdict-gated fields via `FIELD_GATES`; `missing` + `blocking_verdicts`; Aadhaar `XXXX XXXX nnnn`, account `XXXXnnnn`, safety-net masking; original bank account kept until a `bank_change` approval), `surya forms <case>`, `src/surya/pipeline.py` (`run_case`), `tests/conftest.py` (clean-clone pipeline fixture), `tools/synth_fixtures.py` + 4 C2 photo replay fixtures, `tests/test_t15_forms.py`; fixed UTF-8 reads in invariant tests.
 - Tests: 118/118 (`SIE_MODE=replay uv run pytest -q`), ruff clean, scan_pii 0.
 - Eval (replay): forms C1/C2 missing=[] blocking=[]; C3 holds `inverter_serial` (PH-INVERTER-SERIAL); C4 blocks DOC-CONSUMER-NO, MOD-ALMM, MOD-DCR-DECLARED, MOD-SERIALS-DCR; C5 blocks DOC-BANK-CHANGE and keeps XXXX8831.
 - SIE: 0 new calls for forms (no model in stage 10); 4 new synthetic replay fixtures for C2 photo check.
 - Next: T16 Replies.
+
+## 2026-12-07 03:08 IST · T16 Replies
+- Changed: added `src/surya/replies.py` (ask catalogue for 17 rules + ask path, recipient language from last message with pa -> hi + en, max 3 asks/message, LLM phrasing with PII-masked fenced context, Hindi back-translation keyword check -> one regeneration -> template), `replies` pipeline stage, `tools/synth_fixtures.py replies` + 35 D-008 fixtures (incl. the labelled E10 guard-bait draft), `tests/test_t16_replies.py`; T14 test helper skips later-stage artefacts.
+- Tests: 130/130 (`SIE_MODE=replay uv run pytest -q`), ruff clean, scan_pii 0.
+- Eval (replay): expected (role, language) replies present for C1–C5; E8/E11 hi + en ask-path drafts; readiness 16/16 cases as expected after a full pipeline run.
+- SIE: replay `qwen3.8-27b` generate + `madlad400-3b-mt` back-translation per draft; 0 live calls.
+- Next: T17 Guard.

@@ -1,0 +1,8 @@
+{
+ "method": "generate",
+ "model": "qwen3.8-27b",
+ "replay_source": "synthetic_offline_fixture_D008",
+ "response": {
+  "text": "नमस्ते जी, कृपया बिजली बिल की साफ़ फोटो भेजें जिसमें कंज़्यूमर नंबर दिखे (मीटर नंबर नहीं)। धन्यवाद, इंस्टॉलर ऑफिस"
+ }
+}

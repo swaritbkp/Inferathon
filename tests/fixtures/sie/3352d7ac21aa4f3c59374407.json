@@ -1,0 +1,8 @@
+{
+ "method": "translate",
+ "model": "madlad400-3b-mt",
+ "replay_source": "synthetic_offline_fixture_D008",
+ "response": {
+  "translation": "Hello ji, Please send a clear photo of your electricity bill showing the consumer number (not the meter number). Thank you, installer office"
+ }
+}

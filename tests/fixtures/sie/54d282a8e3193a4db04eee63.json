@@ -1,0 +1,8 @@
+{
+ "method": "generate",
+ "model": "qwen3.8-27b",
+ "replay_source": "synthetic_offline_fixture_D008",
+ "response": {
+  "text": "Hello ji, The module model does not match the approved (ALMM) list. Please send a clear photo of the module nameplate. Please send the DCR undertaking for the installed modules. Please send clear photos of the serial number sticker on each module. Thank you, installer office"
+ }
+}
