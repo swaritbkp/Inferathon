@@ -84,3 +84,10 @@
 - Eval (replay): not yet runnable (stages T11–T20 pending).
 - SIE: 5 replay calls on C1 `photo-check` (`grounding-dino` x2, `glm-ocr` x2, `siglip` x1, $0.003200 estimated), 0 live calls (`SIE_MODE=replay`).
 - Next: T11 Voice notes (`openai/whisper-large-v3-turbo` → `madlad400-3b-mt` → `gliner2`; Punjabi ask path).
+
+## 2026-12-07 07:12 IST · T11 Voice notes
+- Changed: added `src/surya/voice.py` (`voice_case` with sender language hint, ASR + script cross-check, `pa`/unsupported-Latin/low-conf/`no_domain_terms` ask-path gating, spoken PII masking, Hindi/English number-word normalization, and downstream sync to `readings.json`/`translations.json`/`fields.json`/`classified.json`), `schemas/voice_note.schema.json`, `_normalize_asr_response` in `src/surya/sie_client.py`, `status`/`problem_type` + `HINDI_NUMBER_LEXICON` in `src/surya/extract.py`, `surya voice <case_id>` in `src/surya/cli.py`, C1 voice replay fixtures, and `tests/test_t11_voice_notes.py`; reviewed in `docs/reviews/T11.md` and fixed all 4 should-fixes.
+- Tests: 80/80 (`uv run pytest -v`), `uv run ruff check .` clean, `uv run python tools/scan_pii.py` 0 violations.
+- Eval (replay): not yet runnable (stages T12–T20 pending).
+- SIE: 3 replay calls on C1 `voice` (`openai/whisper-large-v3-turbo`, `madlad400-3b-mt`, `gliner2`, $0.001500 estimated), 0 live calls (`SIE_MODE=replay`).
+- Next: T12 Matching (names + bge-m3, consumer vs meter no., ALMM top-20 -> reranker, serial sets → `matches.json`).

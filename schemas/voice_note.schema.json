@@ -1,0 +1,156 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Processed voice note (ASR, language gate, translation, extracted fields)",
+  "type": "object",
+  "properties": {
+    "item_id": {
+      "type": "string"
+    },
+    "path": {
+      "type": "string"
+    },
+    "model": {
+      "type": "string"
+    },
+    "language_hint": {
+      "enum": [
+        "pa",
+        "hi",
+        "en",
+        "mixed",
+        "unknown"
+      ]
+    },
+    "transcript": {
+      "type": "string"
+    },
+    "segments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "start": {
+            "type": "number"
+          },
+          "end": {
+            "type": "number"
+          },
+          "text": {
+            "type": "string"
+          },
+          "confidence": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        },
+        "required": [
+          "text"
+        ]
+      }
+    },
+    "language": {
+      "enum": [
+        "pa",
+        "hi",
+        "en",
+        "mixed",
+        "unknown"
+      ]
+    },
+    "language_conf": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "asr_confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "low_confidence": {
+      "type": "boolean"
+    },
+    "has_domain_terms": {
+      "type": "boolean"
+    },
+    "needs_rerun": {
+      "type": "boolean"
+    },
+    "route": {
+      "enum": [
+        "translate",
+        "passthrough",
+        "ask_path"
+      ]
+    },
+    "ask_reason": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "english_text": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "fields": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "value": {},
+          "normalized": {},
+          "provenance": {
+            "type": "object",
+            "properties": {
+              "item_id": {
+                "type": "string"
+              },
+              "model": {
+                "type": "string"
+              },
+              "confidence": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "span": {
+                "type": "array",
+                "items": {
+                  "type": "integer"
+                }
+              }
+            },
+            "required": [
+              "item_id",
+              "confidence"
+            ]
+          }
+        },
+        "required": [
+          "value",
+          "provenance"
+        ]
+      }
+    }
+  },
+  "required": [
+    "item_id",
+    "path",
+    "model",
+    "transcript",
+    "segments",
+    "language",
+    "language_conf",
+    "asr_confidence",
+    "low_confidence",
+    "has_domain_terms",
+    "needs_rerun",
+    "route",
+    "english_text",
+    "fields"
+  ]
+}

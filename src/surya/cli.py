@@ -20,6 +20,7 @@ from surya.redact import redact_case
 from surya.sie_client import ROOT as SIE_ROOT
 from surya.sie_client import SIEReplayMissing, _is_number, estimate_cost
 from surya.translate import translate_case
+from surya.voice import voice_case
 
 ROOT = SIE_ROOT
 VALID_SIE_MODES = ("replay", "live", "record")
@@ -200,6 +201,29 @@ def photo_check(
         raise typer.Exit(code=1) from exc
     target = out or (ROOT / "runs" / case_id / "photo_checks.json")
     typer.echo(f"Checked {len(checks)} site photos for {case_id} -> {target}")
+
+
+@app.command()
+def voice(
+    case_id: Annotated[str, typer.Argument(help="Case ID under data/cases/")],
+    case_dir: Annotated[Path | None, typer.Option("--case-dir", help="Override WhatsApp folder path.")] = None,
+    classified: Annotated[Path | None, typer.Option("--classified", help="Override input classified.json path.")] = None,
+    out: Annotated[Path | None, typer.Option("--out", help="Override output voice_notes.json path.")] = None,
+) -> None:
+    """Transcribe, gate, translate, and extract fields from voice notes into runs/<case_id>/voice_notes.json (T11)."""
+    try:
+        records = voice_case(
+            case_id,
+            whatsapp_dir=case_dir,
+            classified_path=classified,
+            out_path=out,
+            root=ROOT,
+        )
+    except (FileNotFoundError, OSError, TypeError, ValueError, KeyError, ValidationError, SIEReplayMissing, RuntimeError, yaml.YAMLError) as exc:
+        typer.echo(f"Error: {exc}", err=True)
+        raise typer.Exit(code=1) from exc
+    target = out or (ROOT / "runs" / case_id / "voice_notes.json")
+    typer.echo(f"Processed {len(records)} voice notes for {case_id} -> {target}")
 
 
 @app.command()

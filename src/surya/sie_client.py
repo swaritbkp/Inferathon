@@ -86,8 +86,9 @@ class SIE:
         raw = self._call("ocr", key, {"image": _file_digest(image_path), "_path": image_path})
         return _normalize_ocr_response(raw)
 
-    def transcribe(self, key: str, audio_path: str, language: str | None = None) -> dict:
-        return self._call("transcribe", key, {"audio": _file_digest(audio_path), "_path": audio_path, "language": language})
+    def transcribe(self, key: str, audio_path: str, language: str | None = None) -> dict[str, Any]:
+        raw = self._call("transcribe", key, {"audio": _file_digest(audio_path), "_path": audio_path, "language": language})
+        return _normalize_asr_response(raw)
 
     def translate(self, key: str, text: str, target: str) -> str:
         return self._call("translate", key, {"text": text, "target": target})
@@ -252,6 +253,78 @@ def _normalize_redact_response(raw: Any, original_text: str) -> dict[str, Any]:
     if isinstance(raw, str):
         return {"masked_text": raw, "entities": []}
     return {"masked_text": original_text, "entities": []}
+
+
+def _clamp_unit(val: float) -> float:
+    return round(max(0.0, min(1.0, float(val))), 4)
+
+
+def _normalize_asr_language(raw_lang: Any) -> str:
+    val = str(raw_lang or "").strip().lower()
+    aliases = {"hindi": "hi", "hin": "hi", "punjabi": "pa", "panjabi": "pa", "pan": "pa", "english": "en", "eng": "en"}
+    if val in aliases:
+        return aliases[val]
+    if val in ("hi", "en", "pa", "mixed", "unknown"):
+        return val
+    return val or "unknown"
+
+
+def _normalize_asr_segments(raw_segments: Any) -> list[dict[str, Any]]:
+    if not isinstance(raw_segments, list):
+        return []
+    out: list[dict[str, Any]] = []
+    for seg in raw_segments:
+        if not isinstance(seg, dict):
+            continue
+        item: dict[str, Any] = {"text": str(seg.get("text") or "")}
+        if _is_number(seg.get("start")):
+            item["start"] = float(seg["start"])
+        if _is_number(seg.get("end")):
+            item["end"] = float(seg["end"])
+        raw_conf = seg.get("confidence") if seg.get("confidence") is not None else seg.get("conf")
+        if _is_number(raw_conf):
+            item["confidence"] = _clamp_unit(float(raw_conf))
+        out.append(item)
+    return out
+
+
+def _normalize_asr_response(raw: Any) -> dict[str, Any]:
+    """Normalize raw ASR response into {'text', 'language', 'language_conf', 'confidence', 'segments'}."""
+    if isinstance(raw, dict):
+        text_s = str(raw.get("text") or raw.get("transcript") or "")
+        lang = _normalize_asr_language(raw.get("language") or raw.get("lang"))
+        segments = _normalize_asr_segments(raw.get("segments"))
+        raw_conf = raw.get("confidence") if raw.get("confidence") is not None else raw.get("conf")
+        if _is_number(raw_conf):
+            conf = _clamp_unit(float(raw_conf))
+        else:
+            seg_confs = [s["confidence"] for s in segments if "confidence" in s]
+            conf = _clamp_unit(sum(seg_confs) / len(seg_confs)) if seg_confs else (0.9 if text_s.strip() else 0.0)
+        raw_lconf = (
+            raw.get("language_conf")
+            if raw.get("language_conf") is not None
+            else raw.get("language_probability", raw.get("lang_conf"))
+        )
+        if _is_number(raw_lconf):
+            lang_conf = _clamp_unit(float(raw_lconf))
+        else:
+            lang_conf = conf if (lang != "unknown" and text_s.strip()) else 0.0
+        return {
+            "text": text_s,
+            "language": lang,
+            "language_conf": lang_conf,
+            "confidence": conf,
+            "segments": segments,
+        }
+    text_s = str(raw or "")
+    conf = 0.9 if text_s.strip() else 0.0
+    return {
+        "text": text_s,
+        "language": "unknown",
+        "language_conf": 0.0,
+        "confidence": conf,
+        "segments": [],
+    }
 
 
 def _normalize_label_scores(raw: Any) -> dict[str, float]:

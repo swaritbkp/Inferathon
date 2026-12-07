@@ -55,13 +55,122 @@ DOC_SCHEMAS: dict[str, dict[str, list[str]]] = {
             "account_last4",
         ]
     },
-    "voice_note": {"fields": ["module_count", "module_serials", "inverter_serial", "capacity_kw"]},
+    "voice_note": {
+        "fields": [
+            "module_count",
+            "module_serials",
+            "inverter_serial",
+            "capacity_kw",
+            "status",
+            "problem_type",
+        ]
+    },
 }
 
 _FLOAT_FIELDS = {"sanctioned_load_kw", "avg_monthly_units", "capacity_kw", "inverter_kw"}
 _INT_FIELDS = {"module_wp", "module_count"}
 _DOMESTIC_LABELS = {"DS", "DOMESTIC", "DOMESTIC SUPPLY", "RESIDENTIAL", "DOM"}
 _IFSC_RE = re.compile(r"^[A-Z]{4}0[A-Z0-9]{6}$")
+_DEVANAGARI_DIGITS = str.maketrans("०१२३४५६७८९", "0123456789")
+
+HINDI_NUMBER_LEXICON: dict[str, int | float] = {
+    "shunya": 0,
+    "zero": 0,
+    "शून्य": 0,
+    "one": 1,
+    "ek": 1,
+    "एक": 1,
+    "two": 2,
+    "do": 2,
+    "दो": 2,
+    "three": 3,
+    "teen": 3,
+    "tin": 3,
+    "तीन": 3,
+    "four": 4,
+    "char": 4,
+    "chaar": 4,
+    "चार": 4,
+    "five": 5,
+    "paanch": 5,
+    "panch": 5,
+    "पांच": 5,
+    "पाँच": 5,
+    "six": 6,
+    "chhe": 6,
+    "chheh": 6,
+    "che": 6,
+    "cheh": 6,
+    "छह": 6,
+    "छे": 6,
+    "seven": 7,
+    "saat": 7,
+    "sat": 7,
+    "सात": 7,
+    "eight": 8,
+    "aath": 8,
+    "ath": 8,
+    "आठ": 8,
+    "nine": 9,
+    "nau": 9,
+    "नौ": 9,
+    "ten": 10,
+    "das": 10,
+    "दस": 10,
+    "eleven": 11,
+    "gyarah": 11,
+    "ग्यारह": 11,
+    "twelve": 12,
+    "barah": 12,
+    "बारह": 12,
+    "thirteen": 13,
+    "fourteen": 14,
+    "fifteen": 15,
+    "pandrah": 15,
+    "पंद्रह": 15,
+    "sixteen": 16,
+    "seventeen": 17,
+    "eighteen": 18,
+    "nineteen": 19,
+    "twenty": 20,
+    "bees": 20,
+    "bis": 20,
+    "बीस": 20,
+    "dedh": 1.5,
+    "डेढ़": 1.5,
+    "dhai": 2.5,
+    "ढाई": 2.5,
+}
+
+_STATUS_KEYWORDS: tuple[tuple[str, tuple[str, ...]], ...] = (
+    ("problem", ("problem", "issue", "fault", "error", "broken", "damaged", "dikkat", "kharab", "समस्या", "दिक्कत", "खराब")),
+    ("commissioned", ("commissioned", "chalu", "turned on", "started", "live", "चालू")),
+    ("installed", ("installed", "lag gaye", "lagaya", "mounted", "fixed", "लग गए", "लगाया")),
+)
+_STATUS_BOUNDARY_L = r"(?<![A-Za-z0-9\u0900-\u097F])(?<!\bno )(?<!\bwithout )"
+_STATUS_BOUNDARY_R = r"(?![A-Za-z0-9\u0900-\u097F])"
+_STATUS_PATTERNS: tuple[tuple[str, tuple[re.Pattern[str], ...]], ...] = tuple(
+    (
+        canonical,
+        tuple(re.compile(f"{_STATUS_BOUNDARY_L}{re.escape(kw)}{_STATUS_BOUNDARY_R}") for kw in keywords),
+    )
+    for canonical, keywords in _STATUS_KEYWORDS
+)
+
+
+def normalize_hindi_number(raw_val: Any) -> int | float | None:
+    """Parse Arabic/Devanagari digits or spoken Hindi number words into a number."""
+    text = str(raw_val or "").translate(_DEVANAGARI_DIGITS).strip().lower()
+    if not text:
+        return None
+    m = re.search(r"\b(\d+(?:\.\d+)?)\b", text)
+    if m:
+        num_s = m.group(1)
+        return float(num_s) if "." in num_s else int(num_s)
+    for tok in re.split(r"[\s,.;:/!?-]+", text):
+        if tok in HINDI_NUMBER_LEXICON:
+            return HINDI_NUMBER_LEXICON[tok]
+    return None
 
 
 def _load_json_list(path: Path) -> list[dict[str, Any]]:
@@ -122,6 +231,42 @@ def _normalize_serials(raw_val: Any) -> tuple[list[str], list[str]]:
     return cleaned, cleaned
 
 
+def _normalize_status(text_val: str) -> tuple[str, str]:
+    lowered = text_val.lower()
+    for canonical, patterns in _STATUS_PATTERNS:
+        if any(pat.search(lowered) for pat in patterns):
+            return text_val, canonical
+    return text_val, lowered
+
+
+def _normalize_number_field(text_val: str, is_float: bool) -> tuple[str, int | float | None]:
+    translated = text_val.translate(_DEVANAGARI_DIGITS)
+    if is_float:
+        m = re.search(r"(\d+(?:\.\d+)?)", translated)
+        if m:
+            return text_val, float(m.group(1))
+        lex = normalize_hindi_number(translated)
+        return text_val, float(lex) if lex is not None else None
+    m = re.search(r"(?<![\d.])(\d+)(?![\d.])", translated)
+    if m:
+        return text_val, int(m.group(1))
+    lex = normalize_hindi_number(translated)
+    if lex is None or (isinstance(lex, float) and not lex.is_integer()):
+        return text_val, None
+    return text_val, int(lex)
+
+
+def _normalize_identifier(name: str, text_val: str) -> tuple[str, str | None]:
+    if name == "consumer_no":
+        norm = re.sub(r"[^A-Z0-9]", "", text_val.upper())
+        return text_val, norm or None
+    if name in ("meter_no", "inverter_serial"):
+        norm = re.sub(r"[^A-Z0-9-]", "", text_val.upper())
+        return text_val, norm or None
+    code = re.sub(r"\s+", "", text_val.upper())
+    return text_val, code if _IFSC_RE.fullmatch(code) else None
+
+
 def _normalize_field(name: str, raw_val: Any) -> tuple[Any, Any]:
     if name == "aadhaar_last4":
         return _normalize_last4(raw_val, aadhaar_style=True)
@@ -132,26 +277,19 @@ def _normalize_field(name: str, raw_val: Any) -> tuple[Any, Any]:
     text_val = " ".join(str(raw_val or "").split())
     if not text_val:
         return "", None
-    if name == "consumer_no":
-        norm = re.sub(r"[^A-Z0-9]", "", text_val.upper())
-        return text_val, norm or None
-    if name in ("meter_no", "inverter_serial"):
-        norm = re.sub(r"[^A-Z0-9-]", "", text_val.upper())
-        return text_val, norm or None
-    if name == "ifsc":
-        code = re.sub(r"\s+", "", text_val.upper())
-        return text_val, code if _IFSC_RE.fullmatch(code) else None
+    if name in ("consumer_no", "meter_no", "inverter_serial", "ifsc"):
+        return _normalize_identifier(name, text_val)
     if name == "category":
         upper = text_val.upper()
         if upper in _DOMESTIC_LABELS or (("DOMESTIC" in upper or "RESIDENTIAL" in upper) and "NON" not in upper):
             return text_val, "DS"
         return text_val, upper
-    if name in _FLOAT_FIELDS:
-        m = re.search(r"(\d+(?:\.\d+)?)", text_val)
-        return text_val, float(m.group(1)) if m else None
-    if name in _INT_FIELDS:
-        m = re.search(r"(\d+)", text_val)
-        return text_val, int(m.group(1)) if m else None
+    if name == "status":
+        return _normalize_status(text_val)
+    if name == "problem_type":
+        return text_val, text_val.lower()
+    if name in _FLOAT_FIELDS or name in _INT_FIELDS:
+        return _normalize_number_field(text_val, is_float=name in _FLOAT_FIELDS)
     return text_val, text_val
 
 
@@ -233,13 +371,20 @@ def _collect_sources(
         doc_type = str(item.get("doc_type", "other"))
         if doc_type not in DOC_SCHEMAS:
             continue
+        if item.get("low_confidence"):
+            continue
+        reading = readings_by_id.get(item_id)
+        if reading and reading.get("low_confidence"):
+            continue
         tr = translations_by_id.get(item_id)
         if tr is not None:
+            if tr.get("low_confidence"):
+                continue
             if tr.get("route") == "ask_path" or tr.get("language") == "pa" or tr.get("english_text") is None:
                 continue
             text = str(tr["english_text"])
-        elif item_id in readings_by_id:
-            text = str(readings_by_id[item_id].get("text") or "")
+        elif reading is not None:
+            text = str(reading.get("text") or "")
         elif item.get("kind") == "text" and item.get("language") in ("en", "hi", "mixed"):
             text = str(item.get("text") or "")
         else:

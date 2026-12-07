@@ -63,5 +63,5 @@
     "doc_type",
     "fields"
   ],
-  "description": "Known field names: name, name_native, consumer_no, meter_no, category, sanctioned_load_kw, avg_monthly_units, address_pin, aadhaar_last4, account_last4, ifsc, holder_name, module_make, module_model, module_wp, module_count, module_serials[], inverter_make, inverter_serial, inverter_kw, capacity_kw, install_date, defect_notice_date"
+  "description": "Known field names: name, name_native, consumer_no, meter_no, category, sanctioned_load_kw, avg_monthly_units, address_pin, aadhaar_last4, account_last4, ifsc, holder_name, module_make, module_model, module_wp, module_count, module_serials[], inverter_make, inverter_serial, inverter_kw, capacity_kw, install_date, defect_notice_date, status, problem_type"
 }
