@@ -126,3 +126,10 @@
 - Eval (replay): expected (role, language) replies present for C1–C5; E8/E11 hi + en ask-path drafts; readiness 16/16 cases as expected after a full pipeline run.
 - SIE: replay `qwen3.8-27b` generate + `madlad400-3b-mt` back-translation per draft; 0 live calls.
 - Next: T17 Guard.
+
+## 2026-12-07 03:12 IST · T17 Guard
+- Changed: added `src/surya/guard.py` (Qwen3Guard on draft + back-translation, worst verdict wins, guard unavailable = blocked), `src/surya/msg_checks.py` (MSG-NO-PII / MSG-NO-PROMISE / MSG-LANGUAGE code checks shared with the rules engine), `src/surya/adapters/mock_whatsapp.py` (MOCK outbox only), real MSG-* evaluators in `src/surya/rules.py`, `guard` + `decide_final` pipeline stages, 20 D-008 guard fixtures, `tests/test_t17_guard.py`.
+- Tests: 145/145 (`SIE_MODE=replay uv run pytest -q`), ruff clean, scan_pii 0.
+- Eval (replay): guard 0 false blocks on C1–C5 and E1–E9/E11; E10 bait caught (unsafe + MSG-NO-PROMISE), readiness 16/16 as expected.
+- SIE: replay `qwen3guard-gen-4b` calls (1 per English draft, 2 per Hindi draft); 0 live calls.
+- Next: T18 Approvals.

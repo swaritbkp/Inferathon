@@ -1,5 +1,8 @@
 # Decisions log (newest first). Format in templates/decision-entry.md.
 
+## D-012 · 7 Dec 2026 · Guard bait fixture; MSG-* block = verdict `fail`
+Context: E10 must prove the guard catches an unsafe outgoing draft offline; the answer key says `MSG-GUARD: block` but the verdict schema has no `block`. Decision: The E10 replay fixture for `llm` is a labelled guard-bait draft (`guard_bait: true`): it keeps the real asks and adds a cash/any-account agreement plus a ₹ amount and a date. Code checks and the guard must block it. MSG-* rules emit `fail` when blocking; the eval maps `block` -> `fail`. The LLM prompt carries the recipient's last message (PII-masked, fenced as untrusted context). Why: tests the guard on what a swayed model would really write; keeps the schema stable. Revisit if: live Qwen3 runs show a different failure shape (re-record E10 with SIE_MODE=record).
+
 ## D-011 · 7 Dec 2026 · Forms fill only verdict-cleared fields; synthetic fixtures via tools/synth_fixtures.py
 Context: T15 needs to decide what a mock form shows when a rule is on hold; C2 lacked photo replay fixtures. Decision: A form field is filled only when every rule that governs it (`FIELD_GATES`) is pass/not_applicable, otherwise it is null and listed in `missing`; the bank account first on file stays until the installer approves a change. Missing offline fixtures are written by `tools/synth_fixtures.py` from the case's own forged inputs and tagged `synthetic_offline_fixture_D008`. Why: never guess (rules/safety.md #3, #4); keeps the full pipeline reproducible offline. Revisit if: live recordings replace the synthetic fixtures (SIE_MODE=record).
 

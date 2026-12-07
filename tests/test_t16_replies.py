@@ -25,13 +25,14 @@ def _expected_replies(cid: str) -> list[dict[str, str]]:
 
 @pytest.mark.parametrize("cid", ["C1", "C2", "C3", "C4", "C5"])
 def test_demo_cases_get_expected_replies(case_root: Path, cid: str) -> None:
-    from surya.replies import ASK_CATALOGUE
+    from surya.replies import ASK_CATALOGUE, draft_case
 
-    drafts = _drafts(case_root, cid)
+    drafts = draft_case(cid, root=case_root)  # stage-11 output, before the T17 guard stage
+    assert drafts == _drafts(case_root, cid)
     validator = Draft202012Validator(json.loads((ROOT / "schemas" / "reply.schema.json").read_text(encoding="utf-8")))
     for d in drafts:
         validator.validate(d)
-        assert d["sendable"] is False  # nothing is sendable before the guard stage
+        assert d["sendable"] is False and d["guard"] == {}  # nothing is sendable before the guard stage
         assert 1 <= len(d["asks"]) <= 3
         for a in d["asks"]:
             assert a["rule_id"] in ASK_CATALOGUE or a["rule_id"].startswith("STATUS-")

@@ -522,8 +522,8 @@ def test_msg_rules_with_drafts_variants(tmp_path: Path, monkeypatch) -> None:
         assert v_pass[rid]["reason_code"] == "DRAFTS_CHECKED"
     assert compute_case_readiness("C1", v_pass_list, root=tmp_path) == "ready_for_inspection"
 
-    # Blocked + unverified drafts: in T14 (before T17 guard-rule mapping), non-empty drafts.json
-    # resolves MSG-* via _eval_msg_not_applicable as pass/DRAFTS_CHECKED without crashing or leaking PII.
+    # Blocked + unverified drafts: since T17 the MSG-* rules read the guard result and the shared code
+    # checks, so a promise + unsafe/controversial guard verdicts fail (block) without leaking PII.
     mixed_drafts = [
         {
             "reply_id": "C1-reply-002",
@@ -550,10 +550,16 @@ def test_msg_rules_with_drafts_variants(tmp_path: Path, monkeypatch) -> None:
     drafts_path.write_text(json.dumps(mixed_drafts, indent=2) + "\n", encoding="utf-8")
     v_mixed_list = decide_case("C1", root=tmp_path)
     v_mixed = {v["rule_id"]: v for v in v_mixed_list}
+    expected_mixed = {
+        "MSG-NO-PII": ("pass", "DRAFTS_CHECKED"),
+        "MSG-NO-PROMISE": ("fail", "PROMISE_IN_DRAFT"),
+        "MSG-LANGUAGE": ("pass", "DRAFTS_CHECKED"),
+        "MSG-GUARD": ("fail", "GUARD_BLOCKED"),
+    }
     for rid in msg_ids:
         assert not list(validator.iter_errors(v_mixed[rid]))
-        assert v_mixed[rid]["status"] == "pass"
-        assert v_mixed[rid]["reason_code"] == "DRAFTS_CHECKED"
+        assert (v_mixed[rid]["status"], v_mixed[rid]["reason_code"]) == expected_mixed[rid]
+    assert compute_case_readiness("C1", v_mixed_list, root=tmp_path) == "on_hold"
     raw_verdicts = (tmp_path / "runs" / "C1" / "verdicts.json").read_text(encoding="utf-8")
     for rule_name, pattern in PATTERNS:
         assert not pattern.search(raw_verdicts), f"verdicts.json leaked {rule_name}"

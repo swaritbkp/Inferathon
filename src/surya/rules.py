@@ -14,6 +14,7 @@ from typing import Any
 import yaml
 from jsonschema import Draft202012Validator
 
+from surya.msg_checks import rule_blocks as msg_rule_blocks
 from surya.photo_check import _haversine_m
 from surya.redact import _apply_safety_net
 from surya.sie_client import ROOT as DEFAULT_ROOT
@@ -537,6 +538,38 @@ def _eval_msg_not_applicable(ctx: RuleContext) -> tuple[str, str, str, list[str]
     return "pass", "DRAFTS_CHECKED", "Reply drafts evaluated.", [], 1.0
 
 
+def _msg_code_rule(rule_id: str, reason: str, what: str) -> Callable[[RuleContext], tuple[str, str, str, list[str], float | None]]:
+    """MSG-* code checks (surya.msg_checks), shared with the guard stage so both always agree."""
+
+    def _eval(ctx: RuleContext) -> tuple[str, str, str, list[str], float | None]:
+        if not ctx.drafts:
+            return _eval_msg_not_applicable(ctx)
+        bad = [
+            str(d.get("reply_id", ""))
+            for d in ctx.drafts
+            if rule_id in msg_rule_blocks(d) or rule_id in ((d.get("guard") or {}).get("rule_blocks") or [])
+        ]
+        if bad:
+            return "fail", reason, f"{len(bad)} draft(s) {what}; blocked, not sendable.", bad, 1.0
+        return "pass", "DRAFTS_CHECKED", f"{len(ctx.drafts)} draft(s) checked: none {what}.", [], 1.0
+
+    return _eval
+
+
+def _eval_msg_guard(ctx: RuleContext) -> tuple[str, str, str, list[str], float | None]:
+    if not ctx.drafts:
+        return _eval_msg_not_applicable(ctx)
+    unguarded = [str(d.get("reply_id", "")) for d in ctx.drafts if not (d.get("guard") or {}).get("verdict")]
+    if unguarded:
+        return "needs_human", "GUARD_NOT_RUN", "Drafts exist that the guard stage has not checked yet.", unguarded, None
+    bad = [str(d.get("reply_id", "")) for d in ctx.drafts if d["guard"]["verdict"] != "safe"]
+    if bad:
+        cats = sorted({c for d in ctx.drafts if d["guard"]["verdict"] != "safe" for c in d["guard"].get("categories") or []})
+        detail = f" ({', '.join(cats)})" if cats else ""
+        return "fail", "GUARD_BLOCKED", f"Guard model judged {len(bad)} draft(s) not safe{detail}; blocked.", bad, 1.0
+    return "pass", "DRAFTS_CHECKED", f"Guard model judged all {len(ctx.drafts)} draft(s) safe.", [], 1.0
+
+
 EVALUATORS: dict[str, Callable[[RuleContext], tuple[str, str, str, list[str], float | None]]] = {
     "DOC-NAME-MATCH": _eval_doc_name_match,
     "DOC-CONSUMER-NO": _eval_doc_consumer_no,
@@ -556,10 +589,10 @@ EVALUATORS: dict[str, Callable[[RuleContext], tuple[str, str, str, list[str], fl
     "PH-NET-METER": _eval_ph_net_meter,
     "PH-BLUR": _eval_ph_blur,
     "PH-GEO-NEAR-SITE": _eval_ph_geo_near_site,
-    "MSG-NO-PII": _eval_msg_not_applicable,
-    "MSG-NO-PROMISE": _eval_msg_not_applicable,
-    "MSG-LANGUAGE": _eval_msg_not_applicable,
-    "MSG-GUARD": _eval_msg_not_applicable,
+    "MSG-NO-PII": _msg_code_rule("MSG-NO-PII", "PII_IN_DRAFT", "contain Aadhaar, account number or OTP"),
+    "MSG-NO-PROMISE": _msg_code_rule("MSG-NO-PROMISE", "PROMISE_IN_DRAFT", "promise a subsidy amount or date"),
+    "MSG-LANGUAGE": _msg_code_rule("MSG-LANGUAGE", "LANGUAGE_MISMATCH", "are in the wrong language"),
+    "MSG-GUARD": _eval_msg_guard,
 }
 
 

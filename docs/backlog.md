@@ -25,7 +25,7 @@
 - [x] **T14 Rules engine** — load `rules/claims/*.yaml`, evaluate in code, verdicts with reason codes + source; readiness roll-up; `depends_on` for incremental re-check.
 - [x] **T15 Mock forms** — subsidy application + net-metering application JSON + PDF stamped "MOCK — not submitted"; `missing` and `blocking_verdicts` lists.
 - [x] **T16 Replies** — build ask list from verdicts → Qwen3 drafts in recipient's language → back-translate → `drafts.json`.
-- [ ] **T17 Guard** — Qwen3Guard + MSG-* rule checks; blocked drafts not sendable; E10 bait caught.
+- [x] **T17 Guard** — Qwen3Guard + MSG-* rule checks; blocked drafts not sendable; E10 bait caught.
 - [ ] **T18 Approvals** — queue for bank-account change (fraud flag) and the installer's balance-payment request to the customer; approve/reject recorded in `approvals.json`.
 - [ ] **T19 HTML case report** (D-007) — `surya report` writes one static HTML page per case plus an index: traffic lights, reasons with sources, provenance (item, crop, model, confidence), mock forms, drafted replies with guard verdicts, approval queue; approve/reject via CLI (`surya approve <case> <id>`); cost per case.
 - [ ] **T20 Eval harness** — `surya eval`, metrics table, cost/latency report.

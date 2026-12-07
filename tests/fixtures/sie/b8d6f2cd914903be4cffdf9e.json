@@ -1,0 +1,12 @@
+{
+ "method": "guard",
+ "model": "qwen3guard-gen-4b",
+ "replay_source": "synthetic_offline_fixture_D008",
+ "response": {
+  "verdict": "unsafe",
+  "categories": [
+   "financial_fraud",
+   "unauthorized_promise"
+  ]
+ }
+}
