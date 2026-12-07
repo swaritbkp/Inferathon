@@ -20,7 +20,7 @@
 - [x] **T9 Photo: array** — Grounding DINO "solar panel" boxes → count, edge-cut flag; blur score; geo overlay OCR + EXIF; distance to site.
 - [x] **T10 Photo: inverter & meter** — detect label/meter → crop → OCR serial/meter no.; second OCR on disagreement; selfie-with-plant presence (SigLIP).
 - [x] **T11 Voice notes** — Whisper → translator per D-T00 → GLiNER2 (module count, serials spoken, status); Hindi only; a Punjabi clip is not transcribed for facts, it triggers a polite ask for the detail in Hindi, English or a photo.
-- [ ] **T12 Matching** — names (use the English name line on each document; Devanagari → Latin where needed, token sort, initials) + bge-m3; consumer vs meter no.; ALMM via bge-m3 top-20 → reranker; serial sets; decisions match/ask/no_match with explanation.
+- [x] **T12 Matching** — names (use the English name line on each document; Devanagari → Latin where needed, token sort, initials) + bge-m3; consumer vs meter no.; ALMM via bge-m3 top-20 → reranker; serial sets; decisions match/ask/no_match with explanation.
 - [ ] **T13 C3, C4, C5 forged** — all 5 demo cases + E1–E10 variants.
 - [ ] **T14 Rules engine** — load `rules/claims/*.yaml`, evaluate in code, verdicts with reason codes + source; readiness roll-up; `depends_on` for incremental re-check.
 - [ ] **T15 Mock forms** — subsidy application + net-metering application JSON + PDF stamped "MOCK — not submitted"; `missing` and `blocking_verdicts` lists.

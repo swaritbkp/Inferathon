@@ -373,7 +373,7 @@ def _normalize_rerank_response(raw: Any, n_docs: int) -> list[float]:
     for pos, entry in enumerate(items):
         if isinstance(entry, dict):
             raw_idx = entry.get("index", pos)
-            if isinstance(raw_idx, int) and 0 <= raw_idx < n_docs:
+            if isinstance(raw_idx, int) and not isinstance(raw_idx, bool) and 0 <= raw_idx < n_docs:
                 out[raw_idx] = _extract_score_value(entry)
         elif _is_number(entry) and pos < n_docs:
             out[pos] = float(entry)

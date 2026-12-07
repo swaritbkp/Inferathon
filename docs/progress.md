@@ -91,3 +91,10 @@
 - Eval (replay): not yet runnable (stages T12–T20 pending).
 - SIE: 3 replay calls on C1 `voice` (`openai/whisper-large-v3-turbo`, `madlad400-3b-mt`, `gliner2`, $0.001500 estimated), 0 live calls (`SIE_MODE=replay`).
 - Next: T12 Matching (names + bge-m3, consumer vs meter no., ALMM top-20 -> reranker, serial sets → `matches.json`).
+
+## 2026-12-07 07:32 IST · T12 Matching
+- Changed: added `src/surya/match.py` (`match_case` covering messy `name` with Devanagari→Latin + `rapidfuzz` + `BAAI/bge-m3`, `consumer_no` vs `meter_no` swap detection `DOC-CONSUMER-NO`, `almm_model` via `BAAI/bge-m3` top-20 → `qwen3-reranker` + wattage/cell-type/maker/model-code hard checks, `serial_set` exact/edit-distance-1 `ask` + multi-source `declared_count` enforcement), normalized `SIE.embed`/`SIE.rerank` in `src/surya/sie_client.py`, wired `surya match <case_id>` in `src/surya/cli.py`, added 147 replay fixtures (`BAAI/bge-m3`, `qwen3-reranker`), and added `tests/test_t12_match.py`; reviewed in `docs/reviews/T12.md` and fixed all 2 blockers + 4 should-fixes + 3 nits.
+- Tests: 95/95 (`uv run pytest -v`), `uv run ruff check .` clean, `uv run python tools/scan_pii.py` 0 violations.
+- Eval (replay): C1 (5 checks) and C2 (6 checks) `matches.json` green; full `surya eval` pending T20.
+- SIE: replay calls on C1+C2 (`BAAI/bge-m3`, `qwen3-reranker`), 0 live calls (`SIE_MODE=replay`).
+- Next: T13 C3, C4, C5 forged (all 5 demo cases + E1–E10 variants).
