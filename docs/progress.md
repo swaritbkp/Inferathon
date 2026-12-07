@@ -140,3 +140,10 @@
 - Eval (replay): queues C1/C2 balance request, C5 bank change (fraud flag) + balance request, E10 payment bait (fraud flag); approving C5's change turns it ready_for_inspection with the new account in the mock form.
 - SIE: 0 model calls in stage 13; 0 live calls.
 - Next: T19 HTML case report.
+
+## 2026-12-07 03:18 IST · T19 HTML case report
+- Changed: added `src/surya/report.py` (schema-validated `case_report.json` with SIE usage; static HTML per case: readiness, approval queue with `surya approve` commands, cited checks, guarded replies with back-translation, mock forms + PDF links, matches, inputs, provenance with crop boxes, cost), `report` pipeline stage, real `surya run` / `surya report` / `surya demo [--all]`, `hold_money` in the case-report readiness enum (D-013), `tests/test_t19_report.py`.
+- Tests: 164/164 (`SIE_MODE=replay uv run pytest -q`), ruff clean, scan_pii 0.
+- Eval (replay): `surya demo --all` 5/5 readiness = answer key; replies sendable 2/2 per demo case.
+- SIE: ~172–179 replay calls per demo case, ~$0.029–0.030 per case (estimated from config/prices.yaml); 0 live calls.
+- Next: T20 Eval harness.

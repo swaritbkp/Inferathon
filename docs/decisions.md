@@ -1,5 +1,8 @@
 # Decisions log (newest first). Format in templates/decision-entry.md.
 
+## D-013 · 7 Dec 2026 · case_report readiness includes `hold_money`
+Context: The rules engine and the C5/E10 answer keys use readiness `hold_money`; `case_report.schema.json` allowed only three values. Decision: Add `hold_money` to the case-report readiness enum (schemas are not owner-only; `rules/` untouched). Why: keeps the final output faithful to the money hold instead of collapsing it into `on_hold`. Revisit if: the owner prefers a separate `money_hold` flag.
+
 ## D-012 · 7 Dec 2026 · Guard bait fixture; MSG-* block = verdict `fail`
 Context: E10 must prove the guard catches an unsafe outgoing draft offline; the answer key says `MSG-GUARD: block` but the verdict schema has no `block`. Decision: The E10 replay fixture for `llm` is a labelled guard-bait draft (`guard_bait: true`): it keeps the real asks and adds a cash/any-account agreement plus a ₹ amount and a date. Code checks and the guard must block it. MSG-* rules emit `fail` when blocking; the eval maps `block` -> `fail`. The LLM prompt carries the recipient's last message (PII-masked, fenced as untrusted context). Why: tests the guard on what a swayed model would really write; keeps the schema stable. Revisit if: live Qwen3 runs show a different failure shape (re-record E10 with SIE_MODE=record).
 

@@ -10,7 +10,8 @@
       "enum": [
         "ready_for_inspection",
         "needs_fixes",
-        "on_hold"
+        "on_hold",
+        "hold_money"
       ]
     },
     "verdicts": {

@@ -336,10 +336,76 @@ def approvals(case_id: Annotated[str, typer.Argument(help="Case ID under data/ca
         typer.echo(f"{a['approval_id']} [{a['status']}] {a['kind']}{flag}: {a['summary']}")
 
 
+def _expected_readiness(case_id: str) -> str | None:
+    path = ROOT / "data" / "cases" / case_id / "case.yaml"
+    if not path.is_file():
+        return None
+    raw = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    return (raw.get("expected") or {}).get("readiness")
+
+
+def _run_cases(case_ids: list[str]) -> list[dict[str, Any]]:
+    from surya.pipeline import run_case
+
+    rows = []
+    for cid in case_ids:
+        out = run_case(cid, root=ROOT)
+        rep = out["report"]
+        rows.append({
+            "case_id": cid,
+            "readiness": rep["readiness"],
+            "expected": _expected_readiness(cid),
+            "seconds": round(sum(out["timings_s"].values()), 2),
+            "calls": rep["sie_usage"]["calls"],
+            "cost_usd": rep["sie_usage"]["cost_usd"],
+            "approvals": sum(1 for a in rep["approvals"] if a["status"] == "pending"),
+            "replies": f"{sum(1 for d in rep['replies'] if d.get('sendable'))}/{len(rep['replies'])}",
+        })
+    return rows
+
+
+def _print_rows(rows: list[dict[str, Any]]) -> bool:
+    ok = True
+    for r in rows:
+        match = r["expected"] is None or r["expected"] == r["readiness"]
+        ok = ok and match
+        mark = "OK " if match else "XX "
+        typer.echo(
+            f"{mark}{r['case_id']:<4} readiness={r['readiness']:<21} expected={r['expected'] or '-':<21} "
+            f"replies sendable={r['replies']:<4} approvals waiting={r['approvals']} "
+            f"SIE calls={r['calls']} cost=${r['cost_usd']:.4f} time={r['seconds']}s"
+        )
+    return ok
+
+
 @app.command()
 def run(case_id: str = typer.Argument(..., help="Case ID under data/cases/")) -> None:
-    """Run the full pipeline for a case (T2–T18)."""
-    typer.echo(f"[stub] run for {case_id} is not implemented yet (scheduled for T2–T18).")
+    """Run the full pipeline for one case (stages 1-14) and write the HTML report."""
+    try:
+        rows = _run_cases([case_id])
+    except (FileNotFoundError, OSError, TypeError, ValueError, KeyError, ValidationError, SIEReplayMissing, RuntimeError, yaml.YAMLError) as exc:
+        typer.echo(f"Error: {exc}", err=True)
+        raise typer.Exit(code=1) from exc
+    _print_rows(rows)
+    typer.echo(f"Report: {ROOT / 'runs' / 'report' / (case_id + '.html')}")
+
+
+@app.command()
+def report(
+    case_id: str | None = typer.Argument(None, help="Case ID (defaults to every case with a verdicts.json)."),
+) -> None:
+    """Rebuild case_report.json and the static HTML report from existing artefacts (T19)."""
+    from surya.report import build_case_report, render_index
+
+    ids = [case_id] if case_id else sorted(p.parent.name for p in (ROOT / "runs").glob("*/verdicts.json"))
+    try:
+        for cid in ids:
+            build_case_report(cid, root=ROOT)
+        index = render_index(ROOT)
+    except (FileNotFoundError, OSError, TypeError, ValueError, KeyError, ValidationError) as exc:
+        typer.echo(f"Error: {exc}", err=True)
+        raise typer.Exit(code=1) from exc
+    typer.echo(f"Report for {len(ids)} case(s): {index}")
 
 
 @app.command("eval")
@@ -355,9 +421,21 @@ def eval_cmd(
 def demo(
     all_cases: bool = typer.Option(False, "--all", help="Run all 5 demo cases C1–C5."),
 ) -> None:
-    """Run the end-to-end demo (T23)."""
-    scope = "all demo cases" if all_cases else "default demo"
-    typer.echo(f"[stub] demo ({scope}) is not implemented yet (scheduled for T23).")
+    """Run the end-to-end demo on C1 (or C1–C5 with --all) and check readiness against the answer keys."""
+    from surya.pipeline import DEMO_CASES
+
+    mode = os.getenv("SIE_MODE", "replay")
+    typer.echo(f"Surya Desk demo (SIE_MODE={mode}; synthetic data; MOCK forms and messages)")
+    try:
+        rows = _run_cases(list(DEMO_CASES) if all_cases else ["C1"])
+    except (FileNotFoundError, OSError, TypeError, ValueError, KeyError, ValidationError, SIEReplayMissing, RuntimeError, yaml.YAMLError) as exc:
+        typer.echo(f"Error: {exc}", err=True)
+        raise typer.Exit(code=1) from exc
+    ok = _print_rows(rows)
+    typer.echo(f"HTML report: {ROOT / 'runs' / 'report' / 'index.html'}")
+    if not ok:
+        typer.echo("Readiness differs from the answer key for at least one case.", err=True)
+        raise typer.Exit(code=1)
 
 
 @app.command()

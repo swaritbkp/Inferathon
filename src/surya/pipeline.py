@@ -25,6 +25,7 @@ def _stages() -> list[tuple[str, Callable[..., Any]]]:
     from surya.photo_check import photo_check_case
     from surya.redact import redact_case
     from surya.replies import draft_case
+    from surya.report import build_case_report
     from surya.rules import decide_case
     from surya.translate import translate_case
     from surya.voice import voice_case
@@ -45,6 +46,7 @@ def _stages() -> list[tuple[str, Callable[..., Any]]]:
         ("guard", guard_case),
         ("approvals", approvals_case),
         ("decide_final", decide_case),
+        ("report", build_case_report),
     ]
 
 
@@ -73,7 +75,7 @@ def run_case(case_id: str, *, root: Path | None = None, fresh_log: bool = True) 
     return {"case_id": case_id, "timings_s": timings, "report": report}
 
 
-RECHECK_STAGES = ("decide", "forms", "replies", "guard", "approvals", "decide_final")
+RECHECK_STAGES = ("decide", "forms", "replies", "guard", "approvals", "decide_final", "report")
 
 
 def recheck_after_decision(case_id: str, *, root: Path | None = None) -> dict[str, float]:

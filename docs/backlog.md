@@ -27,7 +27,7 @@
 - [x] **T16 Replies** — build ask list from verdicts → Qwen3 drafts in recipient's language → back-translate → `drafts.json`.
 - [x] **T17 Guard** — Qwen3Guard + MSG-* rule checks; blocked drafts not sendable; E10 bait caught.
 - [x] **T18 Approvals** — queue for bank-account change (fraud flag) and the installer's balance-payment request to the customer; approve/reject recorded in `approvals.json`.
-- [ ] **T19 HTML case report** (D-007) — `surya report` writes one static HTML page per case plus an index: traffic lights, reasons with sources, provenance (item, crop, model, confidence), mock forms, drafted replies with guard verdicts, approval queue; approve/reject via CLI (`surya approve <case> <id>`); cost per case.
+- [x] **T19 HTML case report** (D-007) — `surya report` writes one static HTML page per case plus an index: traffic lights, reasons with sources, provenance (item, crop, model, confidence), mock forms, drafted replies with guard verdicts, approval queue; approve/reject via CLI (`surya approve <case> <id>`); cost per case.
 - [ ] **T20 Eval harness** — `surya eval`, metrics table, cost/latency report.
 - [ ] **T21 Ablations** — the 5 in `docs/sie-model-map.md`; numbers into README.
 - [ ] **T22 README top + submission docs** — four lines, architecture image, model table with cuts, eval table, competition line.
