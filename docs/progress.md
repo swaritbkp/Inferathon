@@ -77,3 +77,10 @@
 - Eval (replay): not yet runnable (stages T10–T20 pending).
 - SIE: 2 replay calls on C1 array photo (`grounding-dino`, `glm-ocr`, $0.001500 estimated), 0 live calls (`SIE_MODE=replay`).
 - Next: T10 Photo: inverter & meter (crop + upscale + dual OCR + selfie-with-plant → `photo_checks.json`).
+
+## 2026-12-07 06:54 IST · T10 Photo: inverter & meter (+ selfie)
+- Changed: extended `src/surya/photo_check.py` with `_check_labeled_photo` (`inverter_label`, `net_meter`: detect/full-frame fallback, 10% pad + 2x crop, `glm-ocr` + `lightonocr` dual OCR, `ocr_agree`/`crop_box` provenance, finite/in-bounds box validation) and `_check_selfie_with_plant` (`siglip` plant-selfie check + blur); updated `schemas/photo_check.schema.json` (`meter_no.ocr_agree`, `meter_no.crop_box`); added C1 replay fixtures and `tests/test_t10_photo_inverter_meter.py`; reviewed in `docs/reviews/T10.md` and fixed all 3 should-fixes + 3 nits.
+- Tests: 69/69 (`uv run pytest -v`), `uv run ruff check .` clean, `uv run python tools/scan_pii.py` 0 violations.
+- Eval (replay): not yet runnable (stages T11–T20 pending).
+- SIE: 5 replay calls on C1 `photo-check` (`grounding-dino` x2, `glm-ocr` x2, `siglip` x1, $0.003200 estimated), 0 live calls (`SIE_MODE=replay`).
+- Next: T11 Voice notes (`openai/whisper-large-v3-turbo` → `madlad400-3b-mt` → `gliner2`; Punjabi ask path).

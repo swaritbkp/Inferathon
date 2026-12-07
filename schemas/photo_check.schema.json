@@ -92,6 +92,15 @@
         },
         "conf": {
           "type": "number"
+        },
+        "ocr_agree": {
+          "type": "boolean"
+        },
+        "crop_box": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
         }
       }
     },
