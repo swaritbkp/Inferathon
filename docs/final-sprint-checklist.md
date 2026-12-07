@@ -95,4 +95,4 @@ Invariants: sie_client.py only network module; no new live SIE calls (build from
 - [x] Facts checked in a browser: PIB factsheet 151184 (13 Nov 2026), PIB 2294208 (4 Aug 2026), PIB 2092717 (14 Jan 2025, RESCO/ULA), MNRE CFA guideline PDF (7 Jun 2024). Corrections: loans 5.75% (not ~7%); MNRE PDF labels; ALMM Rev 52 not confirmed
 - [x] Task 1: docs/PM_SURYA_GHAR_SCHEME.md → scheme.html (build_site + deploy_pages); links in README, USER_GUIDE, GEEK_SPACE, landing
 - [x] Task 2: 2 licensed rooftop photos (IMAGE_CREDITS.md); cover photo; new slide 2; counters 1/10…10/10; pptx + notes; "10-slide" everywhere (photos CC BY-SA 4.0, Nizil Shah, Wikimedia Commons; credited on slides 1–2)
-- [ ] Task 3: tests (scheme.html, slide 10 video URL), visual QA, pptx validate, ruff, pytest, scan_pii; commit, push, deploy, verify 200
+- [x] Task 3: tests (scheme.html, slide 10 video URL), visual QA, pptx validate, ruff, pytest, scan_pii; commit, push, deploy, verify 200 (327848f; gh-pages e1e2278; 226 tests)
