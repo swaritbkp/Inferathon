@@ -1,7 +1,7 @@
 """Deploy the static site to the gh-pages branch (GitHub Pages), without touching the main working tree.
 
 Stages, in a temp folder, only:
-  index.html, guide.html          docs/site/dist/ (built here by tools/build_site.py)
+  index.html, guide.html, scheme.html   docs/site/dist/ (built here by tools/build_site.py)
   deck.html                       docs/submission/PITCH_DECK.html (also as runs/report/deck.html)
   runs/report/*.html              the workbench and case pages (run `surya demo --all` first)
   runs/<case>/case_report.json, design.json, forms/*.pdf   for every case with a report
@@ -30,7 +30,7 @@ ALLOWED_EXTS = {".html", ".json", ".pdf"}
 ALLOWED_NAMES = {".nojekyll", ".gitattributes"}
 FORBIDDEN = (".env", ".py", ".mp4")
 # Relative targets that exist on the deployed site (used by tests to check links).
-SITE_PAGES = ("index.html", "guide.html", "deck.html", "runs/report/index.html")
+SITE_PAGES = ("index.html", "guide.html", "scheme.html", "deck.html", "runs/report/index.html")
 
 
 def stage(dest: Path, root: Path = ROOT, build: bool = True) -> list[Path]:
@@ -39,12 +39,13 @@ def stage(dest: Path, root: Path = ROOT, build: bool = True) -> list[Path]:
     dist = root / "docs" / "site" / "dist"
     report = root / "runs" / "report"
     deck = root / "docs" / "submission" / "PITCH_DECK.html"
-    for need in (dist / "index.html", dist / "guide.html", deck, report / "index.html"):
+    for need in (dist / "index.html", dist / "guide.html", dist / "scheme.html", deck, report / "index.html"):
         if not need.exists():
             raise FileNotFoundError(f"missing {need.relative_to(root)}: build it first (see the module docstring)")
     dest.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(dist / "index.html", dest / "index.html")
     shutil.copyfile(dist / "guide.html", dest / "guide.html")
+    shutil.copyfile(dist / "scheme.html", dest / "scheme.html")
     shutil.copyfile(deck, dest / "deck.html")
     (dest / "runs" / "report").mkdir(parents=True, exist_ok=True)
     for f in sorted(report.glob("*.html")):

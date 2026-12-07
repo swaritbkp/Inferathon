@@ -172,6 +172,27 @@ def guide_video_inner(cfg: dict) -> str:
     return f"Demo video ({length}): link publishing shortly."
 
 
+MD_PAGES = {"guide": "USER_GUIDE.md", "scheme": "PM_SURYA_GHAR_SCHEME.md"}
+
+
+def _md_page(root: Path, cfg: dict, common: dict, md_name: str, key: str, title: str) -> Path:
+    """Render docs/<md_name> into docs/site/dist/<key>.html with the shared guide template."""
+    site = root / "docs" / "site"
+    body, toc = markdown((root / "docs" / md_name).read_text(encoding="utf-8"), guide_video_inner(cfg))
+    toc_html = "<ol>" + "".join(f'<li><a href="#{h}">{re.sub(r"^\d+\. ", "", t)}</a></li>' for h, t in toc) + "</ol>"
+    g = (site / "guide.template.html").read_text(encoding="utf-8")
+    g = g.replace("{{TOC}}", toc_html).replace("{{BODY}}", body).replace("{{TITLE}}", html.escape(title))
+    for k in MD_PAGES:
+        g = g.replace("{{CUR_" + k + "}}", ' aria-current="page"' if k == key else "")
+    for k, v in common.items():
+        g = g.replace(k, v)
+    if "{{" in g:
+        raise ValueError(f"unfilled placeholder in {key}.html")
+    out = site / "dist" / f"{key}.html"
+    out.write_text(g, encoding="utf-8", newline="\n")
+    return out
+
+
 def build(root: Path = ROOT) -> tuple[Path, Path]:
     cfg = load_config(root)
     site = root / "docs" / "site"
@@ -190,16 +211,9 @@ def build(root: Path = ROOT) -> tuple[Path, Path]:
     index = dist / "index.html"
     index.write_text(page, encoding="utf-8", newline="\n")
 
-    body, toc = markdown((root / "docs" / "USER_GUIDE.md").read_text(encoding="utf-8"), guide_video_inner(cfg))
-    toc_html = "<ol>" + "".join(f'<li><a href="#{h}">{re.sub(r"^\d+\. ", "", t)}</a></li>' for h, t in toc) + "</ol>"
-    g = (site / "guide.template.html").read_text(encoding="utf-8")
-    g = g.replace("{{TOC}}", toc_html).replace("{{BODY}}", body)
-    for k, v in common.items():
-        g = g.replace(k, v)
-    if "{{" in g:
-        raise ValueError("unfilled placeholder in guide.template.html")
-    guide = dist / "guide.html"
-    guide.write_text(g, encoding="utf-8", newline="\n")
+    guide = _md_page(root, cfg, common, "USER_GUIDE.md", "guide", "Surya Desk user guide · Team BilotaAI")
+    _md_page(root, cfg, common, "PM_SURYA_GHAR_SCHEME.md", "scheme",
+             "PM Surya Ghar: Muft Bijli Yojana reference · Surya Desk")
     return index, guide
 
 

@@ -89,3 +89,10 @@ Invariants: sie_client.py only network module; no new live SIE calls (build from
 - [x] Task 3: tools/deploy_pages.py, tools/publish_video_url.py <url> [--deploy], tests/test_site_and_publish.py
 - [x] Task 4: wire 4 URLs + guide + video marker into README / GEEK_SPACE; visual QA 1920/1440/390; ruff, pytest, scan_pii
 - [x] Commit + push main; deploy_pages; verify 200 + render on landing, workbench, deck, guide, C1 + PDF
+
+## Phase 7 — PM Surya Ghar reference doc + 10-slide solar deck (7 Dec)
+- [x] Step 0: rules/no-live-submission.md read (code never calls a portal; tests/test_no_network.py scans src/surya only); deck counters hardcoded "N / 9" in PITCH_DECK.src.html only; no test pins 9 slides
+- [x] Facts checked in a browser: PIB factsheet 151184 (13 Nov 2026), PIB 2294208 (4 Aug 2026), PIB 2092717 (14 Jan 2025, RESCO/ULA), MNRE CFA guideline PDF (7 Jun 2024). Corrections: loans 5.75% (not ~7%); MNRE PDF labels; ALMM Rev 52 not confirmed
+- [x] Task 1: docs/PM_SURYA_GHAR_SCHEME.md → scheme.html (build_site + deploy_pages); links in README, USER_GUIDE, GEEK_SPACE, landing
+- [x] Task 2: 2 licensed rooftop photos (IMAGE_CREDITS.md); cover photo; new slide 2; counters 1/10…10/10; pptx + notes; "10-slide" everywhere (photos CC BY-SA 4.0, Nizil Shah, Wikimedia Commons; credited on slides 1–2)
+- [ ] Task 3: tests (scheme.html, slide 10 video URL), visual QA, pptx validate, ruff, pytest, scan_pii; commit, push, deploy, verify 200

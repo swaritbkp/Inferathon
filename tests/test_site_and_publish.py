@@ -10,6 +10,7 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
+import build_deck
 import build_site
 import deploy_pages
 import publish_video_url
@@ -23,6 +24,7 @@ def _site_copy(tmp_path: Path) -> Path:
     for rel in DOCS:
         (root / rel).parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(ROOT / rel, root / rel)
+    shutil.copyfile(ROOT / "docs" / "PM_SURYA_GHAR_SCHEME.md", root / "docs" / "PM_SURYA_GHAR_SCHEME.md")
     return root
 
 
@@ -61,6 +63,40 @@ def test_build_site_pages_are_single_file_with_working_links(tmp_path):
     assert "projection" in page.lower()
     g = guide.read_text(encoding="utf-8")
     assert g.count("<h2 ") == 6 and "<table>" in g and 'class="code"' in g
+
+
+def test_scheme_page_is_offline_safe_cited_and_never_links_the_portal(tmp_path):
+    root = _site_copy(tmp_path)
+    build_site.build(root)
+    scheme = root / "docs" / "site" / "dist" / "scheme.html"
+    page = scheme.read_text(encoding="utf-8")
+    _check_page(page)
+    assert "{{" not in page and "Swarit Sharma" in page
+    assert page.count("<h2 ") == 5 and "<table>" in page
+    assert "pmsuryaghar" not in page.lower(), "the National Portal is named, never linked"
+    assert "never connects to" in page and "MOCK" in page
+    for fact in ("75,021", "65.26 lakh", "35,800", "19.1 GW", "30,000", "78,000"):
+        assert fact in page
+    external = [u for u in _links(page) if u.startswith("https://")]
+    assert all(u.startswith(("https://www.pib.gov.in/", "https://mnre.gov.in/", "https://github.com/swaritbkp/"))
+               for u in external), external
+    assert "scheme.html" in deploy_pages.SITE_PAGES
+
+
+def test_deck_has_ten_slides_and_video_url_lands_on_slide_10(tmp_path, monkeypatch):
+    monkeypatch.setattr(build_deck, "OUT", tmp_path / "deck.html")
+    url = "https://youtu.be/deckSlide10"
+    html = build_deck.build(video_url=url).read_text(encoding="utf-8")
+    slides = re.findall(r'<section class="slide[^"]*"[^>]*>(.*?)</section>', html, flags=re.DOTALL)
+    assert len(slides) == 10
+    assert all(f"{i} / 10" in sl for i, sl in enumerate(slides[1:], 2)), "slides 2..10 carry N / 10 (cover has none)"
+    assert "/ 9<" not in html
+    assert url in slides[9] and all(url not in sl for sl in slides[:9])
+    assert "scheme.html" in slides[9] and "guide.html" in slides[9]
+    assert "PM Surya Ghar: Muft Bijli Yojana" in slides[1] and "CC BY-SA 4.0" in slides[1]
+    assert not re.search(r'src="https?://', html), "deck images must be inlined"
+    pptx = (ROOT / "tools" / "build_pptx.cjs").read_text(encoding="utf-8")
+    assert pptx.index("process.env.VIDEO_URL") > pptx.index("// 10 close")
 
 
 def test_empty_video_url_renders_a_non_broken_badge(tmp_path):
@@ -120,6 +156,7 @@ def test_pages_staging_holds_only_site_files_and_byte_exact_pdfs(tmp_path):
     (root / "docs/site/dist").mkdir(parents=True)
     (root / "docs/site/dist/index.html").write_text("<p>landing</p>", encoding="utf-8")
     (root / "docs/site/dist/guide.html").write_text("<p>guide</p>", encoding="utf-8")
+    (root / "docs/site/dist/scheme.html").write_text("<p>scheme</p>", encoding="utf-8")
     (root / "docs/submission").mkdir(parents=True)
     (root / "docs/submission/PITCH_DECK.html").write_text("<p>deck</p>", encoding="utf-8")
     (root / "runs/report").mkdir(parents=True)
@@ -136,7 +173,7 @@ def test_pages_staging_holds_only_site_files_and_byte_exact_pdfs(tmp_path):
     dest = tmp_path / "stage"
     files = deploy_pages.stage(dest, root, build=False)
     rel = {f.relative_to(dest).as_posix() for f in files}
-    assert rel == {"index.html", "guide.html", "deck.html", ".nojekyll", ".gitattributes", "runs/report/index.html",
+    assert rel == {"index.html", "guide.html", "scheme.html", "deck.html", ".nojekyll", ".gitattributes", "runs/report/index.html",
                    "runs/report/deck.html", "runs/C1/case_report.json", "runs/C1/forms/subsidy_application.pdf"}
     assert (dest / "runs/C1/forms/subsidy_application.pdf").read_bytes() == pdf
     assert "*.pdf binary" in (dest / ".gitattributes").read_text(encoding="utf-8")

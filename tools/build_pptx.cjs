@@ -1,4 +1,4 @@
-// Build artifacts/Surya-Desk-Pitch-Deck.pptx: the same 9 slides as docs/submission/PITCH_DECK.html, as a
+// Build artifacts/Surya-Desk-Pitch-Deck.pptx: the same 10 slides as docs/submission/PITCH_DECK.html, as a
 // structured PowerPoint deck (theme, layouts, placeholders, sections, speaker notes).
 // Needs pptxgenjs (not a project dependency): npm install pptxgenjs in any folder, then
 //   NODE_PATH=<that folder>/node_modules node tools/build_pptx.cjs <applyTheme module> <out.pptx>
@@ -8,6 +8,10 @@ const pptxgen = require("pptxgenjs");
 const [applyThemePath, out] = process.argv.slice(2);
 const { applyTheme } = require(applyThemePath);
 const SHOTS = path.join(__dirname, "..", "video", "assets", "shots");
+// Licensed rooftop photos (CC BY-SA 4.0, Nizil Shah, Wikimedia Commons): docs/submission/assets/IMAGE_CREDITS.md
+const ASSETS = path.join(__dirname, "..", "docs", "submission", "assets");
+const photo = (name) => "image/jpeg;base64," + fs.readFileSync(path.join(ASSETS, name)).toString("base64");
+const LIVE = process.env.LIVE_URL || "https://swaritbkp.github.io/Inferathon/";
 
 const THEME = {
   name: "Surya Desk", headFontFace: "Calibri", bodyFontFace: "Calibri",
@@ -47,15 +51,43 @@ const txt = (s, text, o) => s.addText(text, { isTextBox: true, margin: 0, valign
 pres.addSection({ title: "Story" });
 let s = pres.addSlide({ masterName: "DARK", sectionTitle: "Story" });
 txt(s, "Superlinked × GeekRoom Infer-a-Thon, Track 1", { x: 0.6, y: 0.5, w: 8, h: 0.4, color: "A9BEBB", fontSize: 14 });
-txt(s, "Surya Desk", { x: 0.6, y: 2.0, w: 11, h: 1.2, fontSize: 66, bold: true, color: "F2F7F6" });
-txt(s, "Design → Quote → Verify → Protect", { x: 0.6, y: 3.3, w: 11, h: 0.6, fontSize: 28, color: C.accent1, bold: true });
-txt(s, "A subsidy desk for small PM Surya Ghar rooftop-solar installers, on 15 Superlinked SIE models.", { x: 0.6, y: 4.05, w: 10, h: 0.5, fontSize: 18, color: "BCD0CD" });
+s.addShape(pres.shapes.RECTANGLE, { x: 8.35, y: 1.0, w: 4.4, h: 4.55, rotate: 1.2, fill: { color: "F2F7F6" }, line: { color: "F2F7F6" }, shadow: { type: "outer", color: "000000", opacity: 0.35, blur: 12, offset: 6, angle: 90 } });
+s.addImage({ data: photo("rooftop-mehsana-cover.jpg"), x: 8.48, y: 1.12, w: 4.14, h: 4.14 * 591 / 640, rotate: 1.2, altText: "Rooftop solar panels on homes in Mehsana, Gujarat" });
+txt(s, "Rooftop solar, Mehsana, Gujarat. Photo: Nizil Shah, CC BY-SA 4.0, Wikimedia Commons", { x: 8.48, y: 5.0, w: 4.14, h: 0.4, fontSize: 8, color: "566472", rotate: 1.2 });
+txt(s, "Surya Desk", { x: 0.6, y: 2.0, w: 7.3, h: 1.2, fontSize: 66, bold: true, color: "F2F7F6" });
+txt(s, "Design → Quote → Verify → Protect", { x: 0.6, y: 3.3, w: 7.3, h: 0.6, fontSize: 28, color: C.accent1, bold: true });
+txt(s, "A subsidy desk for small PM Surya Ghar rooftop-solar installers, on 15 Superlinked SIE models.", { x: 0.6, y: 4.05, w: 7.0, h: 0.9, fontSize: 18, color: "BCD0CD" });
 txt(s, "Swarit Sharma", { x: 0.6, y: 5.6, w: 6, h: 0.45, fontSize: 22, bold: true, color: "F2F7F6" });
 txt(s, "Team BilotaAI (Solo Developer)", { x: 0.6, y: 6.05, w: 6, h: 0.4, fontSize: 15, color: "A9BEBB" });
 txt(s, "Synthetic data. MOCK forms, quotes and messages.", { x: 7.2, y: 6.05, w: 5.5, h: 0.4, fontSize: 13, color: "A9BEBB", align: "right" });
 s.addNotes("Surya Desk designs a rooftop plant, quotes it in English and Hindi, verifies the WhatsApp evidence the way the DISCOM inspector will, and holds anything that moves money for a person. Built solo by Swarit Sharma, Team BilotaAI.");
 
-// 2 problem
+// 2 PM Surya Ghar market
+s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Story" });
+s.addText("PM Surya Ghar: Muft Bijli Yojana", { placeholder: "title" });
+txt(s, "The ₹75,021 Cr market, and the paperwork bottleneck between a finished roof and a paid subsidy", { x: 0.6, y: 1.0, w: 12.1, h: 0.45, fontSize: 17, color: C.accent6 });
+s.addImage({ data: photo("rooftop-mehsana-wide.jpg"), x: 0.6, y: 1.6, w: 5.2, h: 5.2 * 483 / 880, altText: "Rows of rooftop solar panels on homes in Mehsana, Gujarat" });
+txt(s, "Photo: Nizil Shah, CC BY-SA 4.0, Wikimedia Commons (cropped)", { x: 0.6, y: 4.5, w: 5.2, h: 0.25, fontSize: 8, color: C.accent6 });
+card(s, 0.6, 4.85, 5.2, 1.85);
+s.addShape(pres.shapes.RECTANGLE, { x: 0.6, y: 4.95, w: 0.06, h: 1.65, fill: { color: THEME.colors.accent1 }, line: { color: THEME.colors.accent1 } });
+txt(s, "The bottleneck", { x: 0.85, y: 5.0, w: 4.8, h: 0.4, fontSize: 17, bold: true });
+txt(s, "Small EPCs doing 20–60 rooftops a month run every file on WhatsApp. One wrong name, meter number or blurred serial holds up the subsidy until it is fixed.", { x: 0.85, y: 5.45, w: 4.8, h: 1.15, fontSize: 13.5 });
+[["₹75,021 Cr", "outlay for 1 crore homes, scheme runs to 31 Mar 2027"], ["65.26 lakh", "homes with rooftop solar (2 Nov 2026)"],
+ ["₹35,800 Cr", "subsidy already paid to households"], ["19.1 GW", "installed; about 21 lakh homes on zero bills"]].forEach(([b, t], i) => {
+  const x = 6.2 + (i % 2) * 3.3, y = 1.6 + Math.floor(i / 2) * 1.15;
+  txt(s, b, { x, y, w: 3.2, h: 0.55, fontSize: 28, bold: true, color: C.text2 });
+  txt(s, t, { x, y: y + 0.55, w: 3.1, h: 0.5, fontSize: 11.5, color: C.accent6 });
+});
+const CH = (t, align) => ({ text: t, options: { bold: true, color: "566472", fontSize: 12, align } });
+s.addTable([[CH("Plant size"), CH("Central subsidy (CFA)", "right")],
+  ["1 kW", { text: "₹30,000", options: { align: "right" } }], ["2 kW", { text: "₹60,000", options: { align: "right" } }],
+  ["3 kW and above", { text: "₹78,000 cap", options: { align: "right", bold: true } }]],
+  { x: 6.2, y: 4.0, w: 6.5, colW: [3.25, 3.25], fontSize: 13, color: "14212B", border: { type: "solid", pt: 0.75, color: "D8DFDD" }, rowH: 0.36 });
+txt(s, "Paid by DBT only after the ALMM and DCR checks, geo-tagged site photos, DISCOM inspection and commissioning. That evidence is exactly what Surya Desk pre-checks, for ₹0.42 a case.", { x: 6.2, y: 5.6, w: 6.5, h: 0.9, fontSize: 13, color: C.accent6 });
+txt(s, "Sources: PIB factsheet (13 Nov 2026), MNRE CFA guidelines (07 Jun 2024). Details: docs/PM_SURYA_GHAR_SCHEME.md", { x: 0.6, y: 6.75, w: 12.1, h: 0.25, fontSize: 9, color: C.accent6 });
+s.addNotes("PM Surya Ghar: Muft Bijli Yojana has a ₹75,021 crore outlay to put solar on one crore homes by March 2027. As of 2 November 2026, 65.26 lakh homes are done, about ₹35,800 crore of subsidy has been paid and 19.1 GW is installed. The subsidy is ₹30,000 for 1 kW, ₹60,000 for 2 kW and capped at ₹78,000 from 3 kW, paid by DBT only after the ALMM and DCR checks, geo-tagged photos, inspection and commissioning. Small installers run all of that on WhatsApp, which is where files stall. Sources: PIB factsheet and MNRE guidelines, summarised in docs/PM_SURYA_GHAR_SCHEME.md.");
+
+// 3 problem
 s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Story" });
 s.addText("The subsidy is stuck on WhatsApp paperwork, not on panels", { placeholder: "title" });
 txt(s, "A small installer does 20–60 PM Surya Ghar rooftops a month. The homeowner's ₹30,000–78,000 subsidy, and often the installer's final payment, moves only after the DISCOM inspects and the portal commissions the plant.", { x: 0.6, y: 1.4, w: 6.9, h: 1.3, fontSize: 17, color: C.accent6 });
@@ -73,7 +105,7 @@ txt(s, [{ text: "($0.005) protecting " }, { text: "₹30,000–78,000", options:
 txt(s, "$0.00496 metered per case over 175 SIE calls (docs/eval-live.json), at ₹85/$.", { x: 8.3, y: 5.0, w: 4, h: 0.7, fontSize: 12, color: "BCD0CD" });
 s.addNotes("The money only moves after inspection and commissioning, and most delays are paperwork. Measured live: about 42 paise of SIE inference per case.");
 
-// 3 solution
+// 4 solution
 s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Story" });
 s.addText("One desk from first bill to paid subsidy", { placeholder: "title" });
 [["Design", "Load read off the bill; three sized options with 3-tier CFA, payback and a to-scale roof blueprint"],
@@ -90,7 +122,7 @@ txt(s, "The C4 auto-rescue loop", { x: 8.35, y: 3.35, w: 4.4, h: 0.4, fontSize: 
 txt(s, "Verify holds C4's “SOLARX SX-M550-MONO” (not on the approved list). The Design Studio closes the loop: BGE-M3 + Qwen3-Reranker propose an approved module (MOCK-0417) and the quote is rebuilt around it.", { x: 8.35, y: 3.8, w: 4.4, h: 2.2, fontSize: 14, color: C.accent6 });
 s.addNotes("Four stages, one desk. The C4 case shows the loop: a non-approved module is held in Verify, and the Design Studio proposes an approved one.");
 
-// 4 cases
+// 5 cases
 pres.addSection({ title: "Proof" });
 s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Proof" });
 s.addText("Five real-looking cases, replayed from the live SIE run", { placeholder: "title" });
@@ -106,7 +138,7 @@ s.addTable(rows, { x: 0.6, y: 1.35, w: 12.1, colW: [0.8, 4.0, 5.3, 2.0], fontSiz
 txt(s, "Live eval: 4 of 5 demo cases match the answer key; C2 is the honest miss, kept visible (D-018).", { x: 0.6, y: 6.35, w: 12, h: 0.4, fontSize: 13, color: C.accent6 });
 s.addNotes("Every case here is synthetic but forged to look real. C2 is the one live miss and we show it: the initials-only passbook name scores 0.899 against a 0.90 bar, so the desk asks.");
 
-// 5 models vs frontier
+// 6 models vs frontier
 s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Proof" });
 s.addText("15 specialised models beat one frontier LLM, beyond cost", { placeholder: "title" });
 [["Perception", "google/siglip-so400m-patch14-384\nzai-org/GLM-OCR\nlightonai/LightOnOCR-2-1B\nIDEA-Research/grounding-dino-base\ngoogle/owlv2-base-patch16-ensemble"],
@@ -127,7 +159,7 @@ s.addTable([[H("Advantage"), H("What Surya Desk shows, live")],
 txt(s, "And the cost: $0.005 per case for ~175 calls across 15 models.", { x: 0.6, y: 6.55, w: 12, h: 0.35, fontSize: 13, color: C.accent6 });
 s.addNotes("Fifteen models, each with one job, all verified live on SIE Serverless. The case for specialists is more than cost: scores you can audit, independent cross-checks, privacy before generation, and ablations you can run one model at a time.");
 
-// 6 security
+// 7 security
 s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Proof" });
 s.addText("Four layers between a WhatsApp message and money", { placeholder: "title" });
 [["1  Input privacy and network boundary", "PII masked first; one network module (sie_client.py, enforced by a test); no portal ever called; scan_pii = 0."],
@@ -142,7 +174,7 @@ s.addImage({ data: img("crop-c5-after.png"), x: 6.95, y: 1.35, w: 5.75, h: hFor(
 txt(s, "C5 after surya approve C5 C5-A-bank-change --reject: the account first on file stays; the balance payment still waits.", { x: 6.95, y: 5.75, w: 5.75, h: 0.7, fontSize: 12.5, color: C.accent6 });
 s.addNotes("Each layer stands on its own. The live miss is reported honestly: Qwen3.8 refused to echo the E10 bait, so the guard had nothing to block live; it blocked both bait texts in the T00 probe.");
 
-// 7 observability
+// 8 observability
 s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Proof" });
 s.addText("Every call metered, every miss reported", { placeholder: "title" });
 [["238/238", "document fields read, live"], ["0 / 65", "wrong matches accepted"], ["9/9", "expected holds caught"], ["$0.069", "722 live calls (+ ~$0.01 probes) of a $20 credit"]].forEach(([b, l], i) => {
@@ -159,7 +191,7 @@ txt(s, [
 ], { x: 7.8, y: 3.25, w: 4.9, h: 2.4, fontSize: 13.5, paraSpaceAfter: 6 });
 s.addNotes("Every SIE call is logged with stage, model, cost, cache hit and retries. The whole live verification cost about eight cents of a twenty-dollar credit.");
 
-// 8 scale
+// 9 scale
 pres.addSection({ title: "Scale and close" });
 s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Scale and close" });
 s.addText("From one installer to a state desk, on the same pipeline", { placeholder: "title" });
@@ -175,7 +207,7 @@ txt(s, "Projection: measured $0.00496 per case × volume, at ₹85/$. Not a load
 });
 s.addNotes("The scale table is a projection from measured cost, not a load test. The architecture is what makes it plausible: stateless cases, digest-keyed caching, and one API in front of all fifteen models.");
 
-// 9 close
+// 10 close
 s = pres.addSlide({ masterName: "DARK", sectionTitle: "Scale and close" });
 txt(s, "They sell the system; we design it, get it commissioned, and get the subsidy paid", { x: 0.6, y: 0.45, w: 12.1, h: 1.2, fontSize: 30, bold: true, color: "F2F7F6" });
 [["OpenSolar, Arka360", "Design, proposals, CRM. No PM Surya Ghar evidence pre-check from WhatsApp that we found."],
@@ -187,9 +219,10 @@ txt(s, "They sell the system; we design it, get it commissioned, and get the sub
   txt(s, b, { x: x + 0.2, y: 2.55, w: 3.5, h: 1.0, fontSize: 13, color: "BCD0CD" });
 });
 s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 0.6, y: 4.0, w: 5.95, h: 2.2, rectRadius: 0.12, fill: { color: "14494B" }, line: { color: "2A6062", width: 1 } });
-txt(s, "Live workbench", { x: 0.8, y: 4.15, w: 5.5, h: 0.4, fontSize: 17, bold: true, color: "F2F7F6" });
-txt(s, process.env.LIVE_URL || "https://swaritbkp.github.io/Inferathon/", { x: 0.8, y: 4.6, w: 5.5, h: 0.4, fontSize: 15, color: "F2B33D", fontFace: "Courier New" });
-txt(s, "Demo video: " + (process.env.VIDEO_URL || "[PASTE YOUTUBE/LOOM VIDEO LINK HERE]"), { x: 0.8, y: 5.1, w: 5.5, h: 0.8, fontSize: 13, color: "BCD0CD" });
+txt(s, "Live site", { x: 0.8, y: 4.15, w: 5.5, h: 0.4, fontSize: 17, bold: true, color: "F2F7F6" });
+txt(s, LIVE, { x: 0.8, y: 4.55, w: 5.6, h: 0.35, fontSize: 14, color: "F2B33D", fontFace: "Courier New" });
+txt(s, "Scheme reference: " + LIVE + "scheme.html\nUser guide: " + LIVE + "guide.html", { x: 0.8, y: 4.95, w: 5.6, h: 0.55, fontSize: 11, color: "BCD0CD" });
+txt(s, "Demo video: " + (process.env.VIDEO_URL || "[PASTE YOUTUBE/LOOM VIDEO LINK HERE]"), { x: 0.8, y: 5.55, w: 5.6, h: 0.55, fontSize: 13, color: "BCD0CD" });
 s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 6.75, y: 4.0, w: 5.95, h: 2.2, rectRadius: 0.12, fill: { color: "14494B" }, line: { color: "2A6062", width: 1 } });
 txt(s, "60-second judge replay, offline, no key", { x: 6.95, y: 4.15, w: 5.5, h: 0.4, fontSize: 17, bold: true, color: "F2F7F6" });
 txt(s, "git clone https://github.com/swaritbkp/Inferathon\nuv sync\nSIE_FIXTURES=live SIE_MODE=replay uv run surya demo --all", { x: 6.95, y: 4.6, w: 5.6, h: 1.3, fontSize: 12, color: "D6E4E2", fontFace: "Courier New" });

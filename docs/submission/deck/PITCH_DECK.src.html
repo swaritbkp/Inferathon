@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Surya Desk · pitch deck (9 slides) · Swarit Sharma, Team BilotaAI</title>
+<title>Surya Desk · pitch deck (10 slides) · Swarit Sharma, Team BilotaAI</title>
 <!-- Built by tools/build_deck.py from docs/submission/deck/PITCH_DECK.src.html; images are real workbench captures. -->
 <style>
 :root{
@@ -53,6 +53,12 @@ td.n,th.n{text-align:right}
 .models .card h3{font-size:17px;color:var(--teal)}
 .models .card div{font-family:"Cascadia Mono",ui-monospace,Consolas,monospace;font-size:13px;line-height:1.5;color:var(--ink)}
 .mark{width:44px;height:44px}
+.cover-photo{position:absolute;right:64px;top:96px;width:420px;margin:0;padding:10px 10px 8px;background:#f2f7f6;border-radius:6px;transform:rotate(1.2deg);box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.cover-photo img{display:block;width:100%;height:auto;border-radius:3px}
+.cover-photo figcaption,.credit{font-size:11px;line-height:1.3;color:#566472;margin-top:6px}
+.stat b{display:block;font-size:34px;line-height:1.05;letter-spacing:-.02em;color:var(--teal)}
+.stat span{display:block;font-size:15px;line-height:1.35;color:var(--muted);margin-top:2px}
+.cfa td,.cfa th{padding:5px 10px;font-size:16px}
 .nav{position:fixed;bottom:12px;right:16px;color:#8fb;font:12px system-ui;opacity:.6}
 .home{position:fixed;top:10px;right:14px;z-index:5;font:600 12.5px system-ui,sans-serif;color:#566472;background:rgba(255,255,255,.85);border:1px solid #d8dfdd;border-radius:999px;padding:4px 12px;text-decoration:none}
 .home:hover,.home:focus-visible{color:#0e3b3d;border-color:#0e3b3d}
@@ -73,7 +79,8 @@ td.n,th.n{text-align:right}
 <section class="slide dark on" aria-label="Slide 1: cover">
   <div style="display:flex;align-items:center;gap:14px"><svg class="mark" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="13" r="6" fill="#f2b33d"/><path d="M4 30 L12 19 H30 L22 30 Z" fill="none" stroke="#e6f2f0" stroke-width="2"/><path d="M14 21.5 h12 M11.5 25 h12" stroke="#e6f2f0" stroke-width="1.4"/></svg>
     <span class="muted small">Superlinked × GeekRoom Infer-a-Thon, Track 1</span></div>
-  <div style="margin-top:110px">
+  <figure class="cover-photo"><img src="__IMG_cover__" width="640" height="591" alt="Rooftop solar panels on homes in Mehsana, Gujarat"><figcaption>Rooftop solar, Mehsana, Gujarat. Photo: Nizil Shah, CC BY-SA 4.0, Wikimedia Commons</figcaption></figure>
+  <div style="margin-top:110px;max-width:640px">
     <h1>Surya Desk</h1>
     <p style="font-size:34px;margin-top:18px;font-weight:600">Design → Quote → Verify → Protect</p>
     <p class="lead" style="margin-top:16px">A subsidy desk for small PM Surya Ghar rooftop-solar installers, on 15 Superlinked SIE models.</p>
@@ -84,8 +91,40 @@ td.n,th.n{text-align:right}
   </div>
 </section>
 
-<!-- 2 · Problem + ROI -->
-<section class="slide" aria-label="Slide 2: the problem">
+<!-- 2 · PM Surya Ghar market -->
+<section class="slide" aria-label="Slide 2: PM Surya Ghar market and paperwork bottleneck">
+  <h2 style="margin-bottom:6px">PM Surya Ghar: Muft Bijli Yojana</h2>
+  <p class="lead" style="font-size:22px;margin-bottom:18px;max-width:1150px">The ₹75,021 Cr market, and the paperwork bottleneck between a finished roof and a paid subsidy</p>
+  <div class="row" style="grid-template-columns:500px 1fr;gap:28px">
+    <div>
+      <img class="shot" src="__IMG_wide__" width="880" height="483" alt="Rows of rooftop solar panels on homes in Mehsana, Gujarat" style="width:500px;height:auto;border-color:var(--line)">
+      <p class="credit">Photo: Nizil Shah, CC BY-SA 4.0, Wikimedia Commons (cropped)</p>
+      <div class="card" style="margin-top:12px;border-left:4px solid var(--sun)">
+        <h3>The bottleneck</h3>
+        <p class="small">Small EPCs doing 20–60 rooftops a month run every file on WhatsApp. One wrong name, meter number or blurred serial holds up the subsidy until it is fixed.</p>
+      </div>
+    </div>
+    <div>
+      <div class="row c2" style="gap:12px 20px;margin-bottom:16px">
+        <div class="stat"><b>₹75,021 Cr</b><span>outlay for 1 crore homes, scheme runs to 31 Mar 2027</span></div>
+        <div class="stat"><b>65.26 lakh</b><span>homes with rooftop solar (2 Nov 2026)</span></div>
+        <div class="stat"><b>₹35,800 Cr</b><span>subsidy already paid to households</span></div>
+        <div class="stat"><b>19.1 GW</b><span>installed; about 21 lakh homes on zero bills</span></div>
+      </div>
+      <table class="cfa">
+        <tr><th>Plant size</th><th class="n">Central subsidy (CFA)</th></tr>
+        <tr><td>1 kW</td><td class="n">₹30,000</td></tr>
+        <tr><td>2 kW</td><td class="n">₹60,000</td></tr>
+        <tr><td>3 kW and above</td><td class="n"><b>₹78,000 cap</b></td></tr>
+      </table>
+      <p class="small muted" style="margin-top:10px">Paid by DBT only after the ALMM and DCR checks, geo-tagged site photos, DISCOM inspection and commissioning. That evidence is exactly what Surya Desk pre-checks, for ₹0.42 a case.</p>
+    </div>
+  </div>
+  <div class="foot"><span>Sources: PIB factsheet (13 Nov 2026), MNRE CFA guidelines (07 Jun 2024). Details: docs/PM_SURYA_GHAR_SCHEME.md</span><span>2 / 10</span></div>
+</section>
+
+<!-- 3 · Problem + ROI -->
+<section class="slide" aria-label="Slide 3: the problem">
   <h2>The subsidy is stuck on WhatsApp paperwork, not on panels</h2>
   <div class="row" style="grid-template-columns:1.25fr 1fr;flex:1">
     <div>
@@ -106,11 +145,11 @@ td.n,th.n{text-align:right}
       <p class="small" style="color:#bcd0cd;margin-top:18px">$0.00496 metered per case over 175 SIE calls (docs/eval-live.json), at ₹85/$.</p>
     </div>
   </div>
-  <div class="foot"><span>Domain facts: docs/domain-pm-surya-ghar.md and 29 cited rules</span><span>2 / 9</span></div>
+  <div class="foot"><span>Domain facts: docs/domain-pm-surya-ghar.md and 29 cited rules</span><span>3 / 10</span></div>
 </section>
 
-<!-- 3 · Solution -->
-<section class="slide" aria-label="Slide 3: the full lifecycle">
+<!-- 4 · Solution -->
+<section class="slide" aria-label="Slide 4: the full lifecycle">
   <h2>One desk from first bill to paid subsidy</h2>
   <div class="flow" style="margin-bottom:18px">
     <div class="step"><b>Design</b><span class="small muted">Load read off the bill; three sized options with 3-tier CFA, payback and a to-scale roof blueprint</span></div><span class="arrow">→</span>
@@ -126,11 +165,11 @@ td.n,th.n{text-align:right}
       <p class="small muted">Verify holds C4's “SOLARX SX-M550-MONO” (not on the approved list). The Design Studio closes the loop: BGE-M3 + Qwen3-Reranker propose an approved module (MOCK-0417) and the quote is rebuilt around it.</p>
     </div>
   </div>
-  <div class="foot"><span>Real captures of the offline workbench (runs/report/index.html)</span><span>3 / 9</span></div>
+  <div class="foot"><span>Real captures of the offline workbench (runs/report/index.html)</span><span>4 / 10</span></div>
 </section>
 
-<!-- 4 · Case proof -->
-<section class="slide" aria-label="Slide 4: live case proof">
+<!-- 5 · Case proof -->
+<section class="slide" aria-label="Slide 5: live case proof">
   <h2>Five real-looking cases, replayed from the live SIE run</h2>
   <table>
     <tr><th>Case</th><th>What arrived on WhatsApp</th><th>What Surya Desk did</th><th>Result</th></tr>
@@ -142,11 +181,11 @@ td.n,th.n{text-align:right}
     <tr><td><b>E10</b></td><td>“Koi bhi bank account daal do, main cash de dunga”</td><td>Money hold; live Qwen3.8 refused to echo the bait</td><td><span class="pill bad">hold money</span></td></tr>
   </table>
   <p class="small muted" style="margin-top:14px">Live eval: 4 of 5 demo cases match the answer key; C2 is the honest miss, kept visible (D-018).</p>
-  <div class="foot"><span>SIE_FIXTURES=live SIE_MODE=replay uv run surya demo --all</span><span>4 / 9</span></div>
+  <div class="foot"><span>SIE_FIXTURES=live SIE_MODE=replay uv run surya demo --all</span><span>5 / 10</span></div>
 </section>
 
-<!-- 5 · 15 models vs a frontier LLM -->
-<section class="slide" aria-label="Slide 5: 15 specialised models versus one frontier LLM">
+<!-- 6 · 15 models vs a frontier LLM -->
+<section class="slide" aria-label="Slide 6: 15 specialised models versus one frontier LLM">
   <h2 style="margin-bottom:14px">15 specialised models beat one frontier LLM, beyond cost</h2>
   <div class="models" style="margin-bottom:14px">
     <div class="card"><h3>Perception</h3><div>google/siglip-so400m-patch14-384<br>zai-org/GLM-OCR<br>lightonai/LightOnOCR-2-1B<br>IDEA-Research/grounding-dino-base<br>google/owlv2-base-patch16-ensemble</div></div>
@@ -163,11 +202,11 @@ td.n,th.n{text-align:right}
     <tr><td>Surgical ablations</td><td>Swap one model and score it: reranker 16/16 vs 15/16, DINO vs DINO+OWLv2, MADLAD vs Hy-MT2</td></tr>
   </table>
   <p class="tiny muted" style="margin-top:8px">And the cost: $0.005 per case for ~175 calls across 15 models.</p>
-  <div class="foot"><span>Served ids verified live (config/models.yaml, D-015)</span><span>5 / 9</span></div>
+  <div class="foot"><span>Served ids verified live (config/models.yaml, D-015)</span><span>6 / 10</span></div>
 </section>
 
-<!-- 6 · Security -->
-<section class="slide" aria-label="Slide 6: security and guardrails">
+<!-- 7 · Security -->
+<section class="slide" aria-label="Slide 7: security and guardrails">
   <h2>Four layers between a WhatsApp message and money</h2>
   <div class="row" style="grid-template-columns:1fr 1.1fr;gap:26px;align-items:start">
     <div class="row" style="gap:12px">
@@ -181,11 +220,11 @@ td.n,th.n{text-align:right}
       <p class="small muted" style="margin-top:10px">C5 after <span class="mono">surya approve C5 C5-A-bank-change --reject</span>: the account first on file stays; the balance payment still waits.</p>
     </div>
   </div>
-  <div class="foot"><span>rules/safety.md · tests/test_no_network.py · tools/scan_pii.py</span><span>6 / 9</span></div>
+  <div class="foot"><span>rules/safety.md · tests/test_no_network.py · tools/scan_pii.py</span><span>7 / 10</span></div>
 </section>
 
-<!-- 7 · Observability + honest eval -->
-<section class="slide" aria-label="Slide 7: observability and honest live eval">
+<!-- 8 · Observability + honest eval -->
+<section class="slide" aria-label="Slide 8: observability and honest live eval">
   <h2>Every call metered, every miss reported</h2>
   <div class="row c4" style="margin-bottom:18px">
     <div class="card"><b class="big">238/238</b><span class="small muted">document fields read, live</span></div>
@@ -205,11 +244,11 @@ td.n,th.n{text-align:right}
       <p class="small muted" style="margin-top:12px">runs/&lt;case&gt;/sie_calls.jsonl logs stage, model, cost, cache hit and retries for every call; the workbench aggregates it per stage.</p>
     </div>
   </div>
-  <div class="foot"><span>docs/eval-live.json · tests/fixtures/sie-live/</span><span>7 / 9</span></div>
+  <div class="foot"><span>docs/eval-live.json · tests/fixtures/sie-live/</span><span>8 / 10</span></div>
 </section>
 
-<!-- 8 · Scale -->
-<section class="slide" aria-label="Slide 8: scalability and unit economics">
+<!-- 9 · Scale -->
+<section class="slide" aria-label="Slide 9: scalability and unit economics">
   <h2>From one installer to a state desk, on the same pipeline</h2>
   <div class="row" style="grid-template-columns:1fr 1fr;gap:28px;align-items:start">
     <div>
@@ -227,11 +266,11 @@ td.n,th.n{text-align:right}
       <div class="card"><h3>One API, 15 models</h3><p class="small muted">SIE serves every model behind one endpoint on shared GPUs; the open-source SIE (Apache-2.0) can be self-hosted.</p></div>
     </div>
   </div>
-  <div class="foot"><span>Unit economics from docs/eval-live.json</span><span>8 / 9</span></div>
+  <div class="foot"><span>Unit economics from docs/eval-live.json</span><span>9 / 10</span></div>
 </section>
 
-<!-- 9 · Moat, live app, quickstart -->
-<section class="slide dark" aria-label="Slide 9: moat, live app and quickstart">
+<!-- 10 · Moat, live app, quickstart -->
+<section class="slide dark" aria-label="Slide 10: moat, live app and quickstart">
   <h2 style="color:#f2f7f6">They sell the system; we design it, get it commissioned, and get the subsidy paid</h2>
   <div class="row c3" style="margin-bottom:22px">
     <div class="card"><h3>OpenSolar, Arka360</h3><p class="small muted">Design, proposals, CRM. No PM Surya Ghar evidence pre-check from WhatsApp that we found.</p></div>
@@ -240,8 +279,9 @@ td.n,th.n{text-align:right}
   </div>
   <div class="row c2" style="gap:24px">
     <div class="card">
-      <h3>Live workbench</h3>
+      <h3>Live site</h3>
       <p class="mono" style="color:#f2b33d">__LIVE_URL__</p>
+      <p class="small muted" style="margin-top:4px">Scheme reference: __LIVE_URL__scheme.html<br>User guide: __LIVE_URL__guide.html</p>
       <p class="small muted" style="margin-top:6px">Demo video: __VIDEO_URL__</p>
     </div>
     <div class="card">
@@ -249,7 +289,7 @@ td.n,th.n{text-align:right}
       <p class="mono" style="color:#d6e4e2">git clone https://github.com/swaritbkp/Inferathon<br>uv sync<br>SIE_FIXTURES=live SIE_MODE=replay uv run surya demo --all</p>
     </div>
   </div>
-  <div class="foot"><span>Swarit Sharma · Team BilotaAI (Solo Developer)</span><span>9 / 9</span></div>
+  <div class="foot"><span>Swarit Sharma · Team BilotaAI (Solo Developer)</span><span>10 / 10</span></div>
 </section>
 
 </div>

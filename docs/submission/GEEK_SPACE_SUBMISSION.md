@@ -6,8 +6,9 @@
 
 - **Landing page:** https://swaritbkp.github.io/Inferathon/
 - **Interactive workbench:** https://swaritbkp.github.io/Inferathon/runs/report/index.html
-- **9-slide pitch deck:** https://swaritbkp.github.io/Inferathon/deck.html (PDF: `artifacts/Surya-Desk-Pitch-Deck.pdf`, PowerPoint: `artifacts/Surya-Desk-Pitch-Deck.pptx`)
+- **10-slide pitch deck:** https://swaritbkp.github.io/Inferathon/deck.html (PDF: `artifacts/Surya-Desk-Pitch-Deck.pdf`, PowerPoint: `artifacts/Surya-Desk-Pitch-Deck.pptx`)
 - **User guide:** https://swaritbkp.github.io/Inferathon/guide.html (`docs/USER_GUIDE.md`)
+- **PM Surya Ghar scheme reference:** https://swaritbkp.github.io/Inferathon/scheme.html (`docs/PM_SURYA_GHAR_SCHEME.md`): verified PIB/MNRE facts and a requirement-to-rule map
 - <!-- VIDEO_URL_START -->**Demo video (2:47):** link publishing shortly<!-- VIDEO_URL_END -->
 - **Walkthrough:** `docs/submission/DEMO_WALKTHROUGH.md`
 

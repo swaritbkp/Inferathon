@@ -1,7 +1,7 @@
 # Surya Desk user guide
 
 Built by **Swarit Sharma · Team BilotaAI (Solo Developer)** for the Superlinked × GeekRoom Infer-a-Thon, Track 1.
-Landing page: https://swaritbkp.github.io/Inferathon/ · Repository: https://github.com/swaritbkp/Inferathon (MIT)
+Landing page: https://swaritbkp.github.io/Inferathon/ · Repository: https://github.com/swaritbkp/Inferathon (MIT) · Scheme reference: https://swaritbkp.github.io/Inferathon/scheme.html (`docs/PM_SURYA_GHAR_SCHEME.md`)
 
 <!-- VIDEO_URL_START -->Demo video (2:47): link publishing shortly. The file is `artifacts/surya-desk-demo.mp4` in a local build.<!-- VIDEO_URL_END -->
 
@@ -28,9 +28,9 @@ Surya Desk is a subsidy desk for small PM Surya Ghar rooftop-solar installers. I
 
 ### Online, nothing to install
 1. Open the landing page: https://swaritbkp.github.io/Inferathon/
-2. Click **Open Interactive Workbench** (https://swaritbkp.github.io/Inferathon/runs/report/index.html). Tab 1 **Design Studio**: pick "C4" in *Or import a case* to see the **Non-ALMM Auto-Rescue** badge, then try the 2 / 3 / 5 kW presets and **Print or save the quote**.
+2. Click **Open Interactive Workbench** (https://swaritbkp.github.io/Inferathon/runs/report/index.html). Tab 1 **Design Studio**: pick "C4" under "Or import a case" to see the **Non-ALMM Auto-Rescue** badge, then try the 2 / 3 / 5 kW presets and **Print or save the quote**.
 3. Tab 2 **Verify & fraud**: the C2 callout shows the name score 0.899 against the 0.90 bar (it asks instead of passing); the C5 callout toggles **Before / After** `surya approve C5 C5-A-bank-change --reject`.
-4. Tab 4 **SIE trace & scale**: per-stage SIE calls, cost and latency for C1–C5, the ablations, and the scale projection. Then open the **9-slide deck**: https://swaritbkp.github.io/Inferathon/deck.html
+4. Tab 4 **SIE trace & scale**: per-stage SIE calls, cost and latency for C1–C5, the ablations, and the scale projection. Then open the **10-slide deck**: https://swaritbkp.github.io/Inferathon/deck.html
 
 ### Offline, about 60 seconds, no key
 PowerShell:
