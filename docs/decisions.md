@@ -1,5 +1,8 @@
 # Decisions log (newest first). Format in templates/decision-entry.md.
 
+## D-014 · 7 Dec 2026 · Live warm-up is opt-in (`surya warmup --run`)
+Context: Warm-up should load every serverless model before recording, but `surya warmup --mode live` is also exercised by a test with a dummy key. Decision: `warmup` lists models and reports T0 as pending; only `--run` in live/record runs case C1 once. Why: no test or accidental command spends credits or touches the network. Revisit if: SIE offers a cheap per-model ping.
+
 ## D-013 · 7 Dec 2026 · case_report readiness includes `hold_money`
 Context: The rules engine and the C5/E10 answer keys use readiness `hold_money`; `case_report.schema.json` allowed only three values. Decision: Add `hold_money` to the case-report readiness enum (schemas are not owner-only; `rules/` untouched). Why: keeps the final output faithful to the money hold instead of collapsing it into `on_hold`. Revisit if: the owner prefers a separate `money_hold` flag.
 

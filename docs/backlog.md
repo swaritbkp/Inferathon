@@ -30,8 +30,8 @@
 - [x] **T19 HTML case report** (D-007) — `surya report` writes one static HTML page per case plus an index: traffic lights, reasons with sources, provenance (item, crop, model, confidence), mock forms, drafted replies with guard verdicts, approval queue; approve/reject via CLI (`surya approve <case> <id>`); cost per case.
 - [x] **T20 Eval harness** — `surya eval`, metrics table, cost/latency report.
 - [x] **T21 Ablations** — the 5 in `docs/sie-model-map.md`; numbers into README.
-- [ ] **T22 README top + submission docs** — four lines, architecture image, model table with cuts, eval table, competition line.
-- [ ] **T23 Demo script + warm-up + recording checklist** — see `docs/demo-and-submission.md`.
+- [x] **T22 README top + submission docs** — four lines, architecture image, model table with cuts, eval table, competition line.
+- [x] **T23 Demo script + warm-up + recording checklist** — see `docs/demo-and-submission.md`.
 
 ## Should (only if all above are green)
 - [ ] S1 Incremental re-check when a new photo arrives (live demo moment: crew resends close-up → C3 turns green).

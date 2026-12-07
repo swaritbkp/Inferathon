@@ -158,6 +158,9 @@ class SIE:
         return resp
 
     def _dispatch(self, method: str, model: str, payload: dict) -> Any:
+        return _jsonable(self._dispatch_raw(method, model, payload))
+
+    def _dispatch_raw(self, method: str, model: str, payload: dict) -> Any:
         c = self._client
         if method == "encode":
             return c.encode(model, {"text": payload["text"]})
@@ -172,8 +175,36 @@ class SIE:
         if method == "generate":
             return c.generate(model, payload["prompt"], max_new_tokens=payload["max_new_tokens"],
                               temperature=payload["temperature"])
-        # TODO(T0): confirm SDK call shapes for these model types, then implement.
-        raise NotImplementedError(f"SDK call shape for '{method}' not verified yet — see docs/open-questions.md Q3")
+        # ---- UNVERIFIED (T0): shapes read from the installed sie-sdk 0.11.6 types (ExtractResult.objects /
+        # .classifications / .data / .entities, GenerateResult.text, chat_completions for guard checks).
+        # Not yet exercised against SIE Serverless; the first SIE_MODE=record run confirms or fails loudly here.
+        if method in ("ocr", "detect", "classify_image"):
+            item = {"images": [payload["_path"]]}
+            if method == "ocr":
+                return _sdk_ocr_to_dict(c.extract(model, item))
+            labels = payload["prompts"] if method == "detect" else payload["labels"]
+            res = c.extract(model, item, labels=labels)
+            return _sdk_objects_to_boxes(res) if method == "detect" else _normalize_label_scores(
+                {str(x["label"]): float(x["score"]) for x in (_first_result(res).get("classifications") or [])}
+            )
+        if method == "transcribe":
+            opts = {"language": payload["language"]} if payload.get("language") else None
+            return _sdk_asr_to_dict(c.extract(model, {"audio": payload["_path"]}, options=opts))
+        if method == "translate":
+            if "madlad" in model.lower():  # MADLAD-400 convention: target-language tag prefix
+                out = c.generate(model, f"<2{payload['target']}> {payload['text']}", max_new_tokens=512, temperature=0.0)
+                return {"translation": str(_first_result(out).get("text") or "").strip()}
+            lang = {"en": "English", "hi": "Hindi"}.get(payload["target"], payload["target"])
+            msg = f"Translate the following segment into {lang}, without additional explanation.\n\n{payload['text']}"
+            out = c.chat_completions(model, [{"role": "user", "content": msg}], max_tokens=512, temperature=0.0)
+            return {"translation": _chat_text(out)}
+        if method == "guard":
+            out = c.chat_completions(model, [{"role": "user", "content": payload["text"]}], max_tokens=64, temperature=0.0)
+            return {"text": _chat_text(out)}
+        if method == "redact":
+            res = _first_result(c.extract(model, {"text": payload["text"]}))
+            return _entities_to_masked(payload["text"], res.get("entities") or [])
+        raise NotImplementedError(f"No SDK call shape for '{method}' — see docs/open-questions.md Q3")
 
     def _log(
         self,
@@ -193,6 +224,73 @@ class SIE:
         rec = CallLog(self.case_id, self.stage, model, method, ms, size, hit, status, retries, cost, estimated)
         with (d / "sie_calls.jsonl").open("a", encoding="utf-8") as f:
             f.write(json.dumps(asdict(rec)) + "\n")
+
+
+def _jsonable(obj: Any) -> Any:
+    """Make SDK results (TypedDicts, numpy arrays, dataclasses) safe to cache as JSON."""
+    if isinstance(obj, dict):
+        return {str(k): _jsonable(v) for k, v in obj.items()}
+    if isinstance(obj, (list, tuple)):
+        return [_jsonable(v) for v in obj]
+    if hasattr(obj, "tolist"):
+        return obj.tolist()
+    if hasattr(obj, "__dataclass_fields__"):
+        return _jsonable(asdict(obj))
+    if obj is None or isinstance(obj, (str, int, float, bool)):
+        return obj
+    return str(obj)
+
+
+def _first_result(res: Any) -> dict[str, Any]:
+    if isinstance(res, list):
+        res = res[0] if res else {}
+    return res if isinstance(res, dict) else {}
+
+
+def _sdk_ocr_to_dict(res: Any) -> dict[str, Any]:
+    r = _first_result(res)
+    data = r.get("data") if isinstance(r.get("data"), dict) else {}
+    text = data.get("markdown") or data.get("text") or data.get("content") or ""
+    ents = r.get("entities") or []
+    if not text and ents:
+        text = "\n".join(str(e.get("text") or "") for e in ents)
+    scores = [float(e["score"]) for e in ents if _is_number(e.get("score"))]
+    out: dict[str, Any] = {"text": str(text), "markdown": str(data.get("markdown") or text)}
+    if scores:
+        out["confidence"] = round(sum(scores) / len(scores), 4)
+    return out
+
+
+def _sdk_objects_to_boxes(res: Any) -> list[dict[str, Any]]:
+    boxes = []
+    for o in _first_result(res).get("objects") or []:
+        x, y, w, h = (float(v) for v in o["bbox"])  # SDK bbox is [x, y, width, height]
+        boxes.append({"box": [x, y, x + w, y + h], "score": float(o["score"]), "label": str(o["label"])})
+    return boxes
+
+
+def _sdk_asr_to_dict(res: Any) -> dict[str, Any]:
+    r = _first_result(res)
+    data = r.get("data") if isinstance(r.get("data"), dict) else {}
+    text = data.get("text") or " ".join(str(e.get("text") or "") for e in r.get("entities") or [])
+    return {"text": str(text), "language": data.get("language"), "segments": data.get("segments") or []}
+
+
+def _chat_text(out: Any) -> str:
+    r = _first_result(out)
+    choices = r.get("choices") or []
+    if choices:
+        return str(((choices[0] or {}).get("message") or {}).get("content") or "").strip()
+    return str(r.get("text") or "").strip()
+
+
+def _entities_to_masked(text: str, entities: list[dict[str, Any]]) -> dict[str, Any]:
+    spans = sorted((e for e in entities if isinstance(e.get("start"), int) and isinstance(e.get("end"), int)),
+                   key=lambda e: e["start"], reverse=True)
+    masked = text
+    for e in spans:
+        masked = masked[: e["start"]] + "[REDACTED]" + masked[e["end"]:]
+    return {"masked_text": masked, "entities": [{**e, "masked": "[REDACTED]"} for e in entities]}
 
 
 def _file_digest(path: str) -> str:

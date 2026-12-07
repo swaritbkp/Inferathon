@@ -455,8 +455,9 @@ def demo(
 @app.command()
 def warmup(
     mode: str | None = typer.Option(None, "--mode", help="SIE mode override (replay|live|record)."),
+    run: bool = typer.Option(False, "--run", help="live/record: run case C1 once to load every model (spends credits)."),
 ) -> None:
-    """Verify configured models from config/models.yaml (no live calls in replay mode)."""
+    """Verify configured models from config/models.yaml (network calls only with --run in live/record)."""
     effective_mode = mode or os.getenv("SIE_MODE", "replay")
     if effective_mode not in VALID_SIE_MODES:
         raise typer.BadParameter(
@@ -476,7 +477,19 @@ def warmup(
     if not os.getenv("SIE_API_KEY"):
         typer.echo(f"SIE_API_KEY is not set; cannot run {effective_mode} warmup.", err=True)
         raise typer.Exit(code=1)
-    typer.echo(f"Live warmup ping pending T0 probe (mode={effective_mode}); no network calls made.")
+    if not run:
+        typer.echo(f"Model list checked; pending T0 probe (mode={effective_mode}). No network calls made; "
+                   "add --run to warm every model by running C1 once.")
+        return
+    # Warm every serverless model the demo touches by running case C1 once (cold loads can take a minute).
+    os.environ["SIE_MODE"] = effective_mode
+    try:
+        rows = _run_cases(["C1"])
+    except Exception as exc:  # report and fail loudly: the first live call is where T0 shapes get confirmed
+        typer.echo(f"Warmup failed ({type(exc).__name__}): {exc}", err=True)
+        raise typer.Exit(code=1) from exc
+    _print_rows(rows)
+    typer.echo("Warmup done: every model the demo uses answered once.")
 
 
 def _summarize_case_calls(path: Any) -> dict[str, Any]:
