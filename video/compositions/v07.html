@@ -1,0 +1,62 @@
+<template>
+  <style>
+#root{position:absolute;inset:0;background:#0d1117;overflow:hidden;font-family:Inter,sans-serif;color:#e9eef2}
+#root .cam{position:absolute;left:0;top:0;transform-origin:0 0}
+#root .cam img{position:absolute;left:0;top:0}
+#root .hl{position:absolute;border:6px solid #f2b33d;border-radius:16px;opacity:0}
+#root .tag{position:absolute;background:#f2b33d;color:#111;font-weight:700;font-size:26px;padding:6px 14px;border-radius:10px;opacity:0;white-space:nowrap}
+#root .chip{position:absolute;left:96px;top:44px;background:rgba(13,17,23,.88);border:2px solid #f2b33d;color:#f2b33d;font-weight:900;letter-spacing:.14em;font-size:26px;padding:10px 22px;border-radius:999px}
+#root .cap{position:absolute;left:96px;bottom:84px;max-width:1500px;background:rgba(13,17,23,.92);border-left:8px solid #f2b33d;padding:20px 30px;font-size:40px;font-weight:700;line-height:1.25;opacity:0}
+#root .cap small{display:block;font-size:26px;font-weight:400;color:#aab4be;margin-top:6px}
+
+#root .doc{position:absolute;top:190px;width:820px;border-radius:14px;box-shadow:0 20px 50px rgba(0,0,0,.6);opacity:0}
+#root .nm{position:absolute;border:6px solid #f2b33d;border-radius:12px;opacity:0}
+#root .nt{position:absolute;font-size:44px;font-weight:900;color:#f2b33d;opacity:0}
+#root .score{position:absolute;left:0;right:0;top:250px;text-align:center;opacity:0}
+#root .score .n{font-size:200px;font-weight:900;letter-spacing:-.03em}
+#root .score .vs{font-size:56px;color:#aab4be}
+#root .score .ask{display:inline-block;margin-top:30px;font-size:56px;font-weight:900;background:#f2b33d;color:#111;padding:12px 36px;border-radius:16px}
+</style>
+  <div id="root" data-composition-id="v07" data-width="1920" data-height="1080">
+    <div id="v07-all" style="position:absolute;inset:0">
+    <div id="s07-chip" class="chip">VERIFY</div>
+    <div id="s07-A" style="position:absolute;inset:0">
+      <img id="s07-bill" class="doc" src="assets/inputs/c2-1.jpg" style="left:110px" alt="">
+      <img id="s07-pass" class="doc" src="assets/inputs/c2-3.jpg" style="left:990px" alt="">
+      <div id="s07-n1" class="nm" style="left:144px;top:309px;width:343px;height:34px"></div>
+      <div id="s07-n2" class="nm" style="left:1024px;top:312px;width:321px;height:34px"></div>
+      <div id="s07-t1" class="nt" style="left:110px;top:820px">bill: HARPRIT KAUR</div>
+      <div id="s07-t2" class="nt" style="left:990px;top:820px">passbook: H. K. Sandhu</div>
+    </div>
+    <div id="s07-B" class="score">
+      <div><span id="s07-num" class="n">0.899</span> <span class="vs">vs a 0.90 bar</span></div>
+      <div class="vs" style="margin-top:6px">live BGE-M3 · Aadhaar: Harpreet Kaur Sandhu</div>
+      <div id="s07-ask" class="ask">ASK, DON'T GUESS</div>
+    </div>
+    <div id="v07-cap0" class="cap">The threshold was not tuned to pass our own demo <small>D-018 · the synthetic replay matches; live honestly asks</small></div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+
+const W=1920,H=1080;
+const T=130,B=890; // frame band: below the chip, above the caption
+function cam(r){const h=B-T;const s=Math.min(W/r[2],h/r[3]);return {scale:s,x:-r[0]*s+(W-r[2]*s)/2,y:T-r[1]*s+(h-r[3]*s)/2};}
+
+    tl.fromTo("#s07-bill",{opacity:0,x:-40},{opacity:1,x:0,duration:0.5,ease:"power3.out"},0.4);
+    tl.fromTo("#s07-n1",{opacity:0},{opacity:1,duration:0.25},2.08);
+    tl.fromTo("#s07-t1",{opacity:0,y:12},{opacity:1,y:0,duration:0.3},2.08);
+    tl.fromTo("#s07-pass",{opacity:0,x:40},{opacity:1,x:0,duration:0.5,ease:"power3.out"},3.14);
+    tl.fromTo("#s07-n2",{opacity:0},{opacity:1,duration:0.25},4.07);
+    tl.fromTo("#s07-t2",{opacity:0,y:12},{opacity:1,y:0,duration:0.3},4.07);
+    tl.to("#s07-A",{opacity:0,y:-30,duration:0.4},6.05);
+    tl.fromTo("#s07-B",{opacity:0,scale:0.94},{opacity:1,scale:1,duration:0.5,ease:"power3.out"},6.57);
+    tl.fromTo("#s07-ask",{opacity:0,scale:0.8},{opacity:1,scale:1,duration:0.4,ease:"back.out(2)"},11.06);
+    tl.fromTo("#v07-cap0",{opacity:0,x:-24},{opacity:1,x:0,duration:0.35},12.12);
+    tl.fromTo("#v07-all",{opacity:0},{opacity:1,duration:0.35,ease:"power1.out"},0);
+tl.to("#v07-all",{opacity:0,duration:0.3,ease:"power1.in"},14.19);
+
+    window.__timelines["v07"] = tl;
+  </script>
+</template>

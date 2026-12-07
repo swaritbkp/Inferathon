@@ -6,3 +6,7 @@ runs/
 *.pyc
 .pytest_cache/
 .ruff_cache/
+
+artifacts/*.mp4
+video/.hyperframes/
+video/node_modules/

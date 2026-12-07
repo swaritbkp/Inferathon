@@ -41,10 +41,10 @@ Persistent across context compactions: update the boxes after every phase. Full 
 - [x] Commit `docs: final README and Geek Space submission pack` + push
 
 ## Phase 5 — HyperFrames demo video
-- [ ] Inspect hyperframes skill; tools (ffmpeg, Chromium, gtts)
-- [ ] Real captures of the workbench tabs + CLI
-- [ ] `video/` project → `artifacts/surya-desk-demo.mp4` (1920x1080, H.264 + AAC, 150–175 s); `artifacts/*.mp4` gitignored
-- [ ] ffprobe + frame check; commit `video/`, `.gitignore`, checklist + push
+- [x] Inspect hyperframes skill; tools (ffmpeg, Chromium, gtts)
+- [x] Real captures of the workbench tabs + CLI
+- [x] `video/` project → `artifacts/surya-desk-demo.mp4` (1920x1080, H.264 + AAC, 150–175 s); `artifacts/*.mp4` gitignored
+- [x] ffprobe + frame check; commit `video/`, `.gitignore`, checklist + push
 
 ## Handoff
 - [ ] Final hash, test count, ruff, scan_pii, dual replay; live numbers + spend; paths; one remaining manual step

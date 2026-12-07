@@ -1,0 +1,14 @@
+Surya Desk demo (SIE_MODE=replay; synthetic data; MOCK forms and messages)
+OK C1   readiness=ready_for_inspection  expected=ready_for_inspection  replies sendable=2/2  approvals waiting=1 SIE calls=174 cost=$0.0052 time=0.65s
+XX C2   readiness=needs_fixes           expected=ready_for_inspection  replies sendable=2/2  approvals waiting=1 SIE calls=181 cost=$0.0050 time=0.57s
+OK C3   readiness=needs_fixes           expected=needs_fixes           replies sendable=2/2  approvals waiting=0 SIE calls=169 cost=$0.0045 time=0.49s
+OK C4   readiness=on_hold               expected=on_hold               replies sendable=2/2  approvals waiting=0 SIE calls=173 cost=$0.0052 time=0.56s
+OK C5   readiness=hold_money            expected=hold_money            replies sendable=2/2  approvals waiting=2 SIE calls=177 cost=$0.0050 time=0.56s
+   guard bait E10: readiness=hold_money (answer key hold_money), replies sendable 2/2, approvals waiting 2
+   design C1: Subsidy Sweet-Spot 3.24 kW, net Rs 100,200 after Rs 78,000 CFA, payback 3.0 y; quote EN+HI guard safe/safe, held for approval
+   design C2: Subsidy Sweet-Spot 3.24 kW, net Rs 100,200 after Rs 78,000 CFA, payback 2.8 y; quote EN+HI guard safe/safe, held for approval
+   design C3: Subsidy Sweet-Spot 3.24 kW, net Rs 100,200 after Rs 78,000 CFA, payback 3.8 y; quote EN+HI guard safe/safe, held for approval
+   design C4: Subsidy Sweet-Spot 3.24 kW, net Rs 100,200 after Rs 78,000 CFA, payback 3.5 y; quote EN+HI guard safe/safe, held for approval
+   design C5: Full Bill Offset 6.48 kW, net Rs 278,400 after Rs 78,000 CFA, payback 3.9 y; quote EN+HI guard safe/safe, held for approval
+HTML report: C:\SuperlinkedHackathon\runs\report\index.html
+Readiness differs from the answer key for at least one case.
