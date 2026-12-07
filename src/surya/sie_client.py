@@ -71,10 +71,13 @@ class SIE:
     # ---- public, typed helpers (stages call these, never _call) ----
     def embed(self, key: str, text: str) -> list[float]:
         out = self._call("encode", key, {"text": text})
-        return out["dense"]
+        return _normalize_embed_response(out)
 
     def rerank(self, key: str, query: str, docs: list[str]) -> list[float]:
-        return self._call("score", key, {"query": query, "items": docs})
+        if not docs:
+            return []
+        raw = self._call("score", key, {"query": query, "items": docs})
+        return _normalize_rerank_response(raw, len(docs))
 
     def extract(self, key: str, text: str, labels: list[str] | None = None, schema: dict | None = None) -> Any:
         return self._call("extract", key, {"text": text, "labels": labels, "schema": schema})
@@ -325,6 +328,56 @@ def _normalize_asr_response(raw: Any) -> dict[str, Any]:
         "confidence": conf,
         "segments": [],
     }
+
+
+def _normalize_embed_response(raw: Any) -> list[float]:
+    """Normalize SIE encode response into a dense float vector."""
+    if isinstance(raw, list):
+        return [float(x) for x in raw if _is_number(x)]
+    if isinstance(raw, dict):
+        for field in ("dense", "embedding", "vector"):
+            vec = raw.get(field)
+            if isinstance(vec, list):
+                return [float(x) for x in vec if _is_number(x)]
+        data = raw.get("data")
+        if isinstance(data, list) and data and isinstance(data[0], dict):
+            return _normalize_embed_response(data[0])
+    raise ValueError(f"Unexpected encode response shape: {type(raw).__name__}")
+
+
+def _extract_score_value(item: dict[str, Any]) -> float:
+    for field in ("score", "relevance_score", "similarity", "value"):
+        val = item.get(field)
+        if _is_number(val):
+            return float(val)
+    return 0.0
+
+
+def _normalize_rerank_response(raw: Any, n_docs: int) -> list[float]:
+    """Normalize SIE score response into list[float] matching input docs order."""
+    if n_docs <= 0:
+        return []
+    items: Any = raw
+    if isinstance(raw, dict):
+        for field in ("scores", "results", "data"):
+            if isinstance(raw.get(field), list):
+                items = raw[field]
+                break
+    out = [0.0] * n_docs
+    if not isinstance(items, list):
+        return out
+    if all(_is_number(x) for x in items):
+        for idx, val in enumerate(items[:n_docs]):
+            out[idx] = float(val)
+        return out
+    for pos, entry in enumerate(items):
+        if isinstance(entry, dict):
+            raw_idx = entry.get("index", pos)
+            if isinstance(raw_idx, int) and 0 <= raw_idx < n_docs:
+                out[raw_idx] = _extract_score_value(entry)
+        elif _is_number(entry) and pos < n_docs:
+            out[pos] = float(entry)
+    return out
 
 
 def _normalize_label_scores(raw: Any) -> dict[str, float]:

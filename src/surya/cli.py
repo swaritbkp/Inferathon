@@ -14,6 +14,7 @@ from jsonschema import ValidationError
 from surya.classify import classify_case
 from surya.extract import extract_case
 from surya.ingest import ingest_case
+from surya.match import match_case
 from surya.ocr import ocr_case
 from surya.photo_check import photo_check_case
 from surya.redact import redact_case
@@ -224,6 +225,33 @@ def voice(
         raise typer.Exit(code=1) from exc
     target = out or (ROOT / "runs" / case_id / "voice_notes.json")
     typer.echo(f"Processed {len(records)} voice notes for {case_id} -> {target}")
+
+
+@app.command()
+def match(
+    case_id: Annotated[str, typer.Argument(help="Case ID under data/cases/")],
+    fields: Annotated[Path | None, typer.Option("--fields", help="Override input fields.json path.")] = None,
+    photo_checks: Annotated[
+        Path | None, typer.Option("--photo-checks", help="Override input photo_checks.json path.")
+    ] = None,
+    readings: Annotated[Path | None, typer.Option("--readings", help="Override input readings.json path.")] = None,
+    out: Annotated[Path | None, typer.Option("--out", help="Override output matches.json path.")] = None,
+) -> None:
+    """Match messy names, consumer vs meter numbers, ALMM models, and serial sets into runs/<case_id>/matches.json (T12)."""
+    try:
+        records = match_case(
+            case_id,
+            fields_path=fields,
+            photo_checks_path=photo_checks,
+            readings_path=readings,
+            out_path=out,
+            root=ROOT,
+        )
+    except (FileNotFoundError, OSError, TypeError, ValueError, KeyError, ValidationError, SIEReplayMissing, RuntimeError, yaml.YAMLError) as exc:
+        typer.echo(f"Error: {exc}", err=True)
+        raise typer.Exit(code=1) from exc
+    target = out or (ROOT / "runs" / case_id / "matches.json")
+    typer.echo(f"Matched {len(records)} checks for {case_id} -> {target}")
 
 
 @app.command()
