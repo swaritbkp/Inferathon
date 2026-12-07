@@ -98,3 +98,10 @@
 - Eval (replay): C1 (5 checks) and C2 (6 checks) `matches.json` green; full `surya eval` pending T20.
 - SIE: replay calls on C1+C2 (`BAAI/bge-m3`, `qwen3-reranker`), 0 live calls (`SIE_MODE=replay`).
 - Next: T13 C3, C4, C5 forged (all 5 demo cases + E1–E10 variants).
+
+## 2026-12-07 07:58 IST · T13 C3, C4, C5 forged (+ E1–E11 variants)
+- Changed: extended `tools/forge_case.py` (`bill_pdf`, `visible_count`/`edge_cut`/`far_geo` array options, `--variants` generator), added PDF support + shared `_validate_rel_path` in `src/surya/ocr.py`, forged `data/cases/C3/`–`C5/` and `E1/`–`E11/` with `data/scripts/` and `data/IMAGE_SOURCES.md` updates, added 323 replay fixtures in `tests/fixtures/sie/`, hardened `src/surya/match.py` so unverified inverter photo reads (`ocr_agree=false` / `ocr_disagreement`) route `serial_set:inverter` to `ask`, and added `tests/test_t13_cases.py`; reviewed in `docs/reviews/T13.md` and fixed the blocker + 2 should-fixes + 3 nits.
+- Tests: 101/101 (`uv run pytest -v`), `uv run ruff check .` clean, `uv run python tools/scan_pii.py` 0 violations.
+- Eval (replay): stages 1–8 green on C1–C5 and E1–E11; full `surya eval` pending T20.
+- SIE: 323 new replay fixtures across C3–C5 + E1–E11, 0 live calls (`SIE_MODE=replay`).
+- Next: T14 Rules engine (load `rules/claims/*.yaml`, evaluate verdicts with reason codes + citations + `depends_on` → `verdicts.json`).
