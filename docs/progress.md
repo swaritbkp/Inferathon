@@ -154,3 +154,10 @@
 - Eval (replay, synthetic fixtures): field acc 238/238 docs, 2/2 voice; type 104/104; count 16/16; serial 16/16; false accepts 0/65; verdicts 50/50; holds 9/9; readiness 16/16 (demo 5/5); reply language 10/10; guard 0 false blocks, E10 caught.
 - SIE: ~175 replay calls, ~$0.0295 per demo case (estimated); 0 live calls.
 - Next: T21 Ablations.
+
+## 2026-12-07 03:24 IST · T21 Ablations
+- Changed: added `src/surya/ablations.py` (5 ablations; unrecorded alternatives reported as pending, never invented; calls logged to `runs/ablation/`), ablation table in eval markdown, `tests/test_t21_ablations.py`.
+- Tests: 169/169 (`SIE_MODE=replay uv run pytest -q`), ruff clean, scan_pii 0.
+- Eval (replay): rerank measured (shipped 16/16 vs embedding-only 15/16 ALMM top-1, synthetic fixtures); crop_ocr + asr_translate pending live; dual_detector partial (1 of 16 OWLv2 reads recorded); frontier_polish not built (SIE-only 35/35 language + guard).
+- SIE: 0 live calls.
+- Next: T22 README + submission docs.
