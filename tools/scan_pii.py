@@ -16,6 +16,8 @@ SKIP_DIRS = {
     ".ruff_cache",
     "__pycache__",
     "runs",
+    ".hyperframes",  # HyperFrames local cache (gitignored)
+    "node_modules",
 }
 SKIP_PREFIXES = (
     "tests/fixtures",
@@ -28,6 +30,8 @@ SKIP_EXTS = {
     ".gif",
     ".webp",
     ".opus",
+    ".mp4",
+    ".pptx",
     ".ogg",
     ".wav",
     ".mp3",

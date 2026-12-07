@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import json
 import os
+import shutil
 from datetime import datetime
 from html import escape
 from pathlib import Path
@@ -99,6 +100,46 @@ def _case(cid: str, root: Path) -> dict[str, Any] | None:
     }
 
 
+# Recorded output of `uv run surya approve C5 C5-A-bank-change --reject` (SIE_MODE=replay, live fixtures,
+# 7 Dec 2026) on a copy of runs/C5; the page shows it as the "after" state without changing runs/.
+C5_AFTER_REJECT = {
+    "command": "uv run surya approve C5 C5-A-bank-change --reject",
+    "approvals": [{"approval_id": "C5-A-bank-change", "status": "rejected"},
+                  {"approval_id": "C5-A-balance-payment", "status": "pending"}],
+    "verdict": {"rule_id": "DOC-BANK-CHANGE", "status": "pass",
+                "text": "Installer rejected the bank account change; the account first on file stays."},
+    "readiness": "on_hold",
+}
+ATTRIBUTION = "Swarit Sharma · Team BilotaAI (Solo Developer)"
+READY_TONE = {"ready_for_inspection": "ok", "needs_fixes": "warn", "on_hold": "bad", "hold_money": "bad"}
+
+
+def _trace(root: Path, cid: str, served: dict[str, str]) -> dict[str, Any]:
+    """Stage-aggregated summary of runs/<cid>/sie_calls.jsonl (never the raw lines)."""
+    stages: dict[str, dict[str, Any]] = {}
+    total = {"calls": 0, "cost_usd": 0.0, "cache_hits": 0, "latency_ms": 0}
+    p = root / "runs" / cid / "sie_calls.jsonl"
+    if not p.exists():
+        return {"stages": [], "total": total}
+    for line in p.read_text(encoding="utf-8").splitlines():
+        try:
+            r = json.loads(line)
+        except ValueError:
+            continue
+        st = stages.setdefault(r.get("stage", "?"), {"stage": r.get("stage", "?"), "calls": 0, "cost_usd": 0.0,
+                                                      "cache_hits": 0, "latency_ms": 0, "models": []})
+        m = served.get(r.get("model", ""), r.get("model", ""))
+        if m and m not in st["models"]:
+            st["models"].append(m)
+        for b in (st, total):
+            b["calls"] += 1
+            b["cost_usd"] += float(r.get("cost_usd") or 0.0)
+            b["cache_hits"] += 1 if r.get("cache_hit") else 0
+            b["latency_ms"] += int(r.get("latency_ms") or 0)
+        total["status"] = r.get("status")
+    return {"stages": list(stages.values()), "total": total}
+
+
 def _live_cost(root: Path) -> list[dict[str, Any]]:
     by: dict[str, dict[str, Any]] = {}
     d = _rp(root, "tests/fixtures/sie-live")
@@ -127,6 +168,9 @@ def collect(root: Path | None = None) -> dict[str, Any]:
     live = _load(_rp(base, "docs/eval-live.json"), {})
     sizing = yaml.safe_load(_rp(base, "config/solar_sizing.yaml").read_text(encoding="utf-8")) or {}
     cases = [c for c in (_case(cid, base) for cid in DEMO + EXTRA) if c]
+    served = {v.get("id"): v.get("sie") for v in models_cfg.values() if isinstance(v, dict)}
+    for c in cases:
+        c["trace"] = _trace(base, c["case_id"], served)
     others = []
     for rp in sorted((base / "runs").glob("E*/case_report.json")):
         r = _load(rp, {})
@@ -145,6 +189,9 @@ def collect(root: Path | None = None) -> dict[str, Any]:
         "sizing": sizing,
         "cases": cases,
         "other_cases": others,
+        "c5_after_reject": C5_AFTER_REJECT,
+        "attribution": ATTRIBUTION,
+        "usd_inr": 85,
     }
 
 
@@ -157,16 +204,20 @@ def _json_for_script(data: Any) -> str:
 def render_workbench(root: Path | None = None) -> Path:
     base = root or DEFAULT_ROOT
     data = collect(base)
-    links = " ".join(
-        f'<a class="case-link" href="{escape(c["case_id"])}.html">{escape(c["case_id"])}</a>' for c in data["cases"]
-    ) + "".join(
-        f' <a class="case-link muted" href="{escape(c["case_id"])}.html">{escape(c["case_id"])}</a>'
-        for c in data["other_cases"]
-    )
+    def chip(c: dict[str, Any], extra: str = "") -> str:
+        tone = READY_TONE.get(c["readiness"], "info")
+        label = c["readiness"].replace("_", " ")
+        return (f'<a class="chip {tone}{extra}" href="{escape(c["case_id"])}.html">'
+                f'<b>{escape(c["case_id"])}</b><span>{escape(label)}</span></a>')
+
+    links = "".join(chip(c) for c in data["cases"]) + "".join(chip(c, " minor") for c in data["other_cases"])
     html = (TEMPLATE.read_text(encoding="utf-8")
             .replace("__CASE_LINKS__", links)
             .replace("__DATA__", _json_for_script(data)))
     out = base / "runs" / "report" / "index.html"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(html, encoding="utf-8")
+    deck = _rp(base, "docs/submission/PITCH_DECK.html")
+    if deck.exists():  # the header's "Pitch deck" link works offline and on a static host
+        shutil.copyfile(deck, out.parent / "deck.html")
     return out

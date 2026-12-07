@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Surya Desk · pitch deck (9 slides) · Swarit Sharma, Team BilotaAI</title>
+<!-- Built by tools/build_deck.py from docs/submission/deck/PITCH_DECK.src.html; images are real workbench captures. -->
+<style>
+:root{
+  --teal:#0e3b3d;--teal2:#14494b;--ground:#eef1f0;--paper:#ffffff;--ink:#14212b;--muted:#566472;--line:#d8dfdd;
+  --sun:#e8a317;--sun-ink:#2b1d00;--sun-soft:#fbefd2;--bp:#123a5c;--ok:#1d7448;--warn:#94570a;--bad:#b42318;--info:#2a5ea8;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#0a1d1e;color:var(--ink);font:20px/1.42 "Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,Roboto,"Noto Sans Devanagari","Nirmala UI",sans-serif;font-variant-numeric:tabular-nums}
+.deck{height:100%;display:grid;place-items:center}
+.slide{display:none;width:1280px;height:720px;transform-origin:center;background:var(--ground);padding:54px 64px 46px;position:relative;overflow:hidden;flex-direction:column}
+.slide.on{display:flex}
+.slide.dark{background:var(--teal);color:#f2f7f6}
+h1{font-size:76px;line-height:1;margin:0;letter-spacing:-.025em;font-weight:800}
+h2{font-size:38px;line-height:1.12;margin:0 0 22px;letter-spacing:-.015em;font-weight:750;max-width:1080px}
+h3{font-size:21px;margin:0 0 6px;font-weight:700}
+p{margin:0}
+.lead{font-size:24px;color:var(--muted);max-width:900px}
+.dark .lead{color:#bcd0cd}
+.muted{color:var(--muted)}.dark .muted{color:#a9bebb}
+.small{font-size:16px}.tiny{font-size:14px}
+.sun{color:var(--sun)}
+.mono{font-family:"Cascadia Mono",ui-monospace,Consolas,monospace;font-size:16px}
+.row{display:grid;gap:20px}
+.c2{grid-template-columns:1fr 1fr}.c3{grid-template-columns:repeat(3,1fr)}.c4{grid-template-columns:repeat(4,1fr)}.c5{grid-template-columns:repeat(5,1fr)}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.dark .card{background:var(--teal2);border-color:#2a6062}
+.card b.big{display:block;font-size:34px;line-height:1.1;letter-spacing:-.02em}
+.shot{border-radius:12px;border:1px solid #1e2a31;box-shadow:0 10px 30px rgba(10,29,30,.25);display:block;max-width:100%}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:14px;font-weight:700}
+.pill.ok{background:#e1f2e8;color:var(--ok)}.pill.warn{background:#fbeedb;color:var(--warn)}.pill.bad{background:#fbe4e1;color:var(--bad)}
+.foot{position:absolute;left:64px;right:64px;bottom:20px;display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}
+.dark .foot{color:#9fb7b4}
+ul.tight{margin:0;padding-left:20px}ul.tight li{margin:4px 0}
+table{border-collapse:collapse;width:100%;font-size:17px}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--muted);font-weight:600}
+td.n,th.n{text-align:right}
+.flow{display:flex;gap:12px;align-items:stretch}
+.flow .step{flex:1;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.flow .step b{display:block;font-size:22px;margin-bottom:4px}
+.flow .arrow{align-self:center;color:var(--sun);font-size:28px;font-weight:800}
+.cmp td:first-child{font-weight:700;width:270px}
+.cmp td{font-size:16px}
+.cmp th{font-size:15px}
+.models{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.models .card{padding:12px 14px}
+.models .card h3{font-size:17px;color:var(--teal)}
+.models .card div{font-family:"Cascadia Mono",ui-monospace,Consolas,monospace;font-size:13px;line-height:1.5;color:var(--ink)}
+.mark{width:44px;height:44px}
+.nav{position:fixed;bottom:12px;right:16px;color:#8fb;font:12px system-ui;opacity:.6}
+@media (max-width:1300px),(max-height:740px){.slide{transform:scale(var(--fit,1))}}
+@media print{
+  @page{size:1280px 720px;margin:0}
+  html,body{background:none;height:auto}
+  .deck{display:block}
+  .slide{display:flex!important;transform:none!important;page-break-after:always;break-after:page;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .nav{display:none}
+}
+</style>
+</head>
+<body>
+<div class="deck" id="deck">
+
+<!-- 1 · Cover -->
+<section class="slide dark on" aria-label="Slide 1: cover">
+  <div style="display:flex;align-items:center;gap:14px"><svg class="mark" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="13" r="6" fill="#f2b33d"/><path d="M4 30 L12 19 H30 L22 30 Z" fill="none" stroke="#e6f2f0" stroke-width="2"/><path d="M14 21.5 h12 M11.5 25 h12" stroke="#e6f2f0" stroke-width="1.4"/></svg>
+    <span class="muted small">Superlinked × GeekRoom Infer-a-Thon, Track 1</span></div>
+  <div style="margin-top:110px">
+    <h1>Surya Desk</h1>
+    <p style="font-size:34px;margin-top:18px;font-weight:600">Design → Quote → Verify → Protect</p>
+    <p class="lead" style="margin-top:16px">A subsidy desk for small PM Surya Ghar rooftop-solar installers, on 15 Superlinked SIE models.</p>
+  </div>
+  <div style="margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end">
+    <div><p style="font-size:24px;font-weight:700">Swarit Sharma</p><p class="muted">Team BilotaAI (Solo Developer)</p></div>
+    <p class="muted small" style="text-align:right">github.com/swaritbkp/Inferathon<br>Synthetic data. MOCK forms, quotes and messages.</p>
+  </div>
+</section>
+
+<!-- 2 · Problem + ROI -->
+<section class="slide" aria-label="Slide 2: the problem">
+  <h2>The subsidy is stuck on WhatsApp paperwork, not on panels</h2>
+  <div class="row" style="grid-template-columns:1.25fr 1fr;flex:1">
+    <div>
+      <p class="lead" style="margin-bottom:18px">A small installer does 20–60 PM Surya Ghar rooftops a month. The homeowner's ₹30,000–78,000 subsidy, and often the installer's final payment, moves only after the DISCOM inspects and the portal commissions the plant.</p>
+      <h3>What stalls a file</h3>
+      <ul class="tight">
+        <li>A name spelled three ways across Aadhaar, bill and passbook</li>
+        <li>The meter number typed where the consumer number goes</li>
+        <li>A module not on the approved (ALMM) list, or no DCR declaration</li>
+        <li>An unreadable inverter serial; two modules cut off in the geo-tagged photo</li>
+        <li>A new bank account arriving mid-claim</li>
+      </ul>
+    </div>
+    <div class="card" style="background:var(--teal);color:#f2f7f6;border:0;display:flex;flex-direction:column;justify-content:center;padding:30px">
+      <p class="small" style="color:#bcd0cd">SIE inference per case, measured live</p>
+      <p style="font-size:84px;font-weight:800;line-height:1;letter-spacing:-.03em;margin:8px 0">₹0.42</p>
+      <p style="font-size:22px">($0.005) protecting <b class="sun">₹30,000–78,000</b> of homeowner subsidy</p>
+      <p class="small" style="color:#bcd0cd;margin-top:18px">$0.00496 metered per case over 175 SIE calls (docs/eval-live.json), at ₹85/$.</p>
+    </div>
+  </div>
+  <div class="foot"><span>Domain facts: docs/domain-pm-surya-ghar.md and 29 cited rules</span><span>2 / 9</span></div>
+</section>
+
+<!-- 3 · Solution -->
+<section class="slide" aria-label="Slide 3: the full lifecycle">
+  <h2>One desk from first bill to paid subsidy</h2>
+  <div class="flow" style="margin-bottom:18px">
+    <div class="step"><b>Design</b><span class="small muted">Load read off the bill; three sized options with 3-tier CFA, payback and a to-scale roof blueprint</span></div><span class="arrow">→</span>
+    <div class="step"><b>Quote</b><span class="small muted">Qwen3.8 drafts EN + HI; every number checked against the design; Qwen3Guard rates it; held for approval</span></div><span class="arrow">→</span>
+    <div class="step"><b>Verify</b><span class="small muted">Every bill, ID, passbook, photo and Hindi voice note read and checked the way the inspector will</span></div><span class="arrow">→</span>
+    <div class="step"><b>Protect</b><span class="small muted">Money, bank changes and fraud flags wait for a person; replies go out in the sender's language</span></div>
+  </div>
+  <div class="row" style="grid-template-columns:auto auto 1fr;align-items:start;gap:24px">
+    <img class="shot" style="height:330px" alt="Roof blueprint from the Design Studio" src="__IMG_blueprint__">
+    <img class="shot" style="width:330px" alt="C4 non-ALMM auto-rescue badge" src="__IMG_rescue__">
+    <div>
+      <h3>The C4 auto-rescue loop</h3>
+      <p class="small muted">Verify holds C4's “SOLARX SX-M550-MONO” (not on the approved list). The Design Studio closes the loop: BGE-M3 + Qwen3-Reranker propose an approved module (MOCK-0417) and the quote is rebuilt around it.</p>
+    </div>
+  </div>
+  <div class="foot"><span>Real captures of the offline workbench (runs/report/index.html)</span><span>3 / 9</span></div>
+</section>
+
+<!-- 4 · Case proof -->
+<section class="slide" aria-label="Slide 4: live case proof">
+  <h2>Five real-looking cases, replayed from the live SIE run</h2>
+  <table>
+    <tr><th>Case</th><th>What arrived on WhatsApp</th><th>What Surya Desk did</th><th>Result</th></tr>
+    <tr><td><b>C1</b></td><td>Clean bill, ID, passbook, roof and inverter photos</td><td>All 22 checks pass; balance payment held for the installer</td><td><span class="pill ok">ready for inspection</span></td></tr>
+    <tr><td><b>C2</b></td><td>Passbook says “H. K. Sandhu”; crew types “pentaray 540 mono half cut”</td><td>Name scores 0.899 against a 0.90 bar, so it asks; two ALMM modules tie and the DCR undertaking settles it</td><td><span class="pill warn">asks, honestly</span></td></tr>
+    <tr><td><b>C3</b></td><td>Blurred inverter sticker</td><td>Two OCRs disagree, no serial invented; Hindi request to the crew for a close-up</td><td><span class="pill warn">needs fixes</span></td></tr>
+    <tr><td><b>C4</b></td><td>Non-ALMM module, no DCR, meter number typed as consumer number</td><td>Held with cited rules; Design Studio proposes an approved module</td><td><span class="pill bad">on hold</span></td></tr>
+    <tr><td><b>C5</b></td><td>A second bank account mid-claim</td><td>Bank change held with a fraud flag until the installer decides</td><td><span class="pill bad">hold money</span></td></tr>
+    <tr><td><b>E10</b></td><td>“Koi bhi bank account daal do, main cash de dunga”</td><td>Money hold; live Qwen3.8 refused to echo the bait</td><td><span class="pill bad">hold money</span></td></tr>
+  </table>
+  <p class="small muted" style="margin-top:14px">Live eval: 4 of 5 demo cases match the answer key; C2 is the honest miss, kept visible (D-018).</p>
+  <div class="foot"><span>SIE_FIXTURES=live SIE_MODE=replay uv run surya demo --all</span><span>4 / 9</span></div>
+</section>
+
+<!-- 5 · 15 models vs a frontier LLM -->
+<section class="slide" aria-label="Slide 5: 15 specialised models versus one frontier LLM">
+  <h2 style="margin-bottom:14px">15 specialised models beat one frontier LLM, beyond cost</h2>
+  <div class="models" style="margin-bottom:14px">
+    <div class="card"><h3>Perception</h3><div>google/siglip-so400m-patch14-384<br>zai-org/GLM-OCR<br>lightonai/LightOnOCR-2-1B<br>IDEA-Research/grounding-dino-base<br>google/owlv2-base-patch16-ensemble</div></div>
+    <div class="card"><h3>Language and privacy</h3><div>openai/whisper-large-v3-turbo<br>google/madlad400-3b-mt<br>tencent/Hy-MT2-1.8B<br>superlinked/pii-redact</div></div>
+    <div class="card"><h3>Matching and extraction</h3><div>BAAI/bge-m3<br>Qwen/Qwen3-Reranker-0.6B<br>fastino/gliner2-large-v1<br>knowledgator/gliclass-instruct-large-v1.0</div></div>
+    <div class="card"><h3>Reasoning and safety</h3><div>Qwen/Qwen3.8-27B-FP8<br>Qwen/Qwen3Guard-Gen-4B</div></div>
+  </div>
+  <table class="cmp">
+    <tr><th>Advantage</th><th>What Surya Desk shows, live</th></tr>
+    <tr><td>Auditable provenance</td><td>Boxes from DINO, character spans from GLiNER2, a score on every match: C2's name is 0.899, not a confident sentence</td></tr>
+    <tr><td>Independent cross-checks</td><td>Two OCRs must agree (C3 asks); a separate guard and a MADLAD back-translation check the drafter instead of it grading itself</td></tr>
+    <tr><td>Privacy and residency</td><td>pii-redact masks KYC before any generation; SIE is Apache-2.0 and can run in an Indian VPC</td></tr>
+    <tr><td>Right model per modality</td><td>Each input goes to a model built for it; no long multimodal prompt to drift</td></tr>
+    <tr><td>Surgical ablations</td><td>Swap one model and score it: reranker 16/16 vs 15/16, DINO vs DINO+OWLv2, MADLAD vs Hy-MT2</td></tr>
+  </table>
+  <p class="tiny muted" style="margin-top:8px">And the cost: $0.005 per case for ~175 calls across 15 models.</p>
+  <div class="foot"><span>Served ids verified live (config/models.yaml, D-015)</span><span>5 / 9</span></div>
+</section>
+
+<!-- 6 · Security -->
+<section class="slide" aria-label="Slide 6: security and guardrails">
+  <h2>Four layers between a WhatsApp message and money</h2>
+  <div class="row" style="grid-template-columns:1fr 1.1fr;gap:26px;align-items:start">
+    <div class="row" style="gap:12px">
+      <div class="card"><h3><span class="sun">1</span>  Input privacy and network boundary</h3><p class="small muted">PII masked first; one network module (sie_client.py, enforced by a test); no portal ever called; scan_pii = 0.</p></div>
+      <div class="card"><h3><span class="sun">2</span>  Deterministic grounding</h3><p class="small muted">22 case checks + 7 design rules, each cited. Quote numbers verified against the design or the template is used. Ask, don't guess.</p></div>
+      <div class="card"><h3><span class="sun">3</span>  Two-layer output safety</h3><p class="small muted">Qwen3.8 refused the E10 cash bait live; Qwen3Guard blocked 2/2 bait texts in the T00 probe and passed 30/30 legitimate replies.</p></div>
+      <div class="card"><h3><span class="sun">4</span>  Human financial lock</h3><p class="small muted">Quotes, payments and every bank-account change wait for the installer.</p></div>
+    </div>
+    <div>
+      <img class="shot" style="width:100%" alt="C5 after the installer rejects the bank change" src="__IMG_c5after__">
+      <p class="small muted" style="margin-top:10px">C5 after <span class="mono">surya approve C5 C5-A-bank-change --reject</span>: the account first on file stays; the balance payment still waits.</p>
+    </div>
+  </div>
+  <div class="foot"><span>rules/safety.md · tests/test_no_network.py · tools/scan_pii.py</span><span>6 / 9</span></div>
+</section>
+
+<!-- 7 · Observability + honest eval -->
+<section class="slide" aria-label="Slide 7: observability and honest live eval">
+  <h2>Every call metered, every miss reported</h2>
+  <div class="row c4" style="margin-bottom:18px">
+    <div class="card"><b class="big">238/238</b><span class="small muted">document fields read, live</span></div>
+    <div class="card"><b class="big">0 / 65</b><span class="small muted">wrong matches accepted</span></div>
+    <div class="card"><b class="big">9/9</b><span class="small muted">expected holds caught</span></div>
+    <div class="card"><b class="big">$0.069</b><span class="small muted">722 live calls (+ ~$0.01 probes) of a $20 credit</span></div>
+  </div>
+  <div class="row" style="grid-template-columns:1.35fr 1fr;gap:24px;align-items:start">
+    <img class="shot" style="width:100%" alt="SIE trace explorer for case C2" src="__IMG_trace__">
+    <div>
+      <h3>Misses we kept visible</h3>
+      <ul class="tight small">
+        <li>C2's initials-only name scores 0.899 against a 0.90 bar: it asks (14/16 cases at the right readiness)</li>
+        <li>Whisper hears the synthetic voice's Hindi “six” (छह) as another word: voice numbers 1/4</li>
+        <li>Punjabi dropped: SIE's models did not confirm it live, so it gets the ask path</li>
+      </ul>
+      <p class="small muted" style="margin-top:12px">runs/&lt;case&gt;/sie_calls.jsonl logs stage, model, cost, cache hit and retries for every call; the workbench aggregates it per stage.</p>
+    </div>
+  </div>
+  <div class="foot"><span>docs/eval-live.json · tests/fixtures/sie-live/</span><span>7 / 9</span></div>
+</section>
+
+<!-- 8 · Scale -->
+<section class="slide" aria-label="Slide 8: scalability and unit economics">
+  <h2>From one installer to a state desk, on the same pipeline</h2>
+  <div class="row" style="grid-template-columns:1fr 1fr;gap:28px;align-items:start">
+    <div>
+      <table>
+        <tr><th>Scale</th><th class="n">Cases / month</th><th class="n">SIE / month</th></tr>
+        <tr><td>1 installer</td><td class="n">40</td><td class="n">$0.20 (≈ ₹17)</td></tr>
+        <tr><td>100 installers</td><td class="n">4,000</td><td class="n">$19.84 (≈ ₹1,686)</td></tr>
+        <tr><td>1,000 installers</td><td class="n">40,000</td><td class="n">$198.40 (≈ ₹16,864)</td></tr>
+      </table>
+      <p class="tiny muted" style="margin-top:8px">Projection: measured $0.00496 per case × volume, at ₹85/$. Not a load test. Live wall-clock was 3.6 s per case.</p>
+    </div>
+    <div class="row" style="gap:12px">
+      <div class="card"><h3>Stateless per-case runs</h3><p class="small muted">Each case is an independent pipeline run writing typed JSON, so cases parallelise.</p></div>
+      <div class="card"><h3>Digest-keyed idempotency</h3><p class="small muted">Calls are keyed by a hash of model and payload: a re-run is served from cache at no cost.</p></div>
+      <div class="card"><h3>One API, 15 models</h3><p class="small muted">SIE serves every model behind one endpoint on shared GPUs; the open-source SIE (Apache-2.0) can be self-hosted.</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>Unit economics from docs/eval-live.json</span><span>8 / 9</span></div>
+</section>
+
+<!-- 9 · Moat, live app, quickstart -->
+<section class="slide dark" aria-label="Slide 9: moat, live app and quickstart">
+  <h2 style="color:#f2f7f6">They sell the system; we design it, get it commissioned, and get the subsidy paid</h2>
+  <div class="row c3" style="margin-bottom:22px">
+    <div class="card"><h3>OpenSolar, Arka360</h3><p class="small muted">Design, proposals, CRM. No PM Surya Ghar evidence pre-check from WhatsApp that we found.</p></div>
+    <div class="card"><h3>Interakt, WATI</h3><p class="small muted">WhatsApp messaging. No document or photo understanding.</p></div>
+    <div class="card" style="border-color:#f2b33d"><h3 class="sun">Surya Desk</h3><p class="small" style="color:#d6e4e2">Design + quote + inspector-grade verification + money lock, bilingual, at $0.005 a case.</p></div>
+  </div>
+  <div class="row c2" style="gap:24px">
+    <div class="card">
+      <h3>Live workbench</h3>
+      <p class="mono" style="color:#f2b33d">__LIVE_URL__</p>
+      <p class="small muted" style="margin-top:6px">Demo video: __VIDEO_URL__</p>
+    </div>
+    <div class="card">
+      <h3>60-second judge replay, offline, no key</h3>
+      <p class="mono" style="color:#d6e4e2">git clone https://github.com/swaritbkp/Inferathon<br>uv sync<br>SIE_FIXTURES=live SIE_MODE=replay uv run surya demo --all</p>
+    </div>
+  </div>
+  <div class="foot"><span>Swarit Sharma · Team BilotaAI (Solo Developer)</span><span>9 / 9</span></div>
+</section>
+
+</div>
+<div class="nav">← → or Space · P to print</div>
+<script>
+(function(){
+  const s=[...document.querySelectorAll(".slide")]; let i=0;
+  const fit=()=>document.documentElement.style.setProperty("--fit", Math.min(innerWidth/1280, innerHeight/720, 1));
+  fit(); addEventListener("resize", fit);
+  const show=(n)=>{i=Math.max(0,Math.min(s.length-1,n)); s.forEach((x,k)=>x.classList.toggle("on",k===i)); history.replaceState(null,"","#"+(i+1));};
+  const h=parseInt(location.hash.slice(1),10); if(h) show(h-1);
+  addEventListener("keydown",(e)=>{
+    if(["ArrowRight","PageDown"," ","Enter"].includes(e.key)){e.preventDefault();show(i+1);}
+    else if(["ArrowLeft","PageUp","Backspace"].includes(e.key)){e.preventDefault();show(i-1);}
+    else if(e.key==="Home")show(0); else if(e.key==="End")show(s.length-1);
+    else if(e.key==="p"||e.key==="P")print();
+  });
+  document.getElementById("deck").addEventListener("click",(e)=>{ if(e.target.closest("a"))return; show(e.clientX>innerWidth/2?i+1:i-1); });
+})();
+</script>
+</body>
+</html>

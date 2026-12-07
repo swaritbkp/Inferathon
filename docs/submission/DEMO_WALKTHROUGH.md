@@ -1,6 +1,6 @@
 # Surya Desk — demo walkthrough (≈2:45)
 
-Everything below runs offline with no key. Synthetic data only; every form, quote and message is MOCK.
+By Swarit Sharma · Team BilotaAI (Solo Developer). Live workbench: https://swaritbkp.github.io/Inferathon/. Everything below runs offline with no key. Synthetic data only; every form, quote and message is MOCK.
 
 ## Setup (once)
 ```powershell
@@ -35,7 +35,7 @@ Remove-Item runs\C5\approvals.json -ErrorAction SilentlyContinue
 | 2:00 | C5 card + rules drawer | "C5: a new passbook arrives — the bank change is held with a fraud flag. Every one of 29 rules cites its source." |
 | 2:10 | **Tab 3** | "Replies go out in the sender's language — Hindi for Hinglish — each guarded, with an English back-translation. Aadhaar is masked before any other model sees it. E10, 'put any account, I'll pay cash', is a money hold." |
 | 2:25 | **Tab 4** | "Fifteen SIE Serverless models, each with one job, verified live. Ablations show they earn their place: the reranker beats embeddings alone; requiring two detectors to agree would ask every time. Live: 238 of 238 document fields, zero wrong matches in 65, every hold caught, half a cent per case." |
-| 2:40 | README top | "They sell the system. Surya Desk designs it, gets it commissioned, and gets the subsidy paid." |
+| 2:40 | README top | "They sell the system; we design it, get it commissioned, and get the subsidy paid." |
 
 ## Talking points if asked
 - **Honest misses (live):** C2 name 0.899 < 0.90 → asks; Whisper hears the TTS "छह" as "शे" (voice numbers 1/4); live Qwen3.8 refused to echo the E10 bait, so the guard had nothing to block (it blocked both bait texts in T00).

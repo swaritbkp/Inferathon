@@ -4,6 +4,10 @@
 **Action:** Sizes three costed options with the subsidy and an ALMM-approved module, drafts a guarded English + Hindi quote, checks every item the way the DISCOM inspector will, matches messy names, numbers and module models with confidence, fills mock subsidy and net-metering forms, drafts guarded replies in the sender's language, and holds money, quotes and bank changes for the installer's approval.
 **Proof:** Live on SIE Serverless (15 models): 238/238 document fields read correctly, 0 wrong matches in 65 match decisions, every expected hold caught (9/9), 14/16 cases and 4 of 5 demo cases at their answer-key readiness (C2 asks about an initials-only passbook name at 0.899 vs a 0.90 bar instead of passing), 10/10 quotes model-written with every number verified and guard-safe, about 175 SIE calls and **$0.005 per case** in metered credits (see Eval).
 
+**By Swarit Sharma · Team BilotaAI (Solo Developer)** · repo https://github.com/swaritbkp/Inferathon · live workbench https://swaritbkp.github.io/Inferathon/ · pitch deck https://swaritbkp.github.io/Inferathon/deck.html · demo video: [PASTE YOUTUBE/LOOM VIDEO LINK HERE]
+
+**ROI in one line:** about **₹0.42 ($0.005) of SIE inference per case** protects a homeowner subsidy of **₹30,000–78,000** (measured: $0.00496 per case over ~175 calls, `docs/eval-live.json`; ₹85/$).
+
 Superlinked has permission to republish this project as an example.
 
 > Track 1 entry, Superlinked × GeekRoom Infer-a-Thon. **Synthetic data only: every document, photo, name and number is forged (`tools/forge_case.py`), every voice note is synthetic text-to-speech with no human speaker (`data/VOICE_SOURCES.md`), and design briefs are synthetic (`data/design/briefs.yaml`). Every form is stamped "MOCK — not submitted"; every message and quote goes to a mock outbox or waits for approval. Nothing is ever filed with a portal or sent to anyone.**
@@ -31,7 +35,7 @@ $env:SIE_MODE="replay"; uv run surya design --bill-kwh 400 --roof-sqft 450 --loa
 With a key in the shell, `$env:SIE_MODE="live"` calls SIE Serverless (`docs/demo-script.md`). Other commands: `surya run <case>`, `surya design <case>`, `surya eval [--ablate] [--mode replay|live|record]`, `surya approvals <case>`, `surya approve <case> <approval_id> [--reject] [--amount N]`, `surya report`, `surya cost-report`, `surya warmup [--run]`, plus one command per stage.
 
 ## The story: Design → Quote → Verify → Protect
-1. **Design** (`src/surya/designer.py`, D-020). Sanctioned load and tariff category are read from the customer's bill by GLM-OCR + GLiNER2; monthly units, roof area and tariff are what the customer says (our synthetic bills print no history, so we never pretend to read them). Three deterministic options with cited rules (`rules/claims/design.yaml`): **Subsidy Sweet-Spot** (smallest plant of at least 3 kW, where the ₹78,000 CFA caps), **Full Bill Offset** (covers the bill; flags a load enhancement, automatic up to 10 kW) and **Compact Roof-Safe** (2 kW class, ≤75% of the roof). Each shows kW, panels, gross cost, CFA, net cost, monthly savings, payback, 25-year savings, CO₂ and an SVG roof layout. The module is picked from the mock ALMM list by BGE-M3 + Qwen3 reranker (C4's non-approved module is replaced, with the reason); the inverter shortlist is reranked.
+1. **Design** (`src/surya/designer.py`, D-020). Sanctioned load and tariff category are read from the customer's bill by GLM-OCR + GLiNER2; monthly units, roof area and tariff are what the customer says (our synthetic bills print no history, so we never pretend to read them). Three deterministic options with cited rules (`rules/claims/design.yaml`): **Subsidy Sweet-Spot** (smallest plant of at least 3 kW, where the ₹78,000 CFA caps), **Full Bill Offset** (covers the bill; flags a load enhancement, automatic up to 10 kW) and **Compact Roof-Safe** (2 kW class, ≤75% of the roof). Each shows kW, panels, gross cost, CFA, net cost, monthly savings, payback, 25-year savings, CO₂ and an SVG roof layout. The module is picked from the mock ALMM list by BGE-M3 + Qwen3 reranker (**C4 Non-ALMM Auto-Rescue:** Verify holds C4's "SOLARX SX-M550-MONO" as `no_match`; the Design Studio proposes the approved MOCK-0417 PENTARAY PR-M540-HC and rebuilds the quote around it, with the reason); the inverter shortlist is reranked.
 2. **Quote.** Qwen3.8 (thinking off) writes the quote in English and Hindi from the design's facts; any number not in the design means the deterministic template is used instead; Qwen3Guard rates both. A quote commits money, so it **waits for the installer** (live: 10/10 model-written, 10/10 safe).
 3. **Verify.** After installation, the WhatsApp trail is read the way the DISCOM inspector will: documents, geo-tagged photos (module count, edge cuts, inverter serial), Hindi/Hinglish voice notes, DCR serials, ALMM, names across documents, consumer vs meter number. 22 cited rules decide; mock subsidy and net-metering forms are filled.
 4. **Protect.** Every outgoing message is guarded (Qwen3Guard + code checks); PII is redacted before any further model; bank changes, advance payments and cash bait are held for a person, with a fraud flag where it fits.
@@ -129,7 +133,7 @@ Details: `docs/language-smoke-test.md`, decision D-T00.
 |---|---|---|
 | SIE calls per demo case | 174.8 (169–181) | 175.2 |
 | USD per demo case | **$0.0050** (actual: `credits_debited` × $0.00001) | $0.0295 (old estimate from `config/prices.yaml`) |
-| Wall time per case | ~0.9 s once warm; first cold run of C1 ~80 s (model loads) | ~0.36 s |
+| Wall time per case | 3.6 s average over the live eval (`avg_seconds_per_case`); first cold run of C1 ~80 s (model loads) | ~0.36 s |
 | Whole live verification (probe, T00, two 16-case evals + ablations, live demos, 5 designs) | 722 paid calls, **$0.069** metered (+ about $0.01 of early probes): about $0.08 of the $20 credit | — |
 
 Per-call logs: `runs/<case>/sie_calls.jsonl`; totals: `uv run surya cost-report`.
@@ -151,9 +155,35 @@ Per-call logs: `runs/<case>/sie_calls.jsonl`; totals: `uv run surya cost-report`
 ## Safety
 Mock only: forms are stamped "MOCK — not submitted"; messages go to `runs/outbox/` stamped "MOCK — not sent". No portal, WhatsApp, SMS or email code exists (`tests/test_no_network.py`). Aadhaar is masked to the last 4 everywhere (`tools/scan_pii.py` = 0 violations). Below-threshold reads become questions, never guesses. Bank changes and money are always held for the installer.
 
+## Security: four layers between a WhatsApp message and money
+1. **Input privacy and network boundary.** `superlinked/pii-redact` masks KYC text before any generative model; Aadhaar is masked to the last 4 everywhere (`tools/scan_pii.py` = 0). `src/surya/sie_client.py` is the only module that touches the network (`tests/test_no_network.py`); no portal, WhatsApp, SMS or email code exists.
+2. **Deterministic grounding.** 22 cited case rules and 7 cited design rules decide (`rules/claims/`, `tests/test_rules_cited.py`). Quote numbers must match the design or the deterministic template is used. Below a threshold, the desk asks instead of guessing.
+3. **Two-layer output safety.** The drafter (Qwen3.8) and a separate guard (Qwen3Guard on the draft and its back-translation, plus MSG-* code checks) see every outgoing message. Live, Qwen3.8 refused to echo the E10 cash bait; Qwen3Guard blocked 2/2 bait texts in the T00 probe and passed 30/30 legitimate replies.
+4. **Human financial lock.** Quotes, payments and every bank-account change wait for the installer (`surya approve`); fraud-flagged money cannot be approved. C5 after `surya approve C5 C5-A-bank-change --reject`: the account first on file stays, and the balance payment still waits.
+
+## Observability
+Every SIE call is logged to `runs/<case>/sie_calls.jsonl` with stage, model, latency, metered cost, cache hit and retries; `uv run surya cost-report` totals them, and the workbench's **SIE trace & scale** tab aggregates them per stage for C1–C5. Every miss stays visible: C2's 0.899 name score, the TTS "छह" that Whisper mishears (voice numbers 1/4), and Punjabi, dropped because SIE's models did not confirm it live.
+
+## Scalability (projection from measured cost, not a load test)
+| Scale | Cases / month | SIE / month |
+|---|---|---|
+| 1 installer | 40 | $0.20 (≈ ₹17) |
+| 100 installers | 4,000 | $19.84 (≈ ₹1,686) |
+| 1,000 installers / a state desk | 40,000 | $198.40 (≈ ₹16,864) |
+
+Each case is an independent, stateless pipeline run that writes typed JSON, so cases parallelise; SIE calls are keyed by a digest of model and payload, so a re-run is served from cache at no cost; one SIE API serves all 15 models. This build uses SIE Serverless; the open-source SIE (Apache-2.0) can also be self-hosted.
+
+## Why 15 specialised SIE models beat one frontier LLM (beyond cost)
+- **Auditable provenance.** Boxes from Grounding DINO, character spans from GLiNER2, a score on every match: C2's name is 0.899, not a confident sentence.
+- **Independent cross-checks.** Two OCRs must agree (C3 asks); a separate guard and a MADLAD back-translation check the drafter instead of it grading itself.
+- **Privacy and residency.** KYC is masked before any generation, and the open-source SIE can run inside an Indian VPC.
+- **Right model per modality.** Speech, OCR, detection, matching and generation each go to a model built for them; there is no long multimodal prompt to drift.
+- **Surgical ablations.** Swap one model and score it: reranker 16/16 vs 15/16 embeddings-only, DINO 15/16 vs DINO+OWLv2 0/16, MADLAD 1/4 vs Hy-MT2 2/4.
+- And cost: about $0.005 per case for ~175 calls.
+
 ## Closest existing products and what we do differently
 - **National Portal vendor login** (where installers upload): it accepts uploads, but it does not pre-check photos against the inspection checklist or help chase customers for missing documents.
-- **Solar design / CRM tools** such as OpenSolar and Arka360 (claims to be verified): design, proposals and CRM. We found no claim that they pre-check PM Surya Ghar inspection evidence from WhatsApp. *They sell the system; we get it commissioned and the subsidy paid.*
+- **Solar design / CRM tools** such as OpenSolar and Arka360: design, proposals and CRM, from their public product pages. We found no claim that they pre-check PM Surya Ghar inspection evidence from WhatsApp. *They sell the system; we design it, get it commissioned, and get the subsidy paid.*
 - **WhatsApp CRMs** such as Interakt and WATI: messaging, with no document or photo understanding.
 
 ## Live SIE verification (done 7 Dec 2026)
@@ -179,4 +209,4 @@ Re-run anything with a key in the shell: `docs/demo-script.md`.
 | `tools/` | `forge_case.py`, `scan_pii.py`, `synth_fixtures.py` (D-008 fixtures), `language_smoke_test.py` (T00), `make_synthetic_voices.py` (TTS clips) |
 | `docs/` | PRD, architecture, model map, eval plan, decisions, progress, plans and reviews per task, demo script |
 
-License: MIT (`LICENSE`).
+License: MIT (`LICENSE`). Built by Swarit Sharma · Team BilotaAI (Solo Developer).

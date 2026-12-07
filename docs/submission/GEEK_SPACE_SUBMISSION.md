@@ -1,6 +1,10 @@
 # Surya Desk — Geek Space submission (Track 1, Superlinked × GeekRoom Infer-a-Thon)
 
-**Repository:** https://github.com/swaritbkp/Inferathon (MIT) · **Demo video:** `artifacts/surya-desk-demo.mp4` (upload and paste the link here) · **Pitch deck:** `docs/submission/PITCH_DECK.html` · **Walkthrough:** `docs/submission/DEMO_WALKTHROUGH.md`
+**Built by:** Swarit Sharma · Team BilotaAI (Solo Developer)
+
+**Repository:** https://github.com/swaritbkp/Inferathon (MIT) · **Live workbench:** https://swaritbkp.github.io/Inferathon/ · **Pitch deck:** https://swaritbkp.github.io/Inferathon/deck.html (PDF: `artifacts/Surya-Desk-Pitch-Deck.pdf`, PowerPoint: `artifacts/Surya-Desk-Pitch-Deck.pptx`) · **Demo video:** [PASTE YOUTUBE/LOOM VIDEO LINK HERE] · **Walkthrough:** `docs/submission/DEMO_WALKTHROUGH.md`
+
+**ROI:** about ₹0.42 ($0.005) of SIE inference per case protects a ₹30,000–78,000 homeowner subsidy (measured $0.00496/case, ~175 calls).
 
 Superlinked has permission to republish this project as an example.
 
@@ -18,7 +22,7 @@ A small installer in Haryana does 20–60 PM Surya Ghar rooftops a month. The mo
 The evidence is already in the installer's WhatsApp: bills, Aadhaar and roof photos from customers; Hindi/Hinglish voice notes and site photos from the crew.
 
 ## What it does
-1. **Design.** Sanctioned load and category are read from the bill (GLM-OCR + GLiNER2); units, roof and tariff are customer-stated. It produces three deterministic options with cited rules: Subsidy Sweet-Spot, Full Bill Offset and Compact Roof-Safe. Each has kW, panels, cost, CFA subsidy, net cost, savings, payback, 25-year savings, CO₂ and an SVG roof layout. The module comes from the mock ALMM list (BGE-M3 → Qwen3 reranker), and the inverter shortlist is reranked.
+1. **Design.** Sanctioned load and category are read from the bill (GLM-OCR + GLiNER2); units, roof and tariff are customer-stated. It produces three deterministic options with cited rules: Subsidy Sweet-Spot, Full Bill Offset and Compact Roof-Safe. Each has kW, panels, cost, CFA subsidy, net cost, savings, payback, 25-year savings, CO₂ and an SVG roof layout. The module comes from the mock ALMM list (BGE-M3 → Qwen3 reranker), and the inverter shortlist is reranked. **C4 Non-ALMM Auto-Rescue:** C4's "SOLARX SX-M550-MONO" is held as `no_match` in Verify; the Design Studio proposes the approved MOCK-0417 PENTARAY PR-M540-HC and rebuilds the quote around it.
 2. **Quote.** Qwen3.8 writes it in English and Hindi. Every number must come from the design, otherwise the deterministic template is used; Qwen3Guard rates both. A quote commits money, so it **waits for the installer**.
 3. **Verify.** It classifies, reads, translates, redacts and extracts every WhatsApp item. It checks photos (module count, edge cuts, geo-tag, inverter serial), matches names, consumer number, ALMM model and DCR serials **with confidence and an explicit "no match"**, applies 22 cited rules, and fills mock subsidy and net-metering forms.
 4. **Protect.** Replies go out in the sender's language (Hinglish → Hindi), and every outgoing message is guarded. PII is masked before any further model. Bank changes, cash bait and money wait for a person.
@@ -79,7 +83,13 @@ Ablations (live) show each model earns its place:
 - Solar design/CRM tools (OpenSolar, Arka360) sell the system. We found no claim that they pre-check PM Surya Ghar inspection evidence from WhatsApp.
 - WhatsApp CRMs (Interakt, WATI) have no document or photo understanding.
 
-*They sell the system; we design it, get it commissioned and get the subsidy paid.*
+*They sell the system; we design it, get it commissioned, and get the subsidy paid.*
+
+## Security, observability, scale
+- **Four guardrail layers:** PII masked first and one network module; cited deterministic rules (ask, don't guess); drafter + separate guard (Qwen3Guard passed 30/30 legitimate replies, blocked 2/2 bait texts in T00; live Qwen3.8 refused the E10 bait); human lock on quotes, money and bank changes.
+- **Observability:** every SIE call logged with stage, model, latency, cost, cache hit and retries (`runs/<case>/sie_calls.jsonl`, `surya cost-report`, workbench trace tab).
+- **Scale (projection from measured cost):** 1 installer ≈ $0.20/month, 100 installers ≈ $19.84, 1,000 installers ≈ $198.40, at 40 cases per installer per month. Stateless per-case runs, digest-keyed cache, one SIE API for 15 models.
+- **Why 15 specialised models, beyond cost:** auditable scores and spans, independent cross-checks, privacy before generation, the right model per modality, and one-model ablations.
 
 ## Run it (no key, offline)
 ```powershell

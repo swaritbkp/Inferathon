@@ -48,3 +48,36 @@ Persistent across context compactions: update the boxes after every phase. Full 
 
 ## Handoff
 - [ ] Final hash, test count, ruff, scan_pii, dual replay; live numbers + spend; paths; one remaining manual step
+
+---
+# Evening sprint (target: submit 7:00 PM IST, 7 Dec 2026)
+Attribution everywhere: **Swarit Sharma · Team BilotaAI (Solo Developer)** · repo https://github.com/swaritbkp/Inferathon (MIT, `Swarit Sharma (BilotaAI)`).
+Skills: UI → `frontend-design`; deck → `frontend-design` (HTML/PDF) + `anthropic-skills:pptx` (.pptx); video → `hyperframes`. No `slides`/`hyperframes-slideshow` installed.
+Invariants: sie_client.py only network module; no new live SIE calls (build from case_report.json, design.json, sie_calls.jsonl, docs/eval-live.json); report + deck single-file zero-CDN; both replays green; never stage `.env` or `.mp4`.
+
+## Step 0
+- [x] v1 render complete: 165.7 s, 1920x1080, h264+aac, 73.8 MB; `artifacts/*.mp4` gitignored; tree clean at de17653
+
+## Phase 4.5A — Workbench (frontend-design)
+- [x] Read tests first (t19, test_solar_design, workbench tests); keep `synthetic data`/`MOCK` strings
+- [x] Fix: symmetric KPI grid (no orphan), tab truncation, slim compliance ribbon, readiness chips for case pages, attribution + deck link
+- [x] Tab 1: presets (2 kW / 3 kW / 5 kW + C1–C5), CFA tiers, payback bars, blueprint SVG (ticks, setback, legend), C4 Non-ALMM Auto-Rescue badge, print bilingual quote
+- [x] Tab 2: C2 + C5 callouts, C5 before/after approve toggle, expandable cited rules
+- [x] Tab 3: WhatsApp-style bubbles, PII proof, 4-layer guardrail stack
+- [x] Tab 4: trace explorer (stage-aggregated sie_calls), ablation bars, unit economics + scaling table
+
+## Phase 4.5B — Deck (9 slides) + PDF (+ pptx)
+- [x] PITCH_DECK.html 9 slides, arrows, print → artifacts/Surya-Desk-Pitch-Deck.pdf; artifacts/Surya-Desk-Pitch-Deck.pptx
+
+## Phase 4.5C — Docs, QA, gate, push
+- [x] README/GEEK_SPACE/WALKTHROUGH: attribution, tagline sync, Security/Guardrails/Observability/Scalability/Why-specialized sections, ROI line, C4 auto-rescue; remove "(claims to be verified)"
+- [x] Regenerate report (live replay); browser QA 1920 + 390, all tabs; PDF pages
+- [ ] Clean-clone: uv sync, ruff, pytest, scan_pii, both replays
+- [ ] Commit `feat: FAANG workbench, 4-pillar architecture, frontier-vs-SIE deck, and BilotaAI polish` + push
+
+## Phase 4.5D — Static deploy
+- [ ] Temp publish dir (runs/report/* + deck.html only); gh-pages orphan branch / vercel; verify 200; URL into README, submission, slide 9, PDF; commit + push
+
+## Phase 5 — Video v2 (hyperframes)
+- [ ] Re-capture polished tabs + slide 5; update narration (BilotaAI intro, ₹0.43 vs ₹78,000, C4 rescue, guardrails, 15 vs frontier, trace, scale, URL outro)
+- [ ] Kokoro per line → ffprobe → scene = voice + padding; check --json clean; render; ffprobe + 6 frames; commit video/ + push

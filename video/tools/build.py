@@ -222,7 +222,7 @@ def build() -> None:
     </div>
     <div id="v03-cap0" class="cap" style="bottom:120px;left:auto;right:110px;max-width:760px">C2 differs from the answer key <small>live, its name match asks instead of guessing — shown, not hidden</small></div>
     </div>"""
-    js = [f'const full=document.getElementById("s03-cmd").dataset.full;const o={{n:0}};',
+    js = ['const full=document.getElementById("s03-cmd").dataset.full;const o={n:0};',
           'tl.to(o,{n:full.length,duration:2.0,ease:"none",onUpdate:()=>{document.getElementById("s03-cmd").textContent=full.slice(0,Math.round(o.n));}},0.4);']
     for i in range(len(out)):
         js.append(f'tl.fromTo("#s03-l{i}",{{opacity:0}},{{opacity:1,duration:0.12}},{2.7 + i * 0.42:.2f});')

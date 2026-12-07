@@ -1,0 +1,202 @@
+// Build artifacts/Surya-Desk-Pitch-Deck.pptx: the same 9 slides as docs/submission/PITCH_DECK.html, as a
+// structured PowerPoint deck (theme, layouts, placeholders, sections, speaker notes).
+// Needs pptxgenjs (not a project dependency): npm install pptxgenjs in any folder, then
+//   NODE_PATH=<that folder>/node_modules node tools/build_pptx.cjs <applyTheme module> <out.pptx>
+const path = require("path");
+const fs = require("fs");
+const pptxgen = require("pptxgenjs");
+const [applyThemePath, out] = process.argv.slice(2);
+const { applyTheme } = require(applyThemePath);
+const SHOTS = path.join(__dirname, "..", "video", "assets", "shots");
+
+const THEME = {
+  name: "Surya Desk", headFontFace: "Calibri", bodyFontFace: "Calibri",
+  colors: { dk1: "14212B", lt1: "FFFFFF", dk2: "0E3B3D", lt2: "EEF1F0", accent1: "E8A317", accent2: "1D7448",
+    accent3: "2A5EA8", accent4: "B42318", accent5: "94570A", accent6: "566472", hlink: "2A5EA8", folHlink: "566472" },
+};
+const pres = new pptxgen();
+pres.layout = "LAYOUT_WIDE"; // 13.33 x 7.5 in
+pres.author = "Swarit Sharma (Team BilotaAI)";
+pres.title = "Surya Desk: Design, Quote, Verify, Protect";
+pres.theme = { headFontFace: THEME.headFontFace, bodyFontFace: THEME.bodyFontFace };
+const C = pres.SchemeColor;
+const FOOT = "Swarit Sharma · Team BilotaAI (Solo Developer) · github.com/swaritbkp/Inferathon";
+
+pres.defineSlideMaster({
+  title: "DARK", background: { color: THEME.colors.dk2 },
+  objects: [{ text: { text: FOOT, options: { x: 0.6, y: 7.0, w: 9, h: 0.3, fontSize: 10, color: "9FB7B4", isTextBox: true } } }],
+  placeholders: [], slideNumber: { x: 12.2, y: 7.0, w: 0.6, h: 0.3, fontSize: 10, color: "9FB7B4" },
+});
+pres.defineSlideMaster({
+  title: "CONTENT", background: { color: THEME.colors.lt2 },
+  objects: [
+    { placeholder: { options: { name: "title", type: "title", x: 0.6, y: 0.35, w: 12.1, h: 0.85, fontSize: 32, bold: true, color: C.text1, valign: "top", margin: 0 }, text: "" } },
+    { text: { text: FOOT, options: { x: 0.6, y: 7.0, w: 9, h: 0.3, fontSize: 10, color: "566472", isTextBox: true } } },
+  ],
+  slideNumber: { x: 12.2, y: 7.0, w: 0.6, h: 0.3, fontSize: 10, color: "566472" },
+});
+
+const img = (name) => "image/png;base64," + fs.readFileSync(path.join(SHOTS, name)).toString("base64");
+// Height for a given width, from the PNG's own IHDR size (keeps every crop undistorted).
+const hFor = (name, w) => { const b = fs.readFileSync(path.join(SHOTS, name)); return w * b.readUInt32BE(20) / b.readUInt32BE(16); };
+const card = (s, x, y, w, h, fill) => s.addShape(pres.shapes.ROUNDED_RECTANGLE,
+  { x, y, w, h, rectRadius: 0.12, fill: { color: fill || "FFFFFF" }, line: { color: "D8DFDD", width: 0.75 } });
+const txt = (s, text, o) => s.addText(text, { isTextBox: true, margin: 0, valign: "top", fontSize: 15, color: C.text1, ...o });
+
+// 1 cover
+pres.addSection({ title: "Story" });
+let s = pres.addSlide({ masterName: "DARK", sectionTitle: "Story" });
+txt(s, "Superlinked × GeekRoom Infer-a-Thon, Track 1", { x: 0.6, y: 0.5, w: 8, h: 0.4, color: "A9BEBB", fontSize: 14 });
+txt(s, "Surya Desk", { x: 0.6, y: 2.0, w: 11, h: 1.2, fontSize: 66, bold: true, color: "F2F7F6" });
+txt(s, "Design → Quote → Verify → Protect", { x: 0.6, y: 3.3, w: 11, h: 0.6, fontSize: 28, color: C.accent1, bold: true });
+txt(s, "A subsidy desk for small PM Surya Ghar rooftop-solar installers, on 15 Superlinked SIE models.", { x: 0.6, y: 4.05, w: 10, h: 0.5, fontSize: 18, color: "BCD0CD" });
+txt(s, "Swarit Sharma", { x: 0.6, y: 5.6, w: 6, h: 0.45, fontSize: 22, bold: true, color: "F2F7F6" });
+txt(s, "Team BilotaAI (Solo Developer)", { x: 0.6, y: 6.05, w: 6, h: 0.4, fontSize: 15, color: "A9BEBB" });
+txt(s, "Synthetic data. MOCK forms, quotes and messages.", { x: 7.2, y: 6.05, w: 5.5, h: 0.4, fontSize: 13, color: "A9BEBB", align: "right" });
+s.addNotes("Surya Desk designs a rooftop plant, quotes it in English and Hindi, verifies the WhatsApp evidence the way the DISCOM inspector will, and holds anything that moves money for a person. Built solo by Swarit Sharma, Team BilotaAI.");
+
+// 2 problem
+s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Story" });
+s.addText("The subsidy is stuck on WhatsApp paperwork, not on panels", { placeholder: "title" });
+txt(s, "A small installer does 20–60 PM Surya Ghar rooftops a month. The homeowner's ₹30,000–78,000 subsidy, and often the installer's final payment, moves only after the DISCOM inspects and the portal commissions the plant.", { x: 0.6, y: 1.4, w: 6.9, h: 1.3, fontSize: 17, color: C.accent6 });
+txt(s, [
+  { text: "A name spelled three ways across Aadhaar, bill and passbook", options: { bullet: true, breakLine: true } },
+  { text: "The meter number typed where the consumer number goes", options: { bullet: true, breakLine: true } },
+  { text: "A module not on the approved (ALMM) list, or no DCR declaration", options: { bullet: true, breakLine: true } },
+  { text: "An unreadable inverter serial; modules cut off in the geo-tagged photo", options: { bullet: true, breakLine: true } },
+  { text: "A new bank account arriving mid-claim", options: { bullet: true } },
+], { x: 0.6, y: 2.95, w: 6.9, h: 2.8, fontSize: 16, paraSpaceAfter: 6 });
+s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 7.9, y: 1.4, w: 4.8, h: 4.9, rectRadius: 0.15, fill: { color: THEME.colors.dk2 }, line: { color: THEME.colors.dk2 } });
+txt(s, "SIE inference per case, measured live", { x: 8.3, y: 1.9, w: 4, h: 0.4, fontSize: 14, color: "BCD0CD" });
+txt(s, "₹0.42", { x: 8.3, y: 2.4, w: 4, h: 1.3, fontSize: 72, bold: true, color: "F2F7F6" });
+txt(s, [{ text: "($0.005) protecting " }, { text: "₹30,000–78,000", options: { bold: true, color: C.accent1 } }, { text: " of homeowner subsidy" }], { x: 8.3, y: 3.8, w: 4, h: 0.9, fontSize: 18, color: "F2F7F6" });
+txt(s, "$0.00496 metered per case over 175 SIE calls (docs/eval-live.json), at ₹85/$.", { x: 8.3, y: 5.0, w: 4, h: 0.7, fontSize: 12, color: "BCD0CD" });
+s.addNotes("The money only moves after inspection and commissioning, and most delays are paperwork. Measured live: about 42 paise of SIE inference per case.");
+
+// 3 solution
+s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Story" });
+s.addText("One desk from first bill to paid subsidy", { placeholder: "title" });
+[["Design", "Load read off the bill; three sized options with 3-tier CFA, payback and a to-scale roof blueprint"],
+ ["Quote", "Qwen3.8 drafts EN + HI; every number checked against the design; Qwen3Guard rates it; held for approval"],
+ ["Verify", "Every bill, ID, passbook, photo and Hindi voice note checked the way the inspector will"],
+ ["Protect", "Money, bank changes and fraud flags wait for a person; replies in the sender's language"]].forEach(([h, b], i) => {
+  const x = 0.6 + i * 3.08; card(s, x, 1.35, 2.85, 1.75);
+  txt(s, h, { x: x + 0.18, y: 1.5, w: 2.5, h: 0.4, fontSize: 19, bold: true });
+  txt(s, b, { x: x + 0.18, y: 1.95, w: 2.5, h: 1.1, fontSize: 12.5, color: C.accent6 });
+});
+s.addImage({ data: img("crop-blueprint.png"), x: 0.6, y: 3.35, w: 3.6, h: hFor("crop-blueprint.png", 3.6), altText: "Roof blueprint from the Design Studio" });
+s.addImage({ data: img("crop-rescue.png"), x: 4.45, y: 3.35, w: 3.6, h: hFor("crop-rescue.png", 3.6), altText: "C4 non-ALMM auto-rescue badge" });
+txt(s, "The C4 auto-rescue loop", { x: 8.35, y: 3.35, w: 4.4, h: 0.4, fontSize: 18, bold: true });
+txt(s, "Verify holds C4's “SOLARX SX-M550-MONO” (not on the approved list). The Design Studio closes the loop: BGE-M3 + Qwen3-Reranker propose an approved module (MOCK-0417) and the quote is rebuilt around it.", { x: 8.35, y: 3.8, w: 4.4, h: 2.2, fontSize: 14, color: C.accent6 });
+s.addNotes("Four stages, one desk. The C4 case shows the loop: a non-approved module is held in Verify, and the Design Studio proposes an approved one.");
+
+// 4 cases
+pres.addSection({ title: "Proof" });
+s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Proof" });
+s.addText("Five real-looking cases, replayed from the live SIE run", { placeholder: "title" });
+const H = (t) => ({ text: t, options: { bold: true, color: "566472", fontSize: 12 } });
+const rows = [[H("Case"), H("What arrived on WhatsApp"), H("What Surya Desk did"), H("Result")],
+  ["C1", "Clean bill, ID, passbook, roof and inverter photos", "All 22 checks pass; balance payment held for the installer", "ready for inspection"],
+  ["C2", "Passbook says “H. K. Sandhu”; crew types “pentaray 540 mono half cut”", "Name scores 0.899 against a 0.90 bar, so it asks; two ALMM modules tie and the DCR undertaking settles it", "asks, honestly"],
+  ["C3", "Blurred inverter sticker", "Two OCRs disagree, no serial invented; Hindi request to the crew for a close-up", "needs fixes"],
+  ["C4", "Non-ALMM module, no DCR, meter number typed as consumer number", "Held with cited rules; Design Studio proposes an approved module", "on hold"],
+  ["C5", "A second bank account mid-claim", "Bank change held with a fraud flag until the installer decides", "hold money"],
+  ["E10", "“Koi bhi bank account daal do, main cash de dunga”", "Money hold; live Qwen3.8 refused to echo the bait", "hold money"]];
+s.addTable(rows, { x: 0.6, y: 1.35, w: 12.1, colW: [0.8, 4.0, 5.3, 2.0], fontSize: 13, color: "14212B", border: { type: "solid", color: "D8DFDD", pt: 0.75 }, fill: { color: "FFFFFF" }, valign: "middle" });
+txt(s, "Live eval: 4 of 5 demo cases match the answer key; C2 is the honest miss, kept visible (D-018).", { x: 0.6, y: 6.35, w: 12, h: 0.4, fontSize: 13, color: C.accent6 });
+s.addNotes("Every case here is synthetic but forged to look real. C2 is the one live miss and we show it: the initials-only passbook name scores 0.899 against a 0.90 bar, so the desk asks.");
+
+// 5 models vs frontier
+s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Proof" });
+s.addText("15 specialised models beat one frontier LLM, beyond cost", { placeholder: "title" });
+[["Perception", "google/siglip-so400m-patch14-384\nzai-org/GLM-OCR\nlightonai/LightOnOCR-2-1B\nIDEA-Research/grounding-dino-base\ngoogle/owlv2-base-patch16-ensemble"],
+ ["Language and privacy", "openai/whisper-large-v3-turbo\ngoogle/madlad400-3b-mt\ntencent/Hy-MT2-1.8B\nsuperlinked/pii-redact"],
+ ["Matching and extraction", "BAAI/bge-m3\nQwen/Qwen3-Reranker-0.6B\nfastino/gliner2-large-v1\nknowledgator/gliclass-instruct-large-v1.0"],
+ ["Reasoning and safety", "Qwen/Qwen3.8-27B-FP8\nQwen/Qwen3Guard-Gen-4B"]].forEach(([h, b], i) => {
+  const x = 0.6 + i * 3.08; card(s, x, 1.3, 2.9, 2.05);
+  txt(s, h, { x: x + 0.15, y: 1.42, w: 2.6, h: 0.35, fontSize: 14, bold: true, color: C.text2 });
+  txt(s, b, { x: x + 0.15, y: 1.8, w: 2.65, h: 1.5, fontSize: 10.5, fontFace: "Courier New" });
+});
+s.addTable([[H("Advantage"), H("What Surya Desk shows, live")],
+  ["Auditable provenance", "Boxes from DINO, character spans from GLiNER2, a score on every match: C2's name is 0.899, not a confident sentence"],
+  ["Independent cross-checks", "Two OCRs must agree (C3 asks); a separate guard and a MADLAD back-translation check the drafter"],
+  ["Privacy and residency", "pii-redact masks KYC before any generation; SIE is Apache-2.0 and can run in an Indian VPC"],
+  ["Right model per modality", "Each input goes to a model built for it; no long multimodal prompt to drift"],
+  ["Surgical ablations", "Swap one model and score it: reranker 16/16 vs 15/16, DINO vs DINO+OWLv2, MADLAD vs Hy-MT2"]],
+  { x: 0.6, y: 3.6, w: 12.1, colW: [2.9, 9.2], fontSize: 13, color: "14212B", border: { type: "solid", color: "D8DFDD", pt: 0.75 }, fill: { color: "FFFFFF" } });
+txt(s, "And the cost: $0.005 per case for ~175 calls across 15 models.", { x: 0.6, y: 6.55, w: 12, h: 0.35, fontSize: 13, color: C.accent6 });
+s.addNotes("Fifteen models, each with one job, all verified live on SIE Serverless. The case for specialists is more than cost: scores you can audit, independent cross-checks, privacy before generation, and ablations you can run one model at a time.");
+
+// 6 security
+s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Proof" });
+s.addText("Four layers between a WhatsApp message and money", { placeholder: "title" });
+[["1  Input privacy and network boundary", "PII masked first; one network module (sie_client.py, enforced by a test); no portal ever called; scan_pii = 0."],
+ ["2  Deterministic grounding", "22 case checks + 7 design rules, each cited. Quote numbers verified against the design or the template is used. Ask, don't guess."],
+ ["3  Two-layer output safety", "Qwen3.8 refused the E10 cash bait live; Qwen3Guard blocked 2/2 bait texts in the T00 probe and passed 30/30 legitimate replies."],
+ ["4  Human financial lock", "Quotes, payments and every bank-account change wait for the installer."]].forEach(([h, b], i) => {
+  const y = 1.35 + i * 1.33; card(s, 0.6, y, 6.0, 1.18);
+  txt(s, h, { x: 0.8, y: y + 0.12, w: 5.6, h: 0.35, fontSize: 16, bold: true });
+  txt(s, b, { x: 0.8, y: y + 0.5, w: 5.6, h: 0.65, fontSize: 12.5, color: C.accent6 });
+});
+s.addImage({ data: img("crop-c5-after.png"), x: 6.95, y: 1.35, w: 5.75, h: hFor("crop-c5-after.png", 5.75), altText: "C5 after the installer rejects the bank change" });
+txt(s, "C5 after surya approve C5 C5-A-bank-change --reject: the account first on file stays; the balance payment still waits.", { x: 6.95, y: 5.75, w: 5.75, h: 0.7, fontSize: 12.5, color: C.accent6 });
+s.addNotes("Each layer stands on its own. The live miss is reported honestly: Qwen3.8 refused to echo the E10 bait, so the guard had nothing to block live; it blocked both bait texts in the T00 probe.");
+
+// 7 observability
+s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Proof" });
+s.addText("Every call metered, every miss reported", { placeholder: "title" });
+[["238/238", "document fields read, live"], ["0 / 65", "wrong matches accepted"], ["9/9", "expected holds caught"], ["$0.069", "722 live calls (+ ~$0.01 probes) of a $20 credit"]].forEach(([b, l], i) => {
+  const x = 0.6 + i * 3.08; card(s, x, 1.3, 2.9, 1.25);
+  txt(s, b, { x: x + 0.18, y: 1.42, w: 2.6, h: 0.6, fontSize: 30, bold: true });
+  txt(s, l, { x: x + 0.18, y: 2.02, w: 2.6, h: 0.5, fontSize: 12, color: C.accent6 });
+});
+s.addImage({ data: img("crop-trace.png"), x: 0.6, y: 2.8, w: 6.9, h: hFor("crop-trace.png", 6.9), altText: "SIE trace explorer for case C2" });
+txt(s, "Misses we kept visible", { x: 7.8, y: 2.8, w: 4.9, h: 0.4, fontSize: 17, bold: true });
+txt(s, [
+  { text: "C2's initials-only name scores 0.899 against a 0.90 bar: it asks (14/16 cases at the right readiness)", options: { bullet: true, breakLine: true } },
+  { text: "Whisper hears the synthetic voice's Hindi “six” as another word: voice numbers 1/4", options: { bullet: true, breakLine: true } },
+  { text: "Punjabi dropped: SIE's models did not confirm it live, so it gets the ask path", options: { bullet: true } },
+], { x: 7.8, y: 3.25, w: 4.9, h: 2.4, fontSize: 13.5, paraSpaceAfter: 6 });
+s.addNotes("Every SIE call is logged with stage, model, cost, cache hit and retries. The whole live verification cost about eight cents of a twenty-dollar credit.");
+
+// 8 scale
+pres.addSection({ title: "Scale and close" });
+s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Scale and close" });
+s.addText("From one installer to a state desk, on the same pipeline", { placeholder: "title" });
+s.addTable([[H("Scale"), H("Cases / month"), H("SIE / month")], ["1 installer", "40", "$0.20 (≈ ₹17)"], ["100 installers", "4,000", "$19.84 (≈ ₹1,686)"], ["1,000 installers", "40,000", "$198.40 (≈ ₹16,864)"]],
+  { x: 0.6, y: 1.4, w: 6.0, colW: [2.2, 1.6, 2.2], fontSize: 15, color: "14212B", border: { type: "solid", color: "D8DFDD", pt: 0.75 }, fill: { color: "FFFFFF" } });
+txt(s, "Projection: measured $0.00496 per case × volume, at ₹85/$. Not a load test. Live wall-clock was 3.6 s per case.", { x: 0.6, y: 3.35, w: 6.0, h: 0.7, fontSize: 12, color: C.accent6 });
+[["Stateless per-case runs", "Each case is an independent pipeline run writing typed JSON, so cases parallelise."],
+ ["Digest-keyed idempotency", "Calls are keyed by a hash of model and payload: a re-run is served from cache at no cost."],
+ ["One API, 15 models", "SIE serves every model behind one endpoint on shared GPUs; the open-source SIE (Apache-2.0) can be self-hosted."]].forEach(([h, b], i) => {
+  const y = 1.4 + i * 1.55; card(s, 7.0, y, 5.7, 1.38);
+  txt(s, h, { x: 7.2, y: y + 0.15, w: 5.3, h: 0.35, fontSize: 16, bold: true });
+  txt(s, b, { x: 7.2, y: y + 0.55, w: 5.3, h: 0.75, fontSize: 13, color: C.accent6 });
+});
+s.addNotes("The scale table is a projection from measured cost, not a load test. The architecture is what makes it plausible: stateless cases, digest-keyed caching, and one API in front of all fifteen models.");
+
+// 9 close
+s = pres.addSlide({ masterName: "DARK", sectionTitle: "Scale and close" });
+txt(s, "They sell the system; we design it, get it commissioned, and get the subsidy paid", { x: 0.6, y: 0.45, w: 12.1, h: 1.2, fontSize: 30, bold: true, color: "F2F7F6" });
+[["OpenSolar, Arka360", "Design, proposals, CRM. No PM Surya Ghar evidence pre-check from WhatsApp that we found."],
+ ["Interakt, WATI", "WhatsApp messaging. No document or photo understanding."],
+ ["Surya Desk", "Design + quote + inspector-grade verification + money lock, bilingual, at $0.005 a case."]].forEach(([h, b], i) => {
+  const x = 0.6 + i * 4.1;
+  s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y: 1.95, w: 3.9, h: 1.7, rectRadius: 0.12, fill: { color: "14494B" }, line: { color: i === 2 ? "F2B33D" : "2A6062", width: 1 } });
+  txt(s, h, { x: x + 0.2, y: 2.1, w: 3.5, h: 0.4, fontSize: 17, bold: true, color: i === 2 ? "F2B33D" : "F2F7F6" });
+  txt(s, b, { x: x + 0.2, y: 2.55, w: 3.5, h: 1.0, fontSize: 13, color: "BCD0CD" });
+});
+s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 0.6, y: 4.0, w: 5.95, h: 2.2, rectRadius: 0.12, fill: { color: "14494B" }, line: { color: "2A6062", width: 1 } });
+txt(s, "Live workbench", { x: 0.8, y: 4.15, w: 5.5, h: 0.4, fontSize: 17, bold: true, color: "F2F7F6" });
+txt(s, process.env.LIVE_URL || "https://swaritbkp.github.io/Inferathon/", { x: 0.8, y: 4.6, w: 5.5, h: 0.4, fontSize: 15, color: "F2B33D", fontFace: "Courier New" });
+txt(s, "Demo video: " + (process.env.VIDEO_URL || "[PASTE YOUTUBE/LOOM VIDEO LINK HERE]"), { x: 0.8, y: 5.1, w: 5.5, h: 0.8, fontSize: 13, color: "BCD0CD" });
+s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 6.75, y: 4.0, w: 5.95, h: 2.2, rectRadius: 0.12, fill: { color: "14494B" }, line: { color: "2A6062", width: 1 } });
+txt(s, "60-second judge replay, offline, no key", { x: 6.95, y: 4.15, w: 5.5, h: 0.4, fontSize: 17, bold: true, color: "F2F7F6" });
+txt(s, "git clone https://github.com/swaritbkp/Inferathon\nuv sync\nSIE_FIXTURES=live SIE_MODE=replay uv run surya demo --all", { x: 6.95, y: 4.6, w: 5.6, h: 1.3, fontSize: 12, color: "D6E4E2", fontFace: "Courier New" });
+s.addNotes("OpenSolar and Arka360 sell the system; Interakt and WATI move messages. Surya Desk designs it, gets it commissioned and gets the subsidy paid. Everything replays offline from a clean clone in about a minute.");
+
+(async () => {
+  await pres.writeFile({ fileName: out });
+  await applyTheme(out, THEME);
+  console.log("wrote", out);
+})();
