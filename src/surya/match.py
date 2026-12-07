@@ -675,7 +675,54 @@ def _match_module_serials(
     return _compare_serial_sets(norm_lists, raw_query, candidates, match_id)
 
 
-def _match_inverter_serials(inv_entries: list[tuple[str, str, str]], match_id: str) -> dict[str, Any]:
+def _match_inverter_serials(
+    inv_entries: list[tuple[str, str, str]],
+    match_id: str,
+    unverified_inv: list[tuple[str, str, float, Any, list[str]]] | None = None,
+) -> dict[str, Any]:
+    unverified = unverified_inv or []
+    if unverified:
+        candidates = [{"ref_id": iid, "label": f"{src}: {val}", "score": 1.0} for iid, src, val in inv_entries]
+        for iid, val, conf, _, _ in unverified:
+            candidates.append(
+                {
+                    "ref_id": iid,
+                    "label": f"inverter_label (unverified): {val or 'missing'}",
+                    "score": round(max(0.0, min(1.0, conf)), 4),
+                }
+            )
+        unique_verified = list(dict.fromkeys(_norm_id(val) for _, _, val in inv_entries))
+        if len(unique_verified) > 1 and not (
+            len(unique_verified) == 2 and Levenshtein.distance(unique_verified[0], unique_verified[1]) == 1
+        ):
+            return _build_match(
+                match_id,
+                "serial_set",
+                inv_entries[0][2],
+                candidates,
+                "no_match",
+                None,
+                0.0,
+                f"Inverter serial mismatch across sources: {', '.join(v for _, _, v in inv_entries)}.",
+            )
+        query = next((val for _, val, _, _, _ in unverified if val), None) or (
+            inv_entries[0][2] if inv_entries else "inverter_serial"
+        )
+        details = "; ".join(
+            f"{iid} (ocr_agree={agree}, conf={conf:.2f}, issues={','.join(iss) or 'none'})"
+            for iid, _, conf, agree, iss in unverified
+        )
+        best_conf = round(max((max(0.0, min(1.0, c)) for _, _, c, _, _ in unverified), default=0.0), 4)
+        return _build_match(
+            match_id,
+            "serial_set",
+            query,
+            candidates,
+            "ask",
+            None,
+            best_conf,
+            f"PH-INVERTER-SERIAL: unverified inverter_label read {details}; ask for clearer close-up.",
+        )
     if not inv_entries:
         return _build_match(match_id, "serial_set", "inverter_serial", [], "ask", None, 0.0, "No inverter serial extracted from inverter_label photo or crew messages.")
     candidates = [{"ref_id": iid, "label": f"{src}: {val}", "score": 1.0} for iid, src, val in inv_entries]
@@ -724,10 +771,19 @@ def _collect_almm_queries(fields_records: list[dict[str, Any]]) -> list[tuple[st
 def _collect_serial_inputs(
     fields_records: list[dict[str, Any]],
     photo_checks: list[dict[str, Any]],
-) -> tuple[list[tuple[str, str, list[str]]], int | None, str | None, list[tuple[str, str, str]]]:
+    *,
+    ocr_serial_min_conf: float = 0.80,
+) -> tuple[
+    list[tuple[str, str, list[str]]],
+    int | None,
+    str | None,
+    list[tuple[str, str, str]],
+    list[tuple[str, str, float, Any, list[str]]],
+]:
     mod_lists: list[tuple[str, str, list[str]]] = []
     counts: list[tuple[str, str, int]] = []
     inv_entries: list[tuple[str, str, str]] = []
+    unverified_inv: list[tuple[str, str, float, Any, list[str]]] = []
     for rec in fields_records:
         iid, dt = str(rec.get("item_id", "")), str(rec.get("doc_type", ""))
         fields = rec.get("fields")
@@ -749,14 +805,30 @@ def _collect_serial_inputs(
         if inv_val:
             inv_entries.append((iid, dt, inv_val))
     for pc in photo_checks:
-        if pc.get("photo_type") == "inverter_label" and isinstance(pc.get("serial"), dict):
-            val = pc["serial"].get("value")
-            if val:
-                inv_entries.append((str(pc.get("item_id", "")), "inverter_label", str(val).strip()))
+        if pc.get("photo_type") != "inverter_label":
+            continue
+        iid = str(pc.get("item_id", ""))
+        serial_obj = pc.get("serial")
+        issues = [str(x) for x in (pc.get("issues") or [])]
+        val = str(serial_obj.get("value") or "").strip() if isinstance(serial_obj, dict) else ""
+        conf_raw = serial_obj.get("conf", 0.0) if isinstance(serial_obj, dict) else 0.0
+        conf = float(conf_raw) if isinstance(conf_raw, (int, float)) and not isinstance(conf_raw, bool) else 0.0
+        ocr_agree = serial_obj.get("ocr_agree") if isinstance(serial_obj, dict) else None
+        verified = (
+            bool(val)
+            and ocr_agree is True
+            and conf >= ocr_serial_min_conf
+            and "ocr_disagreement" not in issues
+            and "missing_serial" not in issues
+        )
+        if verified:
+            inv_entries.append((iid, "inverter_label", val))
+        else:
+            unverified_inv.append((iid, val, conf, ocr_agree, issues))
     unique_counts = list(dict.fromkeys(c for _, _, c in counts))
     conflict = f"conflicting module_count values ({', '.join(f'{dt}={c}' for _, dt, c in counts)})." if len(unique_counts) > 1 else None
     declared = unique_counts[0] if len(unique_counts) == 1 else None
-    return mod_lists, declared, conflict, inv_entries
+    return mod_lists, declared, conflict, inv_entries, unverified_inv
 
 
 def _load_case_inputs(
@@ -810,9 +882,12 @@ def match_case(
     else:
         for iid, q, d_make in almm_queries:
             matches.append(match_almm_model(q, almm_rows, sie, thresholds, f"{case_id}:almm_model:{iid}", row_emb_cache=row_cache, reranker_optional=reranker_opt, declared_make=d_make))
-    mod_lists, declared_cnt, cnt_conflict, inv_entries = _collect_serial_inputs(fields_records, photo_checks)
+    ocr_serial_min = float(thresholds.get("ocr_serial_min_conf", 0.80))
+    mod_lists, declared_cnt, cnt_conflict, inv_entries, unverified_inv = _collect_serial_inputs(
+        fields_records, photo_checks, ocr_serial_min_conf=ocr_serial_min
+    )
     matches.append(_match_module_serials(mod_lists, declared_cnt, f"{case_id}:serial_set:modules", count_conflict_note=cnt_conflict))
-    matches.append(_match_inverter_serials(inv_entries, f"{case_id}:serial_set:inverter"))
+    matches.append(_match_inverter_serials(inv_entries, f"{case_id}:serial_set:inverter", unverified_inv=unverified_inv))
     _validate_matches(matches, base_root)
     target = out_path or (base_root / "runs" / case_id / "matches.json")
     target.parent.mkdir(parents=True, exist_ok=True)
