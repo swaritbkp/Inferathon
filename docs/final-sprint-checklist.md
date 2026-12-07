@@ -72,11 +72,11 @@ Invariants: sie_client.py only network module; no new live SIE calls (build from
 ## Phase 4.5C — Docs, QA, gate, push
 - [x] README/GEEK_SPACE/WALKTHROUGH: attribution, tagline sync, Security/Guardrails/Observability/Scalability/Why-specialized sections, ROI line, C4 auto-rescue; remove "(claims to be verified)"
 - [x] Regenerate report (live replay); browser QA 1920 + 390, all tabs; PDF pages
-- [ ] Clean-clone: uv sync, ruff, pytest, scan_pii, both replays
-- [ ] Commit `feat: FAANG workbench, 4-pillar architecture, frontier-vs-SIE deck, and BilotaAI polish` + push
+- [x] Clean-clone: uv sync, ruff, pytest, scan_pii, both replays
+- [x] Commit `feat: FAANG workbench, 4-pillar architecture, frontier-vs-SIE deck, and BilotaAI polish` + push
 
 ## Phase 4.5D — Static deploy
-- [ ] Temp publish dir (runs/report/* + deck.html only); gh-pages orphan branch / vercel; verify 200; URL into README, submission, slide 9, PDF; commit + push
+- [x] Temp publish dir (runs/report/* + deck.html only); gh-pages orphan branch / vercel; verify 200; URL into README, submission, slide 9, PDF; commit + push
 
 ## Phase 5 — Video v2 (hyperframes)
 - [ ] Re-capture polished tabs + slide 5; update narration (BilotaAI intro, ₹0.43 vs ₹78,000, C4 rescue, guardrails, 15 vs frontier, trace, scale, URL outro)
