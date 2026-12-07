@@ -127,6 +127,11 @@ def test_recipient_language_rules() -> None:
     ]
     langs = recipient_languages(items, tr, 0.7)
     assert langs == {"customer": ["hi", "en"], "crew": ["hi", "en"]}
+    # A single low-confidence Hindi message: best guess hi, plus English (rules/safety.md #6).
+    one = recipient_languages(items[2:], [{"item_id": "c", "language": "hi", "language_conf": 0.65}], 0.7)
+    assert one == {"crew": ["hi", "en"]}
+    eng = recipient_languages(items[2:], [{"item_id": "c", "language": "unknown", "language_conf": 0.2}], 0.7)
+    assert eng == {"crew": ["en"]}
 
 
 def test_drafts_carry_no_pii(case_root: Path) -> None:

@@ -200,9 +200,14 @@ def recipient_languages(
             elif lang in ("hi", "en") and conf >= min_conf:
                 langs = [lang]
             else:
-                known = [tr[m["item_id"]].get("language") for m in msgs[:-1]]
-                prior = next((x for x in reversed(known) if x in ("hi", "en")), None)
-                langs = [prior, "en"] if prior == "hi" else ["en"]
+                # Low confidence: last confidently known language, else this message's own best guess; plus English.
+                known = [
+                    tr[m["item_id"]].get("language")
+                    for m in msgs[:-1]
+                    if float(tr[m["item_id"]].get("language_conf") or 0.0) >= min_conf
+                ]
+                prior = next((x for x in reversed(known) if x in ("hi", "en")), lang if lang in ("hi", "en") else None)
+                langs = ["hi", "en"] if prior == "hi" else ["en"]
         out[role] = langs
     return out
 

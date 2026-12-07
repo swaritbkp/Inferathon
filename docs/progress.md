@@ -147,3 +147,10 @@
 - Eval (replay): `surya demo --all` 5/5 readiness = answer key; replies sendable 2/2 per demo case.
 - SIE: ~172–179 replay calls per demo case, ~$0.029–0.030 per case (estimated from config/prices.yaml); 0 live calls.
 - Next: T20 Eval harness.
+
+## 2026-12-07 03:23 IST · T20 Eval harness
+- Changed: added `src/surya/eval.py` + `surya eval [--cases] [--mode] [--ablate] [--no-log]` (all eval-plan metrics vs case.yaml truth; `runs/eval/<ts>.json`, `docs/eval-latest.md`, progress table), low-confidence reply-language fix (E9), `tests/test_t20_eval.py`.
+- Tests: green (`SIE_MODE=replay uv run pytest -q`), ruff clean, scan_pii 0.
+- Eval (replay, synthetic fixtures): field acc 238/238 docs, 2/2 voice; type 104/104; count 16/16; serial 16/16; false accepts 0/65; verdicts 50/50; holds 9/9; readiness 16/16 (demo 5/5); reply language 10/10; guard 0 false blocks, E10 caught.
+- SIE: ~175 replay calls, ~$0.0295 per demo case (estimated); 0 live calls.
+- Next: T21 Ablations.

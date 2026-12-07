@@ -410,11 +410,25 @@ def report(
 
 @app.command("eval")
 def eval_cmd(
-    ablate: bool = typer.Option(False, "--ablate", help="Run model ablations (T21)."),
+    ablate: bool = typer.Option(False, "--ablate", help="Also run the 5 model ablations (T21)."),
+    cases: str | None = typer.Option(None, "--cases", help="Comma-separated case IDs (default C1-C5,E1-E11)."),
+    mode: str | None = typer.Option(None, "--mode", help="SIE mode: replay | live | record (default: $SIE_MODE)."),
+    no_log: bool = typer.Option(False, "--no-log", help="Do not append to docs/progress.md or docs/eval-latest.md."),
 ) -> None:
-    """Run evaluation harness across cases (T20–T21)."""
-    flag = " with --ablate" if ablate else ""
-    typer.echo(f"[stub] eval{flag} is not implemented yet (scheduled for T20–T21).")
+    """Run the eval harness (docs/eval-plan.md) and write runs/eval/<timestamp>.json (T20-T21)."""
+    from surya.eval import run_eval, to_markdown
+
+    effective = mode or os.getenv("SIE_MODE", "replay")
+    if effective not in VALID_SIE_MODES:
+        raise typer.BadParameter(f"Invalid mode {effective!r}; expected one of {', '.join(VALID_SIE_MODES)}.")
+    ids = [c.strip() for c in cases.split(",") if c.strip()] if cases else None
+    try:
+        result = run_eval(ids, mode=effective, root=ROOT, ablate=ablate, log=not no_log)
+    except (FileNotFoundError, OSError, TypeError, ValueError, KeyError, ValidationError, SIEReplayMissing, RuntimeError, yaml.YAMLError) as exc:
+        typer.echo(f"Error: {exc}", err=True)
+        raise typer.Exit(code=1) from exc
+    typer.echo(to_markdown(result))
+    typer.echo(f"Saved: {result['path']}")
 
 
 @app.command()
