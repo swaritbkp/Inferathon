@@ -67,6 +67,11 @@ PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
 )
 
 
+# Inlined images (data URIs in the built single-file pages) are base64 bytes, not text: digit runs inside
+# them are coincidence. Strip them before matching so the visible text of those pages is still scanned.
+DATA_URI = re.compile(r"data:[\w/+.-]+;base64,[A-Za-z0-9+/=]+")
+
+
 @dataclass(frozen=True)
 class PiiFinding:
     path: str
@@ -97,6 +102,7 @@ def scan_repo(root: Path | None = None) -> list[PiiFinding]:
         except UnicodeDecodeError:
             continue
         for lineno, line in enumerate(text.splitlines(), start=1):
+            line = DATA_URI.sub("data:", line)
             for rule, pattern in PATTERNS:
                 match = pattern.search(line)
                 if match:

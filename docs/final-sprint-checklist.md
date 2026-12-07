@@ -81,3 +81,11 @@ Invariants: sie_client.py only network module; no new live SIE calls (build from
 ## Phase 5 — Video v2 (hyperframes)
 - [x] Re-capture polished tabs + slide 5; update narration (BilotaAI intro, ₹0.43 vs ₹78,000, C4 rescue, guardrails, 15 vs frontier, trace, scale, URL outro)
 - [x] Kokoro per line → ffprobe → scene = voice + padding; check --json clean; render; ffprobe + 6 frames; commit video/ + push
+
+## Phase 6 — User guide, landing page, one-command video publisher (7 Dec, before 7:00 PM IST)
+- [x] Step 0: git clean at c885512; .env + artifacts/*.mp4 ignored; gh-pages tree (75 files) read; workbench `deck.html` link resolves on Pages (runs/report/deck.html); no Home link existed
+- [x] Task 1: docs/USER_GUIDE.md (6 sections, flags checked against src/surya/cli.py, VIDEO_URL markers)
+- [x] Task 2: frontend-design landing page (docs/site/ templates + site_config.json) + tools/build_site.py → docs/site/dist/{index,guide}.html; deck home link (hidden in print)
+- [x] Task 3: tools/deploy_pages.py, tools/publish_video_url.py <url> [--deploy], tests/test_site_and_publish.py
+- [x] Task 4: wire 4 URLs + guide + video marker into README / GEEK_SPACE; visual QA 1920/1440/390; ruff, pytest, scan_pii
+- [ ] Commit + push main; deploy_pages; verify 200 + render on landing, workbench, deck, guide, C1 + PDF

@@ -4,7 +4,16 @@
 **Action:** Sizes three costed options with the subsidy and an ALMM-approved module, drafts a guarded English + Hindi quote, checks every item the way the DISCOM inspector will, matches messy names, numbers and module models with confidence, fills mock subsidy and net-metering forms, drafts guarded replies in the sender's language, and holds money, quotes and bank changes for the installer's approval.
 **Proof:** Live on SIE Serverless (15 models): 238/238 document fields read correctly, 0 wrong matches in 65 match decisions, every expected hold caught (9/9), 14/16 cases and 4 of 5 demo cases at their answer-key readiness (C2 asks about an initials-only passbook name at 0.899 vs a 0.90 bar instead of passing), 10/10 quotes model-written with every number verified and guard-safe, about 175 SIE calls and **$0.005 per case** in metered credits (see Eval).
 
-**By Swarit Sharma · Team BilotaAI (Solo Developer)** · repo https://github.com/swaritbkp/Inferathon · live workbench https://swaritbkp.github.io/Inferathon/ · pitch deck https://swaritbkp.github.io/Inferathon/deck.html · demo video: [PASTE YOUTUBE/LOOM VIDEO LINK HERE]
+**By Swarit Sharma · Team BilotaAI (Solo Developer)** · repo https://github.com/swaritbkp/Inferathon
+
+| | Live (static, no install) |
+|---|---|
+| Landing page | https://swaritbkp.github.io/Inferathon/ |
+| Interactive workbench | https://swaritbkp.github.io/Inferathon/runs/report/index.html |
+| 9-slide pitch deck | https://swaritbkp.github.io/Inferathon/deck.html |
+| User guide | https://swaritbkp.github.io/Inferathon/guide.html (source: [`docs/USER_GUIDE.md`](docs/USER_GUIDE.md)) |
+
+<!-- VIDEO_URL_START -->Demo video (2:47): link publishing shortly<!-- VIDEO_URL_END -->
 
 **ROI in one line:** about **₹0.42 ($0.005) of SIE inference per case** protects a homeowner subsidy of **₹30,000–78,000** (measured: $0.00496 per case over ~175 calls, `docs/eval-live.json`; ₹85/$).
 
@@ -205,7 +214,7 @@ Re-run anything with a key in the shell: `docs/demo-script.md`.
 | `data/cases/` | 5 demo cases + 11 eval variants (synthetic, forged by `tools/forge_case.py`), answer keys in `case.yaml`; `data/voices/`, `data/lang-test/`: synthetic TTS voice clips (`data/VOICE_SOURCES.md`) |
 | `rules/` | owner-controlled safety/privacy rules and cited claims |
 | `schemas/`, `config/` | JSON Schemas (incl. `solar_design`); model ids, thresholds, prices, `solar_sizing.yaml` |
-| `tests/` | 206 tests, replay-only; `tests/fixtures/sie/` synthetic replay fixtures, `tests/fixtures/sie-live/` recorded live SIE responses |
+| `tests/` | 224 tests, replay-only; `tests/fixtures/sie/` synthetic replay fixtures, `tests/fixtures/sie-live/` recorded live SIE responses |
 | `tools/` | `forge_case.py`, `scan_pii.py`, `synth_fixtures.py` (D-008 fixtures), `language_smoke_test.py` (T00), `make_synthetic_voices.py` (TTS clips) |
 | `docs/` | PRD, architecture, model map, eval plan, decisions, progress, plans and reviews per task, demo script |
 

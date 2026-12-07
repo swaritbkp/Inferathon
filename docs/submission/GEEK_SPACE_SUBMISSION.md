@@ -2,7 +2,14 @@
 
 **Built by:** Swarit Sharma · Team BilotaAI (Solo Developer)
 
-**Repository:** https://github.com/swaritbkp/Inferathon (MIT) · **Live workbench:** https://swaritbkp.github.io/Inferathon/ · **Pitch deck:** https://swaritbkp.github.io/Inferathon/deck.html (PDF: `artifacts/Surya-Desk-Pitch-Deck.pdf`, PowerPoint: `artifacts/Surya-Desk-Pitch-Deck.pptx`) · **Demo video:** [PASTE YOUTUBE/LOOM VIDEO LINK HERE] · **Walkthrough:** `docs/submission/DEMO_WALKTHROUGH.md`
+**Repository:** https://github.com/swaritbkp/Inferathon (MIT)
+
+- **Landing page:** https://swaritbkp.github.io/Inferathon/
+- **Interactive workbench:** https://swaritbkp.github.io/Inferathon/runs/report/index.html
+- **9-slide pitch deck:** https://swaritbkp.github.io/Inferathon/deck.html (PDF: `artifacts/Surya-Desk-Pitch-Deck.pdf`, PowerPoint: `artifacts/Surya-Desk-Pitch-Deck.pptx`)
+- **User guide:** https://swaritbkp.github.io/Inferathon/guide.html (`docs/USER_GUIDE.md`)
+- <!-- VIDEO_URL_START -->**Demo video (2:47):** link publishing shortly<!-- VIDEO_URL_END -->
+- **Walkthrough:** `docs/submission/DEMO_WALKTHROUGH.md`
 
 **ROI:** about ₹0.42 ($0.005) of SIE inference per case protects a ₹30,000–78,000 homeowner subsidy (measured $0.00496/case, ~175 calls).
 
@@ -101,7 +108,7 @@ $env:SIE_MODE="replay"; uv run surya demo --all
 ```powershell
 start runs\report\index.html
 ```
-Replay the recorded live responses: `$env:SIE_FIXTURES="live"` as well. Tests: 206 (`uv run pytest -q`), ruff clean, `tools/scan_pii.py` = 0.
+Replay the recorded live responses: `$env:SIE_FIXTURES="live"` as well. Tests: 224 (`uv run pytest -q`), ruff clean, `tools/scan_pii.py` = 0.
 
 ## Data and honesty
 - Every document, photo, name and number is forged (`tools/forge_case.py`).

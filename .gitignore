@@ -10,3 +10,6 @@ runs/
 artifacts/*.mp4
 video/.hyperframes/
 video/node_modules/
+
+# built by tools/build_site.py
+docs/site/dist/

@@ -1,6 +1,6 @@
 # Surya Desk — demo walkthrough (≈2:45)
 
-By Swarit Sharma · Team BilotaAI (Solo Developer). Live workbench: https://swaritbkp.github.io/Inferathon/. Everything below runs offline with no key. Synthetic data only; every form, quote and message is MOCK.
+By Swarit Sharma · Team BilotaAI (Solo Developer). Landing page: https://swaritbkp.github.io/Inferathon/ · workbench: https://swaritbkp.github.io/Inferathon/runs/report/index.html · user guide: https://swaritbkp.github.io/Inferathon/guide.html. Everything below runs offline with no key. Synthetic data only; every form, quote and message is MOCK.
 
 ## Setup (once)
 ```powershell

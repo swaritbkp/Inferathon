@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Surya Desk · PM Surya Ghar subsidy desk by Team BilotaAI</title>
+<meta name="description" content="Design, quote, verify and protect PM Surya Ghar rooftop-solar subsidies on 15 Superlinked SIE models. Synthetic data, MOCK only.">
+<style>
+:root{
+  --ground:#eef1f0;--panel:#ffffff;--panel2:#f4f7f6;--ink:#14212b;--muted:#566472;--line:#d8dfdd;
+  --brand:#0e3b3d;--brand-ink:#f2f7f6;--sun:#d99510;--sun-soft:#fbefd2;--sun-ink:#2b1d00;
+  --bp:#123a5c;--bp-line:#5f8fb8;--bp-ink:#dbe8f4;--ok:#1d7448;
+  --sans:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Roboto,sans-serif;
+  --mono:"Cascadia Mono",ui-monospace,Consolas,"SF Mono",monospace;
+  --wrap:1180px;
+}
+@media (prefers-color-scheme:dark){:root{
+  --ground:#0d1316;--panel:#141b1f;--panel2:#1a2227;--ink:#e5ebee;--muted:#9ba8b3;--line:#26313a;
+  --brand:#0a2a2c;--brand-ink:#e6f2f0;--sun:#f2b33d;--sun-soft:#3a2c0d;--sun-ink:#231700;--bp:#0f2c47;--ok:#4fbf83;
+}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--ground);color:var(--ink);font:16px/1.6 var(--sans);font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px;border-radius:6px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 28px}
+img{max-width:100%;display:block}
+
+/* nav */
+.top{position:sticky;top:0;z-index:20;background:var(--brand);color:var(--brand-ink)}
+.top .wrap{display:flex;align-items:center;gap:22px;height:60px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:17px;white-space:nowrap}
+.brand small{font-weight:500;opacity:.75;font-size:13px}
+.links{display:flex;gap:18px;margin-left:auto;font-size:14.5px}
+.links a{text-decoration:none;opacity:.85}.links a:hover{opacity:1;text-decoration:underline}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:10px 20px;font-weight:650;font-size:15px;text-decoration:none;border:1px solid transparent;white-space:nowrap;cursor:pointer;font-family:inherit}
+.btn.primary{background:var(--sun);color:var(--sun-ink)}
+.btn.primary:hover{filter:brightness(1.05)}
+.btn.ghost{border-color:var(--line);background:var(--panel);color:var(--ink)}
+.btn.ghost:hover{border-color:var(--ink)}
+.top .btn{padding:7px 16px;font-size:14px}
+.badge{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:9px 16px;font-size:14px;color:var(--muted);border:1px dashed var(--line);text-decoration:none}
+
+/* hero */
+.hero{padding:64px 0 40px}
+.hero .wrap{display:grid;grid-template-columns:1.08fr .92fr;gap:56px;align-items:center}
+.eyebrow{font-size:14px;color:var(--muted);margin:0 0 18px}
+h1{font-size:clamp(34px,4.4vw,56px);line-height:1.06;letter-spacing:-.025em;margin:0 0 22px;font-weight:760;max-width:19ch}
+.sub{font-size:19px;color:var(--muted);max-width:56ch;margin:0 0 30px}
+.sub b{color:var(--ink);font-weight:650}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.plate{background:var(--bp);border-radius:18px;padding:16px;box-shadow:0 30px 60px -30px rgba(18,58,92,.6)}
+.plate img{border-radius:8px}
+.plate p{margin:10px 4px 0;color:var(--bp-ink);font-size:13px;opacity:.85}
+
+/* dimension line: the one bold element */
+.dim{background:var(--bp);color:var(--bp-ink);margin-top:8px;
+  background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:24px 24px}
+.dim .wrap{padding-top:34px;padding-bottom:30px}
+.dim .rule{position:relative;height:56px;margin:0 6px}
+.dim .line{position:absolute;left:0;right:0;top:28px;border-top:1.5px solid var(--bp-line)}
+.dim .end{position:absolute;top:14px;height:28px;border-left:1.5px solid var(--bp-line)}
+.dim .end.l{left:0}.dim .end.r{right:0}
+.dim .arrow{position:absolute;top:23px;width:0;height:0;border:5px solid transparent}
+.dim .arrow.l{left:0;border-right:9px solid var(--bp-line);border-left:0}
+.dim .arrow.r{right:0;border-left:9px solid var(--bp-line);border-right:0}
+.dim .tick{position:absolute;left:0;top:0;height:56px;border-left:3px solid #f2b33d}
+.dim .lab{display:flex;justify-content:space-between;gap:24px;align-items:flex-start;flex-wrap:wrap}
+.dim .lab b{display:block;font-size:clamp(28px,3.4vw,44px);letter-spacing:-.02em;line-height:1.1;color:#fff}
+.dim .lab .a b{color:#f2b33d}
+.dim .lab span{font-size:14.5px;opacity:.85}
+.dim .lab .r{text-align:right}
+.dim .note{margin:16px 0 0;font-size:13.5px;opacity:.75;max-width:80ch}
+
+/* proof strip */
+section{padding:72px 0}
+h2{font-size:clamp(26px,2.8vw,36px);letter-spacing:-.02em;line-height:1.15;margin:0 0 12px;font-weight:740;max-width:30ch}
+.lede{color:var(--muted);font-size:17.5px;max-width:66ch;margin:0 0 34px}
+.proof{padding:0;margin-top:-1px}
+.kpis{display:grid;grid-template-columns:repeat(6,1fr);background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-top:36px}
+.kpi{padding:22px 20px;border-left:1px solid var(--line)}
+.kpi:first-child{border-left:0}
+.kpi b{display:block;font-size:clamp(22px,1.9vw,30px);white-space:nowrap;letter-spacing:-.02em;line-height:1.1;font-weight:760}
+.kpi span{display:block;font-size:13.5px;color:var(--muted);margin-top:6px;line-height:1.35}
+.src{font-size:13px;color:var(--muted);margin:12px 2px 0}
+.src code{font-family:var(--mono);font-size:12.5px}
+
+/* lifecycle */
+.stages{list-style:none;margin:0;padding:0;counter-reset:s}
+.stage{display:grid;grid-template-columns:72px minmax(0,.9fr) minmax(0,1.1fr);gap:28px;padding:34px 0;border-top:1px solid var(--line);align-items:start}
+.stage:last-child{border-bottom:1px solid var(--line)}
+.num{counter-increment:s;width:52px;height:52px;border-radius:50%;border:1.5px solid var(--brand);display:grid;place-items:center;font-weight:700;font-size:19px;color:var(--brand)}
+@media (prefers-color-scheme:dark){.num{border-color:var(--muted);color:var(--ink)}}
+.num::before{content:counter(s)}
+.stage h3{font-size:24px;margin:6px 0 8px;letter-spacing:-.01em}
+.stage p{margin:0 0 14px;color:var(--muted)}
+.call{border-left:3px solid var(--sun);background:var(--panel);padding:12px 16px;border-radius:0 10px 10px 0;font-size:15px;margin:0 0 10px}
+.call b{display:block;color:var(--ink)}
+.call span{color:var(--muted)}
+.shot{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px}
+.shot img{border-radius:6px}
+.shot.pair{display:grid;grid-template-columns:1.6fr 1fr;gap:8px;align-items:start}
+
+/* why */
+.why .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.why dl{margin:0}
+.why dt{font-weight:680;font-size:17px;margin-top:20px}
+.why dd{margin:4px 0 0;color:var(--muted)}
+.why dt:first-child{margin-top:0}
+.scale{width:100%;border-collapse:collapse;margin-top:10px;font-size:14.5px}
+.scale th,.scale td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line)}
+.scale th{color:var(--muted);font-weight:600}
+.scale td:not(:first-child),.scale th:not(:first-child){text-align:right}
+
+/* quickstart */
+.qs{background:var(--panel2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.tabs{display:inline-flex;gap:4px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px;margin-bottom:16px}
+.tabs button{border:0;background:none;padding:7px 16px;border-radius:999px;font:600 14px var(--sans);color:var(--muted);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--brand);color:var(--brand-ink)}
+.cmds{list-style:none;margin:0;padding:0;max-width:860px}
+.cmds li{display:flex;align-items:center;gap:12px;background:#0f1a1c;color:#d6e4e2;border-radius:10px;padding:12px 12px 12px 18px;margin-bottom:10px;font:14.5px/1.5 var(--mono)}
+.cmds code{flex:1;overflow-x:auto;white-space:pre}
+.copy{flex:none;border:1px solid #2f4446;background:#162527;color:#d6e4e2;border-radius:8px;padding:6px 12px;font:600 13px var(--sans);cursor:pointer}
+.copy:hover{border-color:#f2b33d}
+.copy.done{color:#7ee2a0;border-color:#7ee2a0}
+.mock{margin-top:26px;display:flex;gap:12px;align-items:flex-start;max-width:860px;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--sun);border-radius:10px;padding:12px 16px;font-size:14.5px;color:var(--muted)}
+.mock b{color:var(--ink)}
+[hidden]{display:none!important}
+
+footer{padding:40px 0 56px;font-size:14px;color:var(--muted)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center}
+footer b{color:var(--ink)}
+footer nav{display:flex;gap:18px;margin-left:auto}
+
+@media (max-width:1100px){
+  .kpis{grid-template-columns:repeat(3,1fr)}
+  .kpi:nth-child(4){border-left:0}
+  .kpi:nth-child(n+4){border-top:1px solid var(--line)}
+}
+@media (max-width:900px){
+  .hero .wrap,.why .wrap{grid-template-columns:1fr;gap:36px}
+  .stage{grid-template-columns:52px minmax(0,1fr);gap:18px}
+  .stage .shot{grid-column:1/-1}
+  .links{display:none}
+  .top .btn{margin-left:auto}
+}
+@media (max-width:560px){
+  .wrap{padding:0 18px}
+  .hero{padding-top:40px}
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .kpi{border-left:1px solid var(--line)!important;border-top:1px solid var(--line)}
+  .kpi:nth-child(odd){border-left:0!important}
+  .kpi:nth-child(-n+2){border-top:0}
+  .shot.pair{grid-template-columns:1fr}
+  .brand small{display:none}
+  .dim .lab .r{text-align:left}
+  section{padding:52px 0}
+  .cmds li{font-size:13px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="9" cy="8" r="4.5" fill="#f2b33d"/><path d="M3 21 L9 14 H23 L17 21 Z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 17.5 H20" stroke="currentColor" stroke-width="1.2"/></svg>Surya Desk <small>by BilotaAI</small></a>
+    <nav class="links" aria-label="Site">
+      <a href="./runs/report/index.html">Workbench</a>
+      <a href="./deck.html">Pitch deck</a>
+      <a href="./guide.html">User guide</a>
+      <a href="{{REPO_URL}}">GitHub</a>
+    </nav>
+    <a class="btn primary" href="./runs/report/index.html">Open workbench</a>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Superlinked × GeekRoom Infer-a-Thon, Track 1. Built by Swarit Sharma, Team BilotaAI.</p>
+      <h1>₹0.42 ($0.005) of specialised AI protecting ₹30,000–₹78,000 in solar subsidies</h1>
+      <p class="sub"><b>Design → Quote → Verify → Protect.</b> A desk for small PM Surya Ghar installers that sizes the rooftop plant, checks the messy WhatsApp inspection evidence with 15 live Superlinked SIE models, and stops paperwork delays and bank-change fraud before the DISCOM inspection.</p>
+      <div class="ctas">
+        <a class="btn primary" href="./runs/report/index.html">Open interactive workbench</a>
+        <a class="btn ghost" href="./deck.html">View the 9-slide deck</a>
+        <a class="btn ghost" href="./guide.html">Read the user guide</a>
+        {{VIDEO_CTA}}
+      </div>
+    </div>
+    <figure class="plate" style="margin:0">
+      <img src="{{IMG:blueprint}}" width="800" height="770" alt="Roof blueprint from the Design Studio: a 3.24 kW plan of six 540 Wp panels inside the 2 ft edge setback on a 25.1 by 16.7 ft roof">
+      <p>Design Studio, case C1: six 540 Wp panels inside the edge setback, drawn to scale.</p>
+    </figure>
+  </div>
+</section>
+
+<div class="dim" role="img" aria-label="Drawn to scale: ₹0.42 of inference per case against a ₹78,000 subsidy is one 185,000th of the line">
+  <div class="wrap">
+    <div class="lab">
+      <div class="a"><b>₹0.42</b><span>SIE inference per case, measured live</span></div>
+      <div class="r"><b>₹78,000</b><span>central subsidy on a 3 kW+ home</span></div>
+    </div>
+    <div class="rule"><div class="line"></div><div class="end l"></div><div class="end r"></div><div class="arrow l"></div><div class="arrow r"></div><div class="tick"></div></div>
+    <p class="note">Drawn to scale, the cost of checking a case is the amber hairline at the left: one 185,000th of the subsidy it protects. Measured: $0.00496 per case over about 175 SIE calls, at ₹85 per dollar.</p>
+  </div>
+</div>
+
+<section class="proof" aria-label="Measured live results">
+  <div class="wrap">
+    <div class="kpis">
+      <div class="kpi"><b>15</b><span>SIE Serverless models, verified live</span></div>
+      <div class="kpi"><b>238/238</b><span>document fields read correctly</span></div>
+      <div class="kpi"><b>0/65</b><span>wrong matches accepted</span></div>
+      <div class="kpi"><b>9/9</b><span>expected holds caught</span></div>
+      <div class="kpi"><b>₹0.42 · 3.6 s</b><span>SIE cost and time per case</span></div>
+      <div class="kpi"><b>206+ · 0</b><span>tests passing, PII leaks</span></div>
+    </div>
+    <p class="src">Live run on 7 Dec 2026, unedited: <code>docs/eval-live.json</code>. 14 of 16 cases reached the right readiness; the miss that matters is shown below.</p>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <h2>One customer, four stages</h2>
+    <p class="lede">Every screen below is a capture of the workbench running the five synthetic demo cases on recorded live SIE responses.</p>
+    <ol class="stages">
+      <li class="stage">
+        <div class="num" aria-hidden="true"></div>
+        <div>
+          <h3>Design</h3>
+          <p>The sanctioned load comes off the bill. Three costed options follow, each with the 3-tier central subsidy, payback and a roof blueprint.</p>
+          <div class="call"><b>C4: non-ALMM auto-rescue</b><span>The crew fitted SOLARX SX-M550-MONO, which is not on the approved list. Verify holds it; Design Studio rebuilds the quote around MOCK-0417 PENTARAY PR-M540-HC.</span></div>
+        </div>
+        <div class="shot pair"><img src="{{IMG:options}}" width="900" height="398" alt="Three costed options for C1: Subsidy Sweet-Spot 3.24 kW, Full Bill Offset 3.24 kW, Compact Roof-Safe 2.16 kW"><img src="{{IMG:rescue}}" width="397" height="247" alt="C4 auto-rescue badge: non-ALMM module replaced with an approved one"></div>
+      </li>
+      <li class="stage">
+        <div class="num" aria-hidden="true"></div>
+        <div>
+          <h3>Quote</h3>
+          <p>Qwen3.8 writes the quote in English and Hindi. Any number that is not in the design sends it back to the template.</p>
+          <div class="call"><b>10/10 quotes guard-safe, all held</b><span>Qwen3Guard rates both languages. A quote commits money, so it waits for the installer.</span></div>
+        </div>
+        <div class="shot"><img src="{{IMG:quote}}" width="900" height="335" alt="Bilingual quote panel: English and Hindi drafts, each guard: safe and needs installer approval"></div>
+      </li>
+      <li class="stage">
+        <div class="num" aria-hidden="true"></div>
+        <div>
+          <h3>Verify</h3>
+          <p>Bills, IDs, passbooks, site photos and Hindi voice notes are checked the way the inspector will check them, against 22 cited rules.</p>
+          <div class="call"><b>C2 asks at 0.899 against a 0.90 bar</b><span>The passbook says "H. K. Sandhu". The bar was not lowered to pass our own demo, so the desk asks.</span></div>
+          <div class="call"><b>C3: two OCRs disagree, nothing is invented</b><span>The crew gets a Hindi request for a close-up of the inverter sticker.</span></div>
+        </div>
+        <div class="shot"><img src="{{IMG:c2}}" width="832" height="617" alt="C2 callout: name score 0.899 on a 0.85 to 0.95 scale with the 0.90 bar marked"></div>
+      </li>
+      <li class="stage">
+        <div class="num" aria-hidden="true"></div>
+        <div>
+          <h3>Protect</h3>
+          <p>Replies go out in the sender's language, PII is masked first, and anything that moves money waits for a person.</p>
+          <div class="call"><b>C5: bank change locked with a fraud flag</b><span>After <code>surya approve C5 C5-A-bank-change --reject</code>, the account first on file stays and the balance payment still waits.</span></div>
+        </div>
+        <div class="shot"><img src="{{IMG:c5after}}" width="832" height="617" alt="C5 after the installer rejects the bank change: DOC-BANK-CHANGE passes, balance payment pending"></div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="why" id="why">
+  <div class="wrap">
+    <div>
+      <h2>Why 15 specialised models beat one frontier LLM</h2>
+      <p class="lede">Cost is the smallest reason.</p>
+      <dl>
+        <dt>Calibrated provenance</dt><dd>Boxes from Grounding DINO, character spans from GLiNER2, a score on every match. C2's name is 0.899, not a confident sentence.</dd>
+        <dt>Independent cross-checks</dt><dd>Two OCRs must agree; a separate guard and a MADLAD back-translation check the drafter instead of it grading itself.</dd>
+        <dt>Privacy first, residency possible</dt><dd>superlinked/pii-redact masks KYC text before any generation. SIE is open source (Apache-2.0) and can be self-hosted in India; this build uses SIE Serverless.</dd>
+        <dt>Surgical ablations</dt><dd>Swap one model and score it: reranker 16/16 against embeddings alone 15/16; requiring DINO and OWLv2 to agree would ask on all 16 cases (0/16 against 15/16 for DINO alone).</dd>
+      </dl>
+    </div>
+    <div>
+      <h2>Built to run, not just to demo</h2>
+      <p class="lede">Four properties any installer or state desk would need.</p>
+      <dl>
+        <dt>Security</dt><dd>One network module, enforced by a test. No portal, WhatsApp, SMS or email code exists. Aadhaar is masked to the last 4 everywhere.</dd>
+        <dt>Four-layer guardrails</dt><dd>PII masked first; cited deterministic rules that ask instead of guessing; a drafter checked by a separate guard (30/30 legitimate replies passed, 2/2 bait texts blocked in the T00 probe); a human lock on money.</dd>
+        <dt>Observability</dt><dd>Every SIE call is logged to <code>runs/&lt;case&gt;/sie_calls.jsonl</code> with stage, model, latency, cost and cache hit, and traced per stage in the workbench.</dd>
+        <dt>Scalability, projected</dt><dd>Stateless per-case runs and a digest-keyed cache. At the measured $0.00496 per case and 40 cases per installer a month:
+          <table class="scale"><thead><tr><th>Scale</th><th>Cases / month</th><th>SIE / month</th></tr></thead>
+          <tbody><tr><td>1 installer</td><td>40</td><td>$0.20</td></tr><tr><td>100 installers</td><td>4,000</td><td>$19.84</td></tr><tr><td>1,000 installers</td><td>40,000</td><td>$198.40</td></tr></tbody></table>
+          A projection from measured cost, not a load test.</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="qs" id="quickstart">
+  <div class="wrap">
+    <h2>Replay every case in 60 seconds</h2>
+    <p class="lede">No key and no network: the recorded live SIE responses ship with the repository.</p>
+    <div class="tabs" role="tablist" aria-label="Shell">
+      <button role="tab" id="tab-ps" aria-selected="true" aria-controls="cmd-ps">PowerShell</button>
+      <button role="tab" id="tab-sh" aria-selected="false" aria-controls="cmd-sh">Bash</button>
+    </div>
+    <ul class="cmds" id="cmd-ps" role="tabpanel" aria-labelledby="tab-ps">
+      <li><code>uv sync</code><button class="copy" type="button">Copy</button></li>
+      <li><code>$env:SIE_MODE="replay"; $env:SIE_FIXTURES="live"; uv run surya demo --all</code><button class="copy" type="button">Copy</button></li>
+      <li><code>start runs\report\index.html</code><button class="copy" type="button">Copy</button></li>
+    </ul>
+    <ul class="cmds" id="cmd-sh" role="tabpanel" aria-labelledby="tab-sh" hidden>
+      <li><code>uv sync</code><button class="copy" type="button">Copy</button></li>
+      <li><code>SIE_MODE=replay SIE_FIXTURES=live uv run surya demo --all</code><button class="copy" type="button">Copy</button></li>
+      <li><code>open runs/report/index.html</code><button class="copy" type="button">Copy</button></li>
+    </ul>
+    <p class="src">Clone first: <code>git clone {{REPO_URL}}</code>. Leave out <code>SIE_FIXTURES</code> to replay the synthetic fixtures instead.</p>
+    <div class="mock"><span><b>Synthetic data, MOCK only.</b> Every document, photo, name and voice note is forged or text-to-speech. Forms are stamped "MOCK — not submitted"; nothing is filed with any portal or sent to anyone.</span></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Built by <b>{{ATTRIBUTION}}</b> · MIT License</span>
+    <nav aria-label="Footer">
+      <a href="{{REPO_URL}}">GitHub</a>
+      <a href="./runs/report/index.html">Workbench</a>
+      <a href="./deck.html">Pitch deck</a>
+      <a href="./guide.html">User guide</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var tabs=[document.getElementById("tab-ps"),document.getElementById("tab-sh")];
+  tabs.forEach(function(t){t.addEventListener("click",function(){
+    tabs.forEach(function(o){var on=o===t;o.setAttribute("aria-selected",on);document.getElementById(o.getAttribute("aria-controls")).hidden=!on;});
+  });});
+  function copied(b){b.textContent="Copied";b.classList.add("done");setTimeout(function(){b.textContent="Copy";b.classList.remove("done");},1600);}
+  document.querySelectorAll(".copy").forEach(function(b){b.addEventListener("click",function(){
+    var text=b.parentNode.querySelector("code").textContent;
+    if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(text).then(function(){copied(b);},function(){fallback(text,b);});}
+    else fallback(text,b);
+  });});
+  function fallback(text,b){var ta=document.createElement("textarea");ta.value=text;ta.setAttribute("readonly","");ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy");copied(b);}catch(e){b.textContent="Select and copy";}document.body.removeChild(ta);}
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Surya Desk user guide · Team BilotaAI</title>
+<style>
+:root{
+  --ground:#eef1f0;--panel:#ffffff;--panel2:#f4f7f6;--ink:#14212b;--muted:#566472;--line:#d8dfdd;
+  --brand:#0e3b3d;--brand-ink:#f2f7f6;--sun:#d99510;--sun-ink:#2b1d00;
+  --sans:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Roboto,sans-serif;
+  --mono:"Cascadia Mono",ui-monospace,Consolas,"SF Mono",monospace;
+}
+@media (prefers-color-scheme:dark){:root{
+  --ground:#0d1316;--panel:#141b1f;--panel2:#1a2227;--ink:#e5ebee;--muted:#9ba8b3;--line:#26313a;--brand:#0a2a2c;--brand-ink:#e6f2f0;--sun:#f2b33d;--sun-ink:#231700;
+}}
+*{box-sizing:border-box}
+html{scroll-padding-top:76px}
+body{margin:0;background:var(--ground);color:var(--ink);font:16px/1.65 var(--sans);font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px;border-radius:6px}
+.top{position:sticky;top:0;z-index:20;background:var(--brand);color:var(--brand-ink)}
+.top .in{max-width:1180px;margin:0 auto;padding:0 28px;display:flex;align-items:center;gap:22px;height:60px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:17px;white-space:nowrap}
+.links{display:flex;gap:18px;margin-left:auto;font-size:14.5px}
+.links a{text-decoration:none;opacity:.85}.links a:hover{opacity:1;text-decoration:underline}
+.links a[aria-current]{opacity:1;text-decoration:underline;text-underline-offset:5px}
+.layout{max-width:1180px;margin:0 auto;padding:40px 28px 72px;display:grid;grid-template-columns:240px minmax(0,1fr);gap:56px}
+.toc{position:sticky;top:84px;align-self:start;font-size:14.5px}
+.toc p{margin:0 0 8px;color:var(--muted);font-weight:600}
+.toc ol{margin:0;padding-left:18px}
+.toc li{margin:6px 0}
+.toc a{text-decoration:none;color:var(--muted)}.toc a:hover{color:var(--ink)}
+article{max-width:780px;min-width:0}
+article a,td code{overflow-wrap:anywhere}
+h1{font-size:40px;letter-spacing:-.02em;line-height:1.1;margin:0 0 14px}
+h2{font-size:27px;letter-spacing:-.015em;margin:48px 0 12px;padding-top:20px;border-top:1px solid var(--line)}
+h3{font-size:19px;margin:30px 0 8px}
+p,li{color:var(--ink)}
+ul,ol{padding-left:22px}
+code{font-family:var(--mono);font-size:.88em;background:var(--panel2);border:1px solid var(--line);border-radius:5px;padding:1px 5px}
+.code{position:relative;margin:12px 0 16px}
+pre{margin:0;background:#0f1a1c;color:#d6e4e2;border-radius:10px;padding:14px 92px 14px 18px;overflow-x:auto;font:14px/1.55 var(--mono)}
+pre code{background:none;border:0;padding:0;font-size:inherit;color:inherit}
+.copy{position:absolute;top:9px;right:9px;border:1px solid #2f4446;background:#162527;color:#d6e4e2;border-radius:8px;padding:5px 11px;font:600 12.5px var(--sans);cursor:pointer}
+.copy:hover{border-color:#f2b33d}.copy.done{color:#7ee2a0;border-color:#7ee2a0}
+.tbl{overflow-x:auto;margin:12px 0 18px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+th{color:var(--muted);font-weight:600;background:var(--panel2)}
+.video{display:block;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--sun);border-radius:10px;padding:10px 14px;color:var(--muted)}
+footer{max-width:1180px;margin:0 auto;padding:0 28px 48px;color:var(--muted);font-size:14px}
+footer b{color:var(--ink)}
+@media (max-width:900px){.layout{grid-template-columns:1fr;gap:24px}.toc{position:static}.links{display:none}}
+@media (max-width:560px){.layout{padding:28px 18px 56px}h1{font-size:32px}pre{font-size:12.5px}}
+@media print{.top,.toc,.copy{display:none}.layout{display:block}pre{white-space:pre-wrap}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="brand" href="./index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="9" cy="8" r="4.5" fill="#f2b33d"/><path d="M3 21 L9 14 H23 L17 21 Z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 17.5 H20" stroke="currentColor" stroke-width="1.2"/></svg>Surya Desk</a>
+  <nav class="links" aria-label="Site">
+    <a href="./index.html">Home</a>
+    <a href="./runs/report/index.html">Workbench</a>
+    <a href="./deck.html">Pitch deck</a>
+    <a href="./guide.html" aria-current="page">User guide</a>
+    <a href="{{REPO_URL}}">GitHub</a>
+  </nav>
+</div></header>
+<div class="layout">
+  <nav class="toc" aria-label="Contents"><p>Contents</p>{{TOC}}</nav>
+  <article>
+{{BODY}}
+  </article>
+</div>
+<footer>Built by <b>{{ATTRIBUTION}}</b> · MIT License · Synthetic data, MOCK only.</footer>
+<script>
+(function(){
+  function copied(b){b.textContent="Copied";b.classList.add("done");setTimeout(function(){b.textContent="Copy";b.classList.remove("done");},1600);}
+  function fallback(t,b){var a=document.createElement("textarea");a.value=t;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();try{document.execCommand("copy");copied(b);}catch(e){b.textContent="Select and copy";}document.body.removeChild(a);}
+  document.querySelectorAll(".code").forEach(function(box){
+    var b=document.createElement("button");b.type="button";b.className="copy";b.textContent="Copy";box.appendChild(b);
+    b.addEventListener("click",function(){var t=box.querySelector("code").textContent.replace(/\n$/,"");
+      if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(function(){copied(b);},function(){fallback(t,b);});}else fallback(t,b);});
+  });
+})();
+</script>
+</body>
+</html>

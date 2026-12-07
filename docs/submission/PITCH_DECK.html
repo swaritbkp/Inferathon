@@ -54,13 +54,15 @@ td.n,th.n{text-align:right}
 .models .card div{font-family:"Cascadia Mono",ui-monospace,Consolas,monospace;font-size:13px;line-height:1.5;color:var(--ink)}
 .mark{width:44px;height:44px}
 .nav{position:fixed;bottom:12px;right:16px;color:#8fb;font:12px system-ui;opacity:.6}
+.home{position:fixed;top:10px;right:14px;z-index:5;font:600 12.5px system-ui,sans-serif;color:#566472;background:rgba(255,255,255,.85);border:1px solid #d8dfdd;border-radius:999px;padding:4px 12px;text-decoration:none}
+.home:hover,.home:focus-visible{color:#0e3b3d;border-color:#0e3b3d}
 @media (max-width:1300px),(max-height:740px){.slide{transform:scale(var(--fit,1))}}
 @media print{
   @page{size:1280px 720px;margin:0}
   html,body{background:none;height:auto}
   .deck{display:block}
   .slide{display:flex!important;transform:none!important;page-break-after:always;break-after:page;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  .nav{display:none}
+  .nav,.home{display:none!important}
 }
 </style>
 </head>
@@ -252,8 +254,12 @@ td.n,th.n{text-align:right}
 
 </div>
 <div class="nav">← → or Space · P to print</div>
+<a id="home" class="home" href="index.html" hidden>Surya Desk home</a>
 <script>
 (function(){
+  // Home link only on the hosted site; the root deck links ./index.html, the workbench copy ../../index.html.
+  const home=document.getElementById("home");
+  if(location.protocol.startsWith("http")){ if(location.pathname.includes("/runs/report/")) home.href="../../index.html"; home.hidden=false; }
   const s=[...document.querySelectorAll(".slide")]; let i=0;
   const fit=()=>document.documentElement.style.setProperty("--fit", Math.min(innerWidth/1280, innerHeight/720, 1));
   fit(); addEventListener("resize", fit);
