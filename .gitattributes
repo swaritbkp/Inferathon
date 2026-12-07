@@ -1,0 +1,7 @@
+# Replay fixtures are keyed by file digests: case inputs must check out byte-identical on every OS.
+data/** -text
+*.pdf binary
+*.jpg binary
+*.jpeg binary
+*.png binary
+*.opus binary
