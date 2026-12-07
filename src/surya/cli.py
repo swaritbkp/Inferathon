@@ -18,6 +18,7 @@ from surya.match import match_case
 from surya.ocr import ocr_case
 from surya.photo_check import photo_check_case
 from surya.redact import redact_case
+from surya.rules import compute_case_readiness, decide_case, recheck_case
 from surya.sie_client import ROOT as SIE_ROOT
 from surya.sie_client import SIEReplayMissing, _is_number, estimate_cost
 from surya.translate import translate_case
@@ -252,6 +253,29 @@ def match(
         raise typer.Exit(code=1) from exc
     target = out or (ROOT / "runs" / case_id / "matches.json")
     typer.echo(f"Matched {len(records)} checks for {case_id} -> {target}")
+
+
+@app.command()
+def decide(
+    case_id: Annotated[str, typer.Argument(help="Case ID under data/cases/")],
+    changed: Annotated[
+        list[str] | None,
+        typer.Option("--changed", help="Changed input key(s) for incremental depends_on re-check."),
+    ] = None,
+    out: Annotated[Path | None, typer.Option("--out", help="Override output verdicts.json path.")] = None,
+) -> None:
+    """Evaluate cited rules into runs/<case_id>/verdicts.json (T14)."""
+    try:
+        if changed:
+            verdicts = recheck_case(case_id, changed, out_path=out, root=ROOT)
+        else:
+            verdicts = decide_case(case_id, out_path=out, root=ROOT)
+        readiness = compute_case_readiness(case_id, verdicts, root=ROOT)
+    except (FileNotFoundError, OSError, TypeError, ValueError, KeyError, ValidationError, SIEReplayMissing, RuntimeError, yaml.YAMLError) as exc:
+        typer.echo(f"Error: {exc}", err=True)
+        raise typer.Exit(code=1) from exc
+    target = out or (ROOT / "runs" / case_id / "verdicts.json")
+    typer.echo(f"Decided {len(verdicts)} rules for {case_id} (readiness={readiness}) -> {target}")
 
 
 @app.command()

@@ -105,3 +105,10 @@
 - Eval (replay): stages 1–8 green on C1–C5 and E1–E11; full `surya eval` pending T20.
 - SIE: 323 new replay fixtures across C3–C5 + E1–E11, 0 live calls (`SIE_MODE=replay`).
 - Next: T14 Rules engine (load `rules/claims/*.yaml`, evaluate verdicts with reason codes + citations + `depends_on` → `verdicts.json`).
+
+## 2026-12-07 08:18 IST · T14 Rules engine
+- Changed: added `src/surya/rules.py` (loads all 22 cited rules from `rules/claims/*.yaml`, evaluates `DOC-*`/`MOD-*`/`DEF-15-DAY`/`PH-*`/`MSG-*`, `compute_readiness()` / `compute_case_readiness()`, `depends_on` `affected_rules()` / `recheck_case()`, PII-masked `decide_text_claim()` helper for optional `gliner2.5-multi-decide`, `schemas/verdict.schema.json` validation), wired `surya decide <case_id> [--changed ...]` in `src/surya/cli.py`, and added `tests/test_t14_rules.py`; reviewed in `docs/reviews/T14.md` and fixed all 3 should-fixes + Nits 1 & 3 (`rules/` untouched).
+- Tests: 112/112 (`uv run pytest -v`), `uv run ruff check .` clean, `uv run python tools/scan_pii.py` 0 violations.
+- Eval (replay): C1=`ready_for_inspection`, C2=`ready_for_inspection` (with photo checks), C3=`needs_fixes`, C4=`on_hold`, C5=`hold_money`; E1–E11 verdicts verified.
+- SIE: 0 new live calls (`SIE_MODE=replay`; optional `decider` skipped unless `--decider` / `optional=False` fixture present).
+- Next: T15 Mock forms (subsidy + net-metering JSON + PDF stamped "MOCK — not submitted").

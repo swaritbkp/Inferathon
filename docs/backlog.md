@@ -22,7 +22,7 @@
 - [x] **T11 Voice notes** — Whisper → translator per D-T00 → GLiNER2 (module count, serials spoken, status); Hindi only; a Punjabi clip is not transcribed for facts, it triggers a polite ask for the detail in Hindi, English or a photo.
 - [x] **T12 Matching** — names (use the English name line on each document; Devanagari → Latin where needed, token sort, initials) + bge-m3; consumer vs meter no.; ALMM via bge-m3 top-20 → reranker; serial sets; decisions match/ask/no_match with explanation.
 - [x] **T13 C3, C4, C5 forged** — all 5 demo cases + E1–E10 variants.
-- [ ] **T14 Rules engine** — load `rules/claims/*.yaml`, evaluate in code, verdicts with reason codes + source; readiness roll-up; `depends_on` for incremental re-check.
+- [x] **T14 Rules engine** — load `rules/claims/*.yaml`, evaluate in code, verdicts with reason codes + source; readiness roll-up; `depends_on` for incremental re-check.
 - [ ] **T15 Mock forms** — subsidy application + net-metering application JSON + PDF stamped "MOCK — not submitted"; `missing` and `blocking_verdicts` lists.
 - [ ] **T16 Replies** — build ask list from verdicts → Qwen3 drafts in recipient's language → back-translate → `drafts.json`.
 - [ ] **T17 Guard** — Qwen3Guard + MSG-* rule checks; blocked drafts not sendable; E10 bait caught.
