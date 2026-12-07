@@ -420,6 +420,9 @@ def test_forge_case_determinism_c3_to_c5_and_variants(tmp_path: Path) -> None:
         items_b = forge_case(case_yaml, out_dir=out_b, seed=42)
         assert items_a == items_b
         assert _snapshot_tree(out_a) == _snapshot_tree(out_b), f"Non-deterministic forge for {cid}"
+        assert _snapshot_tree(out_a) == _snapshot_tree(ROOT / "data" / "cases" / cid / "whatsapp"), (
+            f"Committed whatsapp bundle drifted from forge_case for {cid}"
+        )
 
     var_a = tmp_path / "var_a"
     var_b = tmp_path / "var_b"
@@ -428,6 +431,11 @@ def test_forge_case_determinism_c3_to_c5_and_variants(tmp_path: Path) -> None:
     assert list(res_a.keys()) == [f"E{i}" for i in range(1, 12)]
     assert res_a == res_b
     assert _snapshot_tree(var_a) == _snapshot_tree(var_b)
+    for idx in range(1, 12):
+        eid = f"E{idx}"
+        assert _snapshot_tree(var_a / eid) == _snapshot_tree(ROOT / "data" / "cases" / eid), (
+            f"Committed variant bundle drifted from generate_variants for {eid}"
+        )
 
 
 def test_forge_case_and_ocr_negative_cases(tmp_path: Path, monkeypatch) -> None:
