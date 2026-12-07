@@ -34,15 +34,19 @@ def _load_yaml(root: Path, rel: str) -> dict[str, Any]:
     return yaml.safe_load(path.read_text(encoding="utf-8")) or {}
 
 
-def _resolve_media_path(wa_dir: Path, rel_path: str) -> Path:
-    if not rel_path or Path(rel_path).is_absolute():
+def _validate_rel_path(wa_dir: Path, rel_path: str) -> Path:
+    rel = Path(rel_path) if rel_path else None
+    if not rel_path or rel is None or rel.is_absolute() or bool(rel.drive):
         raise ValueError(f"Invalid relative image path: {rel_path!r}")
     base = wa_dir.resolve()
-    target = (base / rel_path).resolve()
-    try:
-        target.relative_to(base)
-    except ValueError as exc:
-        raise ValueError(f"Path traversal in image reference: {rel_path!r}") from exc
+    target = (base / rel).resolve()
+    if not target.is_relative_to(base):
+        raise ValueError(f"Path traversal in image reference: {rel_path!r}")
+    return target
+
+
+def _resolve_media_path(wa_dir: Path, rel_path: str) -> Path:
+    target = _validate_rel_path(wa_dir, rel_path)
     if not target.is_file():
         raise FileNotFoundError(f"Missing document image for OCR: {target}")
     return target
@@ -135,12 +139,8 @@ def _is_ocr_target(item: dict[str, Any], wa_dir: Path) -> bool:
     if kind == "image":
         return True
     if kind == "pdf":
-        raw_path = str(item.get("path") or "")
-        if not raw_path or Path(raw_path).is_absolute():
-            return False
-        base = wa_dir.resolve()
-        target = (base / raw_path).resolve()
-        return target.is_relative_to(base) and target.is_file()
+        # Escaping/invalid PDF paths fail loudly via _validate_rel_path; unbacked PDFs skip (legacy T4 compat).
+        return _validate_rel_path(wa_dir, str(item.get("path") or "")).is_file()
     return False
 
 

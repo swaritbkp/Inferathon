@@ -469,21 +469,26 @@ def test_forge_case_and_ocr_negative_cases(tmp_path: Path, monkeypatch) -> None:
     traversal_pdf_item = {"item_id": "NEG-2", "kind": "pdf", "doc_type": "bill", "path": "../../../secret.pdf"}
     audio_item = {"item_id": "NEG-3", "kind": "audio", "doc_type": "bill", "path": "PTT-0001.opus"}
     assert _is_ocr_target(missing_pdf_item, wa_dir) is False
-    assert _is_ocr_target(traversal_pdf_item, wa_dir) is False
+    with pytest.raises(ValueError):
+        _is_ocr_target(traversal_pdf_item, wa_dir)
     assert _is_ocr_target(audio_item, wa_dir) is False
 
     with pytest.raises(ValueError):
         _resolve_media_path(wa_dir, "../../../secret.pdf")
+    with pytest.raises(ValueError):
+        _resolve_media_path(wa_dir, "C:secret.pdf")
     with pytest.raises(FileNotFoundError):
         _resolve_media_path(wa_dir, "BILL-MISSING.pdf")
 
-    (runs_dir / "classified.json").write_text(
-        json.dumps([missing_pdf_item, traversal_pdf_item, audio_item]),
-        encoding="utf-8",
-    )
     monkeypatch.setenv("SIE_MODE", "replay")
     monkeypatch.setattr(sie_client, "ROOT", tmp_path)
     monkeypatch.setattr(sie_client, "FIXTURES", ROOT / "tests" / "fixtures" / "sie")
+
+    (runs_dir / "classified.json").write_text(json.dumps([traversal_pdf_item]), encoding="utf-8")
+    with pytest.raises(ValueError):
+        ocr_case(case_id, root=tmp_path)
+
+    (runs_dir / "classified.json").write_text(json.dumps([missing_pdf_item, audio_item]), encoding="utf-8")
     readings = ocr_case(case_id, root=tmp_path)
     assert readings == []
 
