@@ -1,5 +1,8 @@
 # Decisions log (newest first). Format in templates/decision-entry.md.
 
+## D-011 · 7 Dec 2026 · Forms fill only verdict-cleared fields; synthetic fixtures via tools/synth_fixtures.py
+Context: T15 needs to decide what a mock form shows when a rule is on hold; C2 lacked photo replay fixtures. Decision: A form field is filled only when every rule that governs it (`FIELD_GATES`) is pass/not_applicable, otherwise it is null and listed in `missing`; the bank account first on file stays until the installer approves a change. Missing offline fixtures are written by `tools/synth_fixtures.py` from the case's own forged inputs and tagged `synthetic_offline_fixture_D008`. Why: never guess (rules/safety.md #3, #4); keeps the full pipeline reproducible offline. Revisit if: live recordings replace the synthetic fixtures (SIE_MODE=record).
+
 ## D-010 · 5 Dec 2026 · Add ocr_min_conf threshold (0.75)
 Context: Stage 3 (`src/surya/ocr.py`) needs a confidence threshold to trigger `ocr_fallback` (`lightonocr`) and set `needs_rerun` on document OCR reads (`glm-ocr`).
 Decision: Set `ocr_min_conf: 0.75` in `config/thresholds.yaml` (distinct from `ocr_serial_min_conf: 0.80` used for cropped serial/meter reads).

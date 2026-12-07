@@ -1,0 +1,10 @@
+{
+ "method": "ocr",
+ "model": "glm-ocr",
+ "replay_source": "synthetic_offline_fixture_D008",
+ "response": {
+  "text": "GPS Map Camera\nLudhiana, Punjab, India\nLat 30.901 deg  Long 75.8573 deg\n29/11/2026 15:25 IST",
+  "markdown": "GPS Map Camera\nLudhiana, Punjab, India\nLat 30.901 deg  Long 75.8573 deg\n29/11/2026 15:25 IST",
+  "confidence": 0.95
+ }
+}

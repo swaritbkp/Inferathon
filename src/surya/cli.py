@@ -13,6 +13,7 @@ from jsonschema import ValidationError
 
 from surya.classify import classify_case
 from surya.extract import extract_case
+from surya.forms import generate_forms
 from surya.ingest import ingest_case
 from surya.match import match_case
 from surya.ocr import ocr_case
@@ -276,6 +277,24 @@ def decide(
         raise typer.Exit(code=1) from exc
     target = out or (ROOT / "runs" / case_id / "verdicts.json")
     typer.echo(f"Decided {len(verdicts)} rules for {case_id} (readiness={readiness}) -> {target}")
+
+
+@app.command()
+def forms(
+    case_id: Annotated[str, typer.Argument(help="Case ID under data/cases/")],
+    out_dir: Annotated[Path | None, typer.Option("--out-dir", help="Override output forms directory.")] = None,
+) -> None:
+    """Fill MOCK subsidy + net-metering forms (JSON + PDF) into runs/<case_id>/forms/ (T15)."""
+    try:
+        docs = generate_forms(case_id, out_dir=out_dir, root=ROOT)
+    except (FileNotFoundError, OSError, TypeError, ValueError, KeyError, ValidationError) as exc:
+        typer.echo(f"Error: {exc}", err=True)
+        raise typer.Exit(code=1) from exc
+    for d in docs:
+        typer.echo(
+            f"{d['form']}: missing={d['missing'] or 'none'} blocking={d['blocking_verdicts'] or 'none'}"
+            f" -> {d['pdf_path']} [MOCK - not submitted]"
+        )
 
 
 @app.command()

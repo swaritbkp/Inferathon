@@ -23,7 +23,7 @@
 - [x] **T12 Matching** — names (use the English name line on each document; Devanagari → Latin where needed, token sort, initials) + bge-m3; consumer vs meter no.; ALMM via bge-m3 top-20 → reranker; serial sets; decisions match/ask/no_match with explanation.
 - [x] **T13 C3, C4, C5 forged** — all 5 demo cases + E1–E10 variants.
 - [x] **T14 Rules engine** — load `rules/claims/*.yaml`, evaluate in code, verdicts with reason codes + source; readiness roll-up; `depends_on` for incremental re-check.
-- [ ] **T15 Mock forms** — subsidy application + net-metering application JSON + PDF stamped "MOCK — not submitted"; `missing` and `blocking_verdicts` lists.
+- [x] **T15 Mock forms** — subsidy application + net-metering application JSON + PDF stamped "MOCK — not submitted"; `missing` and `blocking_verdicts` lists.
 - [ ] **T16 Replies** — build ask list from verdicts → Qwen3 drafts in recipient's language → back-translate → `drafts.json`.
 - [ ] **T17 Guard** — Qwen3Guard + MSG-* rule checks; blocked drafts not sendable; E10 bait caught.
 - [ ] **T18 Approvals** — queue for bank-account change (fraud flag) and the installer's balance-payment request to the customer; approve/reject recorded in `approvals.json`.

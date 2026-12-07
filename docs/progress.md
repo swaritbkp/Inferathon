@@ -112,3 +112,10 @@
 - Eval (replay): C1=`ready_for_inspection`, C2=`ready_for_inspection` (with photo checks), C3=`needs_fixes`, C4=`on_hold`, C5=`hold_money`; E1–E11 verdicts verified.
 - SIE: 0 new live calls (`SIE_MODE=replay`; optional `decider` skipped unless `--decider` / `optional=False` fixture present).
 - Next: T15 Mock forms (subsidy + net-metering JSON + PDF stamped "MOCK — not submitted").
+
+## 2026-12-07 15:10 IST · T15 Mock forms
+- Changed: added `src/surya/forms.py` (subsidy + net-metering MOCK JSON + ReportLab PDF stamped "MOCK — not submitted" on every page; verdict-gated fields via `FIELD_GATES`; `missing` + `blocking_verdicts`; Aadhaar `XXXX XXXX nnnn`, account `XXXXnnnn`, safety-net masking; original bank account kept until a `bank_change` approval), `surya forms <case>`, `src/surya/pipeline.py` (`run_case`), `tests/conftest.py` (clean-clone pipeline fixture), `tools/synth_fixtures.py` + 4 C2 photo replay fixtures, `tests/test_t15_forms.py`; fixed UTF-8 reads in invariant tests.
+- Tests: 118/118 (`SIE_MODE=replay uv run pytest -q`), ruff clean, scan_pii 0.
+- Eval (replay): forms C1/C2 missing=[] blocking=[]; C3 holds `inverter_serial` (PH-INVERTER-SERIAL); C4 blocks DOC-CONSUMER-NO, MOD-ALMM, MOD-DCR-DECLARED, MOD-SERIALS-DCR; C5 blocks DOC-BANK-CHANGE and keeps XXXX8831.
+- SIE: 0 new calls for forms (no model in stage 10); 4 new synthetic replay fixtures for C2 photo check.
+- Next: T16 Replies.
