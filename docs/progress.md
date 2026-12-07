@@ -390,3 +390,7 @@ Misses: field_voice: C1-item-007:module_count, C3-item-006:module_count, E11-ite
 - Changed: `src/surya/designer.py`, `surya design`, `config/solar_sizing.yaml`, `schemas/solar_design.schema.json`, `rules/claims/design.yaml` (owner-requested, cited), `data/design/briefs.yaml`, `data/reference/inverters_mock.csv`, workbench `runs/report/index.html` (`src/surya/workbench.py`/`.html`), `docs/eval-live.json`; `demo --all` designs C1–C5 and runs E10.
 - Live (record): 5 designs; all 10 quotes written by Qwen3.8 with every number verified, Qwen3Guard safe, held for installer approval. Fixtures in `tests/fixtures/sie/` and `tests/fixtures/sie-live/`.
 - Tests: `tests/test_solar_design.py` (19).
+
+## 2026-12-07 11:45 IST · Phase 3: judge audit + clean-clone dual replay
+- Browser audit of `runs/report/index.html`: no console errors; sliders re-size live and redraw the SVG; JS ↔ Python parity 27/27 figures on C1; tabs work by arrow keys; dark/light; no horizontal overflow at 375 px or desktop; no `undefined`/`NaN`. Fixed on the way: synthetic quotes no longer claim to be live Qwen3.8 output; roof grid picks the better module orientation and flags `LAYOUT_TIGHT` (2 ft walkway setback, labelled assumption); embedded JSON escapes every `<`, `>`, `&`.
+- Fresh clone of origin/main (`06245ae`), no `.env`, no `runs/`: `uv sync`; ruff clean; `pytest -v` 206 passed; scan_pii 0; `SIE_MODE=replay surya demo --all` 5/5 + E10 + 5 designs; `SIE_FIXTURES=live` replay 4/5 (C2 asks, as live) + E10 + 5 designs; secret scan clean (only the empty `.env.example` placeholder).

@@ -31,9 +31,9 @@ Persistent across context compactions: update the boxes after every phase. Full 
 - [x] `tests/test_solar_design.py`; verify; commit `feat: add Surya Design Studio and interactive executive workbench` + push
 
 ## Phase 3 — audit + clean clone
-- [ ] Browser check of the workbench (console errors, sliders, SVG, overflow); numbers trace to real outputs
-- [ ] Clean clone: uv sync, ruff, pytest, scan_pii, demo (synthetic), demo (`SIE_FIXTURES=live`), no secrets
-- [ ] Commit `chore: FAANG polish and clean-clone dual-replay verification` + push
+- [x] Browser check of the workbench (console errors, sliders, SVG, overflow); numbers trace to real outputs
+- [x] Clean clone: uv sync, ruff, pytest, scan_pii, demo (synthetic), demo (`SIE_FIXTURES=live`), no secrets
+- [x] Commit `chore: FAANG polish and clean-clone dual-replay verification` + push
 
 ## Phase 4 — submission pack
 - [ ] README: Design → Quote → Verify → Protect, 60-second quickstart
