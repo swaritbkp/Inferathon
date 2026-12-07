@@ -137,7 +137,7 @@ Put `SIE_API_KEY` in the shell only, never in a file. The SDK call shapes for OC
 | `data/cases/` | 5 demo cases + 11 eval variants (synthetic, forged by `tools/forge_case.py`), answer keys in `case.yaml` |
 | `rules/` | owner-controlled safety/privacy rules and cited claims |
 | `schemas/`, `config/` | JSON Schemas; model ids, thresholds, prices |
-| `tests/` | 171 tests, replay-only; `tests/fixtures/sie/` replay fixtures |
+| `tests/` | 172 tests, replay-only; `tests/fixtures/sie/` replay fixtures |
 | `tools/` | `forge_case.py`, `scan_pii.py`, `synth_fixtures.py` (D-008 fixtures), `language_smoke_test.py` (T00) |
 | `docs/` | PRD, architecture, model map, eval plan, decisions, progress, plans and reviews per task, demo script |
 
