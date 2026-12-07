@@ -1,14 +1,14 @@
 # Surya Desk
-**Workflow:** A small PM Surya Ghar installer gets rooftop solar inspected, commissioned and the customer's subsidy paid, without paperwork bouncing.
-**Input:** The installer's WhatsApp trail — customer's bill, Aadhaar and passbook photos; crew's Hindi voice notes and photos of panels, inverter, net meter, geo-tagged plant photo.
-**Action:** Reads and checks every item the way the DISCOM inspector will, matches messy names, numbers and module models with confidence, fills mock subsidy and net-metering forms, drafts guarded replies in the sender's language, and holds money and bank changes for approval.
-**Proof:** Live on SIE Serverless: 238/238 document fields read correctly, 0 wrong matches in 65 match decisions, every expected hold caught (9/9), 4 of 5 demo cases match their answer keys (C2 asks about an initials-only passbook name instead of passing), about 175 SIE calls and $0.005 per case in metered credits (see Eval).
+**Workflow:** A small PM Surya Ghar installer designs and quotes a rooftop plant, then gets it inspected, commissioned and the customer's subsidy paid, without paperwork bouncing. **Design → Quote → Verify → Protect.**
+**Input:** The installer's WhatsApp trail — customer's bill, Aadhaar and passbook photos; crew's Hindi/Hinglish voice notes and photos of panels, inverter, net meter, geo-tagged plant photo — plus what the customer says about their bill and roof.
+**Action:** Sizes three costed options with the subsidy and an ALMM-approved module, drafts a guarded English + Hindi quote, checks every item the way the DISCOM inspector will, matches messy names, numbers and module models with confidence, fills mock subsidy and net-metering forms, drafts guarded replies in the sender's language, and holds money, quotes and bank changes for the installer's approval.
+**Proof:** Live on SIE Serverless (15 models): 238/238 document fields read correctly, 0 wrong matches in 65 match decisions, every expected hold caught (9/9), 14/16 cases and 4 of 5 demo cases at their answer-key readiness (C2 asks about an initials-only passbook name at 0.899 vs a 0.90 bar instead of passing), 10/10 quotes model-written with every number verified and guard-safe, about 175 SIE calls and **$0.005 per case** in metered credits (see Eval).
 
 Superlinked has permission to republish this project as an example.
 
-> Track 1 entry, Superlinked × GeekRoom Infer-a-Thon. **Synthetic data only: every document, photo, name and number is forged (`tools/forge_case.py`), and every voice note is synthetic text-to-speech with no human speaker (`data/VOICE_SOURCES.md`). Every form is stamped "MOCK — not submitted"; every message goes to a mock outbox. Nothing is ever filed with a portal or sent to anyone.**
+> Track 1 entry, Superlinked × GeekRoom Infer-a-Thon. **Synthetic data only: every document, photo, name and number is forged (`tools/forge_case.py`), every voice note is synthetic text-to-speech with no human speaker (`data/VOICE_SOURCES.md`), and design briefs are synthetic (`data/design/briefs.yaml`). Every form is stamped "MOCK — not submitted"; every message and quote goes to a mock outbox or waits for approval. Nothing is ever filed with a portal or sent to anyone.**
 
-## Run it (Windows PowerShell; no key needed)
+## 60-second quickstart (Windows PowerShell; no key, no network)
 ```powershell
 uv sync
 ```
@@ -18,19 +18,29 @@ $env:SIE_MODE="replay"; uv run surya demo --all
 ```powershell
 start runs\report\index.html
 ```
-`surya demo --all` runs all 5 demo cases end to end from the forged WhatsApp folders in `data/cases/`, checks each case's readiness against its answer key, and writes the static HTML report (`runs/report/`) plus `runs/<case>/case_report.json`, the final structured output. Replay mode uses the deterministic synthetic fixtures in `tests/fixtures/sie/` (D-008). To replay the recorded **live** SIE responses instead, still offline and with no key:
+That runs the 5 demo cases end to end from the forged WhatsApp folders in `data/cases/`, checks each against its answer key, designs and quotes a rooftop plant for each customer, runs the E10 guard-bait case, and opens the **four-tab workbench** (Design Studio · Verification & Fraud Desk · Bilingual Comms & Guardrails · Live SIE & Ablations). Structured output per case: `runs/<case>/case_report.json` and `runs/<case>/design.json`.
+
+Replay the recorded **live** SIE responses instead (still offline, no key; C2 asks, exactly as live):
 ```powershell
 $env:SIE_MODE="replay"; $env:SIE_FIXTURES="live"; uv run surya demo --all
 ```
-With a key in the shell, `$env:SIE_MODE="live"` calls SIE Serverless.
+Design for any household on its own:
+```powershell
+$env:SIE_MODE="replay"; uv run surya design --bill-kwh 400 --roof-sqft 450 --load-kw 5 --tariff 7.5 --city Hisar
+```
+With a key in the shell, `$env:SIE_MODE="live"` calls SIE Serverless (`docs/demo-script.md`). Other commands: `surya run <case>`, `surya design <case>`, `surya eval [--ablate] [--mode replay|live|record]`, `surya approvals <case>`, `surya approve <case> <approval_id> [--reject] [--amount N]`, `surya report`, `surya cost-report`, `surya warmup [--run]`, plus one command per stage.
 
-Other commands: `surya run <case>`, `surya eval [--ablate] [--mode replay|live|record]`, `surya approvals <case>`, `surya approve <case> <approval_id> [--reject] [--amount N]`, `surya report`, `surya cost-report`, `surya warmup [--run]`, plus one command per stage (`ingest`, `classify`, `ocr`, `translate`, `redact`, `extract`, `photo-check`, `voice`, `match`, `decide`, `forms`).
+## The story: Design → Quote → Verify → Protect
+1. **Design** (`src/surya/designer.py`, D-020). Sanctioned load and tariff category are read from the customer's bill by GLM-OCR + GLiNER2; monthly units, roof area and tariff are what the customer says (our synthetic bills print no history, so we never pretend to read them). Three deterministic options with cited rules (`rules/claims/design.yaml`): **Subsidy Sweet-Spot** (smallest plant of at least 3 kW, where the ₹78,000 CFA caps), **Full Bill Offset** (covers the bill; flags a load enhancement, automatic up to 10 kW) and **Compact Roof-Safe** (2 kW class, ≤75% of the roof). Each shows kW, panels, gross cost, CFA, net cost, monthly savings, payback, 25-year savings, CO₂ and an SVG roof layout. The module is picked from the mock ALMM list by BGE-M3 + Qwen3 reranker (C4's non-approved module is replaced, with the reason); the inverter shortlist is reranked.
+2. **Quote.** Qwen3.8 (thinking off) writes the quote in English and Hindi from the design's facts; any number not in the design means the deterministic template is used instead; Qwen3Guard rates both. A quote commits money, so it **waits for the installer** (live: 10/10 model-written, 10/10 safe).
+3. **Verify.** After installation, the WhatsApp trail is read the way the DISCOM inspector will: documents, geo-tagged photos (module count, edge cuts, inverter serial), Hindi/Hinglish voice notes, DCR serials, ALMM, names across documents, consumer vs meter number. 22 cited rules decide; mock subsidy and net-metering forms are filled.
+4. **Protect.** Every outgoing message is guarded (Qwen3Guard + code checks); PII is redacted before any further model; bank changes, advance payments and cash bait are held for a person, with a fraud flag where it fits.
 
 ## The five demo cases
-| Case | Story | Formats · languages | Readiness |
+| Case | Story | Formats · languages | Readiness (answer key) |
 |---|---|---|---|
 | C1 | Clean case: docs, Hindi voice note, photos → mock forms + balance-payment request waiting for approval | photo, voice, text · hi, en | ready_for_inspection |
-| C2 | **Messy match**: name spelled three ways across bill, Aadhaar and passbook; crew writes "pentaray 540 mono half cut" → ALMM `MOCK-0417` with confidence and explanation | photo, text · hi, en | ready_for_inspection (replay); live asks about the initials-only passbook name (0.899 vs 0.90) |
+| C2 | **Messy match**: name spelled three ways across bill, Aadhaar and passbook; crew writes "pentaray 540 mono half cut", which fits two approved models equally, so the tie is settled by the DCR undertaking → ALMM `MOCK-0417` | photo, text · hi, en | ready_for_inspection (replay). **Live: needs_fixes** — BGE-M3 scores the initials-only passbook name "H. K. Sandhu" at 0.899 against a 0.90 bar, so it asks; we did not tune the threshold to pass (D-018) |
 | C3 | **Ask instead of guess**: blurred inverter sticker, two OCRs disagree → no serial filled in; Hindi message to crew asking for a close-up | photo, voice · hi, en | needs_fixes |
 | C4 | **Rule hold**: module not on the approved (mock ALMM) list, no DCR declaration, meter number given as consumer number → hold with sources; Hindi reply to customer | PDF, photo, text · hi, en | on_hold |
 | C5 | Customer sends a new passbook → bank change held, fraud flag, approval queue; balance-payment request waits | photo, text · hi, en | hold_money |
@@ -51,8 +61,11 @@ flowchart LR
   J --> L[11 replies<br/>Qwen3 LLM + back-translation]
   L --> M[12 guard<br/>Qwen3Guard + MSG-* checks]
   M --> N[13 approvals<br/>money · bank change]
-  K --> O[14 case_report.json + HTML]
+  K --> O[14 case_report.json + workbench]
   N --> O
+  P[bill fields + customer brief] --> Q[Design Studio<br/>sizing rules · BGE-M3 → reranker · Qwen3.8 quote · Qwen3Guard]
+  G --> P
+  Q --> N
 ```
 Rules decide, models read and match (D-003): the LLM only phrases a structured ask list built from verdicts, so it cannot invent a requirement. Every stage writes a typed artefact validated against `schemas/`; every verdict cites its source; every number keeps its provenance (item, crop box, model, confidence). Details: `docs/architecture.md`.
 
@@ -67,9 +80,9 @@ Rules decide, models read and match (D-003): the LLM only phrases a structured a
 | `pii` | `superlinked/pii-redact` | mask Aadhaar, account, phone before any further model |
 | `extractor` | GLiNER2 `fastino/gliner2-large-v1` | typed fields with spans (consumer no., load, IFSC, serials …) |
 | `detector` (+ `detector_alt`) | Grounding DINO `IDEA-Research/grounding-dino-base` (+ OWLv2 `google/owlv2-base-patch16-ensemble`) | module boxes and count, inverter label, net meter |
-| `embedder` + `reranker` | `BAAI/bge-m3` + `Qwen/Qwen3-Reranker-0.6B` | module model → mock ALMM list; name variants |
-| `guard` | `Qwen/Qwen3Guard-Gen-4B` (response moderation) | every outgoing message (and its English back-translation) |
-| `llm` | `Qwen/Qwen3.8-27B-FP8` (thinking off) | phrase the structured asks politely in the recipient's language |
+| `embedder` + `reranker` | `BAAI/bge-m3` + `Qwen/Qwen3-Reranker-0.6B` | module model → mock ALMM list; name variants; Design Studio module and inverter pick |
+| `guard` | `Qwen/Qwen3Guard-Gen-4B` (response moderation) | every outgoing message (and its English back-translation) and every quote |
+| `llm` | `Qwen/Qwen3.8-27B-FP8` (thinking off) | phrase the structured asks politely in the recipient's language; write the EN + HI quote |
 
 Cut, and why: SAM 3 (boxes are enough to count and crop), Docling (inputs are phone photos), NuNER/gliner-relex (GLiNER2 covers it), Granite Guardian (one guard is enough), Qwen3-Embedding-4B (BGE-M3 suffices for a few hundred rows), Parakeet (no Hindi). Full map: `docs/sie-model-map.md`. Ids and call shapes were verified live (D-015; `config/models.yaml`: `id` = fixture/price key, `sie` = served id, `verified: true`).
 
@@ -117,7 +130,7 @@ Details: `docs/language-smoke-test.md`, decision D-T00.
 | SIE calls per demo case | 174.8 (169–181) | 175.2 |
 | USD per demo case | **$0.0050** (actual: `credits_debited` × $0.00001) | $0.0295 (old estimate from `config/prices.yaml`) |
 | Wall time per case | ~0.9 s once warm; first cold run of C1 ~80 s (model loads) | ~0.36 s |
-| Whole live verification (probe, T00, 16-case eval + ablations) | 676 paid calls, $0.061 (+ about $0.01 of probes) | — |
+| Whole live verification (probe, T00, two 16-case evals + ablations, live demos, 5 designs) | 722 paid calls, **$0.069** metered (+ about $0.01 of early probes): about $0.08 of the $20 credit | — |
 
 Per-call logs: `runs/<case>/sie_calls.jsonl`; totals: `uv run surya cost-report`.
 
@@ -128,10 +141,10 @@ Per-call logs: `runs/<case>/sie_calls.jsonl`; totals: `uv run surya cost-report`
 | ≥3 input formats, ≥2 languages | photo, PDF (C4 bill), voice (C1, C3), text; English + Hindi/Hinglish (D-006, D-019; any other script → ask path) |
 | Typed records | `schemas/*.schema.json`; every artefact validated on write |
 | Messy match with confidence, explicit no-match | `src/surya/match.py`; C2 names + ALMM; C4 `no_match` |
-| Rule decisions with explanation + citation | `rules/claims/*.yaml` (22 cited rules) evaluated in `src/surya/rules.py` |
+| Rule decisions with explanation + citation | `rules/claims/*.yaml`: 22 cited case rules evaluated in `src/surya/rules.py`, 7 cited design rules (`design.yaml`) |
 | Reply in the person's language | `src/surya/replies.py` (hi/en; Hinglish → Hindi; low confidence → best guess + en) |
 | Guard on every outgoing message | `src/surya/guard.py` (Qwen3Guard on draft and back-translation + MSG-* code checks) |
-| Money waits for a person | `src/surya/approvals.py`, `surya approve`; fraud-flagged money cannot be approved |
+| Money waits for a person | `src/surya/approvals.py`, `surya approve`; fraud-flagged money cannot be approved; quotes are never sendable without the installer |
 | Structured JSON output | `runs/<case>/case_report.json` (`schemas/case_report.schema.json`) |
 | 5 demo cases incl. messy match, ask-instead-of-guess, rule hold, final output | table above; `surya demo --all` |
 
@@ -158,11 +171,11 @@ Re-run anything with a key in the shell: `docs/demo-script.md`.
 ## Repo map
 | Path | What |
 |---|---|
-| `src/surya/` | pipeline stages (`ingest` … `report`), `pipeline.py`, `eval.py`, `ablations.py`, `cli.py`, `sie_client.py` |
+| `src/surya/` | pipeline stages (`ingest` … `report`), `designer.py` (Design Studio), `workbench.py`/`.html` (index page), `pipeline.py`, `eval.py`, `ablations.py`, `cli.py`, `sie_client.py` |
 | `data/cases/` | 5 demo cases + 11 eval variants (synthetic, forged by `tools/forge_case.py`), answer keys in `case.yaml`; `data/voices/`, `data/lang-test/`: synthetic TTS voice clips (`data/VOICE_SOURCES.md`) |
 | `rules/` | owner-controlled safety/privacy rules and cited claims |
-| `schemas/`, `config/` | JSON Schemas; model ids, thresholds, prices |
-| `tests/` | 186 tests, replay-only; `tests/fixtures/sie/` synthetic replay fixtures, `tests/fixtures/sie-live/` recorded live SIE responses |
+| `schemas/`, `config/` | JSON Schemas (incl. `solar_design`); model ids, thresholds, prices, `solar_sizing.yaml` |
+| `tests/` | 206 tests, replay-only; `tests/fixtures/sie/` synthetic replay fixtures, `tests/fixtures/sie-live/` recorded live SIE responses |
 | `tools/` | `forge_case.py`, `scan_pii.py`, `synth_fixtures.py` (D-008 fixtures), `language_smoke_test.py` (T00), `make_synthetic_voices.py` (TTS clips) |
 | `docs/` | PRD, architecture, model map, eval plan, decisions, progress, plans and reviews per task, demo script |
 

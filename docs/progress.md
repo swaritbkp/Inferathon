@@ -394,3 +394,8 @@ Misses: field_voice: C1-item-007:module_count, C3-item-006:module_count, E11-ite
 ## 2026-12-07 11:45 IST · Phase 3: judge audit + clean-clone dual replay
 - Browser audit of `runs/report/index.html`: no console errors; sliders re-size live and redraw the SVG; JS ↔ Python parity 27/27 figures on C1; tabs work by arrow keys; dark/light; no horizontal overflow at 375 px or desktop; no `undefined`/`NaN`. Fixed on the way: synthetic quotes no longer claim to be live Qwen3.8 output; roof grid picks the better module orientation and flags `LAYOUT_TIGHT` (2 ft walkway setback, labelled assumption); embedded JSON escapes every `<`, `>`, `&`.
 - Fresh clone of origin/main (`06245ae`), no `.env`, no `runs/`: `uv sync`; ruff clean; `pytest -v` 206 passed; scan_pii 0; `SIE_MODE=replay surya demo --all` 5/5 + E10 + 5 designs; `SIE_FIXTURES=live` replay 4/5 (C2 asks, as live) + E10 + 5 designs; secret scan clean (only the empty `.env.example` placeholder).
+
+## 2026-12-07 — Final sprint Phase 4: submission pack
+- README rewritten: Design → Quote → Verify → Protect, 60-second quickstart, 15-model table, live eval (C2 0.899 explained), synthetic disclosure, $0.005/case.
+- `docs/submission/`: GEEK_SPACE_SUBMISSION.md, PITCH_DECK.html (8 slides, keys/click, print CSS; browser-checked, no console errors), DEMO_WALKTHROUGH.md (2:45 script = video narration).
+- Gates: ruff clean, 206 passed, scan_pii 0, synthetic replay 5/5 + E10 + 5 designs, live replay 4/5 (C2 asks) + 5 designs.

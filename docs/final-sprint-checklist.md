@@ -36,9 +36,9 @@ Persistent across context compactions: update the boxes after every phase. Full 
 - [x] Commit `chore: FAANG polish and clean-clone dual-replay verification` + push
 
 ## Phase 4 — submission pack
-- [ ] README: Design → Quote → Verify → Protect, 60-second quickstart
-- [ ] `docs/submission/GEEK_SPACE_SUBMISSION.md`, `PITCH_DECK.html` (8 slides), `DEMO_WALKTHROUGH.md`
-- [ ] Commit `docs: final README and Geek Space submission pack` + push
+- [x] README: Design → Quote → Verify → Protect, 60-second quickstart
+- [x] `docs/submission/GEEK_SPACE_SUBMISSION.md`, `PITCH_DECK.html` (8 slides), `DEMO_WALKTHROUGH.md`
+- [x] Commit `docs: final README and Geek Space submission pack` + push
 
 ## Phase 5 — HyperFrames demo video
 - [ ] Inspect hyperframes skill; tools (ffmpeg, Chromium, gtts)

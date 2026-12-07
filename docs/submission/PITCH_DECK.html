@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Surya Desk · pitch (8 slides)</title>
+<style>
+:root{--bg:#0e2a2b;--ink:#f3f1ea;--muted:#b9c6c4;--accent:#f2b33d;--ok:#5fd39a;--warn:#f0a93b;--bad:#ff7a6b;--card:#143a3b;--line:#235253}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#071718;color:var(--ink);font:18px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Devanagari","Nirmala UI",sans-serif}
+.deck{height:100%;display:grid;place-items:center}
+section{display:none;width:min(1280px,100vw);aspect-ratio:16/9;max-height:100vh;background:var(--bg);padding:4.2% 5.2%;position:relative;overflow:hidden;flex-direction:column}
+section.on{display:flex}
+h1{font-size:3.1em;margin:0 0 .2em;letter-spacing:-.5px;line-height:1.05}
+h2{font-size:2em;margin:0 0 .5em;letter-spacing:-.3px}
+.kicker{color:var(--accent);font-weight:700;letter-spacing:1.5px;text-transform:uppercase;font-size:.78em;margin-bottom:.6em}
+.lead{font-size:1.25em;color:var(--muted);max-width:44em}
+.row{display:grid;gap:18px;grid-auto-flow:column;grid-auto-columns:1fr;margin-top:auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.card b{display:block;font-size:1.9em;color:var(--accent);font-variant-numeric:tabular-nums;line-height:1.15}
+.card span{color:var(--muted);font-size:.86em}
+ul{margin:.2em 0;padding-left:1.1em}li{margin:.28em 0}
+.flow{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:.4em 0 1em}
+.flow span{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-weight:600}
+.flow i{color:var(--accent);font-style:normal;font-weight:700}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px;flex:1;min-height:0}
+.quote{background:#0b2223;border-left:4px solid var(--accent);border-radius:10px;padding:12px 16px;font-size:.92em;color:#e9e4d6}
+.mono{font-family:ui-monospace,Consolas,monospace;font-size:.8em}
+.muted{color:var(--muted)}.ok{color:var(--ok)}.warn{color:var(--warn)}.bad{color:var(--bad)}
+table{border-collapse:collapse;width:100%;font-size:.86em}td,th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left}th{color:var(--muted);font-weight:600}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+.bar{height:12px;border-radius:6px;background:var(--line);overflow:hidden}.bar>i{display:block;height:100%;background:var(--accent)}
+.foot{position:absolute;left:5.2%;right:5.2%;bottom:2.6%;display:flex;justify-content:space-between;color:var(--muted);font-size:.66em}
+.stamp{display:inline-block;border:2px solid var(--bad);color:var(--bad);font-weight:800;padding:2px 10px;border-radius:6px;letter-spacing:1px;font-size:.8em}
+.nav{position:fixed;bottom:12px;right:16px;color:#7fa;font:12px system-ui;opacity:.6}
+@media print{
+  @page{size:1280px 720px;margin:0}
+  html,body{background:var(--bg)}
+  .deck{display:block}
+  section{display:flex!important;width:1280px;height:720px;page-break-after:always;break-after:page;aspect-ratio:auto;max-height:none}
+  .nav{display:none}
+}
+</style>
+</head>
+<body>
+<div class="deck" id="deck">
+
+<section class="on" aria-label="Slide 1">
+  <div class="kicker">Track 1 · Superlinked × GeekRoom Infer-a-Thon</div>
+  <h1>Surya Desk</h1>
+  <p class="lead">A solar subsidy desk for small PM Surya Ghar installers.<br><b style="color:var(--ink)">Design → Quote → Verify → Protect</b>, on 15 SIE Serverless models.</p>
+  <div class="row">
+    <div class="card"><b>238/238</b><span>document fields read, live</span></div>
+    <div class="card"><b>0 / 65</b><span>wrong matches, live</span></div>
+    <div class="card"><b>9/9</b><span>holds caught, live</span></div>
+    <div class="card"><b>$0.005</b><span>metered SIE cost per case</span></div>
+  </div>
+  <div class="foot"><span>Synthetic data · MOCK forms, quotes and messages</span><span>1 / 8</span></div>
+</section>
+
+<section aria-label="Slide 2">
+  <div class="kicker">The problem</div>
+  <h2>The subsidy is stuck on paperwork, not on panels</h2>
+  <div class="two">
+    <ul>
+      <li>A customer's <b>₹30,000–78,000</b> CFA, and often the installer's final payment, moves only after DISCOM inspection and portal commissioning.</li>
+      <li>Delays are paperwork: a name spelled three ways, a <b>meter number typed as the consumer number</b>, a module <b>not on ALMM</b> or without a DCR declaration, two modules cut off in the geo-tagged photo, an unreadable inverter serial.</li>
+      <li>A small installer does 20–60 rooftops a month with no back office.</li>
+    </ul>
+    <div class="card" style="align-self:start">
+      <span>What the installer's WhatsApp already holds</span>
+      <ul style="margin-top:.5em">
+        <li>Bill, Aadhaar, passbook photos (customer)</li>
+        <li>Hindi / Hinglish voice notes (crew)</li>
+        <li>Array, inverter, net-meter, geo-tag photos</li>
+        <li>PDF bills, DCR undertaking, texts</li>
+      </ul>
+      <span>The evidence exists. Nobody checks it the way the inspector will — until now.</span>
+    </div>
+  </div>
+  <div class="foot"><span>Sources: MNRE via PIB (Mar 2025); DISCOM inspection checklists (cited in rules/claims)</span><span>2 / 8</span></div>
+</section>
+
+<section aria-label="Slide 3">
+  <div class="kicker">1 · Design</div>
+  <h2>Three costed options from one bill and one roof</h2>
+  <div class="two">
+    <table>
+      <tr><th>C5 · 760 units/month, 900 sq ft</th><th>kW</th><th class="n">Net cost</th><th class="n">Payback</th></tr>
+      <tr><td>Subsidy Sweet-Spot</td><td>3.24</td><td class="n">₹1,00,200</td><td class="n">2.7 y</td></tr>
+      <tr><td><b>Full Bill Offset</b> <span class="ok">recommended</span><br><span class="muted">load upgrade flagged (automatic ≤ 10 kW)</span></td><td>6.48</td><td class="n">₹2,78,400</td><td class="n">3.9 y</td></tr>
+      <tr><td>Compact Roof-Safe</td><td>2.16</td><td class="n">₹66,720</td><td class="n">2.7 y</td></tr>
+    </table>
+    <ul>
+      <li>Sanctioned load and category <b>read from the bill</b> by GLM-OCR + GLiNER2; units, roof and tariff are customer-stated, never invented.</li>
+      <li>CFA ₹30k/kW to 2 kW, ₹18k for the 3rd, cap ₹78k (PIB). Every number has a cited <span class="mono">DES-*</span> rule.</li>
+      <li>Module picked from the mock ALMM list by <b>BGE-M3 → Qwen3 reranker</b>; C4's non-approved module is replaced, with the reason shown.</li>
+      <li>SVG roof layout with setbacks; the interactive workbench re-sizes live, with JS ↔ Python parity checked.</li>
+    </ul>
+  </div>
+  <div class="foot"><span>src/surya/designer.py · config/solar_sizing.yaml · rules/claims/design.yaml</span><span>3 / 8</span></div>
+</section>
+
+<section aria-label="Slide 4">
+  <div class="kicker">2 · Quote</div>
+  <h2>A bilingual quote the model cannot inflate</h2>
+  <div class="two">
+    <div>
+      <div class="quote">नमस्ते! … 6.48 kW सिस्टम (12 x 540 Wp PENTARAY PR-M540-HC, ALMM-listed with DCR) … कुल लागत ₹3,56,400 है। केंद्रीय सब्सिडी (CFA) ₹78,000 मिलने पर आपकी लागत ₹2,78,400 होगी … यह एक अनुमान है; अंतिम कोटेशन साइट सर्वे के बाद दिया जाएगा।</div>
+      <p class="muted" style="font-size:.8em">Live Qwen3.8 output for C5 (excerpt). Guard: safe. Status: waiting for the installer.</p>
+    </div>
+    <ul>
+      <li><b>Qwen3.8</b> (thinking off) writes English + Hindi from the design's facts only.</li>
+      <li>A number check: any figure not in the design → the deterministic template is used instead.</li>
+      <li><b>Qwen3Guard</b> rates both texts in response-moderation mode.</li>
+      <li>A quote commits money, so it is <b>never sendable</b> until the installer approves.</li>
+      <li class="ok">Live: 10/10 quotes model-written, 10/10 numbers verified, 10/10 guard-safe.</li>
+    </ul>
+  </div>
+  <div class="foot"><span>runs/&lt;case&gt;/design.json · schemas/solar_design.schema.json</span><span>4 / 8</span></div>
+</section>
+
+<section aria-label="Slide 5">
+  <div class="kicker">3 · Verify</div>
+  <h2>Read the WhatsApp trail the way the inspector will</h2>
+  <div class="flow"><span>Classify</span><i>→</i><span>Read (OCR ×2, Whisper)</span><i>→</i><span>Translate</span><i>→</i><span>Redact</span><i>→</i><span>Extract</span><i>→</i><span>Photo checks</span><i>→</i><span>Match</span><i>→</i><span>22 cited rules</span><i>→</i><span>Mock forms</span></div>
+  <div class="two">
+    <ul>
+      <li><b>Messy match with confidence:</b> "pentaray 540 mono half cut" ties two approved models (0.9999 vs 0.9999) → never guessed; settled by the DCR undertaking.</li>
+      <li><b>Ask, don't guess:</b> blurred inverter sticker → no serial filled in; Hindi message to the crew asking for a close-up.</li>
+      <li><b>Rule hold:</b> module not on ALMM, no DCR, meter number as consumer number → hold, each with its source.</li>
+    </ul>
+    <div class="card" style="align-self:start"><span>Honest live miss we kept</span><p style="margin:.4em 0 0">C2's passbook says <b>"H. K. Sandhu"</b>. Live BGE-M3 scores it <b>0.899</b> against a <b>0.90</b> bar, so Surya Desk <b>asks</b>. We did not lower the bar to pass the demo.</p></div>
+  </div>
+  <div class="foot"><span>Typed artefacts validated against schemas/ at every stage</span><span>5 / 8</span></div>
+</section>
+
+<section aria-label="Slide 6">
+  <div class="kicker">4 · Protect</div>
+  <h2>Nothing risky leaves without a person</h2>
+  <div class="row" style="margin-top:0">
+    <div class="card"><b>Guard</b><span>Qwen3Guard on every reply, its back-translation and every quote; code checks for money and promises</span></div>
+    <div class="card"><b>PII first</b><span>superlinked/pii-redact masks Aadhaar to the last 4 before any other model; scan_pii = 0</span></div>
+    <div class="card"><b>Approvals</b><span>bank change → fraud flag (C5); "any account, I'll pay cash" → money hold (E10)</span></div>
+    <div class="card"><b>Mock only</b><span>no portal, WhatsApp, SMS or email code; forms stamped <span class="stamp">MOCK</span></span></div>
+  </div>
+  <ul style="margin-top:1.2em">
+    <li>Replies in the sender's language: English, Hindi, and <b>Hinglish → Hindi</b> (live 10/10). Punjabi was dropped because SIE's Whisper cannot tag it; other scripts get an ask.</li>
+    <li>Live finding we fixed: GLiNER2 read the honorific "bhaiya" as a person's name → false hold. Honorifics are never names now.</li>
+  </ul>
+  <div class="foot"><span>rules/safety.md · src/surya/guard.py · src/surya/approvals.py</span><span>6 / 8</span></div>
+</section>
+
+<section aria-label="Slide 7">
+  <div class="kicker">Live SIE Serverless proof</div>
+  <h2>15 models, each earning its place</h2>
+  <div class="two">
+    <table>
+      <tr><th>Ablation (live)</th><th class="n">Shipped</th><th class="n">Alternative</th></tr>
+      <tr><td>BGE-M3 → reranker vs embedding only (ALMM)</td><td class="n ok">16/16</td><td class="n">15/16</td></tr>
+      <tr><td>DINO only vs DINO+OWLv2 agreement (count)</td><td class="n ok">15/16</td><td class="n">0/16 (asks)</td></tr>
+      <tr><td>Crop-then-OCR vs whole photo (serial)</td><td class="n">15/16</td><td class="n">15/16</td></tr>
+      <tr><td>Whisper → MADLAD vs → Hy-MT2 (TTS voice)</td><td class="n">1/4</td><td class="n">2/4</td></tr>
+    </table>
+    <div>
+      <div class="row" style="margin:0 0 14px;grid-auto-flow:row">
+        <div class="card"><b>14/16</b><span>cases at answer-key readiness, live (replay 16/16)</span></div>
+        <div class="card"><b>722 calls · $0.069</b><span>the whole live verification, metered (of a $20 credit)</span></div>
+      </div>
+      <p class="muted" style="font-size:.8em">SigLIP · GLiClass · GLM-OCR · LightOnOCR · Whisper turbo · MADLAD-400 · Hy-MT2 · pii-redact · GLiNER2 · Grounding DINO · OWLv2 · BGE-M3 · Qwen3-Reranker · Qwen3Guard · Qwen3.8</p>
+    </div>
+  </div>
+  <div class="foot"><span>docs/eval-live.json · tests/fixtures/sie-live/ (replayable offline)</span><span>7 / 8</span></div>
+</section>
+
+<section aria-label="Slide 8">
+  <div class="kicker">Why this wins</div>
+  <h2>They sell the system. We design it, get it commissioned, and get the subsidy paid.</h2>
+  <div class="two">
+    <ul>
+      <li><b>National Portal vendor login:</b> takes uploads, no pre-check.</li>
+      <li><b>OpenSolar / Arka360:</b> design + CRM; no PM Surya Ghar inspection pre-check from WhatsApp found.</li>
+      <li><b>Interakt / WATI:</b> WhatsApp messaging, no document or photo understanding.</li>
+    </ul>
+    <div class="card" style="align-self:start">
+      <span>Try it in 60 seconds, offline</span>
+      <div class="mono" style="margin:.6em 0">uv sync<br>$env:SIE_MODE="replay"; uv run surya demo --all<br>start runs\report\index.html</div>
+      <span>206 tests · ruff clean · clean-clone dual replay (synthetic + recorded live)</span>
+    </div>
+  </div>
+  <div class="foot"><span>github.com/swaritbkp/Inferathon · MIT · synthetic data only</span><span>8 / 8</span></div>
+</section>
+
+</div>
+<div class="nav">← → / Space · P = print</div>
+<script>
+(function(){
+  const s=[...document.querySelectorAll("section")]; let i=0;
+  const show=(n)=>{i=Math.max(0,Math.min(s.length-1,n)); s.forEach((x,k)=>x.classList.toggle("on",k===i)); history.replaceState(null,"","#"+(i+1));};
+  const h=parseInt(location.hash.slice(1),10); if(h) show(h-1);
+  addEventListener("keydown",(e)=>{
+    if(["ArrowRight","PageDown"," ","Enter"].includes(e.key)){e.preventDefault();show(i+1);}
+    else if(["ArrowLeft","PageUp","Backspace"].includes(e.key)){e.preventDefault();show(i-1);}
+    else if(e.key==="Home")show(0); else if(e.key==="End")show(s.length-1);
+    else if(e.key==="p"||e.key==="P")print();
+  });
+  document.getElementById("deck").addEventListener("click",(e)=>{ if(e.target.closest("a"))return; show(e.clientX>innerWidth/2?i+1:i-1); });
+})();
+</script>
+</body>
+</html>
