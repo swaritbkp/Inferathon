@@ -88,4 +88,4 @@ Invariants: sie_client.py only network module; no new live SIE calls (build from
 - [x] Task 2: frontend-design landing page (docs/site/ templates + site_config.json) + tools/build_site.py → docs/site/dist/{index,guide}.html; deck home link (hidden in print)
 - [x] Task 3: tools/deploy_pages.py, tools/publish_video_url.py <url> [--deploy], tests/test_site_and_publish.py
 - [x] Task 4: wire 4 URLs + guide + video marker into README / GEEK_SPACE; visual QA 1920/1440/390; ruff, pytest, scan_pii
-- [ ] Commit + push main; deploy_pages; verify 200 + render on landing, workbench, deck, guide, C1 + PDF
+- [x] Commit + push main; deploy_pages; verify 200 + render on landing, workbench, deck, guide, C1 + PDF
