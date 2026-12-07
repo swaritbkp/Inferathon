@@ -35,6 +35,17 @@ app = typer.Typer(
 )
 
 
+@app.callback()
+def _utf8_console() -> None:
+    """Print Hindi, ₹ and ≥ safely on a Windows console or pipe (cp1252 would crash)."""
+    import sys
+
+    for stream in (sys.stdout, sys.stderr):
+        enc = (getattr(stream, "encoding", None) or "").lower().replace("-", "")
+        if enc != "utf8" and hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8", errors="replace")
+
+
 def _load_models() -> dict[str, Any]:
     return yaml.safe_load((ROOT / "config" / "models.yaml").read_text(encoding="utf-8")) or {}
 

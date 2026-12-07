@@ -52,3 +52,23 @@ def case_root(pipeline_root: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPat
     monkeypatch.setattr(sie_client, "ROOT", dst)
     monkeypatch.setattr(cli, "ROOT", dst)
     return dst
+
+
+@pytest.fixture(scope="session")
+def all_cases_root(tmp_path_factory: pytest.TempPathFactory) -> Path:
+    """Temp root with runs/ for every demo case and eval variant (C1-C5, E1-E11), replay only."""
+    from surya import cli, sie_client
+    from surya.pipeline import DEMO_CASES, EVAL_VARIANTS, run_case
+
+    dst = tmp_path_factory.mktemp("all_cases")
+    _copy_inputs(dst)
+    mp = pytest.MonkeyPatch()
+    mp.setenv("SIE_MODE", "replay")
+    mp.setattr(sie_client, "ROOT", dst)
+    mp.setattr(cli, "ROOT", dst)
+    try:
+        for cid in (*DEMO_CASES, *EVAL_VARIANTS):
+            run_case(cid, root=dst)
+    finally:
+        mp.undo()
+    return dst

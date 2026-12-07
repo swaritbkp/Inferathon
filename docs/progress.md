@@ -220,3 +220,13 @@ Mode: **replay** (synthetic_offline_fixture_D008) · cases: 16 · run at 2026-12
 - Tests: 171/171, ruff clean, scan_pii 0.
 - SIE: 0 live calls.
 - Next: ship-gate; owner's live run tonight.
+
+## 2026-12-07 09:45 IST · Ship gate (offline)
+- Clean clone → `uv sync` → `SIE_MODE=replay uv run surya demo --all` (no key): first run failed (`No fixture for ocr/glm-ocr`); cause: the uncompressed mock bill PDF has no NUL bytes, so `core.autocrlf` rewrote it on checkout and its digest (the replay key) changed. Fix: `.gitattributes` keeps `data/` byte-exact. Re-run: 5/5 OK.
+- `surya eval` crashed printing "≥" to a cp1252 pipe; fix: CLI forces UTF-8 stdout/stderr (`tests/test_cli_console.py`).
+- `tests/test_t12_match.py` and `tests/test_t14_rules.py` copied artefacts from the repo's gitignored `runs/` (12 failed in a clone without it). Fix: they copy from `conftest.all_cases_root` (C1–C5 + E1–E11 built in a temp root); assertions unchanged. Clone without `runs/`: 172/172.
+- Serverless profile: not run (no key in the build loop by owner's instruction).
+- Tests: 172/172, ruff clean, scan_pii 0; `git log -p | grep -i sie_` shows no key; no `.env` tracked.
+- Eval (replay): unchanged from 08:57 (field docs 238/238, readiness 16/16, false accepts 0/65, reply language 10/10, E10 caught).
+- Cost: `surya cost-report` total 3284 calls, $0.5419 (estimated; all replay runs incl. eval/ablations).
+- Next: owner's live run (`docs/demo-script.md`).

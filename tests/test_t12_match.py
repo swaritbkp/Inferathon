@@ -46,8 +46,17 @@ def _write_fx(fx_dir: Path, method: str, model: str, payload: dict, resp: object
     )
 
 
+# Pipeline artefacts come from a temp root built by conftest.all_cases_root, never the repo's gitignored runs/.
+RUNS_SRC: dict[str, Path] = {"root": ROOT}
+
+
+@pytest.fixture(autouse=True)
+def _runs_source(all_cases_root: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setitem(RUNS_SRC, "root", all_cases_root)
+
+
 def _copy_runs_subset(case_id: str, tmp_path: Path) -> None:
-    src_runs = ROOT / "runs" / case_id
+    src_runs = RUNS_SRC["root"] / "runs" / case_id
     dst_runs = tmp_path / "runs" / case_id
     dst_runs.mkdir(parents=True, exist_ok=True)
     for fname in ("fields.json", "photo_checks.json", "readings.json"):

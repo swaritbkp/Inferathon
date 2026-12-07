@@ -18,8 +18,17 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 
+# Pipeline artefacts come from a temp root built by conftest.all_cases_root, never the repo's gitignored runs/.
+RUNS_SRC: dict[str, Path] = {"root": ROOT}
+
+
+@pytest.fixture(autouse=True)
+def _runs_source(all_cases_root: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setitem(RUNS_SRC, "root", all_cases_root)
+
+
 def _copy_case_runs(case_id: str, dst_root: Path) -> None:
-    src_runs = ROOT / "runs" / case_id
+    src_runs = RUNS_SRC["root"] / "runs" / case_id
     dst_runs = dst_root / "runs" / case_id
     dst_runs.mkdir(parents=True, exist_ok=True)
     later_stage = {"drafts.json", "approvals.json"}  # T16+ artefacts; T14 tests pin the stage-9 inputs
