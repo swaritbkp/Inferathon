@@ -1,0 +1,16 @@
+# Upload filter for deploy_cloud_run.ps1 (gcloud builds submit --ignore-file). The Dockerfile also COPYs
+# only runtime folders, so .env never reaches an image even in a local `docker build`.
+.env
+.env.*
+.git
+.gitignore
+.venv
+.cache
+.pytest_cache
+.ruff_cache
+**/__pycache__
+**/*.pyc
+runs
+video
+artifacts
+docs/site/dist

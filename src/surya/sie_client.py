@@ -22,6 +22,7 @@ import os
 import random
 import time
 from dataclasses import asdict, dataclass
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -33,6 +34,7 @@ FIXTURES_LIVE = ROOT / "tests" / "fixtures" / "sie-live"
 FIXTURES = FIXTURES_LIVE if os.getenv("SIE_FIXTURES", "").strip().lower() == "live" else FIXTURES_SYNTHETIC
 USD_PER_CREDIT = 1e-5  # live quote from POST /v1/estimate (usd_per_credit 1/100000), 7 Dec 2026
 CACHE = ROOT / ".cache" / "sie"
+LOG_ROOT: Path | None = None  # call-log root override (sandbox/ sets an ephemeral dir per request); None = ROOT
 MODELS = yaml.safe_load((ROOT / "config" / "models.yaml").read_text(encoding="utf-8"))
 PRICES = yaml.safe_load((ROOT / "config" / "prices.yaml").read_text(encoding="utf-8")) or {}
 
@@ -54,6 +56,7 @@ class CallLog:
     retries: int
     cost_usd: float | None
     estimated: bool = False
+    ts: str = ""
 
 
 def model_id(key: str) -> str:
@@ -286,10 +289,11 @@ class SIE:
         cost: float | None,
         estimated: bool = False,
     ) -> None:
-        d = ROOT / "runs" / self.case_id
+        d = (LOG_ROOT or ROOT) / "runs" / self.case_id
         d.mkdir(parents=True, exist_ok=True)
         size = len(json.dumps(payload, default=str))
-        rec = CallLog(self.case_id, self.stage, model, method, ms, size, hit, status, retries, cost, estimated)
+        ts = datetime.now(UTC).isoformat(timespec="milliseconds")
+        rec = CallLog(self.case_id, self.stage, model, method, ms, size, hit, status, retries, cost, estimated, ts)
         with (d / "sie_calls.jsonl").open("a", encoding="utf-8") as f:
             f.write(json.dumps(asdict(rec)) + "\n")
 

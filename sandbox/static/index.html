@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Surya Desk · Try Your Own Case</title>
+<style>
+:root{
+  --ground:#eef1f0;--panel:#fff;--panel2:#f4f7f6;--ink:#14212b;--muted:#566472;--line:#d8dfdd;
+  --brand:#0e3b3d;--brand-ink:#f2f7f6;--emerald:#0f7a55;--emerald-soft:#e1f2e8;--sun:#d99510;--sun-soft:#fbefd2;
+  --ok:#1d7448;--ok-soft:#e1f2e8;--warn:#94570a;--warn-soft:#fbeedb;--bad:#b42318;--bad-soft:#fbe4e1;--info:#2a5ea8;
+  --hud:#090C10;--hud-ink:#c9d4dc;--hud-dim:#5f6e7a;--hud-ok:#4cc38a;--hud-sun:#f2b33d;
+  --r-lg:14px;--r-md:10px;--r-sm:6px;
+  --sans:"Segoe UI","Nirmala UI","Noto Sans",system-ui,sans-serif;--mono:"Consolas",monospace;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--ground);color:var(--ink);font:14px/1.45 var(--sans)}
+button,input,textarea,select{font:inherit;color:inherit}
+.strip{background:var(--sun-soft);color:#4a3200;border-bottom:1px solid #efd9a6;padding:8px 24px;font-size:13px}
+.strip b{color:#2b1d00}
+header{background:var(--brand);color:var(--brand-ink);padding:16px 24px;display:flex;align-items:center;gap:16px}
+header h1{margin:0;font-size:19px;font-weight:650;letter-spacing:.2px}
+header .sub{opacity:.75;font-size:13px}
+header .sp{flex:1}
+.badge{font:12px var(--mono);border:1px solid rgba(242,247,246,.3);border-radius:99px;padding:3px 10px}
+main{display:grid;grid-template-columns:minmax(380px,460px) 1fr;gap:20px;padding:20px 24px;max-width:1500px;margin:0 auto}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-lg);padding:16px}
+.card+.card{margin-top:14px}
+h2{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 10px;font-weight:650}
+.samples{display:flex;flex-wrap:wrap;gap:8px}
+.sample{border:1px solid var(--line);background:var(--panel2);border-radius:99px;padding:6px 12px;cursor:pointer}
+.sample:hover{border-color:var(--emerald)}
+.sample[aria-pressed=true]{background:var(--emerald);border-color:var(--emerald);color:#fff}
+.hint{color:var(--muted);font-size:12.5px;margin:8px 0 0}
+.slots{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.slot{position:relative;border:1px dashed #b9c6c2;border-radius:var(--r-md);padding:8px;display:flex;gap:8px;align-items:center;
+  min-height:58px;background:var(--panel2);cursor:pointer}
+.slot:hover{border-color:var(--emerald)}
+.slot.filled{border-style:solid;border-color:var(--emerald);background:var(--emerald-soft)}
+.slot input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.thumb{width:40px;height:40px;border-radius:var(--r-sm);background:#dfe6e3;flex:none;display:grid;place-items:center;
+  font:600 10px var(--mono);color:var(--muted);overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.slot .lbl{font-weight:600;font-size:13px}
+.slot .fn{font-size:11.5px;color:var(--muted);word-break:break-all}
+.slot .x{position:relative;z-index:2;margin-left:auto;border:0;background:transparent;cursor:pointer;color:var(--muted);
+  font-size:16px;line-height:1;padding:4px;display:none}
+.slot.filled .x{display:block}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fields label{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--muted)}
+.fields .wide{grid-column:1/-1}
+input[type=text],input[type=number],input[type=password],textarea{border:1px solid var(--line);border-radius:var(--r-sm);
+  padding:7px 9px;background:#fff}
+input:focus,textarea:focus,button:focus-visible{outline:2px solid var(--emerald);outline-offset:1px}
+textarea{resize:vertical;min-height:54px}
+.run{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.cta{background:var(--emerald);color:#fff;border:0;border-radius:var(--r-md);padding:12px 18px;font-weight:650;cursor:pointer;
+  font-size:15px}
+.cta:disabled{opacity:.55;cursor:progress}
+.modes{display:inline-flex;border:1px solid var(--line);border-radius:99px;overflow:hidden}
+.modes label{padding:6px 12px;cursor:pointer;font-size:13px}
+.modes input{display:none}
+.modes label:has(input:checked){background:var(--brand);color:var(--brand-ink)}
+.modes label:has(input:disabled){opacity:.4;cursor:not-allowed}
+.meta{font-size:12.5px;color:var(--muted)}
+.err{background:var(--bad-soft);color:var(--bad);border-radius:var(--r-md);padding:10px 12px;margin-top:10px;display:none}
+/* results */
+.hud{background:var(--hud);color:var(--hud-ink);border-radius:var(--r-lg);padding:14px 16px;font:12.5px/1.6 var(--mono);
+  border:1px solid #1b232c}
+.hud-top{display:flex;align-items:center;gap:10px;margin-bottom:8px;color:var(--hud-dim)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--hud-dim)}
+.hud.live .dot{background:var(--hud-ok);box-shadow:0 0 0 0 rgba(76,195,138,.6);animation:pulse 1.4s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(76,195,138,0)}100%{box-shadow:0 0 0 0 rgba(76,195,138,0)}}
+.hud-top .sp{flex:1}
+.hud-log{height:260px;overflow:auto;white-space:pre;scrollbar-color:#2a343e var(--hud)}
+.hud-log .t{color:var(--hud-dim)}.hud-log .s{color:var(--hud-sun)}.hud-log .m{color:#8fc1ff}.hud-log .c{color:var(--hud-ok)}
+.hud-tot{border-top:1px solid #1b232c;margin-top:8px;padding-top:8px;display:flex;gap:18px;flex-wrap:wrap}
+.hud-tot b{color:#fff;font-weight:600}
+.stages{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 2px}
+.stage{font-size:11px;padding:2px 8px;border-radius:99px;border:1px solid #26313a;color:var(--hud-dim)}
+.stage.on{color:var(--hud-ok);border-color:var(--hud-ok)}
+.empty{color:var(--muted);text-align:center;padding:30px 10px}
+.verdict{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.pill{border-radius:99px;padding:5px 14px;font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.05em}
+.pill.ok{background:var(--ok-soft);color:var(--ok)}.pill.warn{background:var(--warn-soft);color:var(--warn)}
+.pill.bad{background:var(--bad-soft);color:var(--bad)}
+.rules{list-style:none;padding:0;margin:10px 0 0}
+.rules li{border-top:1px solid var(--line);padding:8px 0;display:grid;grid-template-columns:auto 1fr;gap:4px 10px}
+.rules .st{font:600 11px var(--mono);padding:2px 7px;border-radius:var(--r-sm);align-self:start;text-transform:uppercase}
+.st.pass{background:var(--ok-soft);color:var(--ok)}.st.hold,.st.fail{background:var(--bad-soft);color:var(--bad)}
+.st.needs_human,.st.ask{background:var(--warn-soft);color:var(--warn)}.st.not_applicable{background:var(--panel2);color:var(--muted)}
+.rules .rid{font:600 12.5px var(--mono)}
+.rules .ex{grid-column:2;color:var(--muted);font-size:12.5px;word-break:break-word}
+.rules a{color:var(--info);font-size:12px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:13px}
+.kv dt{color:var(--muted)}.kv dd{margin:0;font-family:var(--mono);font-size:12.5px;word-break:break-word}
+.rescue{background:var(--sun-soft);border-radius:var(--r-md);padding:10px 12px;margin-top:10px;font-size:13px}
+.bubble{background:#dff3e4;border-radius:var(--r-md);padding:10px 12px;margin-top:8px;font-size:13.5px}
+.bubble .h{font-size:11.5px;color:var(--muted);margin-bottom:4px;display:flex;gap:8px;flex-wrap:wrap}
+.bubble .bt{color:var(--muted);font-size:12px;margin-top:6px;font-style:italic}
+.tag{font:600 10.5px var(--mono);border-radius:var(--r-sm);padding:1px 6px;background:#fff;color:var(--muted)}
+.tag.safe{color:var(--ok)}.tag.unsafe{color:var(--bad)}
+.downloads{display:flex;gap:10px;flex-wrap:wrap}
+.dl{border:1px solid var(--line);background:var(--panel2);border-radius:var(--r-md);padding:10px 14px;cursor:pointer;font-weight:600}
+.dl.primary{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
+.dl:disabled{opacity:.45;cursor:not-allowed}
+.hold{border-left:3px solid var(--bad);padding:6px 10px;margin-top:8px;background:var(--bad-soft);border-radius:0 var(--r-sm) var(--r-sm) 0}
+#results{display:none}
+@media (max-width:1000px){main{grid-template-columns:1fr}.grid2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="strip"><b>Demo Sandbox</b> — Use synthetic or sample files (avoid real personal KYC). Files are processed in ephemeral temp storage and wiped immediately before your <b>MOCK</b> output form returns.</div>
+<header>
+  <div><h1>Surya Desk · Try Your Own Case</h1><div class="sub">PM Surya Ghar paperwork check · 15 SIE models · nothing is ever submitted</div></div>
+  <div class="sp"></div>
+  <span class="badge" id="srv">checking server…</span>
+</header>
+<main>
+<section>
+  <div class="card">
+    <h2>1 · Start from a synthetic sample</h2>
+    <div class="samples" id="samples"></div>
+    <p class="hint" id="sampleHint">Optional. Pick one, then add or override files and fields; or upload your own below.</p>
+  </div>
+  <div class="card">
+    <h2>2 · Upload files</h2>
+    <div class="slots" id="slots"></div>
+    <p class="hint">JPG, PNG, WEBP, PDF, WAV, MP3, M4A · up to 5 MB each, 20 MB total.</p>
+  </div>
+  <div class="card">
+    <h2>3 · Case details</h2>
+    <div class="fields">
+      <label>Module model<input type="text" id="module_model" maxlength="80" placeholder="e.g. SOLARX SX-M550-MONO"></label>
+      <label>Customer name<input type="text" id="customer_name" maxlength="60" placeholder="synthetic name"></label>
+      <label>Monthly units (kWh)<input type="number" id="monthly_units_kwh" min="10" max="20000" placeholder="300"></label>
+      <label>Roof area (sq ft)<input type="number" id="roof_area_sqft" min="50" max="50000" placeholder="400"></label>
+      <label class="wide">WhatsApp note (English or Hindi / Hinglish)<textarea id="whatsapp_message" maxlength="500" placeholder="mera consumer number … hai ji"></textarea></label>
+      <label class="wide" id="passWrap" hidden>Sandbox passcode<input type="password" id="passcode" autocomplete="off"></label>
+    </div>
+  </div>
+  <div class="card">
+    <div class="run">
+      <button class="cta" id="runBtn" type="button">Run 15-Model SIE Pipeline</button>
+      <div class="modes" id="modes" role="radiogroup" aria-label="Mode">
+        <label><input type="radio" name="mode" value="live">Live</label>
+        <label><input type="radio" name="mode" value="replay">Replay</label>
+      </div>
+    </div>
+    <p class="meta" id="runMeta"></p>
+    <div class="err" id="err" role="alert"></div>
+  </div>
+</section>
+<section>
+  <div class="hud" id="hud" aria-live="polite">
+    <div class="hud-top"><span class="dot"></span><span>SIE TELEMETRY</span><span class="sp"></span><span id="hudMode">idle</span></div>
+    <div class="stages" id="stages"></div>
+    <div class="hud-log" id="hudLog"><span class="t">Waiting for a run. Every row is a real logged SIE call: [time] stage · model · ms · $cost</span></div>
+    <div class="hud-tot" id="hudTot"></div>
+  </div>
+  <div id="placeholder" class="card empty" style="margin-top:14px">Results appear here: readiness verdict, cited rules, redacted fields, guarded EN + HI replies and the filled MOCK form.</div>
+  <div id="results">
+    <div class="card" style="margin-top:14px">
+      <h2>Verdict</h2>
+      <div class="verdict"><span class="pill" id="pill"></span><span class="meta" id="verdictMeta"></span></div>
+      <div id="holds"></div>
+      <ul class="rules" id="rules"></ul>
+    </div>
+    <div class="grid2" style="margin-top:14px">
+      <div class="card">
+        <h2>Redacted fields (subsidy form)</h2>
+        <dl class="kv" id="fields"></dl>
+        <p class="hint" id="redactNote"></p>
+      </div>
+      <div class="card">
+        <h2>Design &amp; quote</h2>
+        <dl class="kv" id="design"></dl>
+        <div class="rescue" id="rescue" hidden></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Guarded WhatsApp replies (drafts, never sent)</h2>
+      <div id="replies"></div>
+    </div>
+    <div class="card">
+      <h2>Output (generated in your browser from the response)</h2>
+      <div class="downloads">
+        <button class="dl primary" id="dlForm" type="button" disabled>Preview / Download Filled MOCK Form (PDF)</button>
+        <button class="dl" id="dlNet" type="button" disabled>Net-metering MOCK Form (PDF)</button>
+        <button class="dl" id="dlQuote" type="button" disabled>Download Customer Quote</button>
+        <button class="dl" id="dlAudit" type="button" disabled>Download Audit JSON</button>
+      </div>
+      <p class="hint">Stamped “MOCK — not submitted”. Nothing was kept on the server.</p>
+    </div>
+  </div>
+</section>
+</main>
+<script>
+"use strict";
+const SLOT_LABELS = {bill:"Electricity bill", id_doc:"ID (Aadhaar, masked)", passbook:"Bank passbook", dcr:"DCR undertaking",
+  roof_photo:"Roof / array photo", inverter_photo:"Inverter label", net_meter_photo:"Net meter photo", voice_note:"Crew voice note"};
+const STAGES = ["ingest","classify","ocr","translate","redact","extract","photo_check","voice","match","decide","forms","replies","guard","approvals","design"];
+const TONE = {ready_for_inspection:"ok", ready:"ok", needs_fixes:"warn", on_hold:"bad", hold_money:"bad"};
+const $ = id => document.getElementById(id);
+const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+const state = {preset:null, files:{}, health:null, result:null};
+
+function renderSlots() {
+  const box = $("slots"); box.replaceChildren();
+  for (const [slot, label] of Object.entries(SLOT_LABELS)) {
+    const f = state.files[slot];
+    const card = el("label", "slot" + (f ? " filled" : ""));
+    const thumb = el("div", "thumb");
+    if (f && f.type.startsWith("image/")) { const img = el("img"); img.alt = ""; img.src = URL.createObjectURL(f); thumb.append(img); }
+    else thumb.textContent = f ? (f.name.split(".").pop() || "").toUpperCase() : "+";
+    const txt = el("div"); txt.append(el("div", "lbl", label), el("div", "fn", f ? `${f.name} · ${(f.size/1024).toFixed(0)} KB` : "drop or click"));
+    const input = el("input"); input.type = "file"; input.accept = ".jpg,.jpeg,.png,.webp,.pdf,.wav,.mp3,.m4a"; input.setAttribute("aria-label", label);
+    input.addEventListener("change", () => { if (input.files[0]) { state.files[slot] = input.files[0]; renderSlots(); } });
+    const x = el("button", "x", "×"); x.type = "button"; x.title = "Clear"; x.setAttribute("aria-label", "Clear " + label);
+    x.addEventListener("click", e => { e.preventDefault(); e.stopPropagation(); delete state.files[slot]; renderSlots(); });
+    card.append(input, thumb, txt, x); box.append(card);
+  }
+}
+
+async function loadSamples() {
+  const list = await (await fetch("/api/samples")).json();
+  const box = $("samples"); box.replaceChildren();
+  for (const s of list) {
+    const b = el("button", "sample", `Load ${s.id} (${s.title})`); b.type = "button"; b.setAttribute("aria-pressed", "false");
+    b.addEventListener("click", () => {
+      state.preset = state.preset === s.id ? null : s.id;
+      for (const o of box.children) o.setAttribute("aria-pressed", String(o === b && state.preset === s.id));
+      $("sampleHint").textContent = state.preset
+        ? `${s.id}: ${s.blurb} Expected: ${s.expected}. ${s.files.length} files from data/cases/${s.id}. Uploads and the note are added to its WhatsApp trail.`
+        : "Optional. Pick one, then add or override files and fields; or upload your own below.";
+    });
+    box.append(b);
+  }
+}
+
+async function loadHealth() {
+  const h = state.health = await (await fetch("/api/health")).json();
+  $("srv").textContent = `default ${h.default_mode} · ${h.daily_live_remaining} live runs left today`;
+  $("passWrap").hidden = !h.passcode_required;
+  const current = document.querySelector("input[name=mode]:checked");
+  for (const r of document.querySelectorAll("input[name=mode]")) {
+    r.disabled = r.value === "live" && (!h.live_available || h.daily_live_remaining <= 0);
+  }
+  if (!current || current.disabled) for (const r of document.querySelectorAll("input[name=mode]")) r.checked = r.value === h.default_mode;
+  $("runMeta").textContent = h.live_available
+    ? `Live calls SIE Serverless (≈$0.005–0.06 per case, ${h.daily_live_remaining} left today). Replay re-runs recorded responses for the unmodified samples.`
+    : "Live mode is not configured on this server: replay re-runs recorded SIE responses for the unmodified samples.";
+}
+
+let ticker = null;
+function startRunningHud(mode) {
+  const hud = $("hud"); hud.classList.add("live"); $("hudMode").textContent = `${mode} · running`;
+  const log = $("hudLog"); log.replaceChildren(el("span", "t", "Running 15-model SIE pipeline… first cold call may take ~30–60s\n"));
+  $("hudTot").replaceChildren();
+  const st = $("stages"); st.replaceChildren(...STAGES.map(s => el("span", "stage", s)));
+  let i = 0; ticker = setInterval(() => { const n = st.children[i % STAGES.length];
+    for (const c of st.children) c.classList.remove("on"); n.classList.add("on"); i++; }, 450);
+}
+function stopHud() { clearInterval(ticker); $("hud").classList.remove("live"); }
+
+function fmtTs(ts) { if (!ts) return "--:--:--.---"; const d = new Date(ts);
+  return isNaN(d) ? ts : d.toTimeString().slice(0, 8) + "." + String(d.getMilliseconds()).padStart(3, "0"); }
+
+function renderHud(r) {
+  stopHud(); $("hudMode").textContent = `${r.mode} · done`;
+  const seen = new Set(r.telemetry.map(t => t.stage));
+  $("stages").replaceChildren(...STAGES.map(s => el("span", "stage" + (seen.has(s) ? " on" : ""), s)));
+  const log = $("hudLog"); log.replaceChildren();
+  const frag = document.createDocumentFragment();
+  for (const t of r.telemetry) {
+    const line = el("div");
+    line.append(el("span", "t", `[${fmtTs(t.ts)}] `), el("span", "s", t.stage), " · ", el("span", "m", t.model_id),
+      ` · ${t.latency_ms} ms · `, el("span", "c", t.cost_usd == null ? "$—" : "$" + Number(t.cost_usd).toFixed(5)),
+      t.cache_hit ? el("span", "t", ` · ${t.status}`) : "");
+    frag.append(line);
+  }
+  log.append(frag); log.scrollTop = log.scrollHeight;
+  const T = r.totals, models = new Set(r.telemetry.map(t => t.model_id)).size;
+  const tot = $("hudTot"); tot.replaceChildren();
+  for (const [k, v] of [["calls", T.calls], ["models", models], ["cost", `$${T.cost_usd.toFixed(4)} · ₹${T.cost_inr.toFixed(2)}`],
+                        ["rate", `₹${T.inr_per_usd}/$`]]) { const s = el("span", null, k + " "); s.append(el("b", null, String(v))); tot.append(s); }
+}
+
+function kv(dl, pairs) { dl.replaceChildren(); for (const [k, v] of pairs) dl.append(el("dt", null, k), el("dd", null, v == null || v === "" ? "—" : String(v))); }
+
+function renderResult(r) {
+  $("placeholder").style.display = "none"; $("results").style.display = "block";
+  const pill = $("pill"); pill.className = "pill " + (TONE[r.readiness] || "warn"); pill.textContent = r.readiness.replaceAll("_", " ");
+  const counts = {}; for (const v of r.verdicts) counts[v.status] = (counts[v.status] || 0) + 1;
+  $("verdictMeta").textContent = `${r.case_id} · ${r.verdicts.length} cited checks · ` + Object.entries(counts).map(([k, n]) => `${n} ${k}`).join(", ");
+  const holds = $("holds"); holds.replaceChildren();
+  for (const a of r.approvals) { const d = el("div", "hold"); d.append(el("b", null, `Approval queue · ${a.kind} · ${a.status}`), el("div", null, a.summary || "")); holds.append(d); }
+  const order = {hold:0, fail:1, needs_human:2, ask:3, pass:4, not_applicable:5};
+  const ul = $("rules"); ul.replaceChildren();
+  for (const v of [...r.verdicts].sort((a, b) => (order[a.status] ?? 3) - (order[b.status] ?? 3))) {
+    const li = el("li"); const head = el("div");
+    head.append(el("span", "rid", v.rule_id), " ", el("span", "meta", v.reason_code || ""));
+    if (v.source_url) { const a = el("a", null, " · source"); a.href = v.source_url; a.target = "_blank"; a.rel = "noopener noreferrer"; head.append(a); }
+    li.append(el("span", "st " + v.status, v.status.replaceAll("_", " ")), head, el("div", "ex", v.explanation_en || ""));
+    ul.append(li);
+  }
+  kv($("fields"), Object.entries(r.fields).map(([k, v]) => [k.replaceAll("_", " "), Array.isArray(v) ? v.join(", ") : v]));
+  const red = r.redaction.reduce((n, x) => n + Object.values(x.entity_counts).reduce((a, b) => a + b, 0), 0);
+  $("redactNote").textContent = `Missing: ${r.missing_fields.join(", ") || "none"}. PII redactor masked ${red} span(s); names shown as initials, Aadhaar last 4 only.`;
+  const d = r.design, resc = $("rescue");
+  if (d && d.recommended) {
+    const o = d.recommended, m = d.module, inr = n => "₹" + Number(n).toLocaleString("en-IN");
+    kv($("design"), [["option", `${o.name} · ${o.kw} kW · ${o.panels} panels`], ["module", `${m.maker} ${m.model_code} (${m.wp} Wp, ${m.ref_id})`],
+      ["gross", inr(o.gross_cost_inr)], ["subsidy (CFA)", inr(o.cfa_inr)], ["net cost", inr(o.net_cost_inr)],
+      ["saving", inr(o.monthly_savings_inr) + "/month"], ["payback", o.payback_years + " years"]]);
+    resc.hidden = !m.replaced_query;
+    if (m.replaced_query) resc.textContent = `Auto-rescue: “${m.replaced_query}” → ${m.maker} ${m.model_code} (ALMM ${m.ref_id}, score ${m.score}). ${m.replaced_explanation || ""}`;
+  } else { kv($("design"), [["design", "not available for this case"]]); resc.hidden = true; }
+  const box = $("replies"); box.replaceChildren();
+  const msgs = [...r.replies.map(x => ({...x, kind: "reply to " + x.to_role})), ...((d && d.quote) || []).map(q => ({...q, kind: "quote", to_role: "customer"}))];
+  if (!msgs.length) box.append(el("p", "hint", "No reply needed for this case."));
+  for (const m of msgs) {
+    const b = el("div", "bubble"); const h = el("div", "h");
+    h.append(el("span", "tag", m.kind), el("span", "tag", m.language.toUpperCase()), el("span", "tag " + (m.guard || ""), "guard " + (m.guard || "—")),
+      el("span", "tag", m.sendable ? "sendable after approval" : (m.status || "held")));
+    b.append(h, el("div", null, m.text));
+    if (m.back_translation_en && m.language !== "en") b.append(el("div", "bt", "EN: " + m.back_translation_en));
+    box.append(b);
+  }
+  const wire = (id, ok, fn) => { const b = $(id); b.disabled = !ok; b.onclick = ok ? fn : null; };
+  wire("dlForm", !!r.form_pdf_b64, () => openBlob(b64Blob(r.form_pdf_b64, "application/pdf"), `${r.case_id}_subsidy_application_MOCK.pdf`, true));
+  wire("dlNet", !!r.net_metering_pdf_b64, () => openBlob(b64Blob(r.net_metering_pdf_b64, "application/pdf"), `${r.case_id}_net_metering_MOCK.pdf`, false));
+  wire("dlQuote", !!r.quote_html, () => openBlob(new Blob([r.quote_html], {type: "text/html"}), `${r.case_id}_quote_MOCK.html`, false));
+  wire("dlAudit", true, () => openBlob(new Blob([JSON.stringify({...r.audit, telemetry: r.telemetry, totals: r.totals}, null, 2)], {type: "application/json"}), `${r.case_id}_audit.json`, false));
+}
+
+function b64Blob(b64, type) { const bin = atob(b64); const a = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) a[i] = bin.charCodeAt(i); return new Blob([a], {type}); }
+function openBlob(blob, name, preview) {
+  const url = URL.createObjectURL(blob);
+  if (preview) window.open(url, "_blank", "noopener");
+  const a = el("a"); a.href = url; a.download = name; document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 60000);
+}
+
+async function run() {
+  const err = $("err"); err.style.display = "none";
+  const fd = new FormData();
+  if (state.preset) fd.append("sample_preset", state.preset);
+  for (const [slot, f] of Object.entries(state.files)) fd.append(slot, f, f.name);
+  for (const id of ["module_model", "customer_name", "monthly_units_kwh", "roof_area_sqft", "whatsapp_message", "passcode"]) {
+    const v = $(id).value.trim(); if (v) fd.append(id, v);
+  }
+  const mode = (document.querySelector("input[name=mode]:checked") || {}).value || "replay"; fd.append("mode", mode);
+  if (!state.preset && !Object.keys(state.files).length && !$("whatsapp_message").value.trim()) {
+    err.textContent = "Pick a sample or upload at least one file."; err.style.display = "block"; return;
+  }
+  const btn = $("runBtn"); btn.disabled = true; btn.textContent = "Running…"; startRunningHud(mode);
+  try {
+    const res = await fetch("/api/analyze", {method: "POST", body: fd});
+    const body = await res.json();
+    if (!res.ok) throw new Error(body.error + (body.suggest_mode ? ` (try ${body.suggest_mode} mode)` : ""));
+    state.result = body; renderHud(body); renderResult(body);
+  } catch (e) {
+    stopHud(); $("hudMode").textContent = "error"; $("hudLog").replaceChildren(el("span", "t", "Run failed: " + e.message));
+    err.textContent = e.message; err.style.display = "block";
+  } finally { btn.disabled = false; btn.textContent = "Run 15-Model SIE Pipeline"; loadHealth().catch(() => {}); }
+}
+
+$("runBtn").addEventListener("click", run);
+renderSlots();
+Promise.all([loadSamples(), loadHealth()]).catch(e => { $("srv").textContent = "server unreachable"; });
+</script>
+</body>
+</html>
